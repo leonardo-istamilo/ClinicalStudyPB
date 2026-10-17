@@ -1,4 +1,4 @@
-package main.java.br.edu.uepb.clinicalstudypb.auth;
+package br.edu.uepb.clinicalstudypb.user;
 
 public class UserController {
     
