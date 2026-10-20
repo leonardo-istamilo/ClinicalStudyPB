@@ -132,3 +132,8 @@ backend/
 ```
 
 Escolher `application.yml` ou `application.properties` como arquivo principal por convenção da equipe; não é necessário manter os dois. Usar Flyway é uma proposta para cumprir as tasks de migration, a confirmar com Alissom. Não usar atualização automática do esquema como substituta das migrações compartilhadas.
+
+
+---
+
+# ...Em planejamento....
