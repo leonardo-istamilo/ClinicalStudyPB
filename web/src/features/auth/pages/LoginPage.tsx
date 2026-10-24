@@ -33,8 +33,8 @@ export function LoginPage() {
 
   return (
     <main className="grid min-h-screen bg-white lg:grid-cols-2">
-      <section className="relative hidden min-h-screen flex-col overflow-hidden bg-gradient-to-br from-[#06454e] via-[#08736d] to-[#159a86] px-[10%] py-14 text-white lg:flex">
-        <div className="pointer-events-none absolute -right-48 -top-52 h-[560px] w-[560px] rounded-full border border-white/20 shadow-[0_0_0_90px_rgba(255,255,255,0.035),0_0_0_190px_rgba(255,255,255,0.025)]" />
+      <section className="relative hidden min-h-screen flex-col overflow-hidden bg-linear-to-br from-[#06454e] via-[#08736d] to-[#159a86] px-[10%] py-14 text-white lg:flex">
+        <div className="pointer-events-none absolute -right-48 -top-52 h-140 w-140 rounded-full border border-white/20 shadow-[0_0_0_90px_rgba(255,255,255,0.035),0_0_0_190px_rgba(255,255,255,0.025)]" />
         <div className="relative z-10">
           <Brand light />
         </div>
