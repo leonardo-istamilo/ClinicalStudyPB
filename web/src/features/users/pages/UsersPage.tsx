@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Brand } from "../../../shared/components/Brand";
 import { UserRoleBadge, UserStatusBadge } from "../components/UserBadges";
 import { mockUsers } from "../data/mockUsers";
 import type { User, UserRole } from "../types";
@@ -96,43 +95,8 @@ export function UsersPage() {
 
   return (
     <div className="flex min-h-screen bg-[#f5f8fa] text-slate-800">
-      <aside className="hidden w-64 shrink-0 flex-col bg-linear-to-b from-[#06454e] to-[#08736d] px-5 py-8 text-white lg:flex">
-        <Brand light />
-        <p className="mt-12 px-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal-100/75">
-          Painel de controle
-        </p>
-        <div
-          aria-current="page"
-          className="mt-4 rounded-xl bg-white/15 px-4 py-3 text-sm font-semibold"
-        >
-          Gerenciar usuários
-        </div>
-        <div className="mt-3 rounded-xl px-4 py-3 text-sm text-white/55">
-          Estudos clínicos <span className="text-xs">(em breve)</span>
-        </div>
-        <div className="mt-3 rounded-xl px-4 py-3 text-sm text-white/55">
-          Relatórios <span className="text-xs">(em breve)</span>
-        </div>
-        <div className="mt-auto border-t border-white/15 pt-6 text-xs leading-relaxed text-teal-100">
-          Prévia para desenvolvimento — Task #3276. A autenticação e os perfis
-          ainda não estão integrados.
-        </div>
-      </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="flex min-h-20 items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 sm:px-8">
-          <div>
-            <div className="lg:hidden">
-              <Brand />
-            </div>
-            <p className="hidden text-sm text-slate-500 lg:block">
-              Painel / <strong className="text-slate-700">Usuários</strong>
-            </p>
-          </div>
-          <span className="rounded-full bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800">
-            Dados demonstrativos
-          </span>
-        </header>
 
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-10">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
