@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { UserRoleBadge, UserStatusBadge } from "../components/UserBadges";
-import { mockUsers } from "../data/mockUsers";
+import { useUsers } from "../context/UsersContext";
 import type { User, UserRole } from "../types";
 
 type RoleFilter = UserRole | "TODOS";
@@ -56,37 +57,34 @@ function MetricCard({
 }
 
 function UserActions({ user }: { user: User }) {
-  // Ações visuais preparadas para a Task #3277 (formulário/edição).
-  // Não aparentam executar alterações que ainda não existem.
   return (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        disabled
-        aria-label={`Editar ${user.name} (em desenvolvimento)`}
-        title="Edição de usuários será implementada na Task #3277"
-        className="cursor-not-allowed rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-400"
-      >
-        Editar
-      </button>
-    </div>
+    <Link
+      to={`/users/${user.id}/edit`}
+      aria-label={`Editar ${user.name}`}
+      className="inline-flex rounded-lg border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+    >
+      Editar
+    </Link>
   );
 }
 
 export function UsersPage() {
+  const { users } = useUsers();
+  const location = useLocation();
+  const notice = (location.state as { notice?: string } | null)?.notice;
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("TODOS");
 
   const term = normalize(search);
-  const visibleUsers = mockUsers.filter((user) => {
+  const visibleUsers = users.filter((user) => {
     const matchesRole = roleFilter === "TODOS" || user.role === roleFilter;
     const matchesSearch =
       !term || normalize(`${user.name} ${user.email}`).includes(term);
     return matchesRole && matchesSearch;
   });
 
-  const activeCount = mockUsers.filter((user) => user.active).length;
-  const adminCount = mockUsers.filter((user) => user.role === "ADMIN").length;
+  const activeCount = users.filter((user) => user.active).length;
+  const adminCount = users.filter((user) => user.role === "ADMIN").length;
 
   function clearFilters() {
     setSearch("");
@@ -95,9 +93,7 @@ export function UsersPage() {
 
   return (
     <div className="flex min-h-screen bg-[#f5f8fa] text-slate-800">
-
       <div className="min-w-0 flex-1">
-
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-10">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
             Administração
@@ -108,18 +104,26 @@ export function UsersPage() {
                 Gerenciamento de usuários
               </h1>
               <p className="mt-2 text-sm text-slate-500 sm:text-base">
-                Visualize usuários e seus perfis de acesso ao ClinicalStudyPB.
+                Cadastre, atualize e consulte usuários fictícios do
+                ClinicalStudyPB.
               </p>
             </div>
-            <button
-              type="button"
-              disabled
-              title="Cadastro será implementado na Task #3277"
-              className="cursor-not-allowed rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white opacity-60"
+            <Link
+              to="/users/new"
+              className="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
             >
-              + Novo usuário (em breve)
-            </button>
+              + Novo usuário
+            </Link>
           </div>
+
+          {notice && (
+            <div
+              role="status"
+              className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-800"
+            >
+              {notice}
+            </div>
+          )}
 
           <section
             aria-label="Resumo dos usuários"
@@ -127,7 +131,7 @@ export function UsersPage() {
           >
             <MetricCard
               title="Total de usuários"
-              value={mockUsers.length}
+              value={users.length}
               symbol="●"
             />
             <MetricCard
@@ -148,7 +152,7 @@ export function UsersPage() {
                   Usuários cadastrados
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Pesquisar e filtrar os registros demonstrativos.
+                  Pesquise, filtre e edite os registros demonstrativos.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -306,13 +310,13 @@ export function UsersPage() {
               className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500 sm:px-6"
             >
               Exibindo <strong>{visibleUsers.length}</strong> de{" "}
-              <strong>{mockUsers.length}</strong> usuários — dados fictícios.
+              <strong>{users.length}</strong> usuários — dados fictícios.
             </footer>
           </section>
           <p className="mt-5 text-xs leading-relaxed text-slate-500">
-            Prévia da Task #3276: cadastro/edição (#3277), API (#3278) e
-            autenticação/controle de acesso (#3289/#3297) serão integrados
-            posteriormente.
+            Demonstração das Tasks #3276 e #3277: alterações são temporárias. A
+            API (#3278) e a autenticação/autorização (#3289/#3297) serão
+            integradas posteriormente.
           </p>
         </main>
       </div>
