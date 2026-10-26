@@ -18,16 +18,16 @@ import java.util.Optional;
 @Service
 public class JwtService {
 
-    @Value("${jwt.secret:minhaChaveSecretaSuperSeguraComPeloMenos256BitsParaOAlgorithmHS256!}")
+    @Value("${app.jwt.secret}")
     private String secretKey;
 
-    @Value("${jwt.expiration-hours:24}")
-    private long expirationHours;
+    @Value("${app.jwt.expiration-minutes}")
+    private long expirationMinutes;
 
     public record GeneratedToken(String token, Instant expiresAt) {}
 
     public GeneratedToken generate(User user) {
-        Instant expiresAt = Instant.now().plus(Duration.ofHours(expirationHours));
+        Instant expiresAt = Instant.now().plus(Duration.ofMinutes(expirationMinutes));
 
         String token = Jwts.builder()
                 .setSubject(user.getEmail())
@@ -49,7 +49,6 @@ public class JwtService {
                 .getSubject();
     }
 
-    /** Retorna o e-mail (subject) se o token for válido e não estiver expirado; senão, vazio. */
     public Optional<String> validateAndGetSubject(String token) {
         try {
             return Optional.ofNullable(extractUsername(token));
