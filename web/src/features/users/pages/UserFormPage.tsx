@@ -2,7 +2,7 @@ import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useUsers } from "../context/UsersContext";
 import type { UserRole } from "../types";
-import { FeedbackMessage } from "../components/FeedbackMessage";
+import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import {
   validateUserForm,
   type UserFormErrors,
