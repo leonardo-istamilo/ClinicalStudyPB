@@ -143,9 +143,130 @@ ClinicalStudyPB/
 
 O pacote raiz é `br.edu.uepb.clinicalstudypb`; `src/main/java` não faz parte da declaração `package`. Manter a classe principal no pacote raiz. Adicionar pacotes dos módulos futuros quando os respectivos requisitos forem implementados.
 
-### Casos de uso (EM BREVE)
+### Casos de uso 
 
+```mermaid
+flowchart LR
+    ADM["○
+    ╱│╲
+    ╱ ╲
+    Administrador"]
 
+    subgraph SYS["ClinicalStudyPB — Administração"]
+        U1(["RF01 · Cadastrar e gerenciar usuários com perfis de pesquisador,
+coordenador, administrador e participante."])
+        U2(["RF01 · Ativar ou desativar usuários"])
+        U3(["RF02 · Impedir e-mails duplicados"])
+        U4(["RF02 · Gerenciar perfis e vínculos aos estudos"])
+        U5(["RF02 · Permitir autenticação e encerramento de sessão."])
+
+    end
+
+    ADM --- U1
+    ADM --- U2
+    ADM --- U3
+    ADM --- U4
+    ADM --- U5
+
+    style ADM fill:transparent,stroke:transparent
+
+```
+
+```mermaid
+flowchart LR
+    PES["○
+    ╱│╲
+    ╱ ╲
+    Pesquisador"]
+
+    subgraph SYS["ClinicalStudyPB — Pesquisa"]
+        U1(["RF04 · Cadastrar estudo"])
+        U2(["RF04 · Atualizar estudos"])
+        U3(["RF05 · Definir critérios de elegibilidade"])
+        U4(["RF06 · Definir visitas previstas"])
+        U5(["RF06 · Definir atividades previstas"])
+        U6(["RF07 · Gerenciar estados do estudo"])
+        U7(["RF14 · Registrar resultados fictícios"])
+        U8(["RF15 · Consultar histórico do participante"])
+        U9(["RF21 · Consultar painel de indicadores"])
+        U10(["RF22 · Gerar relatório por estudo"])
+    end
+
+    PES --- U1
+    PES --- U2
+    PES --- U3
+    PES --- U4
+    PES --- U5
+    PES --- U6
+    PES --- U7
+    PES --- U8
+
+    style PES fill:transparent,stroke:transparent
+
+```
+
+```mermaid
+flowchart LR
+    COO["○
+    ╱│╲
+    ╱ ╲
+    Coordenador
+    do Estudo"]
+
+    subgraph SYS["ClinicalStudyPB — Operação"]
+        U8(["RF08 · Cadastrar candidatos vinculados a um estudo"])
+        U9(["RF09 · Registrar avaliação de elegibilidade"])
+        U10(["RF10 · Registrar consentimento simulado do candidato"])
+        U11(["RF11 · Incluir participante"])
+        U12(["RF12 · Agendar visitas"])
+        U13(["RF13 · Registrar realização,
+        ausência ou cancelamento de visita"])
+        U15(["RF15 · Consultar histórico do participante"])
+        U16(["RF16 · Registrar retirada"])
+        U21(["RF21 · Consultar indicadores"])
+        U22(["RF22 · Gerar relatório por estudo"])
+    end
+
+    COO --- U8
+    COO --- U9
+    COO --- U10
+    COO --- U11
+    COO --- U12
+    COO --- U13
+    COO --- U15
+    COO --- U16
+    COO --- U21
+    COO --- U22
+
+    style COO fill:transparent,stroke:transparent
+
+```
+
+```mermaid
+flowchart LR
+    PAR["○
+    ╱│╲
+    ╱ ╲
+    Participante"]
+
+    subgraph SYS["ClinicalStudyPB — Aplicativo"]
+        U17(["RF17 · Consultar meus estudos"])
+        U18(["RF18 · Consultar próximas visitas
+        e histórico de comparecimento"])
+        U19A(["RF19 · Confirmar presença prevista"])
+        U19B(["RF19 · Solicitar reagendamento"])
+        U20(["RF20 · Solicitar retirada voluntária"])
+    end
+
+    PAR --- U17
+    PAR --- U18
+    PAR --- U19A
+    PAR --- U19B
+    PAR --- U20
+
+    style PAR fill:transparent,stroke:transparent
+
+```
 
 
 ### Modelo de domínio conceitual (EM BREVE)
@@ -184,7 +305,459 @@ sequenceDiagram
     end
 ```
 
-### Sequência — inclusão de participante (EM BREVE)
+### Diagrama de Sequência — inclusão de participante
+A avaliação de elegibilidade e o consentimento já devem estar registrados. A verificação de vagas e a inclusão devem acontecer na mesma transação para evitar ultrapassar o limite em solicitações simultâneas.
+
+
+```mermaid
+sequenceDiagram
+    actor Coordenador
+    participant Web as Aplicação Web
+    participant API as API REST
+    participant Servico as Serviço de Recrutamento
+    participant BD as Banco de Dados
+
+    Coordenador->>Web: Solicitar inclusão do candidato
+    Web->>API: Enviar identificadores do estudo e candidato
+    API->>API: Validar sessão e permissão
+
+    alt Acesso negado
+        API-->>Web: Informar acesso negado
+        Web-->>Coordenador: Exibir mensagem
+    else Acesso autorizado
+        API->>Servico: Incluir candidato no estudo
+        Servico->>BD: Iniciar transação e bloquear estudo
+        BD-->>Servico: Retornar estudo
+        Servico->>BD: Consultar candidato, elegibilidade,<br/>consentimento e ocupação das vagas
+        BD-->>Servico: Retornar dados
+
+        alt Candidato ou estudo inválido
+            Servico->>BD: Reverter transação
+            Servico-->>API: Informar vínculo inválido
+        else Candidato já incluído
+            Servico->>BD: Reverter transação
+            Servico-->>API: Informar inclusão existente
+        else Elegibilidade não aprovada
+            Servico->>BD: Reverter transação
+            Servico-->>API: Informar impedimento de elegibilidade
+        else Consentimento não registrado
+            Servico->>BD: Reverter transação
+            Servico-->>API: Informar ausência de consentimento
+        else Limite de participantes atingido
+            Servico->>BD: Reverter transação
+            Servico-->>API: Informar ausência de vagas
+        else Inclusão permitida
+            Servico->>BD: Registrar inclusão no estudo
+            Servico->>BD: Confirmar transação
+            BD-->>Servico: Confirmar persistência
+            Servico-->>API: Retornar inclusão realizada
+        end
+
+        API-->>Web: Retornar resultado
+        Web-->>Coordenador: Exibir confirmação ou impedimento
+    end
+```
+### Diagrama de Sequência — Agendar visita - RF12
+
+```mermaid
+sequenceDiagram
+    actor Coordenador
+    participant Web as Aplicação Web
+    participant API as API REST
+    participant Servico as Serviço de Visitas
+    participant BD as Banco de Dados
+
+    Coordenador->>Web: Selecionar participante, visita, data e horário
+    Web->>API: Enviar solicitação de agendamento
+    API->>API: Validar sessão e permissão
+
+    alt Acesso negado
+        API-->>Web: Informar acesso negado
+        Web-->>Coordenador: Exibir mensagem
+    else Acesso autorizado
+        API->>Servico: Agendar visita
+        Servico->>Servico: Validar campos obrigatórios e formatos
+
+        alt Dados inválidos
+            Servico-->>API: Informar campos inválidos
+        else Dados válidos
+            Servico->>BD: Consultar inclusão do participante<br/>e visita prevista no estudo
+            BD-->>Servico: Retornar dados
+
+            alt Participante não incluído ou já retirado
+                Servico-->>API: Informar impedimento de agendamento
+            else Visita não prevista para o estudo
+                Servico-->>API: Informar visita inválida
+            else Agendamento permitido
+                Servico->>BD: Gravar visita agendada
+                BD-->>Servico: Retornar agendamento
+                Servico-->>API: Confirmar agendamento
+            end
+        end
+
+        API-->>Web: Retornar resultado
+        Web-->>Coordenador: Exibir confirmação ou erro
+    end
+
+```
+### Diagrama de Sequência - Registrar visita e resultados — RF13 e RF14
+São duas operações: o coordenador registra a situação da visita; o pesquisador registra os resultados quando ela foi realizada. Para manter o diagrama compacto, ambos estão representados pelo ator Profissional autorizado, com a permissão verificada em cada operação.
+
+```mermaid
+sequenceDiagram
+    actor Profissional as Profissional autorizado
+    participant Web as Aplicação Web
+    participant API as API REST
+    participant Servico as Serviço de Acompanhamento
+    participant BD as Banco de Dados
+
+    Note over Profissional,BD: RF13 — Coordenador registra a situação da visita
+
+    Profissional->>Web: Informar realização, ausência ou cancelamento
+    Web->>API: Enviar registro da visita
+    API->>API: Validar sessão e permissão para RF13
+
+    alt Acesso negado
+        API-->>Web: Informar acesso negado
+    else Acesso autorizado
+        API->>Servico: Registrar situação da visita
+        Servico->>BD: Consultar visita
+        BD-->>Servico: Retornar dados ou ausência de registro
+
+        alt Visita inexistente ou dados inválidos
+            Servico-->>API: Informar erro de validação
+        else Registro válido
+            Servico->>BD: Atualizar situação da visita
+            BD-->>Servico: Confirmar atualização
+            Servico-->>API: Confirmar registro
+        end
+
+        API-->>Web: Retornar resultado
+    end
+
+    Web-->>Profissional: Exibir resultado do registro
+
+    Note over Profissional,BD: RF14 — Pesquisador registra resultados em operação própria
+
+    opt Registrar resultados de avaliações
+        Profissional->>Web: Informar resultados fictícios
+        Web->>API: Enviar resultados vinculados à visita
+        API->>API: Validar sessão e permissão para RF14
+
+        alt Acesso negado
+            API-->>Web: Informar acesso negado
+        else Acesso autorizado
+            API->>Servico: Registrar resultados
+            Servico->>BD: Consultar situação da visita<br/>e avaliações previstas
+            BD-->>Servico: Retornar dados
+
+            alt Visita não realizada
+                Servico-->>API: Informar impedimento
+            else Avaliação não prevista ou resultados inválidos
+                Servico-->>API: Informar erro de validação
+            else Resultados válidos
+                Servico->>BD: Gravar resultados das avaliações
+                BD-->>Servico: Confirmar persistência
+                Servico-->>API: Confirmar registro
+            end
+
+            API-->>Web: Retornar resultado
+        end
+
+        Web-->>Profissional: Exibir confirmação ou erro
+    end
+
+```
+
+
+### Diagrama de Sequência - Solicitar e registrar retirada — RF20 e RF16
+O participante solicita a retirada pelo aplicativo. Posteriormente, o coordenador registra sua efetivação. 
+```mermaid
+sequenceDiagram
+    actor Participante
+    actor Coordenador
+    participant API as API REST
+    participant Servico as Serviço de Participação
+    participant BD as Banco de Dados
+
+    Note over Participante,BD: RF20 — Solicitação pelo aplicativo mobile
+
+    Participante->>API: Solicitar retirada pelo aplicativo
+    API->>API: Validar sessão e acesso à própria participação
+
+    alt Acesso negado
+        API-->>Participante: Exibir acesso negado no aplicativo
+    else Acesso autorizado
+        API->>Servico: Solicitar retirada do estudo
+        Servico->>BD: Consultar participação e solicitação existente
+        BD-->>Servico: Retornar dados
+
+        alt Participação inexistente ou já encerrada
+            Servico-->>API: Informar impedimento
+        else Solicitação já registrada
+            Servico-->>API: Retornar solicitação existente
+        else Solicitação válida
+            Servico->>BD: Gravar solicitação de retirada pendente
+            BD-->>Servico: Confirmar persistência
+            Servico-->>API: Confirmar recebimento da solicitação
+        end
+
+        API-->>Participante: Exibir resultado no aplicativo
+    end
+
+    Note over Participante,BD: Em outro momento — registro da retirada pelo coordenador
+
+    Coordenador->>API: Consultar solicitações pela aplicação web
+    API->>API: Validar sessão e permissão
+
+    alt Acesso negado
+        API-->>Coordenador: Exibir acesso negado na aplicação web
+    else Acesso autorizado
+        API->>Servico: Listar solicitações pendentes
+        Servico->>BD: Consultar solicitações pendentes
+        BD-->>Servico: Retornar solicitações
+        Servico-->>API: Retornar lista
+        API-->>Coordenador: Exibir solicitações na aplicação web
+
+        Coordenador->>API: Registrar retirada pela aplicação web
+        API->>API: Validar sessão e permissão novamente
+
+        alt Acesso negado
+            API-->>Coordenador: Informar acesso negado
+        else Acesso autorizado
+            API->>Servico: Efetivar retirada solicitada
+            Servico->>BD: Iniciar transação e consultar<br/>participação e solicitação com bloqueio
+            BD-->>Servico: Retornar situação atual
+
+            alt Solicitação inválida ou retirada já registrada
+                Servico->>BD: Reverter transação
+                Servico-->>API: Informar situação atual
+            else Retirada permitida
+                Servico->>BD: Registrar retirada e data<br/>e marcar solicitação como atendida
+                Servico->>BD: Confirmar transação
+                BD-->>Servico: Confirmar persistência
+                Servico-->>API: Confirmar retirada
+            end
+
+            API-->>Coordenador: Exibir resultado na aplicação web
+        end
+    end
+```
+
+
+### Diagrama de Sequência - Cadastrar e configurar estudo — RF04 a RF06
+O cadastro do estudo, a definição dos critérios e a configuração das visitas são operações separadas. Assim, o pesquisador pode configurar o estudo progressivamente.
+
+```mermaid
+sequenceDiagram
+    actor Pesquisador
+    participant Web as Aplicação Web
+    participant API as API REST
+    participant Servico as Serviço de Estudos
+    participant BD as Banco de Dados
+
+    Pesquisador->>Web: Informar título, objetivo, responsável,<br/>datas e limite de participantes
+    Web->>API: Solicitar cadastro do estudo
+    API->>API: Validar sessão e permissão
+
+    alt Acesso negado
+        API-->>Web: Informar acesso negado
+        Web-->>Pesquisador: Exibir mensagem
+    else Acesso autorizado
+        API->>Servico: Cadastrar estudo
+        Servico->>Servico: Validar campos obrigatórios,<br/>datas e limite de participantes
+
+        alt Dados inválidos
+            Servico-->>API: Informar erros de validação
+            API-->>Web: Retornar erros
+            Web-->>Pesquisador: Indicar campos para correção
+        else Dados válidos
+            Servico->>BD: Gravar estudo em planejamento
+            BD-->>Servico: Retornar identificador do estudo
+            Servico-->>API: Confirmar cadastro
+            API-->>Web: Retornar estudo cadastrado
+            Web-->>Pesquisador: Exibir confirmação
+        end
+    end
+
+    Note over Pesquisador,BD: RF05 e RF06 — Configuração de um estudo já cadastrado
+
+    opt Definir critérios de inclusão e exclusão
+        Pesquisador->>Web: Informar critérios do estudo
+        Web->>API: Solicitar gravação dos critérios
+        API->>API: Validar sessão e permissão
+
+        alt Acesso negado
+            API-->>Web: Informar acesso negado
+        else Acesso autorizado
+            API->>Servico: Definir critérios
+            Servico->>BD: Consultar estudo
+            BD-->>Servico: Retornar estudo ou ausência de registro
+            Servico->>Servico: Validar estudo e critérios
+
+            alt Estudo inexistente ou critérios inválidos
+                Servico-->>API: Informar erro de validação
+            else Configuração válida
+                Servico->>BD: Gravar critérios vinculados ao estudo
+                BD-->>Servico: Confirmar persistência
+                Servico-->>API: Confirmar gravação
+            end
+
+            API-->>Web: Retornar resultado
+        end
+
+        Web-->>Pesquisador: Exibir confirmação ou erro
+    end
+
+    opt Definir visitas previstas e atividades
+        Pesquisador->>Web: Informar visitas e respectivas atividades
+        Web->>API: Solicitar gravação da configuração
+        API->>API: Validar sessão e permissão
+
+        alt Acesso negado
+            API-->>Web: Informar acesso negado
+        else Acesso autorizado
+            API->>Servico: Definir visitas e atividades
+            Servico->>BD: Consultar estudo
+            BD-->>Servico: Retornar estudo ou ausência de registro
+            Servico->>Servico: Validar estudo, visitas e atividades
+
+            alt Estudo inexistente ou configuração inválida
+                Servico-->>API: Informar erro de validação
+            else Configuração válida
+                Servico->>BD: Gravar visitas previstas e atividades<br/>em uma transação
+                BD-->>Servico: Confirmar persistência
+                Servico-->>API: Confirmar configuração
+            end
+
+            API-->>Web: Retornar resultado
+        end
+
+        Web-->>Pesquisador: Exibir confirmação ou erro
+    end
+
+```
+
+
+### Diagrama de Sequência - Confirmar presença ou solicitar reagendamento — RF19
+Confirmar presença indica a intenção de comparecer, sem registrar a visita como realizada. Solicitar reagendamento registra um pedido, sem alterar automaticamente a data.
+
+```mermaid
+sequenceDiagram
+    actor Participante
+    participant App as Aplicativo Mobile
+    participant API as API REST
+    participant Servico as Serviço de Visitas
+    participant BD as Banco de Dados
+
+    Note over Participante,BD: Participante já consultou suas visitas pelo RF18
+
+    Participante->>App: Selecionar visita e ação desejada
+    App->>API: Enviar confirmação de presença<br/>ou solicitação de reagendamento
+    API->>API: Validar sessão e perfil
+
+    alt Acesso negado
+        API-->>App: Informar acesso negado
+        App-->>Participante: Exibir mensagem
+    else Acesso autorizado
+        API->>Servico: Processar ação para o participante autenticado
+        Servico->>BD: Consultar visita e vínculo com participante
+        BD-->>Servico: Retornar dados
+
+        alt Visita inexistente ou pertencente a outro participante
+            Servico-->>API: Informar visita indisponível
+        else Visita não permite a ação
+            Servico-->>API: Informar impedimento
+        else Ação permitida
+            alt Confirmar presença prevista
+                Servico->>BD: Registrar confirmação de presença prevista
+                BD-->>Servico: Confirmar persistência
+                Servico-->>API: Confirmar intenção de comparecimento
+            else Solicitar reagendamento
+                Servico->>BD: Consultar solicitação pendente da visita
+                BD-->>Servico: Retornar resultado
+
+                alt Já existe solicitação pendente
+                    Servico-->>API: Informar solicitação existente
+                else Não existe solicitação pendente
+                    Servico->>BD: Gravar solicitação de reagendamento
+                    BD-->>Servico: Confirmar persistência
+                    Servico-->>API: Confirmar recebimento da solicitação
+                end
+            end
+        end
+
+        API-->>App: Retornar resultado
+        App-->>Participante: Exibir confirmação ou impedimento
+    end
+
+```
+
+
+### Diagrama de Sequência - Gerar relatório por estudo — RF22
+Pesquisador ou coordenador solicita o relatório. O serviço consolida os dados de recrutamento e acompanhamento, e a interface apresenta o resultado.
+```mermaid
+sequenceDiagram
+    actor Usuario as Pesquisador ou Coordenador
+    participant Web as Aplicação Web
+    participant API as API REST
+    participant Servico as Serviço de Relatórios
+    participant BD as Banco de Dados
+
+    Usuario->>Web: Selecionar estudo e solicitar relatório
+    Web->>API: Solicitar relatório do estudo
+    API->>API: Validar sessão e permissão
+
+    alt Acesso negado
+        API-->>Web: Informar acesso negado
+        Web-->>Usuario: Exibir mensagem
+    else Acesso autorizado
+        API->>Servico: Gerar relatório por estudo
+        Servico->>BD: Consultar estudo
+        BD-->>Servico: Retornar estudo ou ausência de registro
+
+        alt Estudo inexistente
+            Servico-->>API: Informar estudo não encontrado
+            API-->>Web: Retornar erro
+            Web-->>Usuario: Exibir mensagem
+        else Estudo encontrado
+            Servico->>BD: Consultar dados de recrutamento<br/>e acompanhamento do estudo
+            BD-->>Servico: Retornar candidatos, inclusões,<br/>retiradas e situações das visitas
+
+            Servico->>Servico: Consolidar indicadores de recrutamento<br/>e acompanhamento
+
+            alt Sem registros de recrutamento e acompanhamento
+                Servico->>Servico: Preparar relatório com contagens zeradas<br/>e indicação de ausência de registros
+            else Existem registros
+                Servico->>Servico: Preparar relatório com dados consolidados
+            end
+
+            Servico-->>API: Retornar relatório
+            API-->>Web: Retornar dados do relatório
+            Web-->>Usuario: Apresentar relatório por estudo
+        end
+    end
+
+```
+
+### Diagrama de Sequência -
+
+```mermaid
+
+```
+
+### Diagrama de Sequência -
+
+```mermaid
+
+```
+
+### Diagrama de Sequência -
+
+```mermaid
+
+```
+
 
 
 Detalhamento adicional: [Arquitetura](docs/arquitetura.md) e [Organização e padrões](docs/organizacao-e-padroes.md).
