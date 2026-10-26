@@ -2,20 +2,17 @@ import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useUsers } from "../context/UsersContext";
 import type { UserRole } from "../types";
-
-type FormValues = {
-  name: string;
-  email: string;
-  role: UserRole | "";
-  active: boolean;
-  password: string;
-};
-type FormErrors = Partial<
-  Record<"name" | "email" | "role" | "password", string>
->;
+import { FeedbackMessage } from "../components/FeedbackMessage";
+import {
+  validateUserForm,
+  type UserFormErrors,
+  type UserFormField,
+  type UserFormValues,
+  type UserFormMode,
+} from "../validation/userValidation";
 
 type UserFormPageProps = {
-  mode: "create" | "edit";
+  mode: UserFormMode;
 };
 
 const roleOptions: { value: UserRole; label: string }[] = [
@@ -27,6 +24,8 @@ const roleOptions: { value: UserRole; label: string }[] = [
 
 const fieldClasses =
   "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-100";
+const invalidFieldClasses =
+  "border-red-500 focus:border-red-600 focus:ring-red-100";
 
 export function UserFormPage({ mode }: UserFormPageProps) {
   const { userId } = useParams();
@@ -53,58 +52,63 @@ function UserFormEditor({
       ? users.find((user) => user.id === parsedId)
       : undefined;
 
-  const [form, setForm] = useState<FormValues>(() => ({
+  const [form, setForm] = useState<UserFormValues>(() => ({
     name: editingUser?.name ?? "",
     email: editingUser?.email ?? "",
     role: editingUser?.role ?? "",
     active: editingUser?.active ?? true,
     password: "",
   }));
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] = useState<UserFormErrors>({});
 
-  function changeField<K extends keyof FormValues>(
+  function changeField<K extends keyof UserFormValues>(
     field: K,
-    value: FormValues[K],
+    value: UserFormValues[K],
   ) {
-    setForm((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
+    const next = { ...form, [field]: value };
+    setForm(next);
+    // Se já há uma mensagem para este campo, atualiza-a enquanto a pessoa corrige.
+    if (field !== "active") {
+      const validatedField: UserFormField = field;
+      if (errors[validatedField]) {
+        const result = validateUserForm(next, users, mode, editingUser?.id);
+        setErrors((current) => ({
+          ...current,
+          [validatedField]: result.errors[validatedField],
+        }));
+      }
+    }
+  }
+
+  function validateField(field: UserFormField) {
+    const result = validateUserForm(form, users, mode, editingUser?.id);
+    setErrors((current) => ({ ...current, [field]: result.errors[field] }));
   }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const normalizedName = form.name.trim().replace(/\s+/g, " ");
-    const normalizedEmail = form.email.trim().toLowerCase();
-    const nextErrors: FormErrors = {};
-
-    if (normalizedName.length < 3 || normalizedName.length > 80) {
-      nextErrors.name = "O nome deve conter entre 3 e 80 caracteres.";
-    }
-    if (
-      normalizedEmail.length > 120 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
-    ) {
-      nextErrors.email = "Informe um e-mail válido de até 120 caracteres.";
-    } else if (
-      users.some(
-        (user) =>
-          user.email.toLowerCase() === normalizedEmail &&
-          user.id !== editingUser?.id,
-      )
-    ) {
-      nextErrors.email = "Já existe um usuário com este e-mail.";
-    }
-    if (!roleOptions.some((option) => option.value === form.role)) {
-      nextErrors.role = "Selecione um perfil de acesso.";
-    }
-    // Apenas validação local: a senha não entra no objeto User nem é persistida.
-    if (!isEdit && form.password.length < 6) {
-      nextErrors.password =
-        "A senha demonstrativa deve ter pelo menos 6 caracteres.";
-    }
-
+    const {
+      errors: nextErrors,
+      normalizedName,
+      normalizedEmail,
+    } = validateUserForm(form, users, mode, editingUser?.id);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0 || !form.role) return;
 
+    const firstInvalidField = (
+      ["name", "email", "role", "password"] as const
+    ).find((field) => Boolean(nextErrors[field]));
+    if (firstInvalidField) {
+      const element = event.currentTarget.elements.namedItem(firstInvalidField);
+
+      if (element instanceof HTMLElement) {
+        element.focus();
+      }
+
+      return;
+    }
+
+    // TypeScript: depois da validação, um perfil válido estará selecionado.
+    if (!form.role) return;
     const input = {
       name: normalizedName,
       email: normalizedEmail,
@@ -117,7 +121,7 @@ function UserFormEditor({
     } else if (!isEdit) {
       createUser(input);
     }
-    // Desmontar o formulário elimina a senha do estado local da página.
+    // A senha demonstrativa não é enviada, armazenada ou usada no login.
     navigate("/users", {
       replace: true,
       state: {
@@ -184,6 +188,14 @@ function UserFormEditor({
             noValidate
             className="mt-6 space-y-5 border-t border-slate-100 pt-6"
           >
+            {Object.values(errors).some(Boolean) && (
+              <FeedbackMessage tone="error">
+                <strong className="block font-semibold">
+                  Verifique as informações do formulário.
+                </strong>
+                <span>Corrija os campos destacados antes de salvar.</span>
+              </FeedbackMessage>
+            )}
             <div>
               <label
                 htmlFor="user-name"
@@ -200,17 +212,14 @@ function UserFormEditor({
                 autoComplete="name"
                 value={form.name}
                 onChange={(event) => changeField("name", event.target.value)}
+                onBlur={() => validateField("name")}
                 placeholder="Ex.: Maria da Silva"
-                className={fieldClasses}
+                className={`${fieldClasses} ${errors.name ? invalidFieldClasses : ""}`}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "name-error" : undefined}
               />
               {errors.name && (
-                <p
-                  id="name-error"
-                  role="alert"
-                  className="mt-1 text-sm text-red-700"
-                >
+                <p id="name-error" className="mt-1 text-sm text-red-700">
                   {errors.name}
                 </p>
               )}
@@ -232,17 +241,14 @@ function UserFormEditor({
                 autoComplete="off"
                 value={form.email}
                 onChange={(event) => changeField("email", event.target.value)}
+                onBlur={() => validateField("email")}
                 placeholder="nome@exemplo.com"
-                className={fieldClasses}
+                className={`${fieldClasses} ${errors.email ? invalidFieldClasses : ""}`}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "email-error" : undefined}
               />
               {errors.email && (
-                <p
-                  id="email-error"
-                  role="alert"
-                  className="mt-1 text-sm text-red-700"
-                >
+                <p id="email-error" className="mt-1 text-sm text-red-700">
                   {errors.email}
                 </p>
               )}
@@ -264,7 +270,8 @@ function UserFormEditor({
                   onChange={(event) =>
                     changeField("role", event.target.value as UserRole | "")
                   }
-                  className={fieldClasses}
+                  onBlur={() => validateField("role")}
+                  className={`${fieldClasses} ${errors.role ? invalidFieldClasses : ""}`}
                   aria-invalid={Boolean(errors.role)}
                   aria-describedby={errors.role ? "role-error" : undefined}
                 >
@@ -276,11 +283,7 @@ function UserFormEditor({
                   ))}
                 </select>
                 {errors.role && (
-                  <p
-                    id="role-error"
-                    role="alert"
-                    className="mt-1 text-sm text-red-700"
-                  >
+                  <p id="role-error" className="mt-1 text-sm text-red-700">
                     {errors.role}
                   </p>
                 )}
@@ -326,8 +329,9 @@ function UserFormEditor({
                   onChange={(event) =>
                     changeField("password", event.target.value)
                   }
+                  onBlur={() => validateField("password")}
                   placeholder="Mínimo de 6 caracteres"
-                  className={fieldClasses}
+                  className={`${fieldClasses} ${errors.password ? invalidFieldClasses : ""}`}
                   aria-invalid={Boolean(errors.password)}
                   aria-describedby={
                     errors.password
@@ -340,11 +344,7 @@ function UserFormEditor({
                   não é salva nem autentica usuários.
                 </p>
                 {errors.password && (
-                  <p
-                    id="password-error"
-                    role="alert"
-                    className="mt-1 text-sm text-red-700"
-                  >
+                  <p id="password-error" className="mt-1 text-sm text-red-700">
                     {errors.password}
                   </p>
                 )}

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { UserRoleBadge, UserStatusBadge } from "../components/UserBadges";
+import { FeedbackMessage } from "../components/FeedbackMessage";
 import { useUsers } from "../context/UsersContext";
 import type { User, UserRole } from "../types";
 
@@ -71,7 +72,9 @@ function UserActions({ user }: { user: User }) {
 export function UsersPage() {
   const { users } = useUsers();
   const location = useLocation();
-  const notice = (location.state as { notice?: string } | null)?.notice;
+  const navigate = useNavigate();
+  const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
+  const notice = typeof noticeValue === "string" ? noticeValue : undefined;
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("TODOS");
 
@@ -117,11 +120,21 @@ export function UsersPage() {
           </div>
 
           {notice && (
-            <div
-              role="status"
-              className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-800"
-            >
-              {notice}
+            <div className="mt-6">
+              <FeedbackMessage
+                tone="success"
+                onDismiss={() =>
+                  navigate(
+                    `${location.pathname}${location.search}${location.hash}`,
+                    {
+                      replace: true,
+                      state: null,
+                    },
+                  )
+                }
+              >
+                {notice}
+              </FeedbackMessage>
             </div>
           )}
 
