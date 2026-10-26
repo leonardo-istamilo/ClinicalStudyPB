@@ -211,35 +211,36 @@ Sugestão de caminho: `docs/evidencias/release1/web/` e `docs/evidencias/release
 
 ## 4. Stack tecnológico
 
-Stack escolhida: **Java + React**, correspondente à Stack A do enunciado. **As versões exatas ainda precisam ser confirmadas**.
+Stack escolhida: **Java + React**, correspondente à Stack A do enunciado. As versões de web e mobile já foram confirmadas; **as versões do backend (Java, Spring Boot, Maven, PostgreSQL, JUnit, JaCoCo) ainda precisam ser confirmadas**.
 
 | Área | Tecnologia | Situação / versão |
 |---|---|---|
 | Backend | Java, Spring Boot | Escolhidos; versões a confirmar |
 | Persistência | Spring Data JPA, PostgreSQL | Planejados; versões a confirmar |
 | Segurança | Spring Security e JWT | Planejados; biblioteca/estratégia JWT a confirmar |
-| Web | React e TypeScript | Escolhidos; versões a confirmar |
-| Mobile | React Native e Expo | Escolhidos; versões compatíveis a confirmar |
+| Web | React e TypeScript | React 19.3.1, TypeScript 5.9.3, Vite 8.3.4, Tailwind CSS 4.3.3, React Router 7.18.4 |
+| Mobile | React Native e Expo | Expo ~58.0.16, React Native 0.88.0, React 19.3.0, TypeScript ~6.0.3 |
 | Build backend | Maven e Maven Wrapper | Propostos; versão a confirmar no wrapper |
-| Ambiente JavaScript | Node.js e gerenciador de pacotes | Versões e gerenciador a confirmar |
+| Ambiente JavaScript | Node.js e npm | Node.js 24 (`web/.nvmrc`); o Vite 8 exige Node 20.19 ou superior |
 | Testes backend | JUnit e Mockito | Propostos pela Stack A; configuração a confirmar |
-| Testes web | Vitest e testes de componentes | Propostos; bibliotecas/versões a confirmar |
+| Testes web | Vitest e testes de componentes | Vitest 5.0.5, jsdom 30.1.3, Testing Library (react 16.3.3, jest-dom 7.0.1, user-event 14.6.8) |
 | Testes mobile | Jest e testes de componentes | Propostos; bibliotecas/versões a confirmar |
 | E2E web | Playwright | Proposto; configuração a confirmar |
 | E2E mobile | Ferramenta a definir | Pendente; o fluxo automatizado mobile é exigido |
 | Cobertura backend | JaCoCo | Planejado na Sprint 1; versão a confirmar |
 | API | OpenAPI / Swagger UI | Planejados; dependência/versão a confirmar |
 | Execução local | Docker e Docker Compose | Planejados; versões a confirmar |
-| CI | GitHub Actions | Planejada na Sprint 1 |
+| CI | GitHub Actions | `.github/workflows/ci.yml`: lint, testes e build do web; job do backend ativa quando existir `pom.xml` |
 | Gestão / versionamento | Azure DevOps / GitHub | Ferramentas definidas pela equipe |
+| Lint web | ESLint | ESLint 10.13.0 (`npm run lint`) |
 
-Java aproveita o conhecimento da equipe em orientação a objetos; React e React Native permitem compartilhar conhecimentos de TypeScript; PostgreSQL atende à persistência relacional. Versionar os arquivos de dependências, lockfiles e wrappers para reproduzir o ambiente. **Atualizar esta tabela com as versões realmente usadas**.
+Java aproveita o conhecimento da equipe em orientação a objetos; React e React Native permitem compartilhar conhecimentos de TypeScript; PostgreSQL atende à persistência relacional. Versionar os arquivos de dependências, lockfiles e wrappers para reproduzir o ambiente. **Atualizar esta tabela com as versões do backend realmente usadas**.
 
 ### Pré-requisitos do ambiente
 
 - Git e acesso ao repositório da equipe.
 - JDK compatível com o Spring Boot escolhido e `JAVA_HOME` configurado.
-- Node.js e gerenciador compatíveis com web/mobile.
+- Node.js 24 e npm. Em `web/`, use `nvm use` para carregar a versão definida em `web/.nvmrc`.
 - Docker com Docker Compose disponível e em execução, caso o banco seja executado em container.
 - Emulador ou dispositivo físico compatível com o projeto Expo.
 - Acesso à rede entre o dispositivo/emulador e o backend para os testes de integração mobile.
@@ -301,6 +302,7 @@ Se a equipe adotar npm, houver `package-lock.json` e o script `dev` estiver defi
 
 ```bash
 cd web
+nvm use
 npm ci
 npm run dev
 ```
@@ -350,11 +352,11 @@ Preencher com contas exclusivamente fictícias quando o seed estiver disponível
 |---|---|---|
 | Unitários backend | Regras de elegibilidade, vagas, estados e demais regras relevantes | Sem resultados fornecidos |
 | Integração backend | Principais endpoints, serviços, repositórios e banco | Sem resultados fornecidos |
-| Componentes web | Formulários, ações, mensagens e validações | Sem resultados fornecidos |
+| Componentes web | Formulários, ações, mensagens e validações | 21 testes passando com Vitest (login, usuários, badges de status), `npm test` em `web/` |
 | Componentes mobile | Login, estudos, visitas e confirmações | Sem resultados fornecidos |
 | E2E web | Pelo menos um fluxo completo automatizado | Sem resultados fornecidos |
 | E2E mobile | Pelo menos um fluxo completo automatizado no aplicativo | Sem resultados fornecidos |
-| CI | Execução de testes a cada PR ou integração à `main` | Configuração prevista; execução não comprovada |
+| CI | Execução de testes a cada PR ou integração à `main` | Workflow criado; execução no GitHub a comprovar no primeiro PR |
 
 ### Comandos de teste
 
@@ -367,7 +369,16 @@ cd backend
 
 Windows: `./mvnw.cmd verify`. A execução de testes de integração e a geração de cobertura dependem dos plugins e fases configurados no `pom.xml`.
 
-Para web e mobile, registrar os scripts reais de teste presentes nos respectivos `package.json`. **Comandos de componentes, cobertura e E2E ainda pendentes de confirmação.**
+**Web** (`web/`, Node 24):
+
+```bash
+npm ci
+npm run lint   # ESLint
+npm test       # Vitest (21 testes)
+npm run build  # tsc + vite build
+```
+
+Comandos de componentes mobile, cobertura e E2E ainda pendentes de confirmação.
 
 ### Cobertura mínima
 
