@@ -1,6 +1,13 @@
 import { RouterProvider } from "react-router-dom";
 import { router } from "./app/Routes";
+import { AuthProvider } from "./features/auth/context/AuthProvider";
+import { DevAuthPanel } from "./features/auth/components/DevAuthPanel";
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+      {import.meta.env.DEV && <DevAuthPanel />}
+    </AuthProvider>
+  );
 }
