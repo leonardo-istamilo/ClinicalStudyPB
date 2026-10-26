@@ -23,4 +23,5 @@ export type AuthContextValue = {
   isLoading: boolean;
   startDemoSession: (role: UserRole) => void;
   clearDemoSession: () => void;
+  logout: () => void;
 };

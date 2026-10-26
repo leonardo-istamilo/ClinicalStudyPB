@@ -1,17 +1,25 @@
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { getVisibleNavigationItems } from "../../features/auth/access";
 import { useAuth } from "../../features/auth/context/AuthContext";
 import { Brand } from "./Brand";
 
 export function AppLayout() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   // A mesma matriz usada pelo ProtectedRoute determina os menus visiveis.
   const visibleItems = getVisibleNavigationItems(user?.role);
   const current = visibleItems.find(
     (item) => pathname === item.to || pathname.startsWith(`${item.to}/`),
   );
+
+  function handleLogout() {
+    // Navega primeiro para o ProtectedRoute não gravar a página atual
+    // em state.from e devolver o próximo usuário para ela depois do login.
+    navigate("/login", { replace: true });
+    logout();
+  }
 
   return (
     <div className="flex min-h-screen bg-[#f5f8fa] text-slate-800">
@@ -55,6 +63,21 @@ export function AppLayout() {
               {current?.crumb ?? "Início"}
             </strong>
           </p>
+
+          <div className="flex items-center gap-3">
+            {user && (
+              <span className="hidden text-sm text-slate-600 sm:block">
+                {user.name}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+            >
+              Sair
+            </button>
+          </div>
         </header>
 
         {/* O menu anterior ficava escondido em telas pequenas. */}

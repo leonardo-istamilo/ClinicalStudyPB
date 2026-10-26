@@ -19,6 +19,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession((current) => (current?.kind === "demo" ? null : current));
   }, []);
 
+  const logout = useCallback(() => {
+    // Limpa qualquer tipo de sessão (demo ou autenticada).
+    // Quando houver API real, chame aqui o endpoint de logout
+    // e remova o token/cookie antes do setSession(null).
+    setSession(null);
+  }, []);
+
   const value = useMemo<AuthContextValue>(() => {
     const status: AuthStatus = session?.kind ?? "anonymous";
     return {
@@ -29,8 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isLoading: false, // Nao existe verificacao de API nesta task.
       startDemoSession,
       clearDemoSession,
+      logout,
     };
-  }, [session, startDemoSession, clearDemoSession]);
+  }, [session, startDemoSession, clearDemoSession, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
