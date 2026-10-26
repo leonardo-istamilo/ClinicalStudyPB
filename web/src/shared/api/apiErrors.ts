@@ -9,7 +9,7 @@ export type ApiErrorKind =
 export function getApiErrorKind(status: number): ApiErrorKind {
   if (status === 401) return "unauthorized";
   if (status === 403) return "forbidden";
-  if (status === 400 || status === 422) return "validation";
+  if (status === 400 || status === 409 || status === 422) return "validation";
   if (status >= 500) return "server";
   return "other";
 }

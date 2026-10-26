@@ -70,7 +70,16 @@ function UserActions({ user }: { user: User }) {
 }
 
 export function UsersPage() {
-  const { users } = useUsers();
+  const {
+    users,
+    loading,
+    error,
+    refreshUsers,
+    page,
+    setPage,
+    totalElements,
+    totalPages,
+  } = useUsers();
   const location = useLocation();
   const navigate = useNavigate();
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
@@ -107,8 +116,7 @@ export function UsersPage() {
                 Gerenciamento de usuários
               </h1>
               <p className="mt-2 text-sm text-slate-500 sm:text-base">
-                Cadastre, atualize e consulte usuários fictícios do
-                ClinicalStudyPB.
+                Cadastre, atualize e consulte usuários do ClinicalStudyPB.
               </p>
             </div>
             <Link
@@ -138,21 +146,45 @@ export function UsersPage() {
             </div>
           )}
 
+          {error && (
+            <div
+              role="alert"
+              className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800"
+            >
+              {error}{" "}
+              <button
+                type="button"
+                onClick={() => void refreshUsers()}
+                className="ml-3 font-semibold underline"
+              >
+                Tentar novamente
+              </button>
+            </div>
+          )}
+          {loading && (
+            <p role="status" className="mt-5 text-sm text-teal-700">
+              Carregando usuários...
+            </p>
+          )}
           <section
             aria-label="Resumo dos usuários"
             className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
           >
             <MetricCard
               title="Total de usuários"
-              value={users.length}
+              value={totalElements}
               symbol="●"
             />
             <MetricCard
-              title="Usuários ativos"
+              title="Ativos nesta página"
               value={activeCount}
               symbol="✓"
             />
-            <MetricCard title="Administradores" value={adminCount} symbol="◆" />
+            <MetricCard
+              title="Administradores nesta página"
+              value={adminCount}
+              symbol="◆"
+            />
           </section>
 
           <section
@@ -165,7 +197,8 @@ export function UsersPage() {
                   Usuários cadastrados
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Pesquise, filtre e edite os registros demonstrativos.
+                  Pesquise, filtre e edite usuários. Busca e filtros atuam na
+                  página atual.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -215,7 +248,7 @@ export function UsersPage() {
                 <div className="hidden overflow-x-auto md:block">
                   <table className="w-full min-w-190 text-left text-sm">
                     <caption className="sr-only">
-                      Usuários cadastrados no sistema — dados fictícios
+                      Usuários cadastrados no sistema
                     </caption>
                     <thead className="border-y border-slate-100 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                       <tr>
@@ -252,7 +285,7 @@ export function UsersPage() {
                                   {user.name}
                                 </span>
                                 <p className="text-xs text-slate-400">
-                                  ID #{String(user.id).padStart(3, "0")}
+                                  ID: {user.id.slice(0, 8)}...
                                 </p>
                               </div>
                             </div>
@@ -323,13 +356,36 @@ export function UsersPage() {
               className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500 sm:px-6"
             >
               Exibindo <strong>{visibleUsers.length}</strong> de{" "}
-              <strong>{users.length}</strong> usuários — dados fictícios.
+              <strong>{totalElements}</strong> usuários no banco (busca na
+              página atual).
             </footer>
           </section>
-          <p className="mt-5 text-xs leading-relaxed text-slate-500">
-            Demonstração das Tasks #3276 e #3277: alterações são temporárias. A
-            API (#3278) e a autenticação/autorização (#3289/#3297) serão
-            integradas posteriormente.
+          <div className="mt-5 flex items-center justify-between gap-3 text-sm text-slate-600">
+            <span>
+              Página {page + 1} de {Math.max(1, totalPages)}
+            </span>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={page === 0 || loading}
+                onClick={() => setPage(Math.max(0, page - 1))}
+                className="rounded-lg border border-slate-300 px-3 py-2 disabled:opacity-40"
+              >
+                Anterior
+              </button>
+              <button
+                type="button"
+                disabled={loading || page + 1 >= totalPages}
+                onClick={() => setPage(page + 1)}
+                className="rounded-lg border border-slate-300 px-3 py-2 disabled:opacity-40"
+              >
+                Próxima
+              </button>
+            </div>
+          </div>
+          <p className="mt-4 text-xs text-slate-500">
+            Na sessão autenticada, os dados são consultados no PostgreSQL. Em
+            modo DEV demonstrativo, ficam em memória.
           </p>
         </main>
       </div>
