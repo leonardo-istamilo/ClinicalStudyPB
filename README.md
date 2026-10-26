@@ -151,9 +151,38 @@ O pacote raiz é `br.edu.uepb.clinicalstudypb`; `src/main/java` não faz parte d
 ### Modelo de domínio conceitual (EM BREVE)
 
 
-### Sequência — autenticação (EM BREVE)
+### Diagrama de sequência — Autenticação
 
+Fluxo de autenticação do ClinicalStudyPB utilizando Spring Security e JWT.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuário
+    participant W as Aplicação Web
+    participant API as API / Spring Security
+    participant S as AuthService
+    participant DB as PostgreSQL
+
+    U->>W: Informar e-mail e senha
+    W->>API: POST /api/auth/login
+    API->>S: Autenticar usuário
+    S->>DB: Buscar usuário pelo e-mail
+    DB-->>S: Retornar usuário ou ausência
+    S->>S: Verificar credenciais com PasswordEncoder
+
+    alt Credenciais inválidas
+        S-->>API: Informar falha de autenticação
+        API-->>W: 401 Unauthorized
+        W-->>U: Exibir mensagem de credenciais inválidas
+    else Credenciais válidas
+        S->>S: Gerar JWT assinado com expiração
+        S-->>API: Retornar token e dados públicos do usuário
+        API-->>W: 200 OK com resultado do login
+        W->>W: Atualizar estado de autenticação
+        W-->>U: Exibir área autenticada
+    end
+```
 
 ### Sequência — inclusão de participante (EM BREVE)
 
