@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { canAccessRole, routePermissions } from "../access";
 import { useAuth } from "../context/AuthContext";
 
 export function ForbiddenPage() {
+  const location = useLocation();
+  const deniedByApi = (location.state as { deniedByApi?: boolean } | null)?.deniedByApi === true;
   const { user } = useAuth();
   const canSeeStudies = canAccessRole(user?.role, routePermissions.studies);
 
@@ -16,12 +18,14 @@ export function ForbiddenPage() {
           Você não tem permissão para acessar esta página.
         </h1>
         <p className="mt-4 leading-relaxed text-slate-600">
-          O perfil {user?.role ?? "atual"} não está autorizado a visualizar este
-          conteudo. Se precisar de acesso, procure um administrador.
+          {deniedByApi
+            ? "O servidor recusou esta operação por falta de permissão. Se precisar de acesso, procure um administrador."
+            : `O perfil ${user?.role ?? "atual"} não está autorizado a visualizar este conteúdo. Se precisar de acesso, procure um administrador.`}
         </p>
         <p className="mt-2 text-sm text-slate-500">
-          Esta mensagem é um controle de navegação do frontend. A autorização
-          definitiva será feita pela API.
+          {deniedByApi
+            ? "A solicitação recebeu uma resposta HTTP 403. Nenhuma informação da sessão foi apagada."
+            : "Esta mensagem é um controle de navegação do frontend. A autorização definitiva será feita pela API."}
         </p>
         <Link
           to={canSeeStudies ? "/studies" : "/login"}
