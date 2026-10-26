@@ -1,0 +1,293 @@
+import { useState } from "react";
+import { StudyStatusBadge } from "../components/StudyBadges";
+import { studyStatusLabels } from "../studyStatus";
+import { mockStudies } from "../data/mockStudies";
+import type { Study, StudyStatus } from "../types";
+
+type StatusFilter = StudyStatus | "TODOS";
+
+const filters: { value: StatusFilter; label: string }[] = [
+  { value: "TODOS", label: "Todos os status" },
+  ...(Object.keys(studyStatusLabels) as StudyStatus[]).map((value) => ({
+    value,
+    label: studyStatusLabels[value],
+  })),
+];
+
+function normalize(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function formatDate(iso: string | null): string {
+  if (!iso) return "—";
+  const [year, month, day] = iso.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+function MetricCard({
+  title,
+  value,
+  symbol,
+}: {
+  title: string;
+  value: number;
+  symbol: string;
+}) {
+  return (
+    <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <span
+        aria-hidden="true"
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-teal-50 text-xl font-bold text-teal-700"
+      >
+        {symbol}
+      </span>
+      <div>
+        <p className="text-sm text-slate-500">{title}</p>
+        <strong className="mt-1 block text-2xl text-slate-800">{value}</strong>
+      </div>
+    </div>
+  );
+}
+
+function StudyActions({ study }: { study: Study }) {
+  // Ação visual preparada para a Task #3308 (formulário de estudos).
+  return (
+    <button
+      type="button"
+      disabled
+      aria-label={`Editar ${study.title} (em desenvolvimento)`}
+      title="Edição de estudos será implementada na Task #3308"
+      className="cursor-not-allowed rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-400"
+    >
+      Editar
+    </button>
+  );
+}
+
+export function StudiesPage() {
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("TODOS");
+
+  const term = normalize(search);
+  const visibleStudies = mockStudies.filter((study) => {
+    const matchesStatus =
+      statusFilter === "TODOS" || study.status === statusFilter;
+    const matchesSearch =
+      !term || normalize(`${study.title} ${study.researcher}`).includes(term);
+    return matchesStatus && matchesSearch;
+  });
+
+  const recruitingCount = mockStudies.filter(
+    (study) => study.status === "RECRUTAMENTO",
+  ).length;
+  const participantsLimit = mockStudies.reduce(
+    (sum, study) => sum + study.maxParticipants,
+    0,
+  );
+
+  function clearFilters() {
+    setSearch("");
+    setStatusFilter("TODOS");
+  }
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-10">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
+        Pesquisa
+      </p>
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-5">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Estudos clínicos
+          </h1>
+          <p className="mt-2 text-sm text-slate-500 sm:text-base">
+            Consulte os protocolos de pesquisa cadastrados no ClinicalStudyPB.
+          </p>
+        </div>
+        <button
+          type="button"
+          disabled
+          title="Cadastro será implementado na Task #3308"
+          className="cursor-not-allowed rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white opacity-60"
+        >
+          + Novo estudo (em breve)
+        </button>
+      </div>
+
+      <section
+        aria-label="Resumo dos estudos"
+        className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+      >
+        <MetricCard title="Total de estudos" value={mockStudies.length} symbol="●" />
+        <MetricCard title="Em recrutamento" value={recruitingCount} symbol="✓" />
+        <MetricCard
+          title="Limite de participantes"
+          value={participantsLimit}
+          symbol="◆"
+        />
+      </section>
+
+      <section
+        aria-labelledby="studies-heading"
+        className="mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      >
+        <div className="flex flex-col gap-5 px-5 py-6 xl:flex-row xl:items-end xl:justify-between sm:px-6">
+          <div>
+            <h2 id="studies-heading" className="text-lg font-bold">
+              Estudos cadastrados
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Pesquisar e filtrar os registros demonstrativos.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div>
+              <label
+                htmlFor="study-search"
+                className="mb-1 block text-xs font-semibold text-slate-600"
+              >
+                Buscar por título ou responsável
+              </label>
+              <input
+                id="study-search"
+                type="search"
+                placeholder="Ex.: vacina ou Mariana"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100 sm:w-64"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="status-filter"
+                className="mb-1 block text-xs font-semibold text-slate-600"
+              >
+                Status
+              </label>
+              <select
+                id="status-filter"
+                value={statusFilter}
+                onChange={(event) =>
+                  setStatusFilter(event.target.value as StatusFilter)
+                }
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100 sm:w-48"
+              >
+                {filters.map((filter) => (
+                  <option key={filter.value} value={filter.value}>
+                    {filter.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {visibleStudies.length > 0 ? (
+          <>
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full min-w-190 text-left text-sm">
+                <caption className="sr-only">
+                  Estudos clínicos cadastrados — dados fictícios
+                </caption>
+                <thead className="border-y border-slate-100 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th scope="col" className="px-6 py-4">Estudo</th>
+                    <th scope="col" className="px-6 py-4">Responsável</th>
+                    <th scope="col" className="px-6 py-4">Status</th>
+                    <th scope="col" className="px-6 py-4">Período</th>
+                    <th scope="col" className="px-6 py-4">Limite</th>
+                    <th scope="col" className="px-6 py-4">Ações</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {visibleStudies.map((study) => (
+                    <tr key={study.id} className="hover:bg-teal-50/30">
+                      <td className="max-w-sm px-6 py-4">
+                        <span className="font-semibold text-slate-800">
+                          {study.title}
+                        </span>
+                        <p className="mt-0.5 line-clamp-2 text-xs text-slate-400">
+                          {study.objective}
+                        </p>
+                      </td>
+                      <td className="px-6 py-4 text-slate-600">
+                        {study.researcher}
+                      </td>
+                      <td className="px-6 py-4">
+                        <StudyStatusBadge status={study.status} />
+                      </td>
+                      <td className="whitespace-nowrap px-6 py-4 text-slate-600">
+                        {formatDate(study.startDate)} a{" "}
+                        {formatDate(study.endDate)}
+                      </td>
+                      <td className="px-6 py-4 text-slate-600">
+                        {study.maxParticipants}
+                      </td>
+                      <td className="px-6 py-4">
+                        <StudyActions study={study} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="divide-y divide-slate-100 md:hidden">
+              {visibleStudies.map((study) => (
+                <article key={study.id} className="space-y-3 px-5 py-5">
+                  <div>
+                    <h3 className="font-semibold">{study.title}</h3>
+                    <p className="text-xs text-slate-500">{study.researcher}</p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      {study.objective}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <StudyStatusBadge status={study.status} />
+                    <span className="text-xs text-slate-500">
+                      {formatDate(study.startDate)} a{" "}
+                      {formatDate(study.endDate)} · limite{" "}
+                      {study.maxParticipants}
+                    </span>
+                  </div>
+                  <StudyActions study={study} />
+                </article>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="border-t border-slate-100 px-6 py-12 text-center">
+            <p className="font-semibold text-slate-700">
+              Nenhum estudo encontrado.
+            </p>
+            <p className="mt-2 text-sm text-slate-500">
+              Tente outro título, responsável ou status.
+            </p>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-4 rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50"
+            >
+              Limpar filtros
+            </button>
+          </div>
+        )}
+        <footer
+          aria-live="polite"
+          className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500 sm:px-6"
+        >
+          Exibindo <strong>{visibleStudies.length}</strong> de{" "}
+          <strong>{mockStudies.length}</strong> estudos — dados fictícios.
+        </footer>
+      </section>
+      <p className="mt-5 text-xs leading-relaxed text-slate-500">
+        Prévia da Task #3307: formulário (#3308) e integração com a API (#3309)
+        serão implementados posteriormente.
+      </p>
+    </main>
+  );
+}

@@ -3,6 +3,7 @@ import { Brand } from "./Brand";
 
 const navItems = [
   { to: "/users", label: "Gerenciar usuários", crumb: "Usuários" },
+  { to: "/studies", label: "Estudos clínicos", crumb: "Estudos" },
 ];
 
 export function AppLayout() {
@@ -29,9 +30,6 @@ export function AppLayout() {
             {item.label}
           </NavLink>
         ))}
-        <div className="mt-3 rounded-xl px-4 py-3 text-sm text-white/55">
-          Estudos clínicos <span className="text-xs">(em breve)</span>
-        </div>
         <div className="mt-3 rounded-xl px-4 py-3 text-sm text-white/55">
           Relatórios <span className="text-xs">(em breve)</span>
         </div>
