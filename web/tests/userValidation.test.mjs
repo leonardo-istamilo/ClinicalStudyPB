@@ -17,8 +17,8 @@ const { validateUserForm } = await import(
 )
 
 const users = [
-  { id: 1, name: 'Mariana Costa', email: 'mariana@exemplo.com', role: 'ADMIN', active: true },
-  { id: 2, name: 'Carlos Almeida', email: 'carlos@exemplo.com', role: 'PESQUISADOR', active: true },
+  { id: "demo-1", name: 'Mariana Costa', email: 'mariana@exemplo.com', role: 'ADMIN', active: true },
+  { id: "demo-2", name: 'Carlos Almeida', email: 'carlos@exemplo.com', role: 'PESQUISADOR', active: true },
 ]
 const valid = {
   name: 'João Teste',
@@ -42,15 +42,15 @@ test('mensagens específicas para campos obrigatórios', () => {
   assert.equal(errors.name, 'Informe o nome completo.')
   assert.equal(errors.email, 'Informe o e-mail.')
   assert.equal(errors.role, 'Selecione um perfil de acesso.')
-  assert.equal(errors.password, 'Informe uma senha demonstrativa.')
+  assert.equal(errors.password, 'Informe uma senha.')
 })
-test('rejeita nomes de 2 e mais de 80 caracteres', () => {
+test('rejeita nomes de 2 e mais de 150 caracteres', () => {
   assert.ok(check({ name: 'Jo' }).errors.name)
-  assert.ok(check({ name: 'a'.repeat(81) }).errors.name)
+  assert.ok(check({ name: 'a'.repeat(151) }).errors.name)
 })
-test('rejeita e-mail inválido e maior do que 120 caracteres', () => {
+test('rejeita e-mail inválido e maior do que 180 caracteres', () => {
   assert.ok(check({ email: 'invalido' }).errors.email)
-  assert.ok(check({ email: `${'a'.repeat(112)}@teste.com` }).errors.email)
+  assert.ok(check({ email: `${'a'.repeat(172)}@teste.com` }).errors.email)
 })
 test('rejeita e-mail duplicado sem diferenciar maiúsculas ou espaços', () => {
   assert.equal(
@@ -60,22 +60,26 @@ test('rejeita e-mail duplicado sem diferenciar maiúsculas ou espaços', () => {
 })
 test('permite manter o próprio e-mail na edição', () => {
   assert.deepEqual(
-    check({ email: 'MARIANA@EXEMPLO.COM', password: '' }, 'edit', 1).errors,
+    check({ email: 'MARIANA@EXEMPLO.COM', password: '' }, 'edit', 'demo-1').errors,
     {},
   )
 })
-test('impede e-mail de outro usuário durante edição', () => {
-  assert.ok(check({ email: 'carlos@exemplo.com' }, 'edit', 1).errors.email)
+test('e-mail não é atualizado na edição pelo backend', () => {
+  assert.equal(check({ email: 'carlos@exemplo.com' }, 'edit', 'demo-1').errors.email, undefined)
 })
 test('rejeita perfil desconhecido mesmo vindo de valor adulterado', () => {
   assert.ok(check({ role: 'INVALIDO' }).errors.role)
 })
-test('exige pelo menos seis caracteres na senha fictícia do cadastro', () => {
+test('exige 8 a 72 caracteres na senha do cadastro', () => {
   assert.ok(check({ password: 'abc' }).errors.password)
 })
-test('na edição não exige senha, pois a tela não edita senhas', () => {
-  assert.deepEqual(check({ password: '' }, 'edit', 1).errors, {})
+test('na edição a troca de senha é opcional', () => {
+  assert.deepEqual(check({ password: '' }, 'edit', 'demo-1').errors, {})
 })
 test('status inativo é permitido', () => {
   assert.deepEqual(check({ active: false }).errors, {})
+})
+
+test('rejeita alteração de senha curta na edição', () => {
+  assert.ok(check({ password: '1234' }, 'edit', 'demo-1').errors.password)
 })
