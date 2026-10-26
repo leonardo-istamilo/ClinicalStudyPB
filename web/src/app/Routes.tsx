@@ -1,0 +1,102 @@
+
+import { createBrowserRouter, Navigate } from "react-router-dom";
+
+// Autenticação e proteção de rotas
+import { LoginPage } from "../features/auth/pages/LoginPage";
+import { ForbiddenPage } from "../features/auth/pages/ForbiddenPage";
+import { ProtectedRoute } from "../features/auth/components/ProtectedRoute";
+import { routePermissions } from "../features/auth/access";
+
+// Usuários
+import { UsersPage } from "../features/users/pages/UsersPage";
+import { UserFormPage } from "../features/users/pages/UserFormPage";
+import { UsersProvider } from "../features/users/context/UsersProvider";
+
+// Estudos
+import { StudiesPage } from "../features/studies/pages/StudiesPage";
+import { StudyFormPage } from "../features/studies/pages/StudyFormPage";
+import { StudiesProvider } from "../features/studies/context/StudiesProvider";
+
+// Layout compartilhado
+import { AppLayout } from "../shared/components/AppLayout";
+
+export const router = createBrowserRouter([
+  {
+    path: "/login",
+    element: <LoginPage />,
+  },
+  {
+    path: "/403",
+    element: <ForbiddenPage />,
+  },
+  {
+    // Protege o layout compartilhado.
+    element: (
+      <ProtectedRoute>
+        <UsersProvider>
+          <StudiesProvider>
+            <AppLayout />
+          </StudiesProvider>
+        </UsersProvider>
+      </ProtectedRoute>
+    ),
+    children: [
+      // Gerenciamento de usuários
+      {
+        path: "/users",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.users}>
+            <UsersPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/users/new",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.users}>
+            <UserFormPage mode="create" />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/users/:userId/edit",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.users}>
+            <UserFormPage mode="edit" />
+          </ProtectedRoute>
+        ),
+      },
+
+      // Gerenciamento de estudos
+      {
+        path: "/studies",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.studies}>
+            <StudiesPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/studies/new",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.studies}>
+            <StudyFormPage mode="create" />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/studies/:studyId/edit",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.studies}>
+            <StudyFormPage mode="edit" />
+          </ProtectedRoute>
+        ),
+      },
+    ],
+  },
+  {
+    path: "*",
+    element: <Navigate to="/login" replace />,
+  },
+]);
+
