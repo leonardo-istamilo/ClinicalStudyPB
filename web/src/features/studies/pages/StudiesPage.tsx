@@ -1,8 +1,6 @@
 import { useState } from "react";
-import {
-  StudyStatusBadge,
-  studyStatusLabels,
-} from "../components/StudyBadges";
+import { StudyStatusBadge } from "../components/StudyBadges";
+import { studyStatusLabels } from "../studyStatus";
 import { mockStudies } from "../data/mockStudies";
 import type { Study, StudyStatus } from "../types";
 
