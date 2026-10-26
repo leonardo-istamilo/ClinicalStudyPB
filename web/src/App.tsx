@@ -7,7 +7,9 @@ export default function App() {
   return (
     <AuthProvider>
       <RouterProvider router={router} />
-      {import.meta.env.DEV && <DevAuthPanel />}
+      {import.meta.env.DEV && (
+        <DevAuthPanel onNavigate={(path) => void router.navigate(path)} />
+      )}
     </AuthProvider>
   );
 }
