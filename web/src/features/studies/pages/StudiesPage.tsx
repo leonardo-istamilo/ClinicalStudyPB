@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { StudyStatusBadge } from "../components/StudyBadges";
 import { studyStatusLabels } from "../studyStatus";
-import { mockStudies } from "../data/mockStudies";
+import { useStudies } from "../context/StudiesContext";
+import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { Study, StudyStatus } from "../types";
 
 type StatusFilter = StudyStatus | "TODOS";
@@ -54,26 +56,27 @@ function MetricCard({
 }
 
 function StudyActions({ study }: { study: Study }) {
-  // Ação visual preparada para a Task #3308 (formulário de estudos).
   return (
-    <button
-      type="button"
-      disabled
-      aria-label={`Editar ${study.title} (em desenvolvimento)`}
-      title="Edição de estudos será implementada na Task #3308"
-      className="cursor-not-allowed rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-400"
+    <Link
+      to={`/studies/${study.id}/edit`}
+      aria-label={`Editar ${study.title}`}
+      className="inline-flex rounded-lg border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
     >
       Editar
-    </button>
+    </Link>
   );
 }
 
 export function StudiesPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("TODOS");
-
+  const { studies } = useStudies();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
+  const notice = typeof noticeValue === "string" ? noticeValue : undefined;
   const term = normalize(search);
-  const visibleStudies = mockStudies.filter((study) => {
+  const visibleStudies = studies.filter((study) => {
     const matchesStatus =
       statusFilter === "TODOS" || study.status === statusFilter;
     const matchesSearch =
@@ -81,10 +84,10 @@ export function StudiesPage() {
     return matchesStatus && matchesSearch;
   });
 
-  const recruitingCount = mockStudies.filter(
+  const recruitingCount = studies.filter(
     (study) => study.status === "RECRUTAMENTO",
   ).length;
-  const participantsLimit = mockStudies.reduce(
+  const participantsLimit = studies.reduce(
     (sum, study) => sum + study.maxParticipants,
     0,
   );
@@ -108,21 +111,38 @@ export function StudiesPage() {
             Consulte os protocolos de pesquisa cadastrados no ClinicalStudyPB.
           </p>
         </div>
-        <button
-          type="button"
-          disabled
-          title="Cadastro será implementado na Task #3308"
-          className="cursor-not-allowed rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white opacity-60"
+        <Link
+          to="/studies/new"
+          className="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
         >
-          + Novo estudo (em breve)
-        </button>
+          + Novo estudo
+        </Link>
       </div>
+
+      {notice && (
+        <div className="mt-6">
+          <FeedbackMessage
+            tone="success"
+            onDismiss={() =>
+              navigate(
+                `${location.pathname}${location.search}${location.hash}`,
+                {
+                  replace: true,
+                  state: null,
+                },
+              )
+            }
+          >
+            {notice}
+          </FeedbackMessage>
+        </div>
+      )}
 
       <section
         aria-label="Resumo dos estudos"
         className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
       >
-        <MetricCard title="Total de estudos" value={mockStudies.length} symbol="●" />
+        <MetricCard title="Total de estudos" value={studies.length} symbol="●" />
         <MetricCard title="Em recrutamento" value={recruitingCount} symbol="✓" />
         <MetricCard
           title="Limite de participantes"
@@ -281,12 +301,13 @@ export function StudiesPage() {
           className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500 sm:px-6"
         >
           Exibindo <strong>{visibleStudies.length}</strong> de{" "}
-          <strong>{mockStudies.length}</strong> estudos — dados fictícios.
+          <strong>{studies.length}</strong> estudos — dados fictícios.
         </footer>
       </section>
       <p className="mt-5 text-xs leading-relaxed text-slate-500">
-        Prévia da Task #3307: formulário (#3308) e integração com a API (#3309)
-        serão implementados posteriormente.
+        Ambiente demonstrativo: os dados ficam somente em memória e voltam ao
+        original ao atualizar a página. A integração com a API será feita na
+        Task #3309.
       </p>
     </main>
   );

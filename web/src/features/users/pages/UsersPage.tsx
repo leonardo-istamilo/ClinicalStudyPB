@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { UserRoleBadge, UserStatusBadge } from "../components/UserBadges";
-import { FeedbackMessage } from "../components/FeedbackMessage";
+import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useUsers } from "../context/UsersContext";
 import type { User, UserRole } from "../types";
 
