@@ -1,7 +1,11 @@
 import { useState, type SubmitEvent } from "react";
 import { Brand } from "../../../shared/components/Brand";
+import { useLocation } from "react-router-dom";
 
 export function LoginPage() {
+  const location = useLocation();
+  const authFailure = (location.state as { authFailure?: string } | null)
+    ?.authFailure;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -90,6 +94,16 @@ export function LoginPage() {
           <p className="mt-3 text-base leading-relaxed text-slate-500">
             Entre com seu e-mail e senha para acessar o sistema.
           </p>
+
+          {authFailure === "expired" && (
+            <p
+              role="alert"
+              className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            >
+              Sua sessão expirou ou não é mais válida. Entre novamente para
+              continuar.
+            </p>
+          )}
 
           <form className="mt-9 space-y-5" onSubmit={handleSubmit} noValidate>
             <div>

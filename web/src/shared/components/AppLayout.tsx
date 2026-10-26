@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { getVisibleNavigationItems } from "../../features/auth/access";
 import { useAuth } from "../../features/auth/context/AuthContext";
 import { Brand } from "./Brand";
+import { DevHttpErrorPanel } from "../../features/auth/components/DevHttpErrorPanel";
 
 export function AppLayout() {
   const { user, logout } = useAuth();
@@ -104,6 +105,7 @@ export function AppLayout() {
           </nav>
         )}
 
+        {import.meta.env.DEV && <DevHttpErrorPanel />}
         <Outlet />
       </div>
     </div>
