@@ -5,6 +5,7 @@ import type { UserRole } from "../users/types";
 export const routePermissions = {
   users: ["ADMIN"],
   studies: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
+  studiesWrite: ["ADMIN", "PESQUISADOR"]
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export function canAccessRole(
