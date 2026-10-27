@@ -8,6 +8,7 @@ Projeto acadêmico de **Engenharia de Software II — 2026.2**, da Universidade 
 
 1. [Apresentação e escopo do sistema](#1-apresentação-e-escopo-do-sistema)
 2. [Arquitetura utilizada](#2-arquitetura-utilizada)
+   - [Fluxo de navegação](#fluxo-de-navegação)
 3. [Funcionalidades desenvolvidas](#3-funcionalidades-desenvolvidas)
 4. [Stack tecnológico](#4-stack-tecnológico)
 5. [Instalação e execução](#5-instalação-e-execução)
@@ -312,6 +313,81 @@ flowchart LR
 
 ```
 
+### Fluxo de navegação
+
+A navegação começa pelo login. Após autenticar, o sistema verifica o perfil e apresenta somente as funções permitidas. A Web atende administradores, pesquisadores e coordenadores; o aplicativo Mobile atende participantes.
+
+#### Navegação Web
+
+```mermaid
+flowchart TD
+    Login["Tela de login"] --> Valid{Credenciais válidas?}
+    Valid -- Não --> LoginError["Exibir erro de autenticação"]
+    LoginError --> Login
+    Valid -- Sim --> Profile["Verificar perfil e permissões"]
+
+    Profile -- Administrador --> Admin["Painel administrativo"]
+    Admin --> Users["Cadastrar, consultar, atualizar ou excluir usuários"]
+    Admin --> Settings["Configurações do sistema"]
+    Admin --> Audit["Registros de auditoria"]
+
+    Profile -- Pesquisador --> Researcher["Painel do pesquisador"]
+    Researcher --> MyStudies["Meus estudos"]
+    MyStudies --> SelectResearchStudy["Listar e selecionar estudo"]
+    Researcher --> CreateStudy["Cadastrar estudo"]
+    CreateStudy --> ConfigureStudy["Definir critérios, visitas e atividades"]
+    SelectResearchStudy --> StudyDetails["Detalhes do estudo"]
+    StudyDetails --> ManageCriteria["Consultar ou atualizar critérios"]
+    StudyDetails --> ManageVisits["Consultar ou configurar visitas previstas"]
+    StudyDetails --> ParticipantHistory["Consultar participantes e histórico"]
+    StudyDetails --> Results["Registrar resultados fictícios"]
+    StudyDetails --> ResearchIndicators["Painel de indicadores"]
+    StudyDetails --> ResearchReport["Gerar relatório do estudo"]
+
+    Profile -- Coordenador --> Coordinator["Painel do coordenador"]
+    Coordinator --> LinkedStudies["Estudos vinculados"]
+    LinkedStudies --> SelectCoordinatorStudy["Listar e selecionar estudo"]
+    SelectCoordinatorStudy --> Recruitment["Recrutamento e candidatos"]
+    Recruitment --> Candidate["Cadastrar candidato"]
+    Candidate --> Eligibility["Avaliar elegibilidade"]
+    Eligibility --> Consent["Registrar consentimento"]
+    Consent --> Include["Incluir participante"]
+    SelectCoordinatorStudy --> Participants["Participantes incluídos"]
+    Participants --> Visits["Agenda de visitas"]
+    Visits --> VisitAction["Agendar visita ou registrar realização, ausência ou cancelamento"]
+    Participants --> Withdrawal["Registrar retirada"]
+    SelectCoordinatorStudy --> CoordinatorIndicators["Painel de indicadores"]
+    SelectCoordinatorStudy --> CoordinatorReport["Gerar relatório do estudo"]
+
+    Admin --> Logout["Encerrar sessão"]
+    Researcher --> Logout
+    Coordinator --> Logout
+```
+
+#### Navegação Mobile do participante
+
+```mermaid
+flowchart TD
+    Login["Tela de login"] --> Valid{Credenciais válidas?}
+    Valid -- Não --> LoginError["Exibir erro de autenticação"]
+    LoginError --> Login
+    Valid -- Sim --> Home["Início do participante"]
+    Home --> MyStudies["Meus estudos"]
+    MyStudies --> SelectStudy["Selecionar estudo"]
+    SelectStudy --> StudyVisits["Visitas do estudo"]
+    StudyVisits --> Upcoming["Próximas visitas"]
+    StudyVisits --> History["Histórico de comparecimento"]
+    Upcoming --> Action["Ação na visita"]
+    Action --> Confirm["Confirmar presença prevista"]
+    Action --> Reschedule["Solicitar reagendamento"]
+    Home --> RequestWithdrawal["Solicitar retirada do estudo"]
+    Confirm --> Status["Exibir confirmação ou situação da solicitação"]
+    Reschedule --> Status
+    RequestWithdrawal --> Status
+    Home --> Logout["Encerrar sessão"]
+```
+
+Para acessar funções ou dados de um estudo existente, pesquisador e coordenador primeiro selecionam um estudo e só podem consultar estudos aos quais estão vinculados. O pesquisador também pode iniciar o cadastro de um novo estudo a partir do painel. O administrador permanece na área administrativa; esta proposta não concede a ele acesso aos dados dos estudos. No Mobile, o participante consulta apenas os próprios estudos, visitas e solicitações. Conforme o RF19, solicitar reagendamento não altera a visita automaticamente; a aprovação da solicitação não está definida neste fluxo.
 
 ### Modelo de domínio conceitual (EM BREVE)
 
