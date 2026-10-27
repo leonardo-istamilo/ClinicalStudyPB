@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: clinicalstudypb
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/clinicalstudypb}
+    username: ${DB_USER:clinical}
+    password: ${DB_PASSWORD:clinical}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:troque-este-segredo-por-um-texto-com-no-minimo-32-caracteres}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000,http://localhost:8081}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    password: ${SEED_PASSWORD:Senha@123}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

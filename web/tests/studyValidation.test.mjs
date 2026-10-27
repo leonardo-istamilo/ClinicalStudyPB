@@ -5,7 +5,7 @@ import ts from 'typescript'
 
 // Mesmo executor do teste de usuários: node:test + transpilação com TypeScript.
 const source = readFileSync(
-  new URL('../src/features/studies/validation/studyValidation.ts', import.meta.url),
+  new URL('../src/features/studies/validation/StudyValidation.ts', import.meta.url),
   'utf8',
 )
 const { outputText } = ts.transpileModule(source, {
