@@ -21,7 +21,58 @@ O monorepo é a organização do repositório; o monólito é a organização de
 
 Essa organização é proporcional à Sprint 1. Não são necessários microsserviços, módulos Maven separados ou interfaces para todas as classes. Criar uma interface quando houver uma necessidade concreta, como diferentes implementações; não criar `UserService` e `UserServiceImpl` apenas por hábito.
 
-## 2. Organização do repositório GitHub
+## 2. Diagrama da arquitetura
+
+```mermaid 
+flowchart TB
+    subgraph Clientes["Aplicações cliente"]
+        WEB["Aplicação Web<br/>React + TypeScript"]
+        MOBILE["Aplicativo Mobile<br/>React Native + Expo"]
+    end
+
+    subgraph Backend["Backend — Java + Spring Boot"]
+        SECURITY["Segurança das requisições<br/>Spring Security + JWT"]
+
+        subgraph Funcionalidades["Pacotes por funcionalidade"]
+            AUTH["auth<br/>AuthController → AuthService"]
+            USER["user<br/>UserController → UserService"]
+            STUDY["study<br/>StudyController → StudyService"]
+        end
+
+        subgraph Persistencia["Acesso aos dados — Spring Data JPA"]
+            USER_REPO["UserRepository"]
+            STUDY_REPO["StudyRepository"]
+        end
+    end
+
+    DB[("PostgreSQL<br/>Usuários, perfis e estudos")]
+
+    WEB -->|"HTTPS / JSON"| SECURITY
+    MOBILE -->|"HTTPS / JSON"| SECURITY
+
+    SECURITY -->|"Login público"| AUTH
+    SECURITY -->|"Acesso autorizado"| USER
+    SECURITY -->|"Acesso autorizado"| STUDY
+
+    AUTH -->|"Consultar credenciais"| USER_REPO
+    USER -->|"Consultar e persistir usuários"| USER_REPO
+    STUDY -->|"Consultar e persistir estudos"| STUDY_REPO
+
+    USER_REPO --> DB
+    STUDY_REPO --> DB
+```
+### Por essa organização:
+| Parte | Responsabilidade e motivo |
+|---|---|
+| **Web e Mobile** | Apresentam as telas e consomem a mesma API, permitindo compartilhar regras de negócio. |
+| **Spring Security** | Intercepta as requisições, valida a autenticação e aplica as regras de acesso. O endpoint de login permite acesso sem token. |
+| **Controllers** | Recebem as requisições HTTP e retornam respostas usando DTOs. |
+| **Services** | Executam as regras de negócio e coordenam as operações. |
+| **Repositories** | Concentram o acesso aos dados por meio do Spring Data JPA. |
+| **PostgreSQL** | Armazena os dados e é acessado somente pelo backend. |
+
+
+## 3. Organização do repositório GitHub
 
 ```text
 ClinicalStudyPB/
@@ -57,7 +108,7 @@ Observação: O Git não registra diretórios vazios. Usar `.gitkeep` somente qu
 
 Evitar manter dois quadros independentes com os mesmos estados. Após integração e validação, atualizar a task correspondente no Azure.
 
-## 3. Caminhos e declarações de pacote Java
+## 4. Caminhos e declarações de pacote Java
 
 O diretório de fontes é `backend/src/main/java`. O pacote começa **depois** desse diretório.
 
@@ -70,7 +121,7 @@ O diretório de fontes é `backend/src/main/java`. O pacote começa **depois** d
 
 Colocar `ClinicalStudyPbApplication.java`, com a inicialização do Spring Boot, no pacote raiz `br.edu.uepb.clinicalstudypb`. Isso permite que os pacotes abaixo dele sejam encontrados pela configuração padrão de varredura do Spring Boot. Alissom deve gerar/importar o projeto Maven para que a IDE reconheça `src/main/java` como fonte; não alterar o pacote para compensar uma pasta aberta incorretamente na IDE.
 
-## 4. Estrutura proposta para o backend
+## 5. Estrutura proposta para o backend
 
 A árvore abaixo é o **destino planejado**, não é necessario criar todas as classes vazias agora. Implementem cada arquivo junto da sua task. 
 

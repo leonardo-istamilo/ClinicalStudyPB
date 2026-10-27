@@ -3,6 +3,14 @@
 **Responsável:** João Gabriel — Desenvolvedor Web 2
 **Azure DevOps:** Task #3314 — Protótipo de dashboard e estudos
 **Requisito demonstrado:** RF04 (cadastro e gerenciamento de estudos)
+
+## Sumário
+
+- [ClinicalStudyPB — Protótipo navegável da Sprint 1 (dashboard e estudos)](#clinicalstudypb--protótipo-navegável-da-sprint-1-dashboard-e-estudos)
+- [Como abrir](#como-abrir)
+- [Como navegar](#como-navegar)
+- [Limitações importantes](#limitações-importantes)
+- [Versionamento](#versionamento)
  
 ## Como abrir
 Abra `index.html` com duplo clique. Não requer Figma, Node ou dependências.

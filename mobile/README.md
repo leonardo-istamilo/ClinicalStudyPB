@@ -2,6 +2,15 @@
 
 Aplicativo mobile desenvolvido para o sistema de gestão de estudos clínicos **ClinicalStudyPB**, permitindo que os participantes acessem seus estudos, acompanhem cronogramas e interajam com as pesquisas de forma segura e intuitiva.
 
+## Sumário
+
+- [ClinicalStudyPB - Módulo Mobile (Portal do Participante)](#clinicalstudypb---módulo-mobile-portal-do-participante)
+- [Tecnologias Utilizadas](#tecnologias-utilizadas)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação e Execução](#instalação-e-execução)
+- [Testes Automatizados](#testes-automatizados)
+
 ---
 
 ## Tecnologias Utilizadas
