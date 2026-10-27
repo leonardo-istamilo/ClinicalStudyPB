@@ -73,7 +73,7 @@ jobs:
 
       - name: Testes e cobertura
         if: steps.maven.outputs.exists == 'true'
-        run: ./mvnw -B verify
+        run: mvn -B verify
 
       - name: Publicar relatório do JaCoCo
         if: steps.maven.outputs.exists == 'true' && always()
