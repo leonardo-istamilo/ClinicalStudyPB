@@ -5,6 +5,14 @@
 **Requisitos demonstrados:** RF01 (gestão de usuários), RF02 (login/logout) e RF03 (permissões)  
 **Stack real escolhida pela equipe:** React + TypeScript (web), Spring Boot (backend), React Native + Expo (mobile), PostgreSQL (banco).
 
+## Sumário
+
+- [ClinicalStudyPB — Protótipo navegável da Sprint 1](#clinicalstudypb--protótipo-navegável-da-sprint-1)
+- [Como abrir](#como-abrir)
+- [Como navegar](#como-navegar)
+- [Limitações importantes](#limitações-importantes)
+- [Como versionar sem interferir no frontend](#como-versionar-sem-interferir-no-frontend)
+
 ## Como abrir
 
 Abra `index.html` com **duplo clique**. Funciona no navegador, sem instalar Figma, Node ou dependências.

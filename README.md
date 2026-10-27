@@ -6,15 +6,54 @@ Projeto acadêmico de **Engenharia de Software II — 2026.2**, da Universidade 
 
 ## Sumário
 
-1. [Apresentação e escopo do sistema](#1-apresentação-e-escopo-do-sistema)
-2. [Arquitetura utilizada](#2-arquitetura-utilizada)
-   - [Fluxo de navegação](#fluxo-de-navegação)
-3. [Funcionalidades desenvolvidas](#3-funcionalidades-desenvolvidas)
-4. [Stack tecnológico](#4-stack-tecnológico)
-5. [Instalação e execução](#5-instalação-e-execução)
-6. [Testes e cobertura](#6-testes-e-cobertura)
-7. [Documentação da API](#7-documentação-da-api)
-8. [Releases e histórico de entregas](#8-releases-e-histórico-de-entregas)
+- [ClinicalStudyPB — Sistema de Gestão de Estudos Clínicos](#clinicalstudypb--sistema-de-gestão-de-estudos-clínicos)
+  - [1. Apresentação e escopo do sistema](#1-apresentação-e-escopo-do-sistema)
+    - [Perfis de usuários](#perfis-de-usuários)
+    - [Funcionalidades principais](#funcionalidades-principais)
+    - [Matriz inicial de permissões](#matriz-inicial-de-permissões)
+    - [Equipe](#equipe)
+  - [2. Arquitetura utilizada](#2-arquitetura-utilizada)
+    - [Organização e comunicação](#organização-e-comunicação)
+    - [Decisões iniciais](#decisões-iniciais)
+    - [Estrutura de pastas proposta (não definitivo)](#estrutura-de-pastas-proposta-não-definitivo)
+    - [Pacotes e camadas do backend](#pacotes-e-camadas-do-backend)
+    - [Casos de uso](#casos-de-uso)
+    - [Fluxo de navegação](#fluxo-de-navegação)
+      - [Navegação Web](#navegação-web)
+      - [Navegação Mobile do participante](#navegação-mobile-do-participante)
+    - [Modelo de domínio conceitual (EM BREVE)](#modelo-de-domínio-conceitual-em-breve)
+    - [Diagrama de sequência — Autenticação](#diagrama-de-sequência--autenticação)
+    - [Diagrama de Sequência — inclusão de participante](#diagrama-de-sequência--inclusão-de-participante)
+    - [Diagrama de Sequência — Agendar visita - RF12](#diagrama-de-sequência--agendar-visita---rf12)
+    - [Diagrama de Sequência - Registrar visita e resultados — RF13 e RF14](#diagrama-de-sequência---registrar-visita-e-resultados--rf13-e-rf14)
+    - [Diagrama de Sequência - Solicitar e registrar retirada — RF20 e RF16](#diagrama-de-sequência---solicitar-e-registrar-retirada--rf20-e-rf16)
+    - [Diagrama de Sequência - Cadastrar e configurar estudo — RF04 a RF06](#diagrama-de-sequência---cadastrar-e-configurar-estudo--rf04-a-rf06)
+    - [Diagrama de Sequência - Confirmar presença ou solicitar reagendamento — RF19](#diagrama-de-sequência---confirmar-presença-ou-solicitar-reagendamento--rf19)
+    - [Diagrama de Sequência - Gerar relatório por estudo — RF22](#diagrama-de-sequência---gerar-relatório-por-estudo--rf22)
+    - [Diagrama de Sequência Pendente 1](#diagrama-de-sequência-pendente-1)
+    - [Diagrama de Sequência Pendente 2](#diagrama-de-sequência-pendente-2)
+    - [Diagrama de Sequência Pendente 3](#diagrama-de-sequência-pendente-3)
+  - [3. Funcionalidades desenvolvidas](#3-funcionalidades-desenvolvidas)
+    - [Capturas e exemplos de uso](#capturas-e-exemplos-de-uso)
+  - [4. Stack tecnológico](#4-stack-tecnológico)
+    - [Pré-requisitos do ambiente](#pré-requisitos-do-ambiente)
+  - [5. Instalação e execução (APENAS MODELO - PROJETO AINDA NÃO SUFICIENTEMENTE IMPLEMENTADO)](#5-instalação-e-execução-apenas-modelo---projeto-ainda-não-suficientemente-implementado)
+    - [5.1 Obter o código](#51-obter-o-código)
+    - [5.2 Configurar ambiente e banco](#52-configurar-ambiente-e-banco)
+    - [5.3 Iniciar o backend](#53-iniciar-o-backend)
+    - [5.4 Iniciar a aplicação web](#54-iniciar-a-aplicação-web)
+    - [5.5 Iniciar o aplicativo mobile](#55-iniciar-o-aplicativo-mobile)
+    - [5.6 Credenciais fictícias de demonstração](#56-credenciais-fictícias-de-demonstração)
+    - [5.7 Verificar a execução](#57-verificar-a-execução)
+  - [6. Testes e cobertura](#6-testes-e-cobertura)
+    - [Estratégia e situação](#estratégia-e-situação)
+    - [Comandos de teste](#comandos-de-teste)
+    - [Cobertura mínima](#cobertura-mínima)
+  - [7. Documentação da API (APENAS MODELO - PROJETO AINDA NÃO SUFICIENTEMENTE IMPLEMENTADO)](#7-documentação-da-api-apenas-modelo---projeto-ainda-não-suficientemente-implementado)
+  - [8. Releases e histórico de entregas (MODELO PARA PREENCHIMENTO)](#8-releases-e-histórico-de-entregas-modelo-para-preenchimento)
+    - [Conteúdo de cada release](#conteúdo-de-cada-release)
+    - [Referência acadêmica](#referência-acadêmica)
+  - [9. Documentação do projeto](#9-documentação-do-projeto)
 
 ## 1. Apresentação e escopo do sistema
 
@@ -860,19 +899,19 @@ sequenceDiagram
 
 ```
 
-### Diagrama de Sequência -
+### Diagrama de Sequência Pendente 1
 
 ```mermaid
 
 ```
 
-### Diagrama de Sequência -
+### Diagrama de Sequência Pendente 2
 
 ```mermaid
 
 ```
 
-### Diagrama de Sequência -
+### Diagrama de Sequência Pendente 3
 
 ```mermaid
 
@@ -1154,3 +1193,15 @@ Na Release 3, após a troca de projetos, a equipe receptora também deve registr
 ### Referência acadêmica
 
 Estrutura elaborada conforme o documento **“PROJETO – Eng.Sw.2 2026.2 — ClinicalStudyPB”**, especialmente a seção 10, “Sobre as entregas”. Os papéis nominais e a organização inicial foram complementados pelo planejamento adotado pela equipe. Este README deve evoluir junto com o código e as evidências de cada entrega.
+
+## 9. Documentação do projeto
+
+- [README principal](README.md)
+- [Template de pull request](.github/PULL_REQUEST_TEMPLATE.md)
+- [Organização e padrões de desenvolvimento](docs/organizacao-e-padroes.md)
+- [Padronização de commits](docs/padronizacao_commit.md)
+- [README do protótipo web — dashboard e estudos](docs/prototipos/web-dashboard/README.md)
+- [README do protótipo web — usuários](docs/prototipos/web-usuarios/README.md)
+- [Instruções para agentes do módulo mobile](mobile/AGENTS.md)
+- [README do módulo mobile](mobile/README.md)
+- [README do módulo web](web/README.md)
