@@ -1,34 +1,53 @@
 import { useState, type SubmitEvent } from "react";
 import { Brand } from "../../../shared/components/Brand";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { useApiErrorHandler } from "../hooks/useApiErrorHandler";
 
 export function LoginPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { login, isLoading } = useAuth();
+  const handleApiError = useApiErrorHandler();
+  const authFailure = (location.state as { authFailure?: string } | null)
+    ?.authFailure;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setNotice("");
-
     const normalizedEmail = email.trim();
     if (!normalizedEmail || !password) {
       setError("Preencha o e-mail e a senha para continuar.");
       return;
     }
-
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       setError("Informe um endereço de e-mail válido.");
       return;
     }
-
-    // Task #3288: somente interface e validação local.
-    // Autenticação real será ligada à API em outra task.
-    setNotice(
-      "Formulário validado. A autenticação com o servidor ainda será integrada.",
-    );
+    try {
+      const user = await login(normalizedEmail, password);
+      setPassword("");
+      const from = (location.state as { from?: unknown } | null)?.from;
+      const defaultRoute =
+        user.role === "ADMIN"
+          ? "/users"
+          : user.role === "PARTICIPANTE"
+            ? "/403"
+            : "/studies";
+      const safeFrom =
+        typeof from === "string" &&
+        from.startsWith("/") &&
+        !from.startsWith("//")
+          ? from
+          : defaultRoute;
+      navigate(safeFrom, { replace: true, state: null });
+    } catch (err) {
+      setError(handleApiError(err, "login") ?? "Não foi possível entrar.");
+    }
   }
 
   return (
@@ -91,6 +110,16 @@ export function LoginPage() {
             Entre com seu e-mail e senha para acessar o sistema.
           </p>
 
+          {authFailure === "expired" && (
+            <p
+              role="alert"
+              className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            >
+              Sua sessão expirou ou não é mais válida. Entre novamente para
+              continuar.
+            </p>
+          )}
+
           <form className="mt-9 space-y-5" onSubmit={handleSubmit} noValidate>
             <div>
               <label
@@ -109,7 +138,6 @@ export function LoginPage() {
                 onChange={(event) => {
                   setEmail(event.target.value);
                   setError("");
-                  setNotice("");
                 }}
                 aria-invalid={
                   Boolean(error) &&
@@ -137,7 +165,6 @@ export function LoginPage() {
                   onChange={(event) => {
                     setPassword(event.target.value);
                     setError("");
-                    setNotice("");
                   }}
                   aria-invalid={Boolean(error) && !password}
                   className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-20 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10"
@@ -162,20 +189,13 @@ export function LoginPage() {
                 {error}
               </p>
             )}
-            {notice && (
-              <p
-                role="status"
-                className="rounded-lg bg-teal-50 px-4 py-3 text-sm text-teal-800"
-              >
-                {notice}
-              </p>
-            )}
 
             <button
               type="submit"
+              disabled={isLoading}
               className="w-full rounded-xl bg-teal-700 px-5 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
-              Entrar no sistema{" "}
+              {isLoading ? "Autenticando..." : "Entrar no sistema"}{" "}
               <span aria-hidden="true" className="ml-2">
                 →
               </span>
@@ -183,10 +203,10 @@ export function LoginPage() {
           </form>
 
           <div className="mt-8 rounded-xl border border-teal-100 bg-teal-50/60 p-5 text-sm text-teal-900">
-            <p className="font-bold">Versão inicial da interface</p>
+            <p className="font-bold">Acesso com a API do ClinicalStudyPB</p>
             <p className="mt-2 leading-relaxed text-teal-900/75">
-              A tela está pronta para integração. O login real e o controle de
-              sessão serão implementados nas próximas tasks.
+              Utilize uma conta cadastrada na API. O token fica apenas na
+              memória desta aba e é descartado ao sair ou recarregar a página.
             </p>
           </div>
           <p className="mt-10 text-center text-xs text-slate-400">

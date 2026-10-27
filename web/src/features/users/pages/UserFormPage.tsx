@@ -1,150 +1,184 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useUsers } from "../context/UsersContext";
-import type { UserRole } from "../types";
+import type { User, UserRole } from "../types";
+import { useApiErrorHandler } from "../../auth/hooks/useApiErrorHandler";
+import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
+import {
+  validateUserForm,
+  type UserFormErrors,
+  type UserFormField,
+  type UserFormValues,
+  type UserFormMode,
+} from "../validation/userValidation";
 
-type FormValues = {
-  name: string;
-  email: string;
-  role: UserRole | "";
-  active: boolean;
-  password: string;
-};
-type FormErrors = Partial<
-  Record<"name" | "email" | "role" | "password", string>
->;
-
-type UserFormPageProps = {
-  mode: "create" | "edit";
-};
-
+type UserFormPageProps = { mode: UserFormMode };
 const roleOptions: { value: UserRole; label: string }[] = [
   { value: "ADMIN", label: "Administrador" },
   { value: "PESQUISADOR", label: "Pesquisador" },
   { value: "COORDENADOR", label: "Coordenador" },
   { value: "PARTICIPANTE", label: "Participante" },
 ];
-
 const fieldClasses =
   "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-100";
+const invalidFieldClasses =
+  "border-red-500 focus:border-red-600 focus:ring-red-100";
 
 export function UserFormPage({ mode }: UserFormPageProps) {
   const { userId } = useParams();
-  // Remonta o editor ao trocar de registro, evitando reutilizar campos antigos.
+  const { users, findUserById } = useUsers();
+  const handleApiError = useApiErrorHandler();
+  const existing =
+    mode === "edit" ? users.find((user) => user.id === userId) : undefined;
+  const [fetched, setFetched] = useState<User | undefined>();
+  const [loading, setLoading] = useState(mode === "edit" && !existing);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (mode !== "edit" || !userId || existing) return;
+    let active = true;
+    findUserById(userId)
+      .then((result) => {
+        if (active) setFetched(result);
+      })
+      .catch((err: unknown) => {
+        if (active) setLoadError(handleApiError(err));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [mode, userId, existing, findUserById, handleApiError]);
+
+  if (mode === "edit" && loading && !existing) {
+    return (
+      <main role="status" className="p-8">
+        Carregando usuário...
+      </main>
+    );
+  }
+  const editingUser = existing ?? fetched;
+  if (mode === "edit" && !editingUser) {
+    return (
+      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+        <h1 className="text-2xl font-bold text-slate-800">
+          Usuário não encontrado
+        </h1>
+        {loadError && (
+          <p role="alert" className="mt-3 text-red-700">
+            {loadError}
+          </p>
+        )}
+        <Link
+          to="/users"
+          className="mt-6 inline-block font-semibold text-teal-700"
+        >
+          ← Voltar para usuários
+        </Link>
+      </main>
+    );
+  }
   return (
     <UserFormEditor
       key={`${mode}:${userId ?? "new"}`}
       mode={mode}
-      userId={userId}
+      editingUser={editingUser}
     />
   );
 }
 
 function UserFormEditor({
   mode,
-  userId,
-}: UserFormPageProps & { userId?: string }) {
+  editingUser,
+}: UserFormPageProps & { editingUser?: User }) {
   const isEdit = mode === "edit";
   const navigate = useNavigate();
   const { users, createUser, updateUser } = useUsers();
-  const parsedId = Number(userId);
-  const editingUser =
-    isEdit && Number.isSafeInteger(parsedId) && parsedId > 0
-      ? users.find((user) => user.id === parsedId)
-      : undefined;
-
-  const [form, setForm] = useState<FormValues>(() => ({
+  const handleApiError = useApiErrorHandler();
+  const [submitting, setSubmitting] = useState(false);
+  const [requestError, setRequestError] = useState<string | null>(null);
+  const [form, setForm] = useState<UserFormValues>(() => ({
     name: editingUser?.name ?? "",
     email: editingUser?.email ?? "",
     role: editingUser?.role ?? "",
     active: editingUser?.active ?? true,
     password: "",
   }));
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] = useState<UserFormErrors>({});
 
-  function changeField<K extends keyof FormValues>(
+  function changeField<K extends keyof UserFormValues>(
     field: K,
-    value: FormValues[K],
+    value: UserFormValues[K],
   ) {
-    setForm((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
+    const next = { ...form, [field]: value };
+    setForm(next);
+    setRequestError(null);
+    if (field !== "active") {
+      const validatedField = field as UserFormField;
+      if (!errors[validatedField]) return;
+      const result = validateUserForm(next, users, mode, editingUser?.id);
+      setErrors((current) => ({
+        ...current,
+        [validatedField]: result.errors[validatedField],
+      }));
+    }
+  }
+  function validateField(field: UserFormField) {
+    const result = validateUserForm(form, users, mode, editingUser?.id);
+    setErrors((current) => ({ ...current, [field]: result.errors[field] }));
   }
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const normalizedName = form.name.trim().replace(/\s+/g, " ");
-    const normalizedEmail = form.email.trim().toLowerCase();
-    const nextErrors: FormErrors = {};
-
-    if (normalizedName.length < 3 || normalizedName.length > 80) {
-      nextErrors.name = "O nome deve conter entre 3 e 80 caracteres.";
-    }
-    if (
-      normalizedEmail.length > 120 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
-    ) {
-      nextErrors.email = "Informe um e-mail válido de até 120 caracteres.";
-    } else if (
-      users.some(
-        (user) =>
-          user.email.toLowerCase() === normalizedEmail &&
-          user.id !== editingUser?.id,
-      )
-    ) {
-      nextErrors.email = "Já existe um usuário com este e-mail.";
-    }
-    if (!roleOptions.some((option) => option.value === form.role)) {
-      nextErrors.role = "Selecione um perfil de acesso.";
-    }
-    // Apenas validação local: a senha não entra no objeto User nem é persistida.
-    if (!isEdit && form.password.length < 6) {
-      nextErrors.password =
-        "A senha demonstrativa deve ter pelo menos 6 caracteres.";
-    }
-
+    setRequestError(null);
+    const {
+      errors: nextErrors,
+      normalizedName,
+      normalizedEmail,
+    } = validateUserForm(form, users, mode, editingUser?.id);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0 || !form.role) return;
-
-    const input = {
-      name: normalizedName,
-      email: normalizedEmail,
-      role: form.role,
-      active: form.active,
-    };
-
-    if (isEdit && editingUser) {
-      updateUser(editingUser.id, input);
-    } else if (!isEdit) {
-      createUser(input);
+    const firstInvalidField = (
+      ["name", "email", "role", "password"] as const
+    ).find((field) => Boolean(nextErrors[field]));
+    if (firstInvalidField) {
+      const element = event.currentTarget.elements.namedItem(firstInvalidField);
+      if (element instanceof HTMLElement) element.focus();
+      return;
     }
-    // Desmontar o formulário elimina a senha do estado local da página.
-    navigate("/users", {
-      replace: true,
-      state: {
-        notice: isEdit
-          ? "Usuário atualizado nesta demonstração (somente em memória)."
-          : "Usuário cadastrado nesta demonstração (somente em memória).",
-      },
-    });
-  }
-
-  if (isEdit && !editingUser) {
-    return (
-      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-        <h1 className="text-2xl font-bold text-slate-800">
-          Usuário não encontrado
-        </h1>
-        <p className="mt-3 text-slate-600">
-          Verifique o endereço ou volte para a listagem.
-        </p>
-        <Link
-          to="/users"
-          className="mt-6 inline-block font-semibold text-teal-700 hover:underline"
-        >
-          ← Voltar para usuários
-        </Link>
-      </main>
-    );
+    if (!form.role) return;
+    setSubmitting(true);
+    try {
+      if (isEdit && editingUser) {
+        await updateUser(editingUser.id, {
+          name: normalizedName,
+          role: form.role,
+          active: form.active,
+          ...(form.password ? { password: form.password } : {}),
+        });
+      } else if (!isEdit) {
+        await createUser({
+          name: normalizedName,
+          email: normalizedEmail,
+          role: form.role,
+          password: form.password,
+        });
+      }
+      setForm((current) => ({ ...current, password: "" }));
+      navigate("/users", {
+        replace: true,
+        state: {
+          notice: isEdit
+            ? "Usuário atualizado com sucesso."
+            : "Usuário cadastrado com sucesso.",
+        },
+      });
+    } catch (err) {
+      setRequestError(handleApiError(err));
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -164,7 +198,7 @@ function UserFormEditor({
       <p className="mt-2 text-sm text-slate-500 sm:text-base">
         {isEdit
           ? "Atualize as informações do usuário selecionado."
-          : "Preencha os dados para adicionar um usuário demonstrativo."}
+          : "Preencha os dados para cadastrar um usuário no sistema."}
       </p>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -184,6 +218,17 @@ function UserFormEditor({
             noValidate
             className="mt-6 space-y-5 border-t border-slate-100 pt-6"
           >
+            {requestError && (
+              <FeedbackMessage tone="error">{requestError}</FeedbackMessage>
+            )}
+            {Object.values(errors).some(Boolean) && (
+              <FeedbackMessage tone="error">
+                <strong className="block font-semibold">
+                  Verifique as informações do formulário.
+                </strong>
+                <span>Corrija os campos destacados antes de salvar.</span>
+              </FeedbackMessage>
+            )}
             <div>
               <label
                 htmlFor="user-name"
@@ -196,21 +241,18 @@ function UserFormEditor({
                 name="name"
                 type="text"
                 required
-                maxLength={80}
+                maxLength={150}
                 autoComplete="name"
                 value={form.name}
                 onChange={(event) => changeField("name", event.target.value)}
+                onBlur={() => validateField("name")}
                 placeholder="Ex.: Maria da Silva"
-                className={fieldClasses}
+                className={`${fieldClasses} ${errors.name ? invalidFieldClasses : ""}`}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "name-error" : undefined}
               />
               {errors.name && (
-                <p
-                  id="name-error"
-                  role="alert"
-                  className="mt-1 text-sm text-red-700"
-                >
+                <p id="name-error" className="mt-1 text-sm text-red-700">
                   {errors.name}
                 </p>
               )}
@@ -228,21 +270,24 @@ function UserFormEditor({
                 name="email"
                 type="email"
                 required
-                maxLength={120}
+                maxLength={180}
                 autoComplete="off"
+                readOnly={isEdit}
                 value={form.email}
                 onChange={(event) => changeField("email", event.target.value)}
+                onBlur={() => validateField("email")}
                 placeholder="nome@exemplo.com"
-                className={fieldClasses}
+                className={`${fieldClasses} ${errors.email ? invalidFieldClasses : ""}`}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "email-error" : undefined}
               />
+              {isEdit && (
+                <p className="mt-1 text-xs text-slate-500">
+                  O backend não permite alterar o e-mail na edição.
+                </p>
+              )}
               {errors.email && (
-                <p
-                  id="email-error"
-                  role="alert"
-                  className="mt-1 text-sm text-red-700"
-                >
+                <p id="email-error" className="mt-1 text-sm text-red-700">
                   {errors.email}
                 </p>
               )}
@@ -264,7 +309,8 @@ function UserFormEditor({
                   onChange={(event) =>
                     changeField("role", event.target.value as UserRole | "")
                   }
-                  className={fieldClasses}
+                  onBlur={() => validateField("role")}
+                  className={`${fieldClasses} ${errors.role ? invalidFieldClasses : ""}`}
                   aria-invalid={Boolean(errors.role)}
                   aria-describedby={errors.role ? "role-error" : undefined}
                 >
@@ -276,11 +322,7 @@ function UserFormEditor({
                   ))}
                 </select>
                 {errors.role && (
-                  <p
-                    id="role-error"
-                    role="alert"
-                    className="mt-1 text-sm text-red-700"
-                  >
+                  <p id="role-error" className="mt-1 text-sm text-red-700">
                     {errors.role}
                   </p>
                 )}
@@ -295,6 +337,7 @@ function UserFormEditor({
                 <select
                   id="user-status"
                   name="status"
+                  disabled={!isEdit}
                   value={String(form.active)}
                   onChange={(event) =>
                     changeField("active", event.target.value === "true")
@@ -307,27 +350,33 @@ function UserFormEditor({
               </div>
             </div>
 
-            {!isEdit ? (
+            {
               <div>
                 <label
                   htmlFor="user-password"
                   className="text-sm font-semibold text-slate-700"
                 >
-                  Senha demonstrativa *
+                  {isEdit ? "Nova senha (opcional)" : "Senha *"}
                 </label>
                 <input
                   id="user-password"
                   name="password"
                   type="password"
-                  minLength={6}
+                  minLength={8}
+                  maxLength={72}
                   autoComplete="new-password"
-                  required
+                  required={!isEdit}
                   value={form.password}
                   onChange={(event) =>
                     changeField("password", event.target.value)
                   }
-                  placeholder="Mínimo de 6 caracteres"
-                  className={fieldClasses}
+                  onBlur={() => validateField("password")}
+                  placeholder={
+                    isEdit
+                      ? "Deixe vazio para manter a senha"
+                      : "De 8 a 72 caracteres"
+                  }
+                  className={`${fieldClasses} ${errors.password ? invalidFieldClasses : ""}`}
                   aria-invalid={Boolean(errors.password)}
                   aria-describedby={
                     errors.password
@@ -336,25 +385,17 @@ function UserFormEditor({
                   }
                 />
                 <p id="password-help" className="mt-2 text-xs text-slate-500">
-                  Use apenas uma senha fictícia. Ela é validada e descartada,
-                  não é salva nem autentica usuários.
+                  {isEdit
+                    ? "Preencha somente se quiser alterar a senha."
+                    : "A senha será enviada com segurança pela API local e armazenada no servidor como hash."}
                 </p>
                 {errors.password && (
-                  <p
-                    id="password-error"
-                    role="alert"
-                    className="mt-1 text-sm text-red-700"
-                  >
+                  <p id="password-error" className="mt-1 text-sm text-red-700">
                     {errors.password}
                   </p>
                 )}
               </div>
-            ) : (
-              <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
-                Alteração de senha não está disponível nesta demonstração;
-                dependerá da API de autenticação.
-              </p>
-            )}
+            }
 
             <div className="flex flex-wrap justify-end gap-3 border-t border-slate-100 pt-6">
               <Link
@@ -365,9 +406,14 @@ function UserFormEditor({
               </Link>
               <button
                 type="submit"
+                disabled={submitting}
                 className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
               >
-                {isEdit ? "Salvar alterações" : "Cadastrar usuário"}
+                {submitting
+                  ? "Salvando..."
+                  : isEdit
+                    ? "Salvar alterações"
+                    : "Cadastrar usuário"}
               </button>
             </div>
           </form>
@@ -390,8 +436,8 @@ function UserFormEditor({
           </p>
           <div className="my-5 border-t border-slate-100" />
           <p className="text-xs leading-relaxed text-slate-500">
-            Ambiente demonstrativo: dados fictícios armazenados somente em
-            memória. Ao atualizar o navegador, as alterações desaparecem.
+            Na sessão real, as alterações são enviadas ao PostgreSQL via API. No
+            modo demonstrativo, os dados permanecem temporários.
           </p>
         </aside>
       </div>

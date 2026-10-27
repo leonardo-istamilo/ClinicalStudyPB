@@ -4,6 +4,8 @@ Projeto acadêmico de **Engenharia de Software II — 2026.2**, da Universidade 
 
 > **Situação da documentação — 19/10/2026:** estrutura inicial do monorepo e organização de pacotes iniciadas, conforme informado pela equipe. Este README reúne o escopo, a arquitetura proposta e o planejamento da entrega. A conclusão dos requisitos, versões, comandos de execução e evidências ainda depende de validação no código do projeto. Diagramas representam o projeto previsto e devem acompanhar sua implementação.
 
+> **Atualização do backend — 25/10/2026:** a API da Sprint 1 (usuários, autenticação JWT, autorização por perfil e estudos) está implementada, com migrações Flyway, Swagger e dados de demonstração. A execução foi validada em ambiente local de desenvolvimento. Web e mobile ainda não têm situação confirmada neste documento.
+
 ## Sumário
 
 1. [Apresentação e escopo do sistema](#1-apresentação-e-escopo-do-sistema)
@@ -78,10 +80,15 @@ A API é compartilhada pelas duas interfaces. Somente o backend acessa o banco, 
 | Separação entre Controller, Service e Repository | Evitar misturar HTTP, regras de negócio e persistência |
 | DTOs de entrada e saída | Definir contratos da API e evitar exposição de dados internos, como hashes de senha |
 | API REST documentada em OpenAPI | Permitir integração previsível com web e mobile e apoiar a troca de equipes |
-| Migrações versionadas | Reproduzir o esquema do banco entre ambientes; ferramenta ainda a confirmar |
+| Migrações versionadas com **Flyway** | Reproduzir o esquema do banco entre ambientes; scripts em `backend/src/main/resources/db/migration`, aplicados automaticamente na inicialização, com o Hibernate apenas validando o esquema (`ddl-auto: validate`) |
+| Autenticação JWT *stateless* | Evitar sessão no servidor e servir web e mobile com o mesmo mecanismo; o encerramento de sessão é feito descartando o token no cliente |
+| Identificadores UUID | Evitar ids sequenciais previsíveis expostos na API |
+| Exclusão lógica de usuários | Preservar o histórico dos estudos; o usuário é desativado, não apagado |
 | PRs e testes automatizados | Revisar mudanças e verificar regressões antes da integração |
 
-### Estrutura de pastas proposta (não definitivo)
+### Estrutura de pastas
+
+A pasta `backend/` reflete o **estado atual do código (25/10/2026)**. As demais pastas (`.github`, `web`, `mobile`, `docs`, `releases`) são propostas, ainda não definitivas.
 
 ```text
 ClinicalStudyPB/
@@ -90,25 +97,59 @@ ClinicalStudyPB/
 │   └── workflows/
 ├── backend/
 │   ├── pom.xml
-│   ├── mvnw
-│   ├── mvnw.cmd
+│   ├── mvnw                         (a gerar com `mvn -N wrapper:wrapper`)
+│   ├── mvnw.cmd                     (a gerar)
 │   └── src/
 │       ├── main/
 │       │   ├── java/br/edu/uepb/clinicalstudypb/
 │       │   │   ├── ClinicalStudyPbApplication.java
 │       │   │   ├── auth/
+│       │   │   │   ├── AuthController.java
+│       │   │   │   ├── AuthService.java
+│       │   │   │   ├── LoginRequest.java
+│       │   │   │   └── LoginResponse.java
 │       │   │   ├── config/
+│       │   │   │   ├── DataSeeder.java
+│       │   │   │   └── OpenApiConfig.java
 │       │   │   ├── exception/
+│       │   │   │   ├── ApiError.java
+│       │   │   │   ├── BusinessException.java
+│       │   │   │   ├── ConflictException.java
+│       │   │   │   ├── GlobalExceptionHandler.java
+│       │   │   │   └── ResourceNotFoundException.java
 │       │   │   ├── security/
+│       │   │   │   ├── JwtAuthenticationFilter.java
+│       │   │   │   ├── JwtService.java
+│       │   │   │   ├── RestSecurityErrorHandler.java
+│       │   │   │   └── SecurityConfig.java
 │       │   │   ├── study/
+│       │   │   │   ├── Study.java
+│       │   │   │   ├── StudyController.java
+│       │   │   │   ├── StudyRepository.java
+│       │   │   │   ├── StudyRequest.java
+│       │   │   │   ├── StudyResponse.java
+│       │   │   │   ├── StudyService.java
+│       │   │   │   └── StudyStatus.java
 │       │   │   └── user/
+│       │   │       ├── PageResponse.java
+│       │   │       ├── Role.java
+│       │   │       ├── User.java
+│       │   │       ├── UserController.java
+│       │   │       ├── UserCreateRequest.java
+│       │   │       ├── UserRepository.java
+│       │   │       ├── UserResponse.java
+│       │   │       ├── UserService.java
+│       │   │       └── UserUpdateRequest.java
 │       │   └── resources/
 │       │       ├── application.yml
 │       │       └── db/migration/
-│       └── test/
+│       │           ├── V1__create_users.sql
+│       │           └── V2__create_studies.sql
+│       └── test/                    (a criar: ainda não há classes de teste)
 ├── web/
 ├── mobile/
 ├── docs/
+│   ├── api-guia-frontend.md
 │   ├── organizacao-e-padroes.md
 │   └── evidencias/
 ├── releases/
@@ -126,11 +167,11 @@ ClinicalStudyPB/
 
 | Pacote | Conteúdo e responsabilidade |
 |---|---|
-| `user` | Usuários, perfis, `UserController`, `UserService`, `UserRepository` e DTOs |
+| `user` | Usuários, perfis (`Role`), `UserController`, `UserService`, `UserRepository`, DTOs e `PageResponse` (formato de resposta paginada, usado também por `study`) |
 | `study` | Estudos, `StudyController`, `StudyService`, `StudyRepository` e DTOs |
-| `auth` | Operações de autenticação, como `AuthController`, `AuthService` e DTOs de login |
-| `security` | Configuração de autenticação, autorização e proteção das requisições |
-| `config` | Configurações gerais, CORS e OpenAPI quando necessárias |
+| `auth` | Operações de autenticação: `AuthController`, `AuthService` e DTOs de login (`LoginRequest`, `LoginResponse`) |
+| `security` | Autenticação, autorização e proteção das requisições: `SecurityConfig` (regras de acesso, BCrypt e CORS), `JwtService`, `JwtAuthenticationFilter` e `RestSecurityErrorHandler` (respostas 401/403 em JSON) |
+| `config` | Configuração do OpenAPI (`OpenApiConfig`) e carga dos dados de demonstração (`DataSeeder`) |
 | `exception` | Tratamento padronizado de erros e exceções da aplicação |
 
 | Elemento | Responsabilidade |
@@ -166,13 +207,13 @@ a seguir temos a **tabela de mapeamento de funcionalidades desenvolvidas**. Uma 
 
 | RF | Comportamento esperado | Interface | Situação documental |
 |---|---|---|---|
-| RF01 | Cadastrar e gerenciar usuários nos quatro perfis | Web | Planejado na Sprint 1; conclusão não confirmada |
-| RF02 | Autenticar e encerrar sessão | Web/Mobile | Web planejada na Sprint 1; cronograma mobile a confirmar |
-| RF03 | Restringir funcionalidades conforme perfil | Web/Mobile | Base/API e web planejadas na Sprint 1; mobile a confirmar |
-| RF04 | Cadastrar estudos com título, objetivo, responsável, datas e limite | Web | Planejado na Sprint 1; conclusão não confirmada |
+| RF01 | Cadastrar e gerenciar usuários nos quatro perfis | Web | Parcial: API implementada (cadastro, listagem, busca, atualização e desativação, restrita ao Administrador); interface web não confirmada |
+| RF02 | Autenticar e encerrar sessão | Web/Mobile | Parcial: API de login com JWT e consulta do usuário logado implementada; o encerramento de sessão é feito descartando o token no cliente (sem endpoint de logout); interfaces web e mobile não confirmadas |
+| RF03 | Restringir funcionalidades conforme perfil | Web/Mobile | Parcial: autorização por perfil aplicada na API (401 sem token, 403 sem permissão); restrições nas interfaces web e mobile não confirmadas |
+| RF04 | Cadastrar estudos com título, objetivo, responsável, datas e limite | Web | Parcial: API implementada (cadastro, listagem paginada, busca e atualização, com regras de datas, limite e responsável); interface web não confirmada |
 | RF05 | Definir critérios de inclusão e exclusão | Web | Sem implementação confirmada |
 | RF06 | Definir visitas previstas e atividades | Web | Sem implementação confirmada |
-| RF07 | Gerenciar estados: planejamento, recrutamento, execução e encerrado | Web | Sem implementação confirmada |
+| RF07 | Gerenciar estados: planejamento, recrutamento, execução e encerrado | Web | Sem implementação confirmada (o estado já existe no estudo, iniciando em planejamento, mas ainda não há operação para alterá-lo) |
 | RF08 | Cadastrar candidatos vinculados a um estudo | Web | Sem implementação confirmada |
 | RF09 | Registrar avaliação de elegibilidade | Web | Sem implementação confirmada |
 | RF10 | Registrar consentimento simulado | Web | Sem implementação confirmada |
@@ -209,8 +250,11 @@ Sugestão de caminho: `docs/evidencias/release1/web/` e `docs/evidencias/release
 ![RF01: cadastro realizado com sucesso](docs/evidencias/release1/web/rf01-sucesso.png)
 ```
 
+**Evidências da API (backend):** as capturas do Swagger com sucesso e erro de RF01 a RF04 devem ficar em `docs/evidencias/release1/api/`. Pendentes de inclusão.
+
 ## 4. Stack tecnológico
 
+<<<<<<< HEAD
 Stack escolhida: **Java + React**, correspondente à Stack A do enunciado. As versões de web e mobile já foram confirmadas; **as versões do backend (Java, Spring Boot, Maven, PostgreSQL, JUnit, JaCoCo) ainda precisam ser confirmadas**.
 
 | Área | Tecnologia | Situação / versão |
@@ -224,13 +268,35 @@ Stack escolhida: **Java + React**, correspondente à Stack A do enunciado. As ve
 | Ambiente JavaScript | Node.js e npm | Node.js 24 (`web/.nvmrc`); o Vite 8 exige Node 20.19 ou superior |
 | Testes backend | JUnit e Mockito | Propostos pela Stack A; configuração a confirmar |
 | Testes web | Vitest e testes de componentes | Vitest 5.0.5, jsdom 30.1.3, Testing Library (react 16.3.3, jest-dom 7.0.1, user-event 14.6.8) |
+=======
+Stack escolhida: **Java + React**, correspondente à Stack A do enunciado. **As versões exatas ainda precisam ser confirmadas**; as do backend abaixo foram lidas do ambiente de execução e do `pom.xml`.
+
+| Área | Tecnologia | Situação / versão |
+|---|---|---|
+| Backend | Java, Spring Boot, Lombok | Java 21 (Corretto 21.0.13 no ambiente de desenvolvimento), Spring Boot 3.3.5, Lombok 1.18.34 |
+| Persistência | Spring Data JPA, PostgreSQL | Spring Data JPA 3.3.5 com Hibernate 6.5.3; PostgreSQL 16 (imagem `postgres:16-alpine`, 16.15 na execução); driver pgjdbc 42.7.14 |
+| Migrações | Flyway | Flyway 10.10.0 (`flyway-core` e `flyway-database-postgresql`) |
+| Segurança | Spring Security e JWT | Spring Security 6.3.4; JWT stateless com JJWT 0.11.5 (assinatura HMAC HS256); senhas com BCrypt |
+| Web | React e TypeScript | Escolhidos; versões a confirmar |
+| Mobile | React Native e Expo | Escolhidos; versões compatíveis a confirmar |
+| Build backend | Maven e Maven Wrapper | Maven com Spring Boot parent 3.3.5; versão do wrapper a confirmar no repositório |
+| Ambiente JavaScript | Node.js e gerenciador de pacotes | Versões e gerenciador a confirmar |
+| Testes backend | JUnit e Mockito | Propostos pela Stack A; `spring-boot-starter-test` ainda não consta no `pom.xml`; configuração a confirmar |
+| Testes web | Vitest e testes de componentes | Propostos; bibliotecas/versões a confirmar |
+>>>>>>> origin/main
 | Testes mobile | Jest e testes de componentes | Propostos; bibliotecas/versões a confirmar |
 | E2E web | Playwright | Proposto; configuração a confirmar |
 | E2E mobile | Ferramenta a definir | Pendente; o fluxo automatizado mobile é exigido |
 | Cobertura backend | JaCoCo | Planejado na Sprint 1; versão a confirmar |
+<<<<<<< HEAD
 | API | OpenAPI / Swagger UI | Planejados; dependência/versão a confirmar |
 | Execução local | Docker e Docker Compose | Planejados; versões a confirmar |
 | CI | GitHub Actions | `.github/workflows/ci.yml`: lint, testes e build do web; job do backend ativa quando existir `pom.xml` |
+=======
+| API | OpenAPI / Swagger UI | springdoc-openapi 2.6.0 (Swagger UI 5.17.14) |
+| Execução local | Docker e Docker Compose | Compose com a imagem `postgres:16-alpine` para o banco; versões do Docker a confirmar |
+| CI | GitHub Actions | Planejada na Sprint 1 |
+>>>>>>> origin/main
 | Gestão / versionamento | Azure DevOps / GitHub | Ferramentas definidas pela equipe |
 | Lint web | ESLint | ESLint 10.13.0 (`npm run lint`) |
 
@@ -247,9 +313,9 @@ Java aproveita o conhecimento da equipe em orientação a objetos; React e React
 
 A publicação em lojas de aplicativos não é necessária: o aplicativo deve executar em emulador ou dispositivo, conforme o enunciado.
 
-## 5. Instalação e execução (APENAS MODELO - PROJETO AINDA NÃO SUFICIENTEMENTE IMPLEMENTADO)
+## 5. Instalação e execução
 
-> **Roteiro proposto, ainda não validado no repositório:** os comandos abaixo dependem da geração dos projetos e dos arquivos de configuração. A documentação final da release deverá substituir os campos pendentes e comprovar a execução a partir de um clone limpo.
+> **Situação:** o roteiro do **backend** (seções 5.2, 5.3, 5.6 e parte da 5.7) foi validado em execução local de desenvolvimento em 25/10/2026. A validação a partir de um clone limpo ainda está pendente. Os roteiros de **web** (5.4) e **mobile** (5.5) continuam como modelo, dependentes da geração dos projetos. A documentação final da release deverá substituir os campos pendentes e comprovar a execução a partir de um clone limpo.
 
 ### 5.1 Obter o código
 
@@ -264,23 +330,41 @@ Para reproduzir uma entrega, usar sua tag (`release1`, `release2` ou `release3`)
 
 ### 5.2 Configurar ambiente e banco
 
-1. Conferir `.env.example` e criar um arquivo local `.env`, ignorado pelo Git.
-2. Preencher os valores do ambiente de desenvolvimento: banco, usuário, senha fictícia/local, portas e URLs.
-3. Confirmar os nomes das variáveis usados no `docker-compose.yml` e na aplicação. Eles ainda não foram fornecidos.
-4. Com o Compose configurado para o banco, iniciar os serviços a partir da raiz:
+O banco PostgreSQL roda em container, definido no `docker-compose.yml` da raiz (não há Dockerfile: o Compose usa a imagem oficial `postgres:16-alpine`).
+
+1. Opcional: copiar `.env.example` para `.env` na raiz (arquivo ignorado pelo Git). Os valores padrão do Compose e da aplicação já coincidem, então o backend sobe sem esse arquivo.
+2. Iniciar o banco **a partir da raiz do repositório** (onde está o `docker-compose.yml`), com o Docker em execução:
 
 ```bash
 docker compose up -d
 docker compose ps
 ```
 
-O Spring Boot não carrega `.env` automaticamente só por sua presença no diretório. Exportar as variáveis exigidas no processo do backend, configurá-las na IDE ou fornecê-las pelo mecanismo definido pela equipe. Registrar aqui esse mecanismo quando implementado.
+O serviço `db` deve ficar com a situação `healthy`.
 
-**Migrações e dados de demonstração:** definir e documentar como aplicar o esquema e carregar dados fictícios. Informar o comando ou a execução automática realmente configurada; essa etapa está pendente.
+**Variáveis de ambiente:**
+
+| Variável | Quem usa | Padrão |
+|---|---|---|
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Docker Compose | `clinicalstudypb`, `clinical`, `clinical` |
+| `POSTGRES_PORT` | Docker Compose (porta publicada no host) | `5432` |
+| `DB_URL`, `DB_USER`, `DB_PASSWORD` | Backend | `jdbc:postgresql://localhost:5432/clinicalstudypb`, `clinical`, `clinical` |
+| `JWT_SECRET` | Backend (segredo de assinatura do token) | valor de desenvolvimento no código; definir um próprio fora do desenvolvimento |
+| `SERVER_PORT` | Backend | `8080` |
+| `CORS_ORIGINS` | Backend (origens liberadas, separadas por vírgula) | `http://localhost:5173,http://localhost:3000,http://localhost:8081` |
+| `SEED_ENABLED`, `SEED_PASSWORD` | Backend (dados de demonstração) | `true`, `Senha@123` |
+
+O Spring Boot não carrega `.env` automaticamente só por sua presença no diretório. Os padrões acima dispensam o arquivo; para alterar um valor, exportar a variável no processo do backend ou configurá-la na IDE (no IntelliJ: *Run → Edit Configurations → Environment variables*).
+
+**Conflito de porta:** se já houver um PostgreSQL instalado na máquina usando a 5432, o backend pode conectar nele e falhar a autenticação (`password authentication failed for user "clinical"`). Parar o serviço local ou publicar o container em outra porta, definindo `POSTGRES_PORT` no `.env` e `DB_URL` no backend com a mesma porta. Essa alteração vale só para a máquina de quem a fez e não deve ser versionada.
+
+**Migrações e dados de demonstração:** as migrações do Flyway (`V1__create_users.sql` e `V2__create_studies.sql`, em `backend/src/main/resources/db/migration`) são aplicadas **automaticamente** na inicialização do backend. Na mesma inicialização, o `DataSeeder` cria um usuário fictício por perfil, caso ainda não exista (desativável com `SEED_ENABLED=false`). Não há estudos nem participantes de exemplo carregados.
+
+Para recriar o banco do zero (apaga os dados): `docker compose down -v` seguido de `docker compose up -d`.
 
 ### 5.3 Iniciar o backend
 
-Depois de configurar o banco e as variáveis do backend, usar o wrapper, caso o projeto adote Maven:
+Com o banco em execução, usar o wrapper, caso o projeto adote Maven:
 
 ```bash
 cd backend
@@ -294,7 +378,9 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-**URL/porta da API:** a confirmar na configuração da aplicação. Registrar a URL real e o endpoint usado para verificar a inicialização.
+Alternativa pela IDE: executar a classe `ClinicalStudyPbApplication`. Se o wrapper ainda não estiver versionado no repositório, pode ser gerado uma vez com `mvn -N wrapper:wrapper` dentro de `backend`.
+
+**URL/porta da API:** `http://localhost:8080` (configurável por `SERVER_PORT`). A inicialização é verificada de duas formas: a linha `Started ClinicalStudyPbApplication` no log, e a abertura do Swagger UI em `http://localhost:8080/swagger-ui.html`. No log também aparecem o Flyway validando as migrações e o `DataSeeder` criando os usuários.
 
 ### 5.4 Iniciar a aplicação web
 
@@ -308,6 +394,8 @@ npm run dev
 ```
 
 Configurar a URL da API pela variável realmente usada no cliente HTTP. **Nome da variável e URL/porta web:** pendentes. Autorizar essa origem na configuração CORS do backend.
+
+Para a integração com a API (URL base, autenticação, perfis, formato de erros e exemplos), ver a [seção 7](#7-documentação-da-api) e o [guia de integração](docs/api-guia-frontend.md).
 
 ### 5.5 Iniciar o aplicativo mobile
 
@@ -323,24 +411,26 @@ Seguir as opções exibidas pelo Expo para o emulador ou dispositivo compatível
 
 Configurar a URL da API com um endereço alcançável pelo dispositivo. Em celular físico, `localhost` aponta para o próprio celular; utilizar o endereço da máquina que executa a API, acessível na rede, e liberar a porta necessária. **Nome da variável mobile e endereço de teste:** pendentes.
 
+Para a integração com a API, ver a [seção 7](#7-documentação-da-api) e o [guia de integração](docs/api-guia-frontend.md), que traz também os endereços para emulador Android e iOS.
+
 ### 5.6 Credenciais fictícias de demonstração
 
-As contas abaixo ainda precisam ser criadas pelo mecanismo de seed escolhido. Não existem credenciais funcionais confirmadas nesta documentação.
+As contas abaixo são criadas pelo `DataSeeder` na inicialização do backend (se `SEED_ENABLED` não for `false`). São exclusivamente fictícias e destinadas a desenvolvimento e demonstração.
 
 | Perfil | Login fictício carregado no seed | Senha de demonstração |
 |---|---|---|
-| Administrador | Pendente | Pendente |
-| Pesquisador | Pendente | Pendente |
-| Coordenador | Pendente | Pendente |
-| Participante | Pendente | Pendente |
+| Administrador | `admin@clinicalstudypb.local` | `Senha@123` |
+| Pesquisador | `pesquisador@clinicalstudypb.local` | `Senha@123` |
+| Coordenador | `coordenador@clinicalstudypb.local` | `Senha@123` |
+| Participante | `participante@clinicalstudypb.local` | `Senha@123` |
 
-Preencher com contas exclusivamente fictícias quando o seed estiver disponível. Informar também os estudos e participantes de exemplo necessários à demonstração.
+A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização. Estudos e participantes de exemplo não são carregados; o primeiro estudo pode ser cadastrado pelo Swagger com o perfil Pesquisador.
 
 ### 5.7 Verificar a execução
 
-- Fazer login com os quatro perfis e conferir suas permissões.
-- Exercitar RF01–RF04 conforme os requisitos realmente entregues.
-- Verificar persistência após reiniciar o backend.
+- Fazer login com os quatro perfis e conferir suas permissões. Pela API: `POST /api/auth/login` no Swagger e, em seguida, chamar as rotas conforme a tabela de permissões da [seção 7](#7-documentação-da-api).
+- Exercitar RF01–RF04 conforme os requisitos realmente entregues. No backend, os cenários esperados são: cadastro e listagem de usuários e de estudos, e-mail duplicado (409), campos inválidos (400), regras de negócio (422) e perfil sem permissão (403).
+- Verificar persistência após reiniciar o backend: os usuários e estudos cadastrados permanecem, pois ficam no volume do PostgreSQL.
 - Executar o mobile em dispositivo/emulador e verificar a comunicação com a API quando implementada.
 - Registrar a execução a partir de clone limpo no README da release, incluindo problemas conhecidos.
 
@@ -350,7 +440,7 @@ Preencher com contas exclusivamente fictícias quando o seed estiver disponível
 
 | Nível | O que verificar | Situação comprovada |
 |---|---|---|
-| Unitários backend | Regras de elegibilidade, vagas, estados e demais regras relevantes | Sem resultados fornecidos |
+| Unitários backend | Regras de elegibilidade, vagas, estados e demais regras relevantes | Sem resultados fornecidos; ainda não há classes de teste em `backend/src/test` |
 | Integração backend | Principais endpoints, serviços, repositórios e banco | Sem resultados fornecidos |
 | Componentes web | Formulários, ações, mensagens e validações | 21 testes passando com Vitest (login, usuários, badges de status), `npm test` em `web/` |
 | Componentes mobile | Login, estudos, visitas e confirmações | Sem resultados fornecidos |
@@ -399,20 +489,67 @@ Com JaCoCo configurado, registrar os pacotes considerados código de negócio, a
 
 O relatório da release deverá incluir comandos, resultados, falhas, escopo da cobertura e links para evidências. Caminhos comuns como `backend/target/site/jacoco/index.html` e `backend/target/surefire-reports/` só devem ser usados depois de confirmar a configuração. Relatórios gerados podem ser publicados como artefatos da CI; vincular a execução correspondente à tag entregue.
 
-## 7. Documentação da API (APENAS MODELO - PROJETO AINDA NÃO SUFICIENTEMENTE IMPLEMENTADO)
+## 7. Documentação da API
 
-A API HTTP REST compartilhada por web e mobile deve ser documentada em **OpenAPI** e disponibilizada em **Swagger UI**, conforme o enunciado.
+A API HTTP REST compartilhada por web e mobile é documentada em **OpenAPI** e disponibilizada em **Swagger UI**, conforme o enunciado. O guia completo para quem consome a API (contratos, exemplos, erros, dicas de web e mobile) está em [docs/api-guia-frontend.md](docs/api-guia-frontend.md).
 
 | Informação | Valor |
 |---|---|
-| URL base da API | A confirmar |
-| URL do Swagger UI | A confirmar após configurar e executar o backend |
-| URL/arquivo da especificação OpenAPI | A confirmar |
-| Estratégia de autenticação | JWT previsto; contrato final pendente |
+| URL base da API | `http://localhost:8080` (desenvolvimento; porta configurável por `SERVER_PORT`) |
+| URL do Swagger UI | `http://localhost:8080/swagger-ui.html` |
+| URL/arquivo da especificação OpenAPI | `http://localhost:8080/v3/api-docs` (JSON, gerada pela aplicação) |
+| Estratégia de autenticação | JWT *stateless* no cabeçalho `Authorization: Bearer <token>`; login em `POST /api/auth/login` |
+| Guia de integração | [docs/api-guia-frontend.md](docs/api-guia-frontend.md) |
 
-A documentação deverá descrever endpoints, DTOs, campos obrigatórios, respostas de sucesso, erros, paginação quando houver e permissões. Registrar como obter o token e usá-lo na interface Swagger quando a segurança estiver configurada.
+### Como autenticar no Swagger
 
-Não há endereço funcional de Swagger confirmado nesta versão do README. Atualizar esta seção com o link testado antes da entrega.
+1. Abrir `POST /api/auth/login`, clicar em *Try it out* e enviar, por exemplo, `{"email":"admin@clinicalstudypb.local","password":"Senha@123"}`.
+2. Copiar o campo `token` da resposta.
+3. Clicar em **Authorize**, colar apenas o token (sem a palavra `Bearer`) e confirmar.
+
+A resposta do login traz também `type`, `expiresAt` (data e hora de expiração do token) e os dados do usuário logado. Não há endpoint de logout nem refresh token: o encerramento de sessão consiste em descartar o token no cliente.
+
+### Endpoints da Sprint 1 e permissões
+
+| Método | Rota | Descrição | Perfis autorizados |
+|---|---|---|---|
+| POST | `/api/auth/login` | Autenticar e obter o token | Público |
+| GET | `/api/auth/me` | Dados do usuário logado | Qualquer autenticado |
+| POST | `/api/users` | Cadastrar usuário | Administrador |
+| GET | `/api/users` | Listar usuários (paginado) | Administrador |
+| GET | `/api/users/{id}` | Buscar usuário | Administrador |
+| PUT | `/api/users/{id}` | Atualizar usuário | Administrador |
+| DELETE | `/api/users/{id}` | Desativar usuário (exclusão lógica) | Administrador |
+| POST | `/api/studies` | Cadastrar estudo | Administrador, Pesquisador |
+| GET | `/api/studies` | Listar estudos (paginado) | Administrador, Pesquisador, Coordenador |
+| GET | `/api/studies/{id}` | Buscar estudo | Administrador, Pesquisador, Coordenador |
+| PUT | `/api/studies/{id}` | Atualizar estudo | Administrador, Pesquisador |
+
+O perfil Participante ainda não possui endpoints próprios.
+
+### Regras de negócio principais
+
+- E-mail de usuário único, salvo em minúsculas; senha de 8 a 72 caracteres, armazenada apenas como hash BCrypt e nunca retornada.
+- Usuário desativado não consegue autenticar nem usar um token já emitido.
+- O responsável por um estudo deve ser um usuário Pesquisador ativo.
+- Data de término do estudo não pode ser anterior à de início; o limite de participantes deve ser maior que zero.
+- O estudo é criado sempre com o estado `PLANEJAMENTO`; a atualização não altera o estado.
+
+### Respostas de erro e paginação
+
+Todos os erros seguem o formato `{timestamp, status, error, message, path, details}`, com `details` (campo e mensagem) nos erros de validação.
+
+| Status | Significado |
+|---|---|
+| 400 | Dados inválidos ou requisição malformada |
+| 401 | Credenciais inválidas no login, ou token ausente, inválido ou expirado |
+| 403 | Perfil sem permissão para a operação |
+| 404 | Recurso não encontrado |
+| 409 | Conflito (e-mail já cadastrado) |
+| 422 | Regra de negócio violada (por exemplo, datas incoerentes ou responsável inválido) |
+| 500 | Erro inesperado no servidor |
+
+As listagens aceitam `page` (inicia em 0), `size` (padrão 20, máximo 100) e `sort` (`campo,asc` ou `campo,desc`), e respondem com `content`, `page`, `size`, `totalElements` e `totalPages`.
 
 ## 8. Releases e histórico de entregas (MODELO PARA PREENCHIMENTO)
 
