@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Protótipo navegável do ClinicalStudyPB — Módulo Mobile: Portal do Participante." />
+  <title>ClinicalStudyPB — Protótipo Mobile | Portal do Participante</title>
+  <style>
+    :root {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --teal: #07877e;
+      --teal-dark: #08665f;
+      --navy: #19324a;
+      --bg: #f5f8fa;
+      --surface: #ffffff;
+      --border: #e3eaf0;
+      --muted: #718198;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 { margin: 0 0 5px; font-size: 22px; color: var(--navy); }
+    header p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Simulação da Moldura do Smartphone */
+    .phone-frame {
+      width: 375px;
+      height: 750px;
+      background: #000;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: 30px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Estilos do App */
+    .app-header {
+      background: var(--teal);
+      color: #fff;
+      padding: 20px 16px 16px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-body { padding: 20px; flex: 1; }
+    
+    /* Login */
+    .login-container { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .brand-title { font-size: 24px; font-weight: 800; color: var(--teal); text-align: center; margin-bottom: 8px; }
+    .brand-sub { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 30px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
+    .field input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+    .btn-mobile { width: 100%; padding: 14px; background: var(--teal); color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .btn-mobile:hover { background: var(--teal-dark); }
+    
+    /* Card de Estudos */
+    .study-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); cursor: pointer; }
+    .study-card:hover { border-color: var(--teal); }
+    .study-title { font-weight: bold; font-size: 14px; margin-bottom: 6px; color: var(--navy); }
+    .study-status { display: inline-block; padding: 4px 8px; background: #e6f6f2; color: var(--teal-dark); border-radius: 12px; font-size: 10px; font-weight: bold; }
+    
+    .back-btn { background: transparent; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ClinicalStudyPB — Módulo Mobile</h1>
+    <p>Protótipo Interativo | Portal do Participante</p>
+  </header>
+
+  <div class="phone-frame">
+    <div class="phone-screen" id="app-screen">
+      <!-- O conteúdo é renderizado via JS -->
+    </div>
+  </div>
+
+  <script>
+    let currentScreen = 'login';
+    let selectedStudy = null;
+
+    const studies = [
+      { id: 1, title: 'Estudo Clínico Cardiológico - Fase 2', status: 'Em Acompanhamento', proximaConsulta: '12/11/2026' },
+      { id: 2, title: 'Avaliação da Qualidade do Sono', status: 'Inscrição Aprovada', proximaConsulta: '05/12/2026' }
+    ];
+
+    function renderScreen() {
+      const screen = document.getElementById('app-screen');
+
+      if (currentScreen === 'login') {
+        screen.innerHTML = `
+          <div class="app-body login-container">
+            <div class="brand-title">ClinicalStudyPB</div>
+            <div class="brand-sub">Portal do Participante</div>
+            <div class="field">
+              <label>CPF ou E-mail</label>
+              <input type="text" value="participante@exemplo.com" readonly />
+            </div>
+            <div class="field">
+              <label>Senha</label>
+              <input type="password" value="123456" readonly />
+            </div>
+            <button class="btn-mobile" onclick="navigate('studies')">Entrar</button>
+          </div>
+        `;
+      } else if (currentScreen === 'studies') {
+        screen.innerHTML = `
+          <div class="app-header">
+            <span>Meus Estudos</span>
+            <button class="back-btn" onclick="navigate('login')" title="Sair">🚪</button>
+          </div>
+          <div class="app-body">
+            <p style="font-size: 12px; color: var(--muted); margin-bottom: 16px;">Selecione um estudo para ver detalhes e consultas:</p>
+            ${studies.map(s => `
+              <div class="study-card" onclick="openDetail(${s.id})">
+                <div class="study-title">${s.title}</div>
+                <span class="study-status">${s.status}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentScreen === 'detail') {
+        screen.innerHTML = `
+          <div class="app-header">
+            <button class="back-btn" onclick="navigate('studies')">←</button>
+            <span>Detalhes do Estudo</span>
+            <div></div>
+          </div>
+          <div class="app-body">
+            <h3 style="margin-top:0;">${selectedStudy.title}</h3>
+            <p><strong>Status:</strong> ${selectedStudy.status}</p>
+            <p><strong>Próxima Visita:</strong> ${selectedStudy.proximaConsulta}</p>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;" />
+            <button class="btn-mobile" onclick="alert('Funcionalidade de confirmação simulada!')">Confirmar Presença</button>
+          </div>
+        `;
+      }
+    }
+
+    function navigate(screen) {
+      currentScreen = screen;
+      renderScreen();
+    }
+
+    function openDetail(id) {
+      selectedStudy = studies.find(s => s.id === id);
+      navigate('detail');
+    }
+
+    // Inicializa
+    renderScreen();
+  </script>
+</body>
+</html>
