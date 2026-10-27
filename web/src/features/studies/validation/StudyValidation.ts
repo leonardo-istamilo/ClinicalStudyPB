@@ -1,13 +1,13 @@
-import type { Study } from "../types";
+import type { Study, StudyRequest } from "../types";
  
 // Valores do formulário ficam como texto (é o que os inputs entregam).
 export type StudyFormValues = {
   title: string;
   objective: string;
-  researcher: string;
+  responsibleId: string;
   startDate: string; // AAAA-MM-DD (input type="date")
   endDate: string; // vazio quando ainda não definida
-  maxParticipants: string;
+  participantLimit: string;
 };
  
 export type StudyFormField = keyof StudyFormValues;
@@ -16,39 +16,36 @@ export type StudyFormErrors = Partial<Record<StudyFormField, string>>;
 export const emptyStudyForm: StudyFormValues = {
   title: "",
   objective: "",
-  researcher: "",
+  responsibleId: "",
   startDate: "",
   endDate: "",
-  maxParticipants: "",
+  participantLimit: "",
 };
  
-export const TITLE_MAX = 120;
-export const OBJECTIVE_MAX = 500;
-export const RESEARCHER_MAX = 100;
+export const TITLE_MAX = 200;
+export const OBJECTIVE_MAX = 2000;
 export const PARTICIPANTS_MAX = 10000;
  
 export function studyToFormValues(study: Study): StudyFormValues {
   return {
     title: study.title,
     objective: study.objective,
-    researcher: study.researcher,
+    responsibleId: study.responsible.id,
     startDate: study.startDate,
-    endDate: study.endDate ?? "",
-    maxParticipants: String(study.maxParticipants),
+    endDate: study.endDate,
+    participantLimit: String(study.participantLimit),
   };
 }
  
-// Campos do RF04. O status não entra aqui: o gerenciamento de estados é o RF07.
-export function toStudyPayload(
-  values: StudyFormValues,
-): Omit<Study, "id" | "status"> {
+// Corpo do POST/PUT (RF04). O status não entra: o gerenciamento de estados é o RF07.
+export function toStudyPayload( values: StudyFormValues): StudyRequest {
   return {
     title: values.title.trim(),
     objective: values.objective.trim(),
-    researcher: values.researcher.trim(),
+    responsibleId: values.responsibleId,
     startDate: values.startDate,
-    endDate: values.endDate || null,
-    maxParticipants: Number(values.maxParticipants),
+    endDate: values.endDate,
+    participantLimit: Number(values.participantLimit),
   };
 }
  
@@ -69,26 +66,25 @@ export function validateStudyForm(values: StudyFormValues): StudyFormErrors {
   else if (objective.length > OBJECTIVE_MAX)
     errors.objective = `O objetivo deve ter no máximo ${OBJECTIVE_MAX} caracteres.`;
  
-  const researcher = values.researcher.trim();
-  if (!researcher) errors.researcher = "Informe o responsável pelo estudo.";
-  else if (researcher.length > RESEARCHER_MAX)
-    errors.researcher = `O nome deve ter no máximo ${RESEARCHER_MAX} caracteres.`;
+  if (!values.responsibleId)
+    errors.responsibleId = "Selecione o responsável pelo estudo.";
  
   if (!values.startDate) errors.startDate = "Informe a data de início.";
  
   if (values.endDate && values.startDate && values.endDate < values.startDate)
     errors.endDate = "A data de término não pode ser anterior à data de início.";
  
-  if (!values.maxParticipants.trim())
-    errors.maxParticipants = "Informe o limite de participantes.";
-  else if (!/^\d+$/.test(values.maxParticipants.trim()))
-    errors.maxParticipants = "Informe um número inteiro, sem sinais ou decimais.";
+  const limitText = values.participantLimit.trim();
+  if (!limitText)
+    errors.participantLimit = "Informe o limite de participantes.";
+  else if (!/^\d+$/.test(limitText))
+    errors.participantLimit = "Informe um número inteiro, sem sinais ou decimais.";
   else {
-    const limit = Number(values.maxParticipants);
+    const limit = Number(limitText);
     if (limit < 1)
-      errors.maxParticipants = "O limite deve ser de pelo menos 1 participante.";
+      errors.participantLimit = "O limite deve ser de pelo menos 1 participante.";
     else if (limit > PARTICIPANTS_MAX)
-      errors.maxParticipants = `O limite deve ser de no máximo ${PARTICIPANTS_MAX.toLocaleString("pt-BR")} participantes.`;
+      errors.participantLimit = `O limite deve ser de no máximo ${PARTICIPANTS_MAX.toLocaleString("pt-BR")} participantes.`;
   }
  
   return errors;
