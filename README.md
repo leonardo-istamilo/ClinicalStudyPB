@@ -40,6 +40,50 @@ O projeto utiliza **dados fictícios**. Não realiza diagnósticos nem decisões
 - Aplicativo do participante para consulta e solicitações.
 - Painel de monitoramento e relatórios por estudo.
 
+### Matriz inicial de permissões
+
+A matriz abaixo é uma proposta inicial alinhada aos perfis e requisitos funcionais. Aplica o princípio do **menor privilégio**: cada perfil recebe acesso às funções necessárias ao seu trabalho. As permissões devem ser aplicadas também na API, não apenas nas telas.
+
+**Legenda:** `C` = cadastrar/registrar; `L` = listar/consultar; `A` = alterar/atualizar; `E` = excluir; `—` = sem acesso.
+
+| Requisito / funcionalidade | Administrador | Pesquisador | Coordenador | Participante |
+|---|---|---|---|---|
+| **RF01 — Gerenciar usuários e perfis** | C/L/A/E | — | — | — |
+| **RF02 — Entrar e encerrar sessão** | Entrar/sair | Entrar/sair | Entrar/sair | Entrar/sair |
+| **RF03 — Controle de acesso** | Gerencia perfis | Conforme perfil | Conforme perfil | Conforme perfil |
+| **RF04 — Cadastrar e consultar estudos** | — | C/L | L | — |
+| **RF05 — Definir critérios de inclusão e exclusão** | — | C/L/A | L | — |
+| **RF06 — Definir visitas previstas e atividades** | — | C/L/A | L | — |
+| **RF07 — Gerenciar estado do estudo** | — | L/A | L/A* | — |
+| **RF08 — Cadastrar candidatos** | — | L | C/L/A | — |
+| **RF09 — Registrar avaliação de elegibilidade** | — | L | C/L/A | — |
+| **RF10 — Registrar consentimento simulado** | — | L | C/L/A | — |
+| **RF11 — Incluir candidato no estudo** | — | L | C | — |
+| **RF12 — Agendar visitas** | — | L | C/L/A | — |
+| **RF13 — Registrar realização, ausência ou cancelamento de visitas** | — | L | C/L/A | — |
+| **RF14 — Registrar resultados fictícios das avaliações** | — | C/L/A | L | — |
+| **RF15 — Consultar histórico de visitas e avaliações** | — | L** | L** | L próprio |
+| **RF16 — Registrar retirada de participante** | — | L | C/L/A | — |
+| **RF17 — Consultar estudos em que está incluído** | — | — | — | L próprio |
+| **RF18 — Consultar próximas visitas e histórico de comparecimento** | — | — | — | L próprio |
+| **RF19 — Confirmar presença ou solicitar reagendamento** | — | — | — | C próprio |
+| **RF20 — Solicitar retirada voluntária** | — | — | — | C próprio |
+| **RF21 — Consultar painel de indicadores** | — | L | L | — |
+| **RF22 — Gerar relatório por estudo** | — | L | L | — |
+| **Configurações do sistema e auditoria** | C/L/A, conforme a configuração | — | — | — |
+
+\* O coordenador pode acompanhar e atualizar o estado operacional do estudo conforme as regras definidas pela equipe. Se a proposta reservar essa responsabilidade ao pesquisador, remova a permissão de alteração do coordenador.
+
+\** O pesquisador e o coordenador só podem consultar dados dos estudos aos quais estão vinculados. O participante só pode acessar os próprios dados. O pesquisador registra resultados; o coordenador acompanha o histórico.
+
+**Regras importantes para implementar:**
+
+- **RF11:** permitir a inclusão somente após elegibilidade aprovada, consentimento registrado e confirmação de vaga disponível.
+- **RF16 e RF20:** o participante solicita a retirada; o coordenador registra a retirada no sistema.
+- **RF19:** a confirmação ou solicitação de reagendamento pertence ao próprio participante. O pedido de reagendamento não deve alterar a data automaticamente.
+- **Exclusão:** a matriz concede exclusão explícita apenas no gerenciamento de usuários. Para estudos, candidatos, visitas e resultados, preferir cancelamento, inativação ou correção auditada, conforme regras a definir.
+- **Administrador:** a proposta especifica gestão de usuários, perfis, configurações e auditoria, mas não concede automaticamente acesso aos dados clínicos. Manter esse acesso separado, a menos que a equipe documente outra regra.
+
 ### Equipe
 
 | Integrante | Papel | Responsabilidades iniciais |
