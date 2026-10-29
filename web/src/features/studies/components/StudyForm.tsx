@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { ChangeEvent, FormEvent, ReactNode } from "react";
+import type { ChangeEvent, ReactNode, SubmitEvent } from "react";
 import { Link } from "react-router-dom";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
+import type { ResponsibleOption } from "../types";
 import {
   OBJECTIVE_MAX,
-  RESEARCHER_MAX,
   TITLE_MAX,
   validateStudyForm,
 } from "../validation/StudyValidation";
@@ -18,16 +18,21 @@ type StudyFormProps = {
   initialValues: StudyFormValues;
   submitLabel: string;
   cancelTo: string;
-  onSubmit: (values: StudyFormValues) => void;
+  responsibleOptions: ResponsibleOption[];
+  optionsLoading: boolean;
+  submitting: boolean;
+  requestError: string | null;
+  onSubmit: (values: StudyFormValues) => void | Promise<void>;
 };
  
+type FieldElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
 const fieldOrder: StudyFormField[] = [
   "title",
   "objective",
-  "researcher",
   "startDate",
   "endDate",
-  "maxParticipants",
+  "participantLimit",
 ];
  
 function inputClass(hasError: boolean): string {
@@ -81,6 +86,10 @@ export function StudyForm({
   initialValues,
   submitLabel,
   cancelTo,
+  responsibleOptions,
+  optionsLoading,
+  submitting,
+  requestError,
   onSubmit,
 }: StudyFormProps) {
   const [values, setValues] = useState<StudyFormValues>(initialValues);
@@ -88,7 +97,7 @@ export function StudyForm({
  
   function handleChange(field: StudyFormField) {
     return (
-      event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+      event: ChangeEvent<FieldElement>,
     ) => {
       setValues((current) => ({ ...current, [field]: event.target.value }));
       // Limpa o erro do campo assim que a pessoa volta a editá-lo.
@@ -101,7 +110,7 @@ export function StudyForm({
     return hasHint ? `${field}-hint` : undefined;
   }
  
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const found = validateStudyForm(values);
     setErrors(found);
@@ -111,7 +120,7 @@ export function StudyForm({
       document.getElementById(firstInvalid)?.focus();
       return;
     }
-    onSubmit(values);
+    void onSubmit(values);
   }
  
   return (
@@ -124,7 +133,12 @@ export function StudyForm({
         Campos marcados com <span className="text-red-600">*</span> são
         obrigatórios.
       </p>
- 
+
+      {requestError && (
+        <div className="mt-4">
+          <FeedbackMessage tone="error">{requestError}</FeedbackMessage>
+        </div>
+      )}
       {Object.values(errors).some(Boolean) && (
         <div className="mt-4">
           <FeedbackMessage tone="error">
@@ -175,21 +189,29 @@ export function StudyForm({
  
         <div className="sm:col-span-2">
           <Field
-            id="researcher"
+            id="responsibleId"
             label="Responsável"
             required
-            error={errors.researcher}
+            error={errors.responsibleId}
+            hint="Somente usuários com perfil Pesquisador e ativos podem ser responsáveis."
           >
-            <input
-              id="researcher"
-              type="text"
-              maxLength={RESEARCHER_MAX}
-              value={values.researcher}
-              onChange={handleChange("researcher")}
-              aria-invalid={Boolean(errors.researcher)}
-              aria-describedby={describedBy("researcher")}
-              className={inputClass(Boolean(errors.researcher))}
-            />
+            <select
+              id="responsibleId"
+              value={values.responsibleId}
+              onChange={handleChange("responsibleId")}
+              aria-invalid={Boolean(errors.responsibleId)}
+              aria-describedby={describedBy("responsibleId", true)}
+              className={inputClass(Boolean(errors.responsibleId))}
+            >
+              <option value="">
+                {optionsLoading ? "Carregando responsáveis..." : "Selecione um responsável"}
+              </option>
+              {responsibleOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.name}
+                </option>
+              ))}
+            </select>
           </Field>
         </div>
  
@@ -214,7 +236,6 @@ export function StudyForm({
           id="endDate"
           label="Data de término"
           error={errors.endDate}
-          hint="Opcional. Deixe em branco se ainda não foi definida."
         >
           <input
             id="endDate"
@@ -223,28 +244,28 @@ export function StudyForm({
             value={values.endDate}
             onChange={handleChange("endDate")}
             aria-invalid={Boolean(errors.endDate)}
-            aria-describedby={describedBy("endDate", true)}
+            aria-describedby={describedBy("endDate")}
             className={inputClass(Boolean(errors.endDate))}
           />
         </Field>
  
         <Field
-          id="maxParticipants"
+          id="participantLimit"
           label="Limite de participantes"
           required
-          error={errors.maxParticipants}
+          error={errors.participantLimit}
         >
           <input
-            id="maxParticipants"
+            id="participantLimit"
             type="number"
             inputMode="numeric"
             min={1}
             step={1}
-            value={values.maxParticipants}
-            onChange={handleChange("maxParticipants")}
-            aria-invalid={Boolean(errors.maxParticipants)}
-            aria-describedby={describedBy("maxParticipants")}
-            className={inputClass(Boolean(errors.maxParticipants))}
+            value={values.participantLimit}
+            onChange={handleChange("participantLimit")}
+            aria-invalid={Boolean(errors.participantLimit)}
+            aria-describedby={describedBy("participantLimit")}
+            className={inputClass(Boolean(errors.participantLimit))}
           />
         </Field>
       </div>
@@ -258,9 +279,10 @@ export function StudyForm({
         </Link>
         <button
           type="submit"
+          disabled={submitting}
           className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-300"
         >
-          {submitLabel}
+          {submitting ? "Salvando..." : submitLabel}
         </button>
       </div>
     </form>

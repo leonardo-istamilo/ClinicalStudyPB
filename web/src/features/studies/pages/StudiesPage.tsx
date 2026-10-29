@@ -4,6 +4,8 @@ import { studyStatusLabels } from "../studyStatus";
 import { useStudies } from "../context/StudiesContext";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { canAccessRole, routePermissions } from "../../auth/access";
+import { useAuth } from "../../auth/context/AuthContext";
 import type { Study, StudyStatus } from "../types";
 
 type StatusFilter = StudyStatus | "TODOS";
@@ -24,8 +26,7 @@ function normalize(value: string): string {
     .trim();
 }
 
-function formatDate(iso: string | null): string {
-  if (!iso) return "—";
+function formatDate(iso: string): string {
   const [year, month, day] = iso.split("-");
   return `${day}/${month}/${year}`;
 }
@@ -68,9 +69,21 @@ function StudyActions({ study }: { study: Study }) {
 }
 
 export function StudiesPage() {
+  const {
+    studies,
+    loading,
+    error,
+    refreshStudies,
+    page,
+    setPage,
+    totalElements,
+    totalPages,
+  } = useStudies();
+  const { user } = useAuth();
+
+  const canWrite = canAccessRole(user?.role, routePermissions.studiesWrite);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("TODOS");
-  const { studies } = useStudies();
   const navigate = useNavigate();
   const location = useLocation();
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
@@ -80,7 +93,7 @@ export function StudiesPage() {
     const matchesStatus =
       statusFilter === "TODOS" || study.status === statusFilter;
     const matchesSearch =
-      !term || normalize(`${study.title} ${study.researcher}`).includes(term);
+      !term || normalize(`${study.title} ${study.responsible.name}`).includes(term);
     return matchesStatus && matchesSearch;
   });
 
@@ -88,7 +101,7 @@ export function StudiesPage() {
     (study) => study.status === "RECRUTAMENTO",
   ).length;
   const participantsLimit = studies.reduce(
-    (sum, study) => sum + study.maxParticipants,
+    (sum, study) => sum + study.participantLimit,
     0,
   );
 
@@ -111,12 +124,14 @@ export function StudiesPage() {
             Consulte os protocolos de pesquisa cadastrados no ClinicalStudyPB.
           </p>
         </div>
-        <Link
-          to="/studies/new"
-          className="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
-        >
-          + Novo estudo
-        </Link>
+        {canWrite && (
+          <Link
+            to="/studies/new"
+            className="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+          >
+            + Novo estudo
+          </Link>
+        )}
       </div>
 
       {notice && (
@@ -138,14 +153,32 @@ export function StudiesPage() {
         </div>
       )}
 
+      {error && (
+        <div role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800">
+          {error}{" "}
+          <button
+            type="button"
+            onClick={() => void refreshStudies()}
+            className="ml-3 font-semibold underline"
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
+      {loading && (
+        <p role="status" className="mt-5 text-sm text-teal-700">
+          Carregando estudos...
+        </p>
+      )}
+
       <section
         aria-label="Resumo dos estudos"
         className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
       >
-        <MetricCard title="Total de estudos" value={studies.length} symbol="●" />
-        <MetricCard title="Em recrutamento" value={recruitingCount} symbol="✓" />
+        <MetricCard title="Total de estudos" value={totalElements} symbol="●" />
+        <MetricCard title="Em recrutamento nesta página" value={recruitingCount} symbol="✓" />
         <MetricCard
-          title="Limite de participantes"
+          title="Limite de participantes nesta página"
           value={participantsLimit}
           symbol="◆"
         />
@@ -235,7 +268,7 @@ export function StudiesPage() {
                         </p>
                       </td>
                       <td className="px-6 py-4 text-slate-600">
-                        {study.researcher}
+                        {study.responsible.name}
                       </td>
                       <td className="px-6 py-4">
                         <StudyStatusBadge status={study.status} />
@@ -245,7 +278,7 @@ export function StudiesPage() {
                         {formatDate(study.endDate)}
                       </td>
                       <td className="px-6 py-4 text-slate-600">
-                        {study.maxParticipants}
+                        {study.participantLimit}
                       </td>
                       <td className="px-6 py-4">
                         <StudyActions study={study} />
@@ -261,7 +294,7 @@ export function StudiesPage() {
                 <article key={study.id} className="space-y-3 px-5 py-5">
                   <div>
                     <h3 className="font-semibold">{study.title}</h3>
-                    <p className="text-xs text-slate-500">{study.researcher}</p>
+                    <p className="text-xs text-slate-500">{study.responsible.name}</p>
                     <p className="mt-1 text-xs text-slate-400">
                       {study.objective}
                     </p>
@@ -271,7 +304,7 @@ export function StudiesPage() {
                     <span className="text-xs text-slate-500">
                       {formatDate(study.startDate)} a{" "}
                       {formatDate(study.endDate)} · limite{" "}
-                      {study.maxParticipants}
+                      {study.participantLimit}
                     </span>
                   </div>
                   <StudyActions study={study} />
@@ -301,13 +334,35 @@ export function StudiesPage() {
           className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500 sm:px-6"
         >
           Exibindo <strong>{visibleStudies.length}</strong> de{" "}
-          <strong>{studies.length}</strong> estudos — dados fictícios.
+          <strong>{totalElements}</strong> estudos — dados fictícios.
         </footer>
       </section>
-      <p className="mt-5 text-xs leading-relaxed text-slate-500">
-        Ambiente demonstrativo: os dados ficam somente em memória e voltam ao
-        original ao atualizar a página. A integração com a API será feita na
-        Task #3309.
+      <div className="mt-5 flex items-center justify-between gap-3 text-sm text-slate-600">
+        <span>
+          Página {page + 1} de {Math.max(1, totalPages)}
+        </span>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            disabled={page === 0 || loading}
+            onClick={() => setPage(Math.max(0, page - 1))}
+            className="rounded-lg border border-slate-300 px-3 py-2 disabled:opacity-40"
+          >
+            Anterior
+          </button>
+          <button
+            type="button"
+            disabled={loading || page + 1 >= totalPages}
+            onClick={() => setPage(page + 1)}
+            className="rounded-lg border border-slate-300 px-3 py-2 disabled:opacity-40"
+          >
+            Próxima
+          </button>
+        </div>
+      </div>
+      <p className="mt-4 text-xs text-slate-500">
+        Na sessão autenticada, os dados são consultados no PostgreSQL. Em modo
+        DEV demonstrativo, ficam em memória.
       </p>
     </main>
   );

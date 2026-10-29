@@ -6,12 +6,26 @@ export type StudyStatus =
   | "ENCERRADO";
 
 export type Study = {
-  id: number;
+  id: string;
   title: string;
   objective: string;
-  researcher: string;
+  responsible: { id: string; name: string };
   startDate: string;
-  endDate: string | null;
-  maxParticipants: number;
+  endDate: string;
+  participantLimit: number;
   status: StudyStatus;
+  createdAt?: string;
+};
+
+export type ResponsibleOption = { id: string; name: string };
+ 
+// Corpo do POST/PUT. O status não é enviado: o estudo nasce em PLANEJAMENTO e o
+// PUT não o altera (o gerenciamento de estados é o RF07).
+export type StudyRequest = {
+  title: string;
+  objective: string;
+  responsibleId: string;
+  startDate: string;
+  endDate: string;
+  participantLimit: number;
 };

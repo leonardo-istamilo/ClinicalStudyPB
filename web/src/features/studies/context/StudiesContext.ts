@@ -1,12 +1,19 @@
 import { createContext, useContext } from "react";
-import type { Study } from "../types";
- 
-export type StudyInput = Omit<Study, "id">;
+import type { ResponsibleOption, Study, StudyRequest } from "../types";
  
 export type StudiesStore = {
   studies: Study[];
-  createStudy: (input: StudyInput) => void;
-  updateStudy: (id: number, input: StudyInput) => void;
+  loading: boolean;
+  error: string | null;
+  page: number;
+  totalElements: number;
+  totalPages: number;
+  setPage: (page: number) => void;
+  refreshStudies: () => Promise<void>;
+  findStudyById: (id: string) => Promise<Study | undefined>;
+  getResponsibleOptions: () => Promise<ResponsibleOption[]>;
+  createStudy: (input: StudyRequest) => Promise<void>;
+  updateStudy: (id: string, input: StudyRequest) => Promise<void>;
 };
  
 export const StudiesContext = createContext<StudiesStore | null>(null);
