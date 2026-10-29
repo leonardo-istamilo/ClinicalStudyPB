@@ -1,0 +1,133 @@
+import { useMemo, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { canAccessRole, routePermissions } from "../../auth/access";
+import { useAuth } from "../../auth/context/AuthContext";
+import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
+import { useCandidates } from "../context/CandidatesContext";
+
+function normalize(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+export function CandidatesPage() {
+  const { candidates } = useCandidates();
+  const { user } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [search, setSearch] = useState("");
+  const [studyFilter, setStudyFilter] = useState("");
+  const canWrite = canAccessRole(user?.role, routePermissions.candidatesWrite);
+  const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
+  const notice = typeof noticeValue === "string" ? noticeValue : null;
+
+  const studies = useMemo(() => [...new Map(candidates.map((candidate) => [
+    candidate.studyId, { id: candidate.studyId, title: candidate.studyTitle },
+  ])).values()], [candidates]);
+
+  const visible = candidates.filter((candidate) => {
+    const matchesText = normalize(`${candidate.name} ${candidate.email} ${candidate.phone}`)
+      .includes(normalize(search));
+    return matchesText && (!studyFilter || candidate.studyId === studyFilter);
+  });
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-10">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Recrutamento / RF08</p>
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Candidatos</h1>
+          <p className="mt-2 text-sm text-slate-500">Consulte os candidatos vinculados a estudos clínicos.</p>
+        </div>
+        {canWrite && (
+          <Link to="/candidates/new" className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800">
+            + Novo candidato
+          </Link>
+        )}
+      </div>
+      <div className="mt-6 space-y-3">
+        <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <strong>Protótipo funcional da Task #3613.</strong> Os candidatos existem somente em memória e são apagados ao atualizar ou sair da sessão. Utilize apenas dados fictícios. A persistência será feita na Task #3614.
+        </div>
+        {notice && (
+          <FeedbackMessage tone="success" onDismiss={() => navigate(location.pathname, { replace: true, state: null })}>
+            {notice}
+          </FeedbackMessage>
+        )}
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-sm text-slate-500">Candidatos nesta sessão</p>
+          <strong className="mt-1 block text-3xl text-slate-900">{candidates.length}</strong>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-sm text-slate-500">Estudos com candidatos</p>
+          <strong className="mt-1 block text-3xl text-slate-900">{studies.length}</strong>
+        </div>
+      </div>
+
+      <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-label="Listagem de candidatos">
+        <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-slate-800">Candidatos cadastrados</h2>
+            <p className="text-xs text-slate-500">Busca e filtros locais da sessão atual.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <div>
+              <label htmlFor="candidate-search" className="mb-1 block text-xs font-semibold text-slate-600">Buscar candidato</label>
+              <input id="candidate-search" value={search} onChange={(event) => setSearch(event.target.value)}
+                placeholder="Nome, e-mail ou telefone" className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-700 sm:w-60" />
+            </div>
+            <div>
+              <label htmlFor="candidate-study-filter" className="mb-1 block text-xs font-semibold text-slate-600">Estudo</label>
+              <select id="candidate-study-filter" value={studyFilter} onChange={(event) => setStudyFilter(event.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-700 sm:w-56">
+                <option value="">Todos os estudos</option>
+                {studies.map((study) => <option key={study.id} value={study.id}>{study.title}</option>)}
+              </select>
+            </div>
+          </div>
+        </div>
+        {visible.length === 0 ? (
+          <div className="border-t border-slate-100 px-6 py-14 text-center">
+            <p className="font-semibold text-slate-700">{candidates.length === 0 ? "Nenhum candidato nesta sessão." : "Nenhum candidato corresponde aos filtros."}</p>
+            <p className="mt-2 text-sm text-slate-500">{candidates.length === 0 ? "Cadastre um candidato fictício para iniciar os testes." : "Altere a busca ou o filtro de estudo."}</p>
+            {canWrite && candidates.length === 0 && <Link className="mt-4 inline-block font-semibold text-teal-700 hover:underline" to="/candidates/new">Cadastrar candidato</Link>}
+          </div>
+        ) : (
+          <>
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-sm">
+                <caption className="sr-only">Candidatos provisórios cadastrados na sessão</caption>
+                <thead className="border-y border-slate-100 bg-slate-50 text-xs uppercase text-slate-500">
+                  <tr><th scope="col" className="px-6 py-4">Nome</th><th scope="col" className="px-6 py-4">Contato</th><th scope="col" className="px-6 py-4">Estudo vinculado</th><th scope="col" className="px-6 py-4">Ações</th></tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {visible.map((candidate) => (
+                    <tr key={candidate.id}>
+                      <td className="px-6 py-4 font-semibold text-slate-800">{candidate.name}</td>
+                      <td className="px-6 py-4 text-slate-600">{candidate.email}<span className="block text-xs">{candidate.phone || "Sem telefone"}</span></td>
+                      <td className="px-6 py-4 text-slate-600">{candidate.studyTitle}</td>
+                      <td className="px-6 py-4">{canWrite ? <Link className="font-semibold text-teal-700 hover:underline" to={`/candidates/${candidate.id}/edit`}>Editar</Link> : <span className="text-slate-400">Somente leitura</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="divide-y divide-slate-100 md:hidden">
+              {visible.map((candidate) => (
+                <article key={candidate.id} className="space-y-2 p-5 text-sm">
+                  <h3 className="font-semibold text-slate-900">{candidate.name}</h3>
+                  <p className="text-slate-600">{candidate.email} · {candidate.phone || "Sem telefone"}</p>
+                  <p className="text-slate-500">Estudo: {candidate.studyTitle}</p>
+                  {canWrite && <Link className="inline-block font-semibold text-teal-700" to={`/candidates/${candidate.id}/edit`}>Editar candidato</Link>}
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+        <div className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500">Exibindo {visible.length} de {candidates.length} candidatos provisórios.</div>
+      </section>
+    </main>
+  );
+}

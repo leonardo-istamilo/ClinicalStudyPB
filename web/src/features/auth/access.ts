@@ -5,7 +5,10 @@ import type { UserRole } from "../users/types";
 export const routePermissions = {
   users: ["ADMIN"],
   studies: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
-  studiesWrite: ["ADMIN", "PESQUISADOR"]
+  studiesWrite: ["ADMIN", "PESQUISADOR"],
+  // Provisório para RF08: confirmar com Alissom antes da Task #3614.
+  candidatesRead: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
+  candidatesWrite: ["ADMIN", "COORDENADOR"]
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export function canAccessRole(
@@ -23,6 +26,12 @@ export const navigationItems = [
     label: "Gerenciar usuários",
     crumb: "Usuários",
     allowedRoles: routePermissions.users,
+  },
+  {
+    to: "/candidates",
+    label: "Candidatos",
+    crumb: "Candidatos",
+    allowedRoles: routePermissions.candidatesRead,
   },
   {
     to: "/studies",

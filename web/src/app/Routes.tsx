@@ -1,4 +1,3 @@
-
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 // Autenticação e proteção de rotas
@@ -18,6 +17,10 @@ import { StudyFormPage } from "../features/studies/pages/StudyFormPage";
 import { StudiesProvider } from "../features/studies/context/StudiesProvider";
 
 // Layout compartilhado
+import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
+import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
+import { CandidateFormPage } from "../features/candidates/pages/CandidateFormPage";
+
 import { AppLayout } from "../shared/components/AppLayout";
 
 export const router = createBrowserRouter([
@@ -35,12 +38,39 @@ export const router = createBrowserRouter([
       <ProtectedRoute>
         <UsersProvider>
           <StudiesProvider>
-            <AppLayout />
+            <CandidatesProvider>
+              <AppLayout />
+            </CandidatesProvider>
           </StudiesProvider>
         </UsersProvider>
       </ProtectedRoute>
     ),
     children: [
+      // Recrutamento / RF08 (somente protótipo até a Task #3614).
+      {
+        path: "/candidates",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.candidatesRead}>
+            <CandidatesPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/candidates/new",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.candidatesWrite}>
+            <CandidateFormPage mode="create" />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/candidates/:candidateId/edit",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.candidatesWrite}>
+            <CandidateFormPage mode="edit" />
+          </ProtectedRoute>
+        ),
+      },
       // Gerenciamento de usuários
       {
         path: "/users",
@@ -99,4 +129,3 @@ export const router = createBrowserRouter([
     element: <Navigate to="/login" replace />,
   },
 ]);
-
