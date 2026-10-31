@@ -109,7 +109,7 @@ export const router = createBrowserRouter([
       {
         path: "/studies/new",
         element: (
-          <ProtectedRoute allowedRoles={routePermissions.studies}>
+          <ProtectedRoute allowedRoles={routePermissions.studiesWrite}>
             <StudyFormPage mode="create" />
           </ProtectedRoute>
         ),
@@ -117,7 +117,7 @@ export const router = createBrowserRouter([
       {
         path: "/studies/:studyId/edit",
         element: (
-          <ProtectedRoute allowedRoles={routePermissions.studies}>
+          <ProtectedRoute allowedRoles={routePermissions.studiesWrite}>
             <StudyFormPage mode="edit" />
           </ProtectedRoute>
         ),

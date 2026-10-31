@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { AuthContext } from "../../auth/context/AuthContext";
 import { StudyStatusDialog } from "./StudyStatusDialog";
+import { ApiHttpError } from "../../../shared/api/apiErrors";
 import type { Study } from "../types";
 
 const study: Study = {
@@ -38,7 +39,6 @@ function view(props: Partial<ComponentProps<typeof StudyStatusDialog>> = {}) {
         <StudyStatusDialog
           study={study}
           demo
-          apiEnabled={false}
           onConfirm={onConfirm}
           onSuccess={onSuccess}
           onClose={onClose}
@@ -62,15 +62,13 @@ describe("RF07: janela de alteração de estado", () => {
     await waitFor(() => expect(onConfirm).toHaveBeenCalledWith("RECRUTAMENTO"));
     await waitFor(() => expect(onSuccess).toHaveBeenCalledWith("RECRUTAMENTO"));
   });
-  it("impede envio na sessão real quando não há endpoint confirmado", () => {
-    const { onConfirm } = view({ demo: false, apiEnabled: false });
-    expect(
+  it("permite confirmar a próxima transição em sessão real", async () => {
+    const { onConfirm, onSuccess } = view({ demo: false });
+    fireEvent.click(
       screen.getByRole("button", { name: "Confirmar alteração" }),
-    ).toBeDisabled();
-    expect(
-      screen.getByText(/Alteração indisponível nesta versão da API/),
-    ).toBeInTheDocument();
-    expect(onConfirm).not.toHaveBeenCalled();
+    );
+    await waitFor(() => expect(onConfirm).toHaveBeenCalledWith("RECRUTAMENTO"));
+    await waitFor(() => expect(onSuccess).toHaveBeenCalledWith("RECRUTAMENTO"));
   });
   it("bloqueia avanço de estudo encerrado na demo", () => {
     view({ study: { ...study, status: "ENCERRADO" } });
@@ -78,9 +76,23 @@ describe("RF07: janela de alteração de estado", () => {
       screen.getByRole("button", { name: "Confirmar alteração" }),
     ).toBeDisabled();
     expect(
-      screen.getByText(/não possui próxima transição/),
+      screen.getByText(/não possui próximas transições/),
     ).toBeInTheDocument();
   });
+  it("exibe mensagem de conflito 409 e não anuncia sucesso", async () => {
+    const { onConfirm, onSuccess } = view({ demo: false });
+    onConfirm.mockRejectedValueOnce(
+      new ApiHttpError(409, "Transição não permitida"),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Confirmar alteração" }),
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Transição não permitida",
+    );
+    expect(onSuccess).not.toHaveBeenCalled();
+  });
+
   it("fecha pelo botão Cancelar", () => {
     const { onClose } = view();
     fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));

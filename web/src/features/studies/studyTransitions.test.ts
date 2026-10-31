@@ -1,18 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { getDemoNextStatuses, getPossibleStatusTargets, studyStatuses } from "./studyTransitions";
+import { getAllowedNextStatuses, studyStatuses } from "./studyTransitions";
 
-describe("RF07: regras de interface da Task #3606", () => {
-  it("contém os quatro estados oficiais do enum StudyStatus", () => {
+describe("RF07: transições conforme backend StudyStatus.java", () => {
+  it("usa os quatro estados da API", () => {
     expect(studyStatuses).toEqual(["PLANEJAMENTO", "RECRUTAMENTO", "EXECUCAO", "ENCERRADO"]);
   });
-  it("permite avançar um estado por vez somente na simulação", () => {
-    expect(getDemoNextStatuses("PLANEJAMENTO")).toEqual(["RECRUTAMENTO"]);
-    expect(getDemoNextStatuses("RECRUTAMENTO")).toEqual(["EXECUCAO"]);
-    expect(getDemoNextStatuses("EXECUCAO")).toEqual(["ENCERRADO"]);
-    expect(getDemoNextStatuses("ENCERRADO")).toEqual([]);
+
+  it.each([
+    ["PLANEJAMENTO", ["RECRUTAMENTO"]],
+    ["RECRUTAMENTO", ["EXECUCAO"]],
+    ["EXECUCAO", ["ENCERRADO"]],
+    ["ENCERRADO", []],
+  ] as const)("de %s permite somente %j", (from, expected) => {
+    expect(getAllowedNextStatuses(from)).toEqual(expected);
   });
-  it("não trata a matriz provisória como regra de backend", () => {
-    expect(getPossibleStatusTargets("RECRUTAMENTO")).toEqual(["PLANEJAMENTO", "EXECUCAO", "ENCERRADO"]);
-    expect(getPossibleStatusTargets("RECRUTAMENTO")).not.toContain("RECRUTAMENTO");
+
+  it("não permite saltar, repetir ou retroceder", () => {
+    expect(getAllowedNextStatuses("PLANEJAMENTO")).not.toContain("EXECUCAO");
+    expect(getAllowedNextStatuses("RECRUTAMENTO")).not.toContain("PLANEJAMENTO");
+    expect(getAllowedNextStatuses("EXECUCAO")).not.toContain("EXECUCAO");
   });
 });

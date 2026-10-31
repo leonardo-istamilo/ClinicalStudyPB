@@ -2,16 +2,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useApiErrorHandler } from "../../auth/hooks/useApiErrorHandler";
 import { StudyStatusBadge } from "./StudyBadges";
 import { studyStatusLabels } from "../studyStatus";
-import {
-  getDemoNextStatuses,
-  getPossibleStatusTargets,
-} from "../studyTransitions";
+import { getAllowedNextStatuses } from "../studyTransitions";
 import type { Study, StudyStatus } from "../types";
 
 type Props = {
   study: Study;
   demo: boolean;
-  apiEnabled: boolean;
   onConfirm: (target: StudyStatus) => Promise<void>;
   onSuccess: (target: StudyStatus) => void;
   onClose: () => void;
@@ -20,15 +16,12 @@ type Props = {
 export function StudyStatusDialog({
   study,
   demo,
-  apiEnabled,
   onConfirm,
   onSuccess,
   onClose,
 }: Props) {
   const handleError = useApiErrorHandler();
-  const targets = demo
-    ? getDemoNextStatuses(study.status)
-    : getPossibleStatusTargets(study.status);
+  const targets = getAllowedNextStatuses(study.status);
   const [target, setTarget] = useState<StudyStatus | "">(targets[0] ?? "");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +36,7 @@ export function StudyStatusDialog({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [pending, onClose]);
 
-  const canSubmit = (demo || apiEnabled) && !pending && target !== "";
+  const canSubmit = !pending && target !== "";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -104,17 +97,7 @@ export function StudyStatusDialog({
               role="note"
             >
               Simulação DEV: a mudança será mantida apenas em memória. A
-              sequência demonstrativa não representa a matriz oficial do
-              backend.
-            </p>
-          ) : !apiEnabled ? (
-            <p
-              role="status"
-              className="rounded-lg bg-amber-50 px-3 py-3 text-sm text-amber-900"
-            >
-              Alteração indisponível nesta versão da API. O contrato do RF07
-              deve ser confirmado com Alissom antes de habilitar o envio ao
-              servidor.
+              sequência de estados segue a matriz RF07 implementada no backend.
             </p>
           ) : (
             <p className="text-xs text-slate-500">
@@ -138,7 +121,7 @@ export function StudyStatusDialog({
                 onChange={(event) =>
                   setTarget(event.target.value as StudyStatus)
                 }
-                disabled={pending || (!demo && !apiEnabled)}
+                disabled={pending}
                 className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm disabled:bg-slate-100"
               >
                 {targets.map((status) => (
@@ -150,8 +133,7 @@ export function StudyStatusDialog({
             </div>
           ) : (
             <p role="status" className="text-sm text-slate-600">
-              Este estudo não possui próxima transição na sequência
-              demonstrativa.
+              Este estudo está encerrado e não possui próximas transições.
             </p>
           )}
 

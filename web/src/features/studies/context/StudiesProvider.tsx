@@ -4,8 +4,8 @@ import { useAuth } from "../../auth/context/AuthContext";
 import { useApiErrorHandler } from "../../auth/hooks/useApiErrorHandler";
 import type { AuthUser } from "../../auth/types";
 import { mockStudies } from "../data/mockStudies";
-import { getDemoNextStatuses, statusApiEnabled } from "../studyTransitions";
-import { putStudyStatus } from "../services/StudyStatusApi";
+import { getAllowedNextStatuses } from "../studyTransitions";
+import { patchStudyStatus } from "../services/StudyStatusApi";
 import {
   getStudy,
   listResearchers,
@@ -181,10 +181,14 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
 
   const changeStudyStatus = useCallback(
     async (id: string, target: StudyStatus) => {
+      // Diferente do PUT de estudos, PATCH status só permite PESQUISADOR/COORDENADOR.
+      if (!canAccessRole(user?.role, routePermissions.studiesStatusWrite)) {
+        throw new Error("Seu perfil não pode alterar o estado de estudos.");
+      }
       if (isDemo) {
         const currentStudy = demoRecords.find((study) => study.id === id);
         if (!currentStudy) throw new Error("Estudo não encontrado.");
-        if (!getDemoNextStatuses(currentStudy.status).includes(target)) {
+        if (!getAllowedNextStatuses(currentStudy.status).includes(target)) {
           throw new Error("Transição não permitida na simulação.");
         }
         setDemoRecords((current) =>
@@ -195,22 +199,14 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
         return;
       }
       if (!isAuthenticated || !token) throw new Error("Sessão ausente.");
-      if (!statusApiEnabled) {
-        throw new Error(
-          "API de mudança de estado ainda não habilitada. Aguarde a confirmação do endpoint RF07.",
-        );
-      }
-      // Nenhuma atualização otimista: só alteramos a interface após a API confirmar.
-      await putStudyStatus(token, id, target);
-      // API respondeu 2xx: aplica o novo estado sem depender de um GET adicional.
-      // Na integracao final, a resposta exata deve ser alinhada com a Task #3605.
+      // Backend retorna StudyResponse. Não fazemos alteração otimista;
+      // aplicamos exatamente o estado confirmado após a resposta HTTP 200.
+      const updated = await patchStudyStatus(token, id, target);
       setRealStudies((current) =>
-        current.map((study) =>
-          study.id === id ? { ...study, status: target } : study,
-        ),
+        current.map((study) => (study.id === id ? updated : study)),
       );
     },
-    [isDemo, demoRecords, isAuthenticated, token],
+    [isDemo, demoRecords, isAuthenticated, token, user?.role],
   );
 
   return (

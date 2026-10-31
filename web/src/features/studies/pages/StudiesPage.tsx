@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { StudyStatusBadge } from "../components/StudyBadges";
 import { StudyStatusDialog } from "../components/StudyStatusDialog";
-import { statusApiEnabled } from "../studyTransitions";
 import { studyStatusLabels } from "../studyStatus";
 import { useStudies } from "../context/StudiesContext";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
@@ -60,31 +59,37 @@ function MetricCard({
 
 function StudyActions({
   study,
-  canWrite,
+  canEdit,
+  canChangeStatus,
   onOpenStatus,
 }: {
   study: Study;
-  canWrite: boolean;
+  canEdit: boolean;
+  canChangeStatus: boolean;
   onOpenStatus: (id: string) => void;
 }) {
-  if (!canWrite) return null;
+  if (!canEdit && !canChangeStatus) return null;
   return (
     <div className="flex flex-wrap gap-2">
-      <Link
-        to={`/studies/${study.id}/edit`}
-        aria-label={`Editar ${study.title}`}
-        className="inline-flex rounded-lg border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
-      >
-        Editar
-      </Link>
-      <button
-        type="button"
-        onClick={() => onOpenStatus(study.id)}
-        aria-label={`Alterar estado de ${study.title}`}
-        className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-      >
-        Alterar estado
-      </button>
+      {canEdit && (
+        <Link
+          to={`/studies/${study.id}/edit`}
+          aria-label={`Editar ${study.title}`}
+          className="inline-flex rounded-lg border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+        >
+          Editar
+        </Link>
+      )}
+      {canChangeStatus && (
+        <button
+          type="button"
+          onClick={() => onOpenStatus(study.id)}
+          aria-label={`Alterar estado de ${study.title}`}
+          className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          Alterar estado
+        </button>
+      )}
     </div>
   );
 }
@@ -103,7 +108,11 @@ export function StudiesPage() {
   } = useStudies();
   const { user, isDemo } = useAuth();
 
-  const canWrite = canAccessRole(user?.role, routePermissions.studiesWrite);
+  const canEdit = canAccessRole(user?.role, routePermissions.studiesWrite);
+  const canChangeStatus = canAccessRole(
+    user?.role,
+    routePermissions.studiesStatusWrite,
+  );
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("TODOS");
   const [editingStatusId, setEditingStatusId] = useState<string | null>(null);
@@ -152,7 +161,7 @@ export function StudiesPage() {
             Consulte os protocolos de pesquisa cadastrados no ClinicalStudyPB.
           </p>
         </div>
-        {canWrite && (
+        {canEdit && (
           <Link
             to="/studies/new"
             className="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
@@ -331,7 +340,8 @@ export function StudiesPage() {
                       <td className="px-6 py-4">
                         <StudyActions
                           study={study}
-                          canWrite={canWrite}
+                          canEdit={canEdit}
+                          canChangeStatus={canChangeStatus}
                           onOpenStatus={setEditingStatusId}
                         />
                       </td>
@@ -363,7 +373,8 @@ export function StudiesPage() {
                   </div>
                   <StudyActions
                     study={study}
-                    canWrite={canWrite}
+                    canEdit={canEdit}
+                    canChangeStatus={canChangeStatus}
                     onOpenStatus={setEditingStatusId}
                   />
                 </article>
@@ -423,7 +434,6 @@ export function StudiesPage() {
           key={`${editingStatusStudy.id}:${editingStatusStudy.status}`}
           study={editingStatusStudy}
           demo={isDemo}
-          apiEnabled={statusApiEnabled}
           onClose={() => setEditingStatusId(null)}
           onConfirm={(target) =>
             changeStudyStatus(editingStatusStudy.id, target)
