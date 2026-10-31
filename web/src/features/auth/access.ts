@@ -6,6 +6,8 @@ export const routePermissions = {
   users: ["ADMIN"],
   studies: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
   studiesWrite: ["ADMIN", "PESQUISADOR"],
+  // RF07: a transição de estado é separada da edição de dados do estudo.
+  studiesStatusWrite: ["PESQUISADOR", "COORDENADOR"],
   // Provisório para RF08: confirmar com Alissom antes da Task #3614.
   candidatesRead: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
   candidatesWrite: ["ADMIN", "COORDENADOR"]

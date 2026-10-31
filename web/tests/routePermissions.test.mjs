@@ -70,3 +70,17 @@ test("todos os itens de menu usam as mesmas permissoes das rotas", () => {
     assert.strictEqual(item.allowedRoles, expectedPermissions);
   }
 });
+
+// Task #3606: PATCH de estado é diferente de POST/PUT de estudos.
+test("RF07 permite mudar estado apenas a PESQUISADOR e COORDENADOR", () => {
+  for (const role of ["ADMIN", "COORDENADOR", "PESQUISADOR", "PARTICIPANTE"]) {
+    assert.equal(
+      canAccessRole(role, routePermissions.studiesStatusWrite),
+      role === "COORDENADOR" || role === "PESQUISADOR",
+    );
+    assert.equal(
+      canAccessRole(role, routePermissions.studiesWrite),
+      role === "ADMIN" || role === "PESQUISADOR",
+    );
+  }
+});

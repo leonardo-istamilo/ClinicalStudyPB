@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { StudyStatusBadge } from "../components/StudyBadges";
+import { StudyStatusDialog } from "../components/StudyStatusDialog";
 import { studyStatusLabels } from "../studyStatus";
 import { useStudies } from "../context/StudiesContext";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
@@ -56,15 +57,40 @@ function MetricCard({
   );
 }
 
-function StudyActions({ study }: { study: Study }) {
+function StudyActions({
+  study,
+  canEdit,
+  canChangeStatus,
+  onOpenStatus,
+}: {
+  study: Study;
+  canEdit: boolean;
+  canChangeStatus: boolean;
+  onOpenStatus: (id: string) => void;
+}) {
+  if (!canEdit && !canChangeStatus) return null;
   return (
-    <Link
-      to={`/studies/${study.id}/edit`}
-      aria-label={`Editar ${study.title}`}
-      className="inline-flex rounded-lg border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
-    >
-      Editar
-    </Link>
+    <div className="flex flex-wrap gap-2">
+      {canEdit && (
+        <Link
+          to={`/studies/${study.id}/edit`}
+          aria-label={`Editar ${study.title}`}
+          className="inline-flex rounded-lg border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+        >
+          Editar
+        </Link>
+      )}
+      {canChangeStatus && (
+        <button
+          type="button"
+          onClick={() => onOpenStatus(study.id)}
+          aria-label={`Alterar estado de ${study.title}`}
+          className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          Alterar estado
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -74,26 +100,37 @@ export function StudiesPage() {
     loading,
     error,
     refreshStudies,
+    changeStudyStatus,
     page,
     setPage,
     totalElements,
     totalPages,
   } = useStudies();
-  const { user } = useAuth();
+  const { user, isDemo } = useAuth();
 
-  const canWrite = canAccessRole(user?.role, routePermissions.studiesWrite);
+  const canEdit = canAccessRole(user?.role, routePermissions.studiesWrite);
+  const canChangeStatus = canAccessRole(
+    user?.role,
+    routePermissions.studiesStatusWrite,
+  );
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("TODOS");
+  const [editingStatusId, setEditingStatusId] = useState<string | null>(null);
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
   const notice = typeof noticeValue === "string" ? noticeValue : undefined;
   const term = normalize(search);
+  const editingStatusStudy = studies.find(
+    (study) => study.id === editingStatusId,
+  );
   const visibleStudies = studies.filter((study) => {
     const matchesStatus =
       statusFilter === "TODOS" || study.status === statusFilter;
     const matchesSearch =
-      !term || normalize(`${study.title} ${study.responsible.name}`).includes(term);
+      !term ||
+      normalize(`${study.title} ${study.responsible.name}`).includes(term);
     return matchesStatus && matchesSearch;
   });
 
@@ -124,7 +161,7 @@ export function StudiesPage() {
             Consulte os protocolos de pesquisa cadastrados no ClinicalStudyPB.
           </p>
         </div>
-        {canWrite && (
+        {canEdit && (
           <Link
             to="/studies/new"
             className="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
@@ -134,27 +171,31 @@ export function StudiesPage() {
         )}
       </div>
 
-      {notice && (
+      {(notice || statusNotice) && (
         <div className="mt-6">
           <FeedbackMessage
             tone="success"
-            onDismiss={() =>
+            onDismiss={() => {
+              setStatusNotice(null);
               navigate(
                 `${location.pathname}${location.search}${location.hash}`,
                 {
                   replace: true,
                   state: null,
                 },
-              )
-            }
+              );
+            }}
           >
-            {notice}
+            {statusNotice ?? notice}
           </FeedbackMessage>
         </div>
       )}
 
       {error && (
-        <div role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800">
+        <div
+          role="alert"
+          className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800"
+        >
           {error}{" "}
           <button
             type="button"
@@ -176,7 +217,11 @@ export function StudiesPage() {
         className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
       >
         <MetricCard title="Total de estudos" value={totalElements} symbol="●" />
-        <MetricCard title="Em recrutamento nesta página" value={recruitingCount} symbol="✓" />
+        <MetricCard
+          title="Em recrutamento nesta página"
+          value={recruitingCount}
+          symbol="✓"
+        />
         <MetricCard
           title="Limite de participantes nesta página"
           value={participantsLimit}
@@ -194,7 +239,7 @@ export function StudiesPage() {
               Estudos cadastrados
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Pesquisar e filtrar os registros demonstrativos.
+              Pesquise e filtre os estudos exibidos na página atual.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -244,16 +289,28 @@ export function StudiesPage() {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-190 text-left text-sm">
                 <caption className="sr-only">
-                  Estudos clínicos cadastrados — dados fictícios
+                  Estudos clínicos cadastrados
                 </caption>
                 <thead className="border-y border-slate-100 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                   <tr>
-                    <th scope="col" className="px-6 py-4">Estudo</th>
-                    <th scope="col" className="px-6 py-4">Responsável</th>
-                    <th scope="col" className="px-6 py-4">Status</th>
-                    <th scope="col" className="px-6 py-4">Período</th>
-                    <th scope="col" className="px-6 py-4">Limite</th>
-                    <th scope="col" className="px-6 py-4">Ações</th>
+                    <th scope="col" className="px-6 py-4">
+                      Estudo
+                    </th>
+                    <th scope="col" className="px-6 py-4">
+                      Responsável
+                    </th>
+                    <th scope="col" className="px-6 py-4">
+                      Status
+                    </th>
+                    <th scope="col" className="px-6 py-4">
+                      Período
+                    </th>
+                    <th scope="col" className="px-6 py-4">
+                      Limite
+                    </th>
+                    <th scope="col" className="px-6 py-4">
+                      Ações
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -281,7 +338,12 @@ export function StudiesPage() {
                         {study.participantLimit}
                       </td>
                       <td className="px-6 py-4">
-                        <StudyActions study={study} />
+                        <StudyActions
+                          study={study}
+                          canEdit={canEdit}
+                          canChangeStatus={canChangeStatus}
+                          onOpenStatus={setEditingStatusId}
+                        />
                       </td>
                     </tr>
                   ))}
@@ -294,7 +356,9 @@ export function StudiesPage() {
                 <article key={study.id} className="space-y-3 px-5 py-5">
                   <div>
                     <h3 className="font-semibold">{study.title}</h3>
-                    <p className="text-xs text-slate-500">{study.responsible.name}</p>
+                    <p className="text-xs text-slate-500">
+                      {study.responsible.name}
+                    </p>
                     <p className="mt-1 text-xs text-slate-400">
                       {study.objective}
                     </p>
@@ -307,7 +371,12 @@ export function StudiesPage() {
                       {study.participantLimit}
                     </span>
                   </div>
-                  <StudyActions study={study} />
+                  <StudyActions
+                    study={study}
+                    canEdit={canEdit}
+                    canChangeStatus={canChangeStatus}
+                    onOpenStatus={setEditingStatusId}
+                  />
                 </article>
               ))}
             </div>
@@ -334,7 +403,7 @@ export function StudiesPage() {
           className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500 sm:px-6"
         >
           Exibindo <strong>{visibleStudies.length}</strong> de{" "}
-          <strong>{totalElements}</strong> estudos — dados fictícios.
+          <strong>{totalElements}</strong> estudos.
         </footer>
       </section>
       <div className="mt-5 flex items-center justify-between gap-3 text-sm text-slate-600">
@@ -360,6 +429,23 @@ export function StudiesPage() {
           </button>
         </div>
       </div>
+      {editingStatusStudy && (
+        <StudyStatusDialog
+          key={`${editingStatusStudy.id}:${editingStatusStudy.status}`}
+          study={editingStatusStudy}
+          demo={isDemo}
+          onClose={() => setEditingStatusId(null)}
+          onConfirm={(target) =>
+            changeStudyStatus(editingStatusStudy.id, target)
+          }
+          onSuccess={(target) => {
+            setStatusNotice(
+              `Estado de "${editingStatusStudy.title}" alterado para ${studyStatusLabels[target]}.`,
+            );
+            setEditingStatusId(null);
+          }}
+        />
+      )}
       <p className="mt-4 text-xs text-slate-500">
         Na sessão autenticada, os dados são consultados no PostgreSQL. Em modo
         DEV demonstrativo, ficam em memória.

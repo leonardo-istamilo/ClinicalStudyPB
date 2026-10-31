@@ -4,6 +4,8 @@ import { useAuth } from "../../auth/context/AuthContext";
 import { useApiErrorHandler } from "../../auth/hooks/useApiErrorHandler";
 import type { AuthUser } from "../../auth/types";
 import { mockStudies } from "../data/mockStudies";
+import { getAllowedNextStatuses } from "../studyTransitions";
+import { patchStudyStatus } from "../services/StudyStatusApi";
 import {
   getStudy,
   listResearchers,
@@ -11,7 +13,12 @@ import {
   postStudy,
   putStudy,
 } from "../services/StudiesApi";
-import type { ResponsibleOption, Study, StudyRequest } from "../types";
+import type {
+  ResponsibleOption,
+  Study,
+  StudyRequest,
+  StudyStatus,
+} from "../types";
 import { StudiesContext } from "./StudiesContext";
 
 const PAGE_SIZE = 10;
@@ -19,16 +26,20 @@ const PAGE_SIZE = 10;
 function demoOptions(user: AuthUser | null): ResponsibleOption[] {
   if (user?.role === "PESQUISADOR") return [{ id: user.id, name: user.name }];
   const unique = new Map<string, ResponsibleOption>();
-  for (const study of mockStudies) unique.set(study.responsible.id, study.responsible);
+  for (const study of mockStudies)
+    unique.set(study.responsible.id, study.responsible);
   return [...unique.values()];
 }
- 
+
 export function StudiesProvider({ children }: { children: ReactNode }) {
   const { token, isDemo, isAuthenticated, user } = useAuth();
   const handleError = useApiErrorHandler();
   const [realStudies, setRealStudies] = useState<Study[]>([]);
   const [demoRecords, setDemoRecords] = useState<Study[]>(() =>
-    mockStudies.map((study) => ({ ...study, responsible: { ...study.responsible } })),
+    mockStudies.map((study) => ({
+      ...study,
+      responsible: { ...study.responsible },
+    })),
   );
   const studies = isDemo ? demoRecords : realStudies;
   const [loading, setLoading] = useState(true);
@@ -38,7 +49,7 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
   const [totalPages, setTotalPages] = useState(0);
   // PARTICIPANTE não pode listar estudos: evita um 403 e o redirecionamento indevido.
   const canList = canAccessRole(user?.role, routePermissions.studies);
- 
+
   const fetchPage = useCallback(
     async (requestedPage: number, signal?: AbortSignal) => {
       if (isDemo) return;
@@ -51,7 +62,7 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
     },
     [isDemo, isAuthenticated, token, canList],
   );
- 
+
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
@@ -66,7 +77,7 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
     void load();
     return () => controller.abort();
   }, [page, fetchPage, handleError]);
- 
+
   const refreshStudies = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -78,7 +89,7 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     }
   }, [fetchPage, page, handleError]);
- 
+
   const findStudyById = useCallback(
     async (id: string): Promise<Study | undefined> => {
       const found = studies.find((study) => study.id === id);
@@ -88,20 +99,24 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
     },
     [studies, isDemo, token],
   );
- 
+
   // ADMIN escolhe entre os pesquisadores ativos; PESQUISADOR é o próprio responsável.
   // (GET /api/users é exclusivo de ADMIN.)
-  const getResponsibleOptions = useCallback(async (): Promise<ResponsibleOption[]> => {
+  const getResponsibleOptions = useCallback(async (): Promise<
+    ResponsibleOption[]
+  > => {
     if (isDemo) return demoOptions(user);
     if (!token || !user) throw new Error("Sessão ausente.");
     if (user.role === "ADMIN") return listResearchers(token);
     return [{ id: user.id, name: user.name }];
   }, [isDemo, token, user]);
- 
+
   const createStudy = useCallback(
     async (input: StudyRequest) => {
       if (isDemo) {
-        const responsible = demoOptions(user).find((o) => o.id === input.responsibleId) ?? {
+        const responsible = demoOptions(user).find(
+          (o) => o.id === input.responsibleId,
+        ) ?? {
           id: input.responsibleId,
           name: "Responsável",
         };
@@ -131,11 +146,13 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
     },
     [isDemo, token, user],
   );
- 
+
   const updateStudy = useCallback(
     async (id: string, input: StudyRequest) => {
       if (isDemo) {
-        const responsible = demoOptions(user).find((o) => o.id === input.responsibleId);
+        const responsible = demoOptions(user).find(
+          (o) => o.id === input.responsibleId,
+        );
         setDemoRecords((current) =>
           current.map((study) =>
             study.id === id
@@ -155,11 +172,43 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
       }
       if (!token) throw new Error("Sessão ausente.");
       const updated = await putStudy(token, id, input);
-      setRealStudies((current) => current.map((study) => (study.id === id ? updated : study)));
+      setRealStudies((current) =>
+        current.map((study) => (study.id === id ? updated : study)),
+      );
     },
     [isDemo, token, user],
   );
- 
+
+  const changeStudyStatus = useCallback(
+    async (id: string, target: StudyStatus) => {
+      // Diferente do PUT de estudos, PATCH status só permite PESQUISADOR/COORDENADOR.
+      if (!canAccessRole(user?.role, routePermissions.studiesStatusWrite)) {
+        throw new Error("Seu perfil não pode alterar o estado de estudos.");
+      }
+      if (isDemo) {
+        const currentStudy = demoRecords.find((study) => study.id === id);
+        if (!currentStudy) throw new Error("Estudo não encontrado.");
+        if (!getAllowedNextStatuses(currentStudy.status).includes(target)) {
+          throw new Error("Transição não permitida na simulação.");
+        }
+        setDemoRecords((current) =>
+          current.map((study) =>
+            study.id === id ? { ...study, status: target } : study,
+          ),
+        );
+        return;
+      }
+      if (!isAuthenticated || !token) throw new Error("Sessão ausente.");
+      // Backend retorna StudyResponse. Não fazemos alteração otimista;
+      // aplicamos exatamente o estado confirmado após a resposta HTTP 200.
+      const updated = await patchStudyStatus(token, id, target);
+      setRealStudies((current) =>
+        current.map((study) => (study.id === id ? updated : study)),
+      );
+    },
+    [isDemo, demoRecords, isAuthenticated, token, user?.role],
+  );
+
   return (
     <StudiesContext.Provider
       value={{
@@ -175,10 +224,10 @@ export function StudiesProvider({ children }: { children: ReactNode }) {
         getResponsibleOptions,
         createStudy,
         updateStudy,
+        changeStudyStatus,
       }}
     >
       {children}
     </StudiesContext.Provider>
   );
 }
- 

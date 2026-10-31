@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
-import type { ResponsibleOption, Study, StudyRequest } from "../types";
- 
+import type { ResponsibleOption, Study, StudyRequest, StudyStatus } from "../types";
+
 export type StudiesStore = {
   studies: Study[];
   loading: boolean;
@@ -14,10 +14,11 @@ export type StudiesStore = {
   getResponsibleOptions: () => Promise<ResponsibleOption[]>;
   createStudy: (input: StudyRequest) => Promise<void>;
   updateStudy: (id: string, input: StudyRequest) => Promise<void>;
+  changeStudyStatus: (id: string, target: StudyStatus) => Promise<void>;
 };
- 
+
 export const StudiesContext = createContext<StudiesStore | null>(null);
- 
+
 export function useStudies(): StudiesStore {
   const context = useContext(StudiesContext);
   if (!context) {
