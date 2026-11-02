@@ -15,8 +15,13 @@ function normalize(value: string) {
 }
 
 export function CandidatesPage() {
-  const { candidates, getConsent, recordConsent, simulatedConsentCount } =
-    useCandidates();
+  const {
+    candidates,
+    getConsent,
+    recordConsent,
+    simulatedConsentCount,
+    getEvaluation,
+  } = useCandidates();
   const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -27,6 +32,10 @@ export function CandidatesPage() {
   );
   const [consentNotice, setConsentNotice] = useState<string | null>(null);
   const canWrite = canAccessRole(user?.role, routePermissions.candidatesWrite);
+  const canEvaluate = canAccessRole(
+    user?.role,
+    routePermissions.eligibilityRead,
+  );
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
   const notice = typeof noticeValue === "string" ? noticeValue : null;
 
@@ -81,7 +90,9 @@ export function CandidatesPage() {
           role="note"
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
-          <strong>Protótipos RF08/RF10 (Tasks #3613 e #3629).</strong>{" "}
+          <strong>
+            Protótipos RF08/RF09/RF10 (Tasks #3613, #3621 e #3629).
+          </strong>{" "}
           Candidatos e consentimentos simulados existem somente em memória e
           desaparecem ao atualizar ou sair da sessão. Utilize apenas dados
           fictícios; a persistência será integrada nas Tasks #3614 e #3630.
@@ -224,6 +235,9 @@ export function CandidatesPage() {
                       Consentimento (simulação)
                     </th>
                     <th scope="col" className="px-6 py-4">
+                      Elegibilidade (simulação)
+                    </th>
+                    <th scope="col" className="px-6 py-4">
                       Ações
                     </th>
                   </tr>
@@ -252,8 +266,21 @@ export function CandidatesPage() {
                             : "Não registrado"}
                         </span>
                       </td>
+                      <td className="px-6 py-4 text-xs text-slate-600">
+                        {getEvaluation(candidate.id)
+                          ? "Avaliada localmente"
+                          : "Não avaliada"}
+                      </td>
                       <td className="px-6 py-4">
                         <div className="flex flex-wrap items-center gap-3">
+                          {canEvaluate && (
+                            <Link
+                              className="font-semibold text-teal-700 hover:underline"
+                              to={`/candidates/${candidate.id}/eligibility`}
+                            >
+                              Avaliar critérios
+                            </Link>
+                          )}
                           {canWrite && (
                             <Link
                               className="font-semibold text-teal-700 hover:underline"
@@ -299,12 +326,26 @@ export function CandidatesPage() {
                     Estudo: {candidate.studyTitle}
                   </p>
                   <p className="text-slate-600">
+                    Elegibilidade:{" "}
+                    {getEvaluation(candidate.id)
+                      ? "Avaliada localmente"
+                      : "Não avaliada"}
+                  </p>
+                  <p className="text-slate-600">
                     Consentimento:{" "}
                     {getConsent(candidate.id)
                       ? "Registrado (simulado)"
                       : "Não registrado"}
                   </p>
                   <div className="flex flex-wrap gap-3">
+                    {canEvaluate && (
+                      <Link
+                        className="font-semibold text-teal-700"
+                        to={`/candidates/${candidate.id}/eligibility`}
+                      >
+                        Avaliar critérios
+                      </Link>
+                    )}
                     {canWrite && (
                       <Link
                         className="font-semibold text-teal-700"

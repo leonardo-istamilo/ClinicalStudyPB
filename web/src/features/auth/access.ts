@@ -10,7 +10,10 @@ export const routePermissions = {
   studiesStatusWrite: ["PESQUISADOR", "COORDENADOR"],
   // Provisório para RF08: confirmar com Alissom antes da Task #3614.
   candidatesRead: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
-  candidatesWrite: ["ADMIN", "COORDENADOR"]
+  candidatesWrite: ["ADMIN", "COORDENADOR"],
+  // RF09: perfis provisórios para interface, confirmar com backend da #3622.
+  eligibilityRead: ["PESQUISADOR", "COORDENADOR"],
+  eligibilityWrite: ["COORDENADOR"]
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export function canAccessRole(

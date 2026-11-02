@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import type { Candidate, CandidateInput } from "../types";
 import type { ConsentDraft } from "../consent/consentValidation";
 import type { SimulatedConsent } from "../consent/types";
+import type { LocalEligibilityEvaluation, StudyCriterion } from "../eligibility/types";
 
 export type CandidatesStore = {
   candidates: Candidate[];
@@ -11,6 +12,8 @@ export type CandidatesStore = {
   getConsent: (candidateId: string) => SimulatedConsent | undefined;
   recordConsent: (candidateId: string, draft: ConsentDraft) => SimulatedConsent;
   simulatedConsentCount: number;
+  getEvaluation: (candidateId: string) => LocalEligibilityEvaluation | undefined;
+  saveEvaluation: (candidateId: string, criteria: StudyCriterion[], answers: Record<string, string>) => void;
 };
 
 export const CandidatesContext = createContext<CandidatesStore | null>(null);
