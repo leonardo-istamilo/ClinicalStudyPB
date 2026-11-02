@@ -20,6 +20,7 @@ import { StudiesProvider } from "../features/studies/context/StudiesProvider";
 import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
 import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
 import { CandidateFormPage } from "../features/candidates/pages/CandidateFormPage";
+import { CandidateEligibilityPage } from "../features/candidates/eligibility/pages/CandidateEligibilityPage";
 
 import { AppLayout } from "../shared/components/AppLayout";
 
@@ -68,6 +69,15 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.candidatesWrite}>
             <CandidateFormPage mode="edit" />
+          </ProtectedRoute>
+        ),
+      },
+      // RF09 / Task #3621: formulário de avaliação local por critério.
+      {
+        path: "/candidates/:candidateId/eligibility",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.eligibilityRead}>
+            <CandidateEligibilityPage />
           </ProtectedRoute>
         ),
       },
