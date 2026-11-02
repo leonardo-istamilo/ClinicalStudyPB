@@ -55,4 +55,52 @@ describe("CandidatesProvider — protótipo RF08", () => {
     expect(second.result.current.candidates).toHaveLength(0);
     second.unmount();
   });
+
+  it("registra um consentimento simulado por candidato e estudo", () => {
+    const { result } = renderHook(() => useCandidates(), { wrapper });
+    let id = "";
+    act(() => { id = result.current.createCandidate(candidateInput).id; });
+    act(() => { result.current.recordConsent(id, { confirmed: true, observations: "  Exemplo acadêmico  " }); });
+    expect(result.current.getConsent(id)).toMatchObject({
+      candidateId: id, studyId: "estudo-1", kind: "SIMULATED", observations: "Exemplo acadêmico", recordedById: "admin-teste",
+    });
+    expect(result.current.simulatedConsentCount).toBe(1);
+  });
+
+  it("rejeita consentimento repetido ou sem confirmação", () => {
+    const { result } = renderHook(() => useCandidates(), { wrapper });
+    let id = "";
+    act(() => { id = result.current.createCandidate(candidateInput).id; });
+    expect(() => result.current.recordConsent(id, { confirmed: false, observations: "" })).toThrow(/Confira os dados/);
+    act(() => { result.current.recordConsent(id, { confirmed: true, observations: "" }); });
+    expect(() => result.current.recordConsent(id, { confirmed: true, observations: "" })).toThrow(/Já existe/);
+    expect(result.current.simulatedConsentCount).toBe(1);
+  });
+
+  it("não permite consentimento para candidato inexistente", () => {
+    const { result } = renderHook(() => useCandidates(), { wrapper });
+    expect(() => result.current.recordConsent("inexistente", { confirmed: true, observations: "" })).toThrow(/não encontrado/);
+  });
+
+  it("invalida consentimento quando o candidato muda de estudo", () => {
+    const { result } = renderHook(() => useCandidates(), { wrapper });
+    let id = "";
+    act(() => { id = result.current.createCandidate(candidateInput).id; });
+    act(() => { result.current.recordConsent(id, { confirmed: true, observations: "" }); });
+    act(() => { result.current.updateCandidate(id, { ...candidateInput, studyId: "estudo-2", studyTitle: "Outro estudo" }); });
+    expect(result.current.getConsent(id)).toBeUndefined();
+    expect(result.current.simulatedConsentCount).toBe(0);
+  });
+
+  it("não persiste consentimentos após desmontar o Provider", () => {
+    const first = renderHook(() => useCandidates(), { wrapper });
+    let id = "";
+    act(() => { id = first.result.current.createCandidate(candidateInput).id; });
+    act(() => { first.result.current.recordConsent(id, { confirmed: true, observations: "" }); });
+    first.unmount();
+    const second = renderHook(() => useCandidates(), { wrapper });
+    expect(second.result.current.simulatedConsentCount).toBe(0);
+    second.unmount();
+  });
+
 });
