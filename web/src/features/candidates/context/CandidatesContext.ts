@@ -3,6 +3,7 @@ import type { Candidate, CandidateInput } from "../types";
 import type { ConsentDraft } from "../consent/consentValidation";
 import type { SimulatedConsent } from "../consent/types";
 import type { LocalEligibilityEvaluation, StudyCriterion } from "../eligibility/types";
+import type { LocalInclusionPreview } from "../inclusion/types";
 
 export type CandidatesStore = {
   candidates: Candidate[];
@@ -14,6 +15,8 @@ export type CandidatesStore = {
   simulatedConsentCount: number;
   getEvaluation: (candidateId: string) => LocalEligibilityEvaluation | undefined;
   saveEvaluation: (candidateId: string, criteria: StudyCriterion[], answers: Record<string, string>) => void;
+  getInclusionPreview: (candidateId: string) => LocalInclusionPreview | undefined;
+  prepareInclusionPreview: (candidateId: string, criteria: StudyCriterion[]) => LocalInclusionPreview;
 };
 
 export const CandidatesContext = createContext<CandidatesStore | null>(null);

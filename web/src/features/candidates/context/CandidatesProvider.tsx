@@ -16,6 +16,8 @@ import {
   normalizeEligibilityAnswers,
   validateEligibilityAnswers,
 } from "../eligibility/eligibilityValidation";
+import type { LocalInclusionPreview } from "../inclusion/types";
+import { assessInclusionPreview } from "../inclusion/inclusionValidation";
 import { CandidatesContext } from "./CandidatesContext";
 
 // Não usa localStorage e não chama a API: somente simulação para a Task #3613.
@@ -47,6 +49,9 @@ function CandidatesSessionStore({
   const [evaluations, setEvaluations] = useState<
     Record<string, LocalEligibilityEvaluation>
   >({});
+  const [inclusionPreviews, setInclusionPreviews] = useState<
+    Record<string, LocalInclusionPreview>
+  >({});
 
   const createCandidate = useCallback((input: CandidateInput): Candidate => {
     const newCandidate: Candidate = {
@@ -74,6 +79,11 @@ function CandidatesSessionStore({
           return next;
         });
         setEvaluations((current) => {
+          const next = { ...current };
+          delete next[id];
+          return next;
+        });
+        setInclusionPreviews((current) => {
           const next = { ...current };
           delete next[id];
           return next;
@@ -141,6 +151,12 @@ function CandidatesSessionStore({
           "Preencha todos os critérios válidos antes de registrar.",
         );
       }
+      // Uma nova avaliação invalida a prévia anterior de solicitação.
+      setInclusionPreviews((current) => {
+        const next = { ...current };
+        delete next[candidateId];
+        return next;
+      });
       setEvaluations((current) => ({
         ...current,
         [candidateId]: {
@@ -155,6 +171,53 @@ function CandidatesSessionStore({
       }));
     },
     [candidates, recordedById],
+  );
+
+  const getInclusionPreview = useCallback(
+    (candidateId: string) => inclusionPreviews[candidateId],
+    [inclusionPreviews],
+  );
+
+  const prepareInclusionPreview = useCallback(
+    (
+      candidateId: string,
+      criteria: StudyCriterion[],
+    ): LocalInclusionPreview => {
+      const candidate = candidates.find((item) => item.id === candidateId);
+      if (!candidate) throw new Error("Candidato não encontrado nesta sessão.");
+      const assessment = assessInclusionPreview(
+        candidate,
+        consents[candidateId],
+        evaluations[candidateId],
+        criteria,
+      );
+      if (!assessment.ready) throw new Error(assessment.issues.join(" "));
+      const signature = criteriaSignature(criteria);
+      const previous = inclusionPreviews[candidateId];
+      if (
+        previous &&
+        previous.studyId === candidate.studyId &&
+        previous.criteriaSignature === signature
+      ) {
+        throw new Error(
+          "Já existe uma prévia de solicitação para esta avaliação local.",
+        );
+      }
+      const preview: LocalInclusionPreview = {
+        candidateId,
+        studyId: candidate.studyId,
+        recordedAt: new Date().toISOString(),
+        recordedById,
+        criteriaSignature: signature,
+        kind: "LOCAL_PREVIEW",
+      };
+      setInclusionPreviews((current) => ({
+        ...current,
+        [candidateId]: preview,
+      }));
+      return preview;
+    },
+    [candidates, consents, evaluations, inclusionPreviews, recordedById],
   );
 
   const findCandidate = useCallback(
@@ -173,6 +236,8 @@ function CandidatesSessionStore({
       simulatedConsentCount: Object.keys(consents).length,
       getEvaluation,
       saveEvaluation,
+      getInclusionPreview,
+      prepareInclusionPreview,
     }),
     [
       candidates,
@@ -184,6 +249,8 @@ function CandidatesSessionStore({
       consents,
       getEvaluation,
       saveEvaluation,
+      getInclusionPreview,
+      prepareInclusionPreview,
     ],
   );
 
