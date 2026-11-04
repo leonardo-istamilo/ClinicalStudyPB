@@ -16,6 +16,10 @@ import { StudiesPage } from "../features/studies/pages/StudiesPage";
 import { StudyFormPage } from "../features/studies/pages/StudyFormPage";
 import { StudiesProvider } from "../features/studies/context/StudiesProvider";
 
+import { CriteriaProvider } from "../features/studies/criteria/context/CriteriaProvider";
+import { StudyCriteriaPage } from "../features/studies/criteria/pages/StudyCriteriaPage";
+import { CriterionFormPage } from "../features/studies/criteria/pages/CriterionFormPage";
+
 // Layout compartilhado
 import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
 import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
@@ -40,7 +44,9 @@ export const router = createBrowserRouter([
         <UsersProvider>
           <StudiesProvider>
             <CandidatesProvider>
-              <AppLayout />
+              <CriteriaProvider>
+                <AppLayout />
+              </CriteriaProvider>
             </CandidatesProvider>
           </StudiesProvider>
         </UsersProvider>
@@ -78,6 +84,31 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.eligibilityRead}>
             <CandidateEligibilityPage />
+          </ProtectedRoute>
+        ),
+      },
+      // RF05 / Task #3615: gerenciamento de critérios de elegibilidade.
+      {
+        path: "/studies/:studyId/criteria",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.criteriaRead}>
+            <StudyCriteriaPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/studies/:studyId/criteria/new",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.criteriaWrite}>
+            <CriterionFormPage mode="create" />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/studies/:studyId/criteria/:criterionId/edit",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.criteriaWrite}>
+            <CriterionFormPage mode="edit" />
           </ProtectedRoute>
         ),
       },
