@@ -5,6 +5,7 @@ import { useAuth } from "../../auth/context/AuthContext";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useCandidates } from "../context/CandidatesContext";
 import { CandidateConsentDialog } from "../components/CandidateConsentDialog";
+import { CandidateInclusionDialog } from "../components/CandidateInclusionDialog";
 
 function normalize(value: string) {
   return value
@@ -21,6 +22,8 @@ export function CandidatesPage() {
     recordConsent,
     simulatedConsentCount,
     getEvaluation,
+    getInclusionPreview,
+    prepareInclusionPreview,
   } = useCandidates();
   const { user } = useAuth();
   const location = useLocation();
@@ -31,7 +34,15 @@ export function CandidatesPage() {
     null,
   );
   const [consentNotice, setConsentNotice] = useState<string | null>(null);
+  const [inclusionCandidateId, setInclusionCandidateId] = useState<
+    string | null
+  >(null);
+  const [inclusionNotice, setInclusionNotice] = useState<string | null>(null);
   const canWrite = canAccessRole(user?.role, routePermissions.candidatesWrite);
+  const canPrepareInclusion = canAccessRole(
+    user?.role,
+    routePermissions.inclusionPreviewWrite,
+  );
   const canEvaluate = canAccessRole(
     user?.role,
     routePermissions.eligibilityRead,
@@ -53,6 +64,10 @@ export function CandidatesPage() {
 
   const consentCandidate = candidates.find(
     (candidate) => candidate.id === consentCandidateId,
+  );
+
+  const inclusionCandidate = candidates.find(
+    (candidate) => candidate.id === inclusionCandidateId,
   );
 
   const visible = candidates.filter((candidate) => {
@@ -91,12 +106,21 @@ export function CandidatesPage() {
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
           <strong>
-            Protótipos RF08/RF09/RF10 (Tasks #3613, #3621 e #3629).
+            Protótipos RF08/RF09/RF10/RF11 (Tasks #3613, #3621, #3629 e #3638).
           </strong>{" "}
-          Candidatos e consentimentos simulados existem somente em memória e
-          desaparecem ao atualizar ou sair da sessão. Utilize apenas dados
-          fictícios; a persistência será integrada nas Tasks #3614 e #3630.
+          Candidatos, avaliações, consentimentos e prévias de solicitação
+          existem somente em memória e desaparecem ao atualizar ou sair da
+          sessão. Utilize apenas dados fictícios; nenhuma inclusão real é feita.
+          A persistência pertence às Tasks #3614, #3622, #3630 e #3639.
         </div>
+        {inclusionNotice && (
+          <FeedbackMessage
+            tone="success"
+            onDismiss={() => setInclusionNotice(null)}
+          >
+            {inclusionNotice}
+          </FeedbackMessage>
+        )}
         {consentNotice && (
           <FeedbackMessage
             tone="success"
@@ -238,6 +262,9 @@ export function CandidatesPage() {
                       Elegibilidade (simulação)
                     </th>
                     <th scope="col" className="px-6 py-4">
+                      Inclusão (prévia)
+                    </th>
+                    <th scope="col" className="px-6 py-4">
                       Ações
                     </th>
                   </tr>
@@ -271,8 +298,26 @@ export function CandidatesPage() {
                           ? "Avaliada localmente"
                           : "Não avaliada"}
                       </td>
+                      <td className="px-6 py-4 text-xs text-slate-600">
+                        {getInclusionPreview(candidate.id)
+                          ? "Prévia registrada (local)"
+                          : "Não solicitada"}
+                      </td>
                       <td className="px-6 py-4">
                         <div className="flex flex-wrap items-center gap-3">
+                          {canPrepareInclusion && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setInclusionCandidateId(candidate.id)
+                              }
+                              className="font-semibold text-teal-700 hover:underline"
+                            >
+                              {getInclusionPreview(candidate.id)
+                                ? "Ver prévia de inclusão"
+                                : "Solicitar inclusão"}
+                            </button>
+                          )}
                           {canEvaluate && (
                             <Link
                               className="font-semibold text-teal-700 hover:underline"
@@ -337,7 +382,24 @@ export function CandidatesPage() {
                       ? "Registrado (simulado)"
                       : "Não registrado"}
                   </p>
+                  <p className="text-slate-600">
+                    Inclusão:{" "}
+                    {getInclusionPreview(candidate.id)
+                      ? "Prévia registrada (local)"
+                      : "Não solicitada"}
+                  </p>
                   <div className="flex flex-wrap gap-3">
+                    {canPrepareInclusion && (
+                      <button
+                        type="button"
+                        onClick={() => setInclusionCandidateId(candidate.id)}
+                        className="font-semibold text-teal-700"
+                      >
+                        {getInclusionPreview(candidate.id)
+                          ? "Ver prévia de inclusão"
+                          : "Solicitar inclusão"}
+                      </button>
+                    )}
                     {canEvaluate && (
                       <Link
                         className="font-semibold text-teal-700"
@@ -376,6 +438,23 @@ export function CandidatesPage() {
           provisórios.
         </div>
       </section>
+      {inclusionCandidate && canPrepareInclusion && (
+        <CandidateInclusionDialog
+          candidate={inclusionCandidate}
+          consent={getConsent(inclusionCandidate.id)}
+          evaluation={getEvaluation(inclusionCandidate.id)}
+          existingPreview={getInclusionPreview(inclusionCandidate.id)}
+          canPrepare={canPrepareInclusion}
+          onClose={() => setInclusionCandidateId(null)}
+          onPrepare={(candidateId, criteria) => {
+            prepareInclusionPreview(candidateId, criteria);
+            setInclusionCandidateId(null);
+            setInclusionNotice(
+              "Prévia de solicitação registrada SOMENTE nesta sessão. Nenhum candidato foi incluído e nenhuma requisição de inclusão foi enviada à API.",
+            );
+          }}
+        />
+      )}
       {consentCandidate && (
         <CandidateConsentDialog
           key={consentCandidate.id}

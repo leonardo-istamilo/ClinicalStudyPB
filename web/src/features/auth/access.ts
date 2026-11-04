@@ -13,7 +13,9 @@ export const routePermissions = {
   candidatesWrite: ["ADMIN", "COORDENADOR"],
   // RF09: perfis provisórios para interface, confirmar com backend da #3622.
   eligibilityRead: ["PESQUISADOR", "COORDENADOR"],
-  eligibilityWrite: ["COORDENADOR"]
+  eligibilityWrite: ["COORDENADOR"],
+  // RF11 / #3638: ação de prévia LOCAL, sem autorização de inclusão real.
+  inclusionPreviewWrite: ["COORDENADOR"]
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export function canAccessRole(
