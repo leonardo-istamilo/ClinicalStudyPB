@@ -6,6 +6,9 @@ export const routePermissions = {
   users: ["ADMIN"],
   studies: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
   studiesWrite: ["ADMIN", "PESQUISADOR"],
+  // RF05: leitura para PESQUISADOR e COORDENADOR; escrita só para PESQUISADOR.
+  criteriaRead: ["PESQUISADOR", "COORDENADOR"],
+  criteriaWrite: ["PESQUISADOR"],
   // RF07: a transição de estado é separada da edição de dados do estudo.
   studiesStatusWrite: ["PESQUISADOR", "COORDENADOR"],
   // Provisório para RF08: confirmar com Alissom antes da Task #3614.

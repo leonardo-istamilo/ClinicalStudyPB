@@ -61,16 +61,27 @@ function StudyActions({
   study,
   canEdit,
   canChangeStatus,
+  canViewCriteria,
   onOpenStatus,
 }: {
   study: Study;
   canEdit: boolean;
   canChangeStatus: boolean;
+  canViewCriteria: boolean;
   onOpenStatus: (id: string) => void;
 }) {
-  if (!canEdit && !canChangeStatus) return null;
+  if (!canEdit && !canChangeStatus && !canViewCriteria) return null;
   return (
     <div className="flex flex-wrap gap-2">
+      {canViewCriteria && (
+        <Link
+          to={`/studies/${study.id}/criteria`}
+          aria-label={`Critérios de ${study.title}`}
+          className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          Critérios
+        </Link>
+      )}
       {canEdit && (
         <Link
           to={`/studies/${study.id}/edit`}
@@ -112,6 +123,10 @@ export function StudiesPage() {
   const canChangeStatus = canAccessRole(
     user?.role,
     routePermissions.studiesStatusWrite,
+  );
+  const canViewCriteria = canAccessRole(
+    user?.role,
+    routePermissions.criteriaRead,
   );
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("TODOS");
@@ -342,6 +357,7 @@ export function StudiesPage() {
                           study={study}
                           canEdit={canEdit}
                           canChangeStatus={canChangeStatus}
+                          canViewCriteria={canViewCriteria}
                           onOpenStatus={setEditingStatusId}
                         />
                       </td>
@@ -375,6 +391,7 @@ export function StudiesPage() {
                     study={study}
                     canEdit={canEdit}
                     canChangeStatus={canChangeStatus}
+                    canViewCriteria={canViewCriteria}
                     onOpenStatus={setEditingStatusId}
                   />
                 </article>
