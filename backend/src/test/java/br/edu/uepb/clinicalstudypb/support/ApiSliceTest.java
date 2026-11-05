@@ -1,6 +1,7 @@
 package br.edu.uepb.clinicalstudypb.support;
 
-import br.edu.uepb.clinicalstudypb.auth.AuthController;
+import br.edu.uepb.clinicalstudypb.auth.AuthController;
+import br.edu.uepb.clinicalstudypb.candidate.CandidateController;
 import br.edu.uepb.clinicalstudypb.criteria.CriterionController;
 import br.edu.uepb.clinicalstudypb.security.JwtAuthenticationFilter;
 import br.edu.uepb.clinicalstudypb.security.JwtService;
@@ -20,7 +21,7 @@ import java.lang.annotation.Target;
 /** Sobe só a camada web + a segurança REAL (JWT, filtro, @PreAuthorize); serviços e repositório são mocks. */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@WebMvcTest(controllers = {AuthController.class, UserController.class, StudyController.class, CriterionController.class})
+@WebMvcTest(controllers = {AuthController.class, UserController.class, StudyController.class, CriterionController.class, CandidateController.class})
 @Import({SecurityConfig.class, JwtAuthenticationFilter.class, RestSecurityErrorHandler.class, JwtService.class})
 @TestPropertySource(properties = {
         "app.jwt.secret=segredo-de-teste-com-mais-de-32-caracteres-ok",
