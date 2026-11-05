@@ -1,6 +1,7 @@
 package br.edu.uepb.clinicalstudypb.support;
 
-import br.edu.uepb.clinicalstudypb.auth.AuthService;
+import br.edu.uepb.clinicalstudypb.auth.AuthService;
+import br.edu.uepb.clinicalstudypb.candidate.CandidateService;
 import br.edu.uepb.clinicalstudypb.criteria.CriterionService;
 import br.edu.uepb.clinicalstudypb.security.JwtService;
 import br.edu.uepb.clinicalstudypb.study.StudyService;
@@ -28,7 +29,8 @@ public abstract class AbstractApiTest {
     @MockBean protected AuthService authService;
     @MockBean protected UserService userService;
     @MockBean protected StudyService studyService;
-    @MockBean protected CriterionService criterionService;
+    @MockBean protected CriterionService criterionService;
+    @MockBean protected CandidateService candidateService;
 
     /** Cabeçalho Authorization com um JWT real de um usuário ativo do perfil informado. */
     protected String bearer(Role role) {
