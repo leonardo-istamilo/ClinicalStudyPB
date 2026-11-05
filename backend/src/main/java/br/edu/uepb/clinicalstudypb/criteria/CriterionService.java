@@ -7,16 +7,11 @@ import br.edu.uepb.clinicalstudypb.study.StudyRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
 @Service
 public class CriterionService {
-
-    private static final Comparator<StudyCriterion> DISPLAY_ORDER = Comparator
-            .comparing(StudyCriterion::getType)
-            .thenComparing(StudyCriterion::getDisplayOrder);
 
     private final StudyRepository studyRepository;
     private final StudyCriterionRepository criterionRepository;
@@ -51,9 +46,9 @@ public class CriterionService {
             throw new ResourceNotFoundException("Estudo não encontrado");
         }
         List<StudyCriterion> criteria = type == null
-                ? criterionRepository.findByStudyId(studyId)
-                : criterionRepository.findByStudyIdAndType(studyId, type);
-        return criteria.stream().sorted(DISPLAY_ORDER).map(CriterionResponse::from).toList();
+                ? criterionRepository.findByStudyIdOrderByTypeAscDisplayOrderAsc(studyId)
+                : criterionRepository.findByStudyIdAndTypeOrderByDisplayOrderAsc(studyId, type);
+        return criteria.stream().map(CriterionResponse::from).toList();
     }
 
     @Transactional

@@ -115,13 +115,14 @@ class CriterionServiceTest {
     @DisplayName("lista com inclusão antes de exclusão e, no tipo, pela ordem")
     void listIsSorted() {
         Study s = study();
-        when(criterionRepository.findByStudyId(s.getId())).thenReturn(List.of(
-                criterion(s, CriterionType.EXCLUSAO, 1, "Gestante"),
+        when(criterionRepository.findByStudyIdOrderByTypeAscDisplayOrderAsc(s.getId())).thenReturn(List.of(
+                criterion(s, CriterionType.INCLUSAO, 1, "Maior de 18 anos"),
                 criterion(s, CriterionType.INCLUSAO, 2, "Diagnóstico confirmado"),
-                criterion(s, CriterionType.INCLUSAO, 1, "Maior de 18 anos")));
+                criterion(s, CriterionType.EXCLUSAO, 1, "Gestante")));
 
         List<CriterionResponse> res = criterionService.list(s.getId(), null);
 
+        verify(criterionRepository).findByStudyIdOrderByTypeAscDisplayOrderAsc(s.getId());
         assertThat(res).extracting(CriterionResponse::type, CriterionResponse::order)
                 .containsExactly(
                         tuple(CriterionType.INCLUSAO, 1),
@@ -132,13 +133,15 @@ class CriterionServiceTest {
     @Test
     void listFilteredByType() {
         Study s = study();
-        when(criterionRepository.findByStudyIdAndType(s.getId(), CriterionType.EXCLUSAO))
+        when(criterionRepository.findByStudyIdAndTypeOrderByDisplayOrderAsc(s.getId(), CriterionType.EXCLUSAO))
                 .thenReturn(List.of(criterion(s, CriterionType.EXCLUSAO, 1, "Gestante")));
 
         List<CriterionResponse> res = criterionService.list(s.getId(), CriterionType.EXCLUSAO);
 
         assertThat(res).hasSize(1);
-        verify(criterionRepository, never()).findByStudyId(any());
+        verify(criterionRepository)
+                .findByStudyIdAndTypeOrderByDisplayOrderAsc(s.getId(), CriterionType.EXCLUSAO);
+        verify(criterionRepository, never()).findByStudyIdOrderByTypeAscDisplayOrderAsc(any());
     }
 
     @Test
