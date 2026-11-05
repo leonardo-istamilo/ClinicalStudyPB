@@ -1,112 +1,72 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useAuth } from "../../auth/context/AuthContext";
+import { getErrorMessage } from "../../../shared/api/apiErrors";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useCandidates } from "../context/CandidatesContext";
-import { useCandidateStudyOptions } from "../hooks/useCandidateStudyOptions";
-import type {
-  Candidate,
-  CandidateFormErrors,
-  CandidateFormValues,
-  CandidateInput,
-} from "../types";
-import type { Study } from "../../studies/types";
+import type { CandidateFormErrors, CandidateFormValues } from "../types";
 import {
   normalizeCandidateText,
   validateCandidateForm,
 } from "../validation/candidateValidation";
 
-type CandidateFormPageProps = { mode: "create" | "edit" };
 const fieldClass =
   "mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100";
 
-export function CandidateFormPage({ mode }: CandidateFormPageProps) {
+export function CandidateFormPage({ mode }: { mode: "create" | "edit" }) {
   const { candidateId } = useParams();
+  const { isDemo } = useAuth();
   const {
     candidates,
     findCandidate,
-    createCandidate,
+    registerCandidate,
     updateCandidate,
-    getConsent,
+    studies,
+    loadingStudies,
+    studiesError,
+    studiesTruncated,
   } = useCandidates();
+  const navigate = useNavigate();
   const editingCandidate =
     mode === "edit" && candidateId ? findCandidate(candidateId) : undefined;
-  const { studies, loading, error, truncated } = useCandidateStudyOptions();
-  const navigate = useNavigate();
+  const [form, setForm] = useState<CandidateFormValues>(() => ({
+    code: editingCandidate?.code ?? "",
+    name: editingCandidate?.name ?? "",
+    studyId: editingCandidate?.studyId ?? "",
+  }));
+  const [errors, setErrors] = useState<CandidateFormErrors>({});
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  if (mode === "edit" && !editingCandidate) {
+  if (mode === "edit" && !isDemo)
     return (
       <main className="mx-auto max-w-4xl p-8">
         <FeedbackMessage tone="error">
-          Candidato não encontrado nesta sessão.
+          Edição indisponível: o backend RF08 ainda não disponibiliza PUT de
+          candidatos. O cadastro e a consulta reais estão funcionando.
         </FeedbackMessage>
         <Link
-          className="mt-6 inline-block font-semibold text-teal-700"
+          className="mt-4 inline-block font-semibold text-teal-700"
           to="/candidates"
         >
           ← Voltar para candidatos
         </Link>
       </main>
     );
-  }
-
-  return (
-    <CandidateFormEditor
-      key={`${mode}:${candidateId ?? "new"}`}
-      mode={mode}
-      candidateId={candidateId}
-      editingCandidate={editingCandidate}
-      hasSimulatedConsent={Boolean(candidateId && getConsent(candidateId))}
-      candidates={candidates}
-      createCandidate={createCandidate}
-      updateCandidate={updateCandidate}
-      studies={studies}
-      loading={loading}
-      error={error}
-      truncated={truncated}
-      navigate={navigate}
-    />
-  );
-}
-
-type EditorProps = {
-  mode: "create" | "edit";
-  candidateId?: string;
-  editingCandidate?: Candidate;
-  hasSimulatedConsent: boolean;
-  candidates: Candidate[];
-  createCandidate: (input: CandidateInput) => Candidate;
-  updateCandidate: (id: string, input: CandidateInput) => void;
-  studies: Study[];
-  loading: boolean;
-  error: string | null;
-  truncated: boolean;
-  navigate: ReturnType<typeof useNavigate>;
-};
-
-function CandidateFormEditor({
-  mode,
-  candidateId,
-  editingCandidate,
-  hasSimulatedConsent,
-  candidates,
-  createCandidate,
-  updateCandidate,
-  studies,
-  loading,
-  error,
-  truncated,
-  navigate,
-}: EditorProps) {
-  const isEdit = mode === "edit";
-  const [form, setForm] = useState<CandidateFormValues>(() => ({
-    name: editingCandidate?.name ?? "",
-    email: editingCandidate?.email ?? "",
-    phone: editingCandidate?.phone ?? "",
-    studyId: editingCandidate?.studyId ?? "",
-  }));
-  const [errors, setErrors] = useState<CandidateFormErrors>({});
-  const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  if (mode === "edit" && !editingCandidate)
+    return (
+      <main className="mx-auto max-w-4xl p-8">
+        <FeedbackMessage tone="error">
+          Candidato não encontrado na simulação.
+        </FeedbackMessage>
+        <Link
+          className="mt-4 inline-block font-semibold text-teal-700"
+          to="/candidates"
+        >
+          ← Voltar para candidatos
+        </Link>
+      </main>
+    );
 
   const options = [...studies];
   if (
@@ -131,8 +91,9 @@ function CandidateFormEditor({
     setNotice(null);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving) return;
     setNotice(null);
     const nextErrors = validateCandidateForm(
       form,
@@ -154,24 +115,26 @@ function CandidateFormEditor({
     setSaving(true);
     try {
       const input = {
+        code: form.code.trim().toUpperCase(),
         name: normalizeCandidateText(form.name),
-        email: form.email.trim().toLowerCase(),
-        phone: form.phone.replace(/\D/g, ""),
         studyId: study.id,
         studyTitle: study.title,
       };
-      if (isEdit && candidateId) updateCandidate(candidateId, input);
-      else createCandidate(input);
+      if (mode === "edit" && candidateId) updateCandidate(candidateId, input);
+      else await registerCandidate(input);
       navigate("/candidates", {
         replace: true,
         state: {
-          notice: isEdit
-            ? "Candidato atualizado na simulação."
-            : "Candidato cadastrado na simulação. Nenhum dado foi enviado à API.",
+          notice:
+            mode === "edit"
+              ? "Candidato atualizado somente na simulação DEV."
+              : isDemo
+                ? "Candidato criado somente na simulação DEV."
+                : "Candidato cadastrado e salvo na API RF08.",
         },
       });
-    } catch {
-      setNotice("Não foi possível salvar o candidato nesta sessão.");
+    } catch (error) {
+      setNotice(getErrorMessage(error));
     } finally {
       setSaving(false);
     }
@@ -180,8 +143,8 @@ function CandidateFormEditor({
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 lg:py-10">
       <Link
-        to="/candidates"
         className="text-sm font-semibold text-teal-700 hover:underline"
+        to="/candidates"
       >
         ← Voltar para candidatos
       </Link>
@@ -189,61 +152,94 @@ function CandidateFormEditor({
         Recrutamento / RF08
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
-        {isEdit ? "Editar candidato" : "Cadastrar candidato"}
+        {mode === "edit" ? "Editar candidato (DEV)" : "Cadastrar candidato"}
       </h1>
       <p className="mt-2 text-sm text-slate-500">
-        Informe os dados fictícios e vincule o candidato a um estudo existente.
+        Utilize somente identificadores e nomes fictícios. Não informe dados
+        pessoais reais.
       </p>
-
       <div
         role="note"
         className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
       >
-        Protótipo da Task #3613: salvar neste formulário não grava dados no
-        banco. Integração prevista na Task #3614.
+        {isDemo
+          ? "Simulação DEV: o cadastro não será enviado à API e desaparece ao atualizar a página."
+          : "Cadastro real RF08: identificador e nome serão persistidos no PostgreSQL. Edição não é suportada pelo backend atual."}
       </div>
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-lg font-bold text-slate-900">Dados do candidato</h2>
+        <h2 className="text-lg font-bold text-slate-900">
+          Dados fictícios do candidato
+        </h2>
         <p className="mt-1 text-sm text-slate-500">
-          Os campos com * são obrigatórios. Campos provisórios sujeitos ao
-          contrato do backend.
+          Todos os campos são obrigatórios.
         </p>
         {notice && (
           <div className="mt-4">
             <FeedbackMessage tone="error">{notice}</FeedbackMessage>
           </div>
         )}
-        {error && (
+        {studiesError && (
           <div className="mt-4">
-            <FeedbackMessage tone="error">{error}</FeedbackMessage>
+            <FeedbackMessage tone="error">{studiesError}</FeedbackMessage>
           </div>
         )}
-        {truncated && (
+        {studiesTruncated && (
           <p role="status" className="mt-3 text-xs text-amber-800">
-            A lista de estudos foi limitada a 1.000 registros; consulte a equipe
-            se precisar de outros.
+            A consulta foi limitada a 1.000 estudos. Se o estudo desejado não
+            aparecer, contate a equipe.
           </p>
         )}
         <form
-          onSubmit={handleSubmit}
+          onSubmit={(e) => void handleSubmit(e)}
           noValidate
           className="mt-6 space-y-5 border-t border-slate-100 pt-6"
         >
           <div>
             <label
+              htmlFor="candidate-code"
+              className="text-sm font-semibold text-slate-700"
+            >
+              Identificador fictício *
+            </label>
+            <input
+              id="candidate-code"
+              name="code"
+              value={form.code}
+              onChange={(e) => changeField("code", e.target.value)}
+              maxLength={30}
+              required
+              placeholder="Ex.: CAND-001"
+              className={fieldClass}
+              aria-invalid={Boolean(errors.code)}
+              aria-describedby={
+                errors.code ? "candidate-code-error" : undefined
+              }
+            />
+            {errors.code && (
+              <p
+                id="candidate-code-error"
+                role="alert"
+                className="mt-1 text-sm text-red-700"
+              >
+                {errors.code}
+              </p>
+            )}
+          </div>
+          <div>
+            <label
               htmlFor="candidate-name"
               className="text-sm font-semibold text-slate-700"
             >
-              Nome completo *
+              Nome fictício *
             </label>
             <input
               id="candidate-name"
               name="name"
               value={form.name}
-              onChange={(event) => changeField("name", event.target.value)}
-              maxLength={120}
+              onChange={(e) => changeField("name", e.target.value)}
+              maxLength={150}
               required
-              placeholder="Ex.: Maria Candidata Teste"
+              placeholder="Ex.: Maria Fictícia"
               className={fieldClass}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={
@@ -260,71 +256,6 @@ function CandidateFormEditor({
               </p>
             )}
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="candidate-email"
-                className="text-sm font-semibold text-slate-700"
-              >
-                E-mail *
-              </label>
-              <input
-                id="candidate-email"
-                name="email"
-                type="email"
-                value={form.email}
-                onChange={(event) => changeField("email", event.target.value)}
-                maxLength={180}
-                required
-                placeholder="candidato@exemplo.com"
-                className={fieldClass}
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={
-                  errors.email ? "candidate-email-error" : undefined
-                }
-              />
-              {errors.email && (
-                <p
-                  id="candidate-email-error"
-                  role="alert"
-                  className="mt-1 text-sm text-red-700"
-                >
-                  {errors.email}
-                </p>
-              )}
-            </div>
-            <div>
-              <label
-                htmlFor="candidate-phone"
-                className="text-sm font-semibold text-slate-700"
-              >
-                Telefone com DDD (opcional)
-              </label>
-              <input
-                id="candidate-phone"
-                name="phone"
-                type="tel"
-                value={form.phone}
-                onChange={(event) => changeField("phone", event.target.value)}
-                maxLength={20}
-                placeholder="(83) 99999-9999"
-                className={fieldClass}
-                aria-invalid={Boolean(errors.phone)}
-                aria-describedby={
-                  errors.phone ? "candidate-phone-error" : undefined
-                }
-              />
-              {errors.phone && (
-                <p
-                  id="candidate-phone-error"
-                  role="alert"
-                  className="mt-1 text-sm text-red-700"
-                >
-                  {errors.phone}
-                </p>
-              )}
-            </div>
-          </div>
           <div>
             <label
               htmlFor="candidate-study"
@@ -337,8 +268,8 @@ function CandidateFormEditor({
               name="studyId"
               required
               value={form.studyId}
-              disabled={loading || Boolean(error)}
-              onChange={(event) => changeField("studyId", event.target.value)}
+              disabled={loadingStudies || Boolean(studiesError)}
+              onChange={(e) => changeField("studyId", e.target.value)}
               className={fieldClass}
               aria-invalid={Boolean(errors.studyId)}
               aria-describedby={
@@ -346,7 +277,9 @@ function CandidateFormEditor({
               }
             >
               <option value="">
-                {loading ? "Carregando estudos..." : "Selecione um estudo"}
+                {loadingStudies
+                  ? "Carregando estudos..."
+                  : "Selecione um estudo"}
               </option>
               {options.map((study) => (
                 <option key={study.id} value={study.id}>
@@ -363,47 +296,37 @@ function CandidateFormEditor({
                 {errors.studyId}
               </p>
             )}
-            {!loading && !error && options.length === 0 && (
+            {!loadingStudies && !studiesError && options.length === 0 && (
               <p role="status" className="mt-2 text-sm text-amber-800">
                 Nenhum estudo disponível. Cadastre um estudo antes de criar
                 candidatos.
               </p>
             )}
-            <p className="mt-2 text-xs text-slate-500">
-              RF08: vínculo com um estudo. Elegibilidade e inclusão serão
-              implementadas em outras Tasks.
-            </p>
-            {isEdit &&
-              hasSimulatedConsent &&
-              form.studyId !== editingCandidate?.studyId && (
-                <p
-                  role="note"
-                  className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
-                >
-                  Ao salvar a mudança de estudo, o registro de consentimento
-                  SIMULADO deste candidato será apagado nesta sessão.
-                </p>
-              )}
           </div>
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-6">
             <Link
               to="/candidates"
-              className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700"
             >
               Cancelar
             </Link>
             <button
               type="submit"
               disabled={
-                saving || loading || Boolean(error) || options.length === 0
+                saving ||
+                loadingStudies ||
+                Boolean(studiesError) ||
+                options.length === 0
               }
               className="rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving
                 ? "Salvando..."
-                : isEdit
-                  ? "Salvar alterações (simulação)"
-                  : "Cadastrar candidato (simulação)"}
+                : mode === "edit"
+                  ? "Salvar (DEV)"
+                  : isDemo
+                    ? "Cadastrar (simulação)"
+                    : "Cadastrar candidato"}
             </button>
           </div>
         </form>

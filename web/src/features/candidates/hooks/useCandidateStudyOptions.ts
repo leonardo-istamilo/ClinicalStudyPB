@@ -12,6 +12,7 @@ export function useCandidateStudyOptions() {
   const [loading, setLoading] = useState(!isDemo);
   const [error, setError] = useState<string | null>(null);
   const [truncated, setTruncated] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -19,6 +20,9 @@ export function useCandidateStudyOptions() {
     if (!token) return;
 
     async function load() {
+      setLoading(true);
+      setError(null);
+      setTruncated(false);
       try {
         const all: Study[] = [];
         const perPage = 50;
@@ -44,9 +48,10 @@ export function useCandidateStudyOptions() {
     }
     void load();
     return () => controller.abort();
-  }, [isDemo, token]);
+  }, [isDemo, token, reloadKey]);
 
+  const reload = () => setReloadKey((current) => current + 1);
   return isDemo
-    ? { studies: mockStudies, loading: false, error: null, truncated: false }
-    : { studies, loading, error, truncated };
+    ? { studies: mockStudies, loading: false, error: null, truncated: false, reload }
+    : { studies, loading, error, truncated, reload };
 }

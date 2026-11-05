@@ -2,39 +2,32 @@ import { describe, expect, it } from "vitest";
 import { validateCandidateForm } from "./candidateValidation";
 import type { Candidate, CandidateFormValues } from "../types";
 
-const values: CandidateFormValues = {
-  name: "Maria de Teste",
-  email: "maria@exemplo.com",
-  phone: "(83) 99999-0000",
-  studyId: "estudo-1",
-};
-const existing: Candidate[] = [{
-  id: "temp-1", ...values, phone: "83999990000", studyTitle: "Estudo fictício", createdAt: "2026-10-28T10:00:00Z",
-}];
+const values: CandidateFormValues = { code: "CAND-001", name: "Maria Fictícia", studyId: "s1" };
+const existing: Candidate[] = [{ ...values, id: "c1", studyTitle: "Estudo A", status: "CADASTRADO", createdAt: "2026-11-05T10:00:00Z" }];
 
-describe("Validação de candidatos da Task #3613", () => {
-  it("aceita dados fictícios válidos e estudo existente", () => {
-    expect(validateCandidateForm(values, [], ["estudo-1"])).toEqual({});
+describe("RF08 — contrato CandidateRequest", () => {
+  it("aceita dados fictícios válidos", () => {
+    expect(validateCandidateForm(values, [], ["s1"])).toEqual({});
   });
-  it("exige nome e e-mail válidos", () => {
-    const errors = validateCandidateForm({ ...values, name: "A", email: "email-invalido" }, [], ["estudo-1"]);
-    expect(errors.name).toBeTruthy();
-    expect(errors.email).toBeTruthy();
+  it("exige identificador com 3–30 caracteres permitidos", () => {
+    for (const code of ["a", "abc espaço", "@abc", "x".repeat(31)]) {
+      expect(validateCandidateForm({ ...values, code }, [], ["s1"]).code).toBeTruthy();
+    }
   });
-  it("exige selecionar um estudo da lista", () => {
-    expect(validateCandidateForm({ ...values, studyId: "inexistente" }, [], ["estudo-1"]).studyId).toBeTruthy();
+  it("não aceita nome vazio nem acima de 150 caracteres", () => {
+    expect(validateCandidateForm({ ...values, name: "   " }, [], ["s1"]).name).toBeTruthy();
+    expect(validateCandidateForm({ ...values, name: "x".repeat(151) }, [], ["s1"]).name).toBeTruthy();
   });
-  it("impede e-mails duplicados dentro do mesmo estudo", () => {
-    expect(validateCandidateForm(values, existing, ["estudo-1"]).email).toBeTruthy();
+  it("exige estudo existente", () => {
+    expect(validateCandidateForm({ ...values, studyId: "outro" }, [], ["s1"]).studyId).toBeTruthy();
   });
-  it("permite o mesmo e-mail em estudos diferentes", () => {
-    expect(validateCandidateForm({ ...values, studyId: "estudo-2" }, existing, ["estudo-2"]).email).toBeUndefined();
+  it("impede código repetido no mesmo estudo ignorando caixa", () => {
+    expect(validateCandidateForm({ ...values, code: "cand-001" }, existing, ["s1"]).code).toBeTruthy();
   });
-  it("permite editar o próprio registro sem detectar duplicidade", () => {
-    expect(validateCandidateForm(values, existing, ["estudo-1"], "temp-1").email).toBeUndefined();
+  it("permite o mesmo código em estudos diferentes", () => {
+    expect(validateCandidateForm({ ...values, studyId: "s2" }, existing, ["s2"]).code).toBeUndefined();
   });
-  it("telefone é opcional, mas precisa ter DDD se preenchido", () => {
-    expect(validateCandidateForm({ ...values, phone: "" }, [], ["estudo-1"]).phone).toBeUndefined();
-    expect(validateCandidateForm({ ...values, phone: "123" }, [], ["estudo-1"]).phone).toBeTruthy();
+  it("edição demonstrativa não se detecta como duplicidade", () => {
+    expect(validateCandidateForm(values, existing, ["s1"], "c1").code).toBeUndefined();
   });
 });

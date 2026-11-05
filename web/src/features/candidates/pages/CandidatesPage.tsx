@@ -18,6 +18,13 @@ function normalize(value: string) {
 export function CandidatesPage() {
   const {
     candidates,
+    loadingCandidates,
+    candidatesError,
+    studies: availableStudies,
+    loadingStudies,
+    studiesError,
+    studiesTruncated,
+    refreshCandidates,
     getConsent,
     recordConsent,
     simulatedConsentCount,
@@ -25,7 +32,7 @@ export function CandidatesPage() {
     getInclusionPreview,
     prepareInclusionPreview,
   } = useCandidates();
-  const { user } = useAuth();
+  const { user, isDemo } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
@@ -52,14 +59,20 @@ export function CandidatesPage() {
 
   const studies = useMemo(
     () => [
-      ...new Map(
-        candidates.map((candidate) => [
-          candidate.studyId,
-          { id: candidate.studyId, title: candidate.studyTitle },
-        ]),
-      ).values(),
+      ...new Map([
+        ...availableStudies.map(
+          (study) => [study.id, { id: study.id, title: study.title }] as const,
+        ),
+        ...candidates.map(
+          (candidate) =>
+            [
+              candidate.studyId,
+              { id: candidate.studyId, title: candidate.studyTitle },
+            ] as const,
+        ),
+      ]).values(),
     ],
-    [candidates],
+    [availableStudies, candidates],
   );
 
   const consentCandidate = candidates.find(
@@ -72,7 +85,7 @@ export function CandidatesPage() {
 
   const visible = candidates.filter((candidate) => {
     const matchesText = normalize(
-      `${candidate.name} ${candidate.email} ${candidate.phone}`,
+      `${candidate.name} ${candidate.code}`,
     ).includes(normalize(search));
     return matchesText && (!studyFilter || candidate.studyId === studyFilter);
   });
@@ -106,12 +119,14 @@ export function CandidatesPage() {
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
           <strong>
-            Protótipos RF08/RF09/RF10/RF11 (Tasks #3613, #3621, #3629 e #3638).
+            RF08 integrado à API (Task #3614); RF09/RF10/RF11 ainda
+            demonstrativos.
           </strong>{" "}
-          Candidatos, avaliações, consentimentos e prévias de solicitação
-          existem somente em memória e desaparecem ao atualizar ou sair da
-          sessão. Utilize apenas dados fictícios; nenhuma inclusão real é feita.
-          A persistência pertence às Tasks #3614, #3622, #3630 e #3639.
+          {isDemo
+            ? "Modo DEV: candidatos, avaliações, consentimentos e prévias são locais e desaparecem ao atualizar."
+            : "Os candidatos são cadastrados e consultados na API RF08. Avaliações, consentimentos e prévias de inclusão continuam somente nesta sessão, sem persistência. A edição real não está disponível no backend."}{" "}
+          Utilize apenas nomes e identificadores fictícios; nenhuma inclusão
+          real é feita.
         </div>
         {inclusionNotice && (
           <FeedbackMessage
@@ -141,9 +156,38 @@ export function CandidatesPage() {
         )}
       </div>
 
+      {!isDemo && (loadingStudies || loadingCandidates) && (
+        <p role="status" className="mt-4 text-sm text-slate-600">
+          Carregando candidatos dos estudos...
+        </p>
+      )}
+      {!isDemo && studiesTruncated && (
+        <p role="status" className="mt-3 text-sm text-amber-800">
+          A lista de estudos foi limitada a 1.000 registros; alguns candidatos
+          podem não ser exibidos.
+        </p>
+      )}
+      {!isDemo && (studiesError || candidatesError) && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <FeedbackMessage tone="error">
+            {studiesError ?? candidatesError}
+          </FeedbackMessage>
+          <button
+            type="button"
+            onClick={refreshCandidates}
+            className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800"
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-slate-500">Candidatos nesta sessão</p>
+          <p className="text-sm text-slate-500">
+            {isDemo
+              ? "Candidatos na simulação"
+              : "Candidatos consultados na API"}
+          </p>
           <strong className="mt-1 block text-3xl text-slate-900">
             {candidates.length}
           </strong>
@@ -174,7 +218,8 @@ export function CandidatesPage() {
               Candidatos cadastrados
             </h2>
             <p className="text-xs text-slate-500">
-              Busca e filtros locais da sessão atual.
+              Busca e filtros locais sobre os candidatos{" "}
+              {isDemo ? "simulados" : "carregados dos estudos"}.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -189,7 +234,7 @@ export function CandidatesPage() {
                 id="candidate-search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Nome, e-mail ou telefone"
+                placeholder="Nome ou identificador"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-700 sm:w-60"
               />
             </div>
@@ -220,12 +265,16 @@ export function CandidatesPage() {
           <div className="border-t border-slate-100 px-6 py-14 text-center">
             <p className="font-semibold text-slate-700">
               {candidates.length === 0
-                ? "Nenhum candidato nesta sessão."
+                ? loadingCandidates && !isDemo
+                  ? "Carregando candidatos..."
+                  : "Nenhum candidato encontrado."
                 : "Nenhum candidato corresponde aos filtros."}
             </p>
             <p className="mt-2 text-sm text-slate-500">
               {candidates.length === 0
-                ? "Cadastre um candidato fictício para iniciar os testes."
+                ? isDemo
+                  ? "Cadastre um candidato fictício para iniciar os testes."
+                  : "Cadastre um candidato usando o perfil COORDENADOR, ou confira os filtros e os avisos de carregamento."
                 : "Altere a busca ou o filtro de estudo."}
             </p>
             {canWrite && candidates.length === 0 && (
@@ -242,7 +291,7 @@ export function CandidatesPage() {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">
-                  Candidatos provisórios cadastrados na sessão
+                  Candidatos cadastrados por estudo
                 </caption>
                 <thead className="border-y border-slate-100 bg-slate-50 text-xs uppercase text-slate-500">
                   <tr>
@@ -250,7 +299,7 @@ export function CandidatesPage() {
                       Nome
                     </th>
                     <th scope="col" className="px-6 py-4">
-                      Contato
+                      Identificador
                     </th>
                     <th scope="col" className="px-6 py-4">
                       Estudo vinculado
@@ -276,13 +325,13 @@ export function CandidatesPage() {
                         {candidate.name}
                       </td>
                       <td className="px-6 py-4 text-slate-600">
-                        {candidate.email}
-                        <span className="block text-xs">
-                          {candidate.phone || "Sem telefone"}
-                        </span>
+                        {candidate.code}
                       </td>
                       <td className="px-6 py-4 text-slate-600">
                         {candidate.studyTitle}
+                        <span className="mt-1 block text-xs text-slate-400">
+                          {candidate.status}
+                        </span>
                       </td>
                       <td className="px-6 py-4">
                         <span
@@ -326,12 +375,18 @@ export function CandidatesPage() {
                               Avaliar critérios
                             </Link>
                           )}
-                          {canWrite && (
+                          <Link
+                            className="font-semibold text-teal-700 hover:underline"
+                            to={`/studies/${candidate.studyId}/candidates/${candidate.id}`}
+                          >
+                            Detalhes
+                          </Link>
+                          {isDemo && canWrite && (
                             <Link
                               className="font-semibold text-teal-700 hover:underline"
                               to={`/candidates/${candidate.id}/edit`}
                             >
-                              Editar
+                              Editar (DEV)
                             </Link>
                           )}
                           {canWrite || getConsent(candidate.id) ? (
@@ -365,7 +420,7 @@ export function CandidatesPage() {
                     {candidate.name}
                   </h3>
                   <p className="text-slate-600">
-                    {candidate.email} · {candidate.phone || "Sem telefone"}
+                    Código: {candidate.code} · Status: {candidate.status}
                   </p>
                   <p className="text-slate-500">
                     Estudo: {candidate.studyTitle}
@@ -408,12 +463,18 @@ export function CandidatesPage() {
                         Avaliar critérios
                       </Link>
                     )}
-                    {canWrite && (
+                    <Link
+                      className="font-semibold text-teal-700"
+                      to={`/studies/${candidate.studyId}/candidates/${candidate.id}`}
+                    >
+                      Detalhes
+                    </Link>
+                    {isDemo && canWrite && (
                       <Link
                         className="font-semibold text-teal-700"
                         to={`/candidates/${candidate.id}/edit`}
                       >
-                        Editar candidato
+                        Editar (DEV)
                       </Link>
                     )}
                     {(canWrite || getConsent(candidate.id)) && (
@@ -435,7 +496,7 @@ export function CandidatesPage() {
         )}
         <div className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500">
           Exibindo {visible.length} de {candidates.length} candidatos
-          provisórios.
+          {isDemo ? "na simulação" : "carregados da API"}.
         </div>
       </section>
       {inclusionCandidate && canPrepareInclusion && (

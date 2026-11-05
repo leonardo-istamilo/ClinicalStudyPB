@@ -31,8 +31,7 @@ describe("#3621 — avaliações em memória", () => {
     act(() => {
       id = result.current.createCandidate({
         name: "Maria",
-        email: "maria@test.com",
-        phone: "",
+        code: "CAND-001",
         studyId: "s1",
         studyTitle: "E1",
       }).id;
@@ -51,8 +50,7 @@ describe("#3621 — avaliações em memória", () => {
     act(() => {
       id = result.current.createCandidate({
         name: "Maria",
-        email: "maria@test.com",
-        phone: "",
+        code: "CAND-001",
         studyId: "s1",
         studyTitle: "E1",
       }).id;
@@ -69,8 +67,7 @@ describe("#3621 — avaliações em memória", () => {
     act(() => {
       id = result.current.createCandidate({
         name: "Maria",
-        email: "maria@test.com",
-        phone: "",
+        code: "CAND-001",
         studyId: "s1",
         studyTitle: "E1",
       }).id;
@@ -79,8 +76,7 @@ describe("#3621 — avaliações em memória", () => {
     act(() =>
       result.current.updateCandidate(id, {
         name: "Maria",
-        email: "maria@test.com",
-        phone: "",
+        code: "CAND-001",
         studyId: "s2",
         studyTitle: "E2",
       }),

@@ -11,9 +11,9 @@ export const routePermissions = {
   criteriaWrite: ["PESQUISADOR"],
   // RF07: a transição de estado é separada da edição de dados do estudo.
   studiesStatusWrite: ["PESQUISADOR", "COORDENADOR"],
-  // Provisório para RF08: confirmar com Alissom antes da Task #3614.
-  candidatesRead: ["ADMIN", "COORDENADOR", "PESQUISADOR"],
-  candidatesWrite: ["ADMIN", "COORDENADOR"],
+  // RF08: contrato real do CandidateController.
+  candidatesRead: ["COORDENADOR", "PESQUISADOR"],
+  candidatesWrite: ["COORDENADOR"],
   // RF09: perfis provisórios para interface, confirmar com backend da #3622.
   eligibilityRead: ["PESQUISADOR", "COORDENADOR"],
   eligibilityWrite: ["COORDENADOR"],

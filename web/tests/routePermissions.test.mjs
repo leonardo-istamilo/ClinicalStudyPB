@@ -27,10 +27,10 @@ test("nenhum perfil permite acesso restrito", () => {
 });
 
 // Task #3613: acrescenta o novo menu Candidatos às expectativas.
-test("ADMIN visualiza Usuarios, Candidatos e Estudos", () => {
+test("ADMIN visualiza Usuarios e Estudos, sem candidatos RF08", () => {
   assert.deepEqual(
     getVisibleNavigationItems("ADMIN").map((item) => item.to),
-    ["/users", "/candidates", "/studies"],
+    ["/users", "/studies"],
   );
 });
 
@@ -82,5 +82,13 @@ test("RF07 permite mudar estado apenas a PESQUISADOR e COORDENADOR", () => {
       canAccessRole(role, routePermissions.studiesWrite),
       role === "ADMIN" || role === "PESQUISADOR",
     );
+  }
+});
+
+// RF08 — CandidateController: cadastro apenas COORDENADOR; leitura COORDENADOR ou PESQUISADOR.
+test("RF08 alinha listagem e cadastro de candidatos ao backend", () => {
+  for (const role of ["ADMIN", "COORDENADOR", "PESQUISADOR", "PARTICIPANTE"]) {
+    assert.equal(canAccessRole(role, routePermissions.candidatesRead), role === "COORDENADOR" || role === "PESQUISADOR");
+    assert.equal(canAccessRole(role, routePermissions.candidatesWrite), role === "COORDENADOR");
   }
 });

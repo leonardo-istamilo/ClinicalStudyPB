@@ -24,6 +24,7 @@ import { CriterionFormPage } from "../features/studies/criteria/pages/CriterionF
 import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
 import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
 import { CandidateFormPage } from "../features/candidates/pages/CandidateFormPage";
+import { CandidateDetailsPage } from "../features/candidates/pages/CandidateDetailsPage";
 import { CandidateEligibilityPage } from "../features/candidates/eligibility/pages/CandidateEligibilityPage";
 
 import { AppLayout } from "../shared/components/AppLayout";
@@ -53,7 +54,7 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      // Recrutamento / RF08 (somente protótipo até a Task #3614).
+      // Recrutamento / RF08: cadastro, listagem e consulta integrados à API.
       {
         path: "/candidates",
         element: (
@@ -75,6 +76,15 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.candidatesWrite}>
             <CandidateFormPage mode="edit" />
+          </ProtectedRoute>
+        ),
+      },
+      // Consulta individual real de candidato (GET /api/studies/{studyId}/candidates/{candidateId}).
+      {
+        path: "/studies/:studyId/candidates/:candidateId",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.candidatesRead}>
+            <CandidateDetailsPage />
           </ProtectedRoute>
         ),
       },

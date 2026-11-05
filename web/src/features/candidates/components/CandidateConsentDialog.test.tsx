@@ -7,10 +7,10 @@ import { CandidateConsentDialog } from "./CandidateConsentDialog";
 const candidate: Candidate = {
   id: "c-1",
   name: "Maria Teste",
-  email: "maria@example.com",
-  phone: "",
+  code: "CAND-001",
   studyId: "s-1",
   studyTitle: "Estudo fictício",
+  status: "CADASTRADO",
   createdAt: "2026-10-31T13:00:00Z",
 };
 

@@ -6,10 +6,12 @@ import { CandidatesProvider } from "../context/CandidatesProvider";
 import { useCandidates } from "../context/CandidatesContext";
 import { CandidatesPage } from "./CandidatesPage";
 
-const auth = vi.hoisted(() => ({ role: "ADMIN" }));
+const auth = vi.hoisted(() => ({ role: "COORDENADOR" }));
 vi.mock("../../auth/context/AuthContext", () => ({
   useAuth: () => ({
     user: { id: "usuario-teste", name: "Usuário Teste", role: auth.role },
+    isDemo: true,
+    token: null,
   }),
 }));
 
@@ -18,8 +20,7 @@ function SeedCandidate() {
   useEffect(() => {
     createCandidate({
       name: "Maria Teste",
-      email: "maria@exemplo.com",
-      phone: "83999990000",
+      code: "CAND-001",
       studyId: "estudo-1",
       studyTitle: "Estudo fictício",
     });
@@ -40,7 +41,7 @@ function mount() {
 
 describe("Task #3629 — integração local da listagem de candidatos", () => {
   beforeEach(() => {
-    auth.role = "ADMIN";
+    auth.role = "COORDENADOR";
     vi.stubGlobal("crypto", {
       randomUUID: () => "12345678-1234-4000-8000-123456789abc",
     });

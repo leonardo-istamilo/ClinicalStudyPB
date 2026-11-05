@@ -24,8 +24,7 @@ function Seed({ ready }: { ready: boolean }) {
     if (candidates.length > 0) return;
     createCandidate({
       name: "Maria Teste",
-      email: "maria@example.com",
-      phone: "",
+      code: "CAND-001",
       studyId: "study1",
       studyTitle: "Estudo fictício",
     });
