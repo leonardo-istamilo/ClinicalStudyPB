@@ -10,9 +10,9 @@ import java.util.UUID;
 
 public interface StudyCriterionRepository extends JpaRepository<StudyCriterion, UUID> {
 
-    List<StudyCriterion> findByStudyId(UUID studyId);
+    List<StudyCriterion> findByStudyIdOrderByTypeAscDisplayOrderAsc(UUID studyId);
 
-    List<StudyCriterion> findByStudyIdAndType(UUID studyId, CriterionType type);
+    List<StudyCriterion> findByStudyIdAndTypeOrderByDisplayOrderAsc(UUID studyId, CriterionType type);
 
     Optional<StudyCriterion> findByIdAndStudyId(UUID id, UUID studyId);
 

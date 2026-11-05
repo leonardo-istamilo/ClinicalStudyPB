@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ["**"]
 
 # Cancela execuções antigas da mesma branch quando chega um commit novo.
 concurrency:
