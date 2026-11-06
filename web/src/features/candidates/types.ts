@@ -1,16 +1,15 @@
-// Modelo PROVISÓRIO de interface da Task #3613.
-// Os campos e status definitivos serão ajustados aos DTOs na Task #3614.
+/** RF08 — contrato da API do backend (somente dados fictícios). */
 export type Candidate = {
   id: string;
-  name: string;
-  email: string;
-  phone: string;
   studyId: string;
-  studyTitle: string;
+  studyTitle: string; // enriquecido pelo frontend, não retornado pela API
+  code: string;
+  name: string;
+  status: "CADASTRADO";
   createdAt: string;
 };
 
-export type CandidateInput = Omit<Candidate, "id" | "createdAt">;
-export type CandidateFormValues = Omit<CandidateInput, "studyTitle">;
+export type CandidateInput = Pick<Candidate, "code" | "name" | "studyId" | "studyTitle">;
+export type CandidateFormValues = Pick<CandidateInput, "code" | "name" | "studyId">;
 export type CandidateField = keyof CandidateFormValues;
 export type CandidateFormErrors = Partial<Record<CandidateField, string>>;

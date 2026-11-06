@@ -15,7 +15,8 @@ const inputClass = "accent-teal-700 size-4";
 
 export function CandidateEligibilityPage() {
   const { candidateId } = useParams();
-  const { findCandidate, getEvaluation, saveEvaluation } = useCandidates();
+  const { findCandidate, getEvaluation, saveEvaluation, loadingCandidates } =
+    useCandidates();
   const { user, isDemo } = useAuth();
   const candidate = candidateId ? findCandidate(candidateId) : undefined;
   const { criteria, error, loading, reload } = useStudyCriteria(
@@ -27,12 +28,19 @@ export function CandidateEligibilityPage() {
   const currentPrevious =
     previous && previous.criteriaSignature === signature ? previous : undefined;
 
+  if (!candidate && loadingCandidates && !isDemo) {
+    return (
+      <main className="mx-auto max-w-4xl p-8">
+        <p role="status">Carregando candidato do backend...</p>
+      </main>
+    );
+  }
   if (!candidate) {
     return (
       <main className="mx-auto max-w-4xl px-4 py-8">
         <FeedbackMessage tone="error">
-          Candidato não encontrado nesta sessão. Os cadastros ainda são
-          temporários.
+          Candidato não encontrado. Confira o ID e se o estudo ainda está
+          disponível.
         </FeedbackMessage>
         <Link
           to="/candidates"

@@ -6,6 +6,7 @@ export function normalizeCandidateText(value: string): string {
   return value.trim().replace(/\s+/g, " ");
 }
 
+/** Regras locais espelhando CandidateRequest.java; o backend continua soberano. */
 export function validateCandidateForm(
   values: CandidateFormValues,
   existing: Candidate[],
@@ -14,23 +15,19 @@ export function validateCandidateForm(
 ): CandidateFormErrors {
   const errors: CandidateFormErrors = {};
   const name = normalizeCandidateText(values.name);
-  const email = values.email.trim().toLowerCase();
-  const digits = values.phone.replace(/\D/g, "");
+  const code = values.code.trim().toUpperCase();
 
-  if (name.length < 3 || name.length > 120) {
-    errors.name = "Informe um nome entre 3 e 120 caracteres.";
+  if (!name || name.length > 150) {
+    errors.name = "Informe um nome fictício de até 150 caracteres.";
   }
-  if (!email || email.length > 180 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = "Informe um e-mail válido (até 180 caracteres).";
+  if (!/^[A-Z0-9._-]{3,30}$/.test(code)) {
+    errors.code = "Use 3 a 30 caracteres: letras, números, ponto, hífen ou sublinhado.";
   } else if (existing.some((candidate) =>
     candidate.id !== editingId &&
     candidate.studyId === values.studyId &&
-    candidate.email.toLowerCase() === email
+    candidate.code.toUpperCase() === code
   )) {
-    errors.email = "Já existe um candidato com este e-mail neste estudo (simulação).";
-  }
-  if (values.phone.trim() && (digits.length < 10 || digits.length > 11)) {
-    errors.phone = "Informe DDD e telefone com 10 ou 11 dígitos, ou deixe em branco.";
+    errors.code = "Já existe um candidato com este identificador neste estudo.";
   }
   if (!values.studyId || !availableStudyIds.includes(values.studyId)) {
     errors.studyId = "Selecione um estudo válido da lista.";

@@ -7,7 +7,8 @@ import { assessInclusionPreview } from "./inclusionValidation";
 
 const candidate: Candidate = {
   id: "cand1", studyId: "study1", studyTitle: "Estudo de teste",
-  name: "Maria", email: "maria@example.com", phone: "", createdAt: "2026-11-03T12:00:00Z",
+  name: "Maria", code: "CAND-001", status: "CADASTRADO",
+  createdAt: "2026-11-03T12:00:00Z",
 };
 const criteria: StudyCriterion[] = [
   { id: "incl", studyId: "study1", type: "INCLUSAO", description: "Inclusão fictícia", order: 1 },

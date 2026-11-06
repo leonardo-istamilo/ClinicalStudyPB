@@ -37,10 +37,10 @@ vi.mock("../eligibility/hooks/useStudyCriteria", () => ({
 const candidate: Candidate = {
   id: "cand1",
   name: "Maria",
-  email: "maria@example.com",
-  phone: "",
+  code: "CAND-001",
   studyId: "study1",
   studyTitle: "Estudo fictício",
+  status: "CADASTRADO",
   createdAt: "2026-11-03T12:00:00Z",
 };
 const consent = {
