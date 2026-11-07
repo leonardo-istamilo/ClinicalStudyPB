@@ -41,19 +41,21 @@ function Field({
   label,
   error,
   hint,
+  required,
   children,
 }: {
   id: CriterionFormField;
   label: string;
   error?: string;
   hint?: string;
+  required?: boolean;
   children: ReactNode;
 }) {
   return (
     <div>
       <label htmlFor={id} className="mb-1 block text-sm font-semibold text-slate-700">
         {label}
-        <span className="text-red-600"> *</span>
+        {required && <span className="text-red-600"> *</span>}
       </label>
       {children}
       {hint && !error && (
@@ -155,7 +157,7 @@ export function CriterionForm({
           id="order"
           label="Ordem"
           error={errors.order}
-          hint="Posição dentro do grupo: 1 aparece primeiro."
+          hint="Opcional. Em branco, o critério vai para o fim do grupo (na edição, mantém a ordem atual)."
         >
           <input
             id="order"
@@ -175,6 +177,7 @@ export function CriterionForm({
           <Field
             id="description"
             label="Descrição"
+            required
             error={errors.description}
             hint={`${values.description.length}/${DESCRIPTION_MAX} caracteres`}
           >

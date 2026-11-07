@@ -1,8 +1,12 @@
 import { createContext, useContext } from "react";
 import type { Criterion, CriterionInput } from "../types";
 
+export type CriteriaState = { loading: boolean; error: string | null };
+
 export type CriteriaStore = {
   getCriteria: (studyId: string) => Criterion[];
+  getState: (studyId: string) => CriteriaState;
+  loadCriteria: (studyId: string, signal?: AbortSignal) => Promise<void>;
   createCriterion: (studyId: string, input: CriterionInput) => Promise<void>;
   updateCriterion: (
     studyId: string,

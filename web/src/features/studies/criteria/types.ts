@@ -11,11 +11,12 @@ export type Criterion = {
   createdAt?: string;
 };
 
-// Corpo do POST/PUT (CriterionRequest): tipo, descrição e ordem.
+// Corpo do POST/PUT (CriterionRequest): A ordem é opcional: na criação, sem ordem o
+// critério vai para o fim do seu tipo; na alteração, sem ordem mantém a atual.
 export type CriterionInput = {
   type: CriterionType;
   description: string;
-  order: number;
+  order?: number;
 };
 
 export const criterionTypeLabels: Record<CriterionType, string> = {

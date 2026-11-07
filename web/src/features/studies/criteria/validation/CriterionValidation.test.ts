@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  criterionToFormValues,
   emptyCriterionForm,
-  nextOrder,
   toCriterionPayload,
   validateCriterionForm,
 } from "./CriterionValidation";
-import type { Criterion } from "../types";
 
 const valid = {
   type: "INCLUSAO" as const,
@@ -14,22 +13,22 @@ const valid = {
 };
 
 describe("validateCriterionForm", () => {
-  it("aceita um critério válido", () => {
+  it("aceita um critério válido, com ou sem ordem", () => {
     expect(validateCriterionForm(valid)).toEqual({});
+    expect(validateCriterionForm({ ...valid, order: "" })).toEqual({});
   });
 
-  it("exige tipo, descrição e ordem", () => {
+  it("exige tipo e descrição", () => {
     const errors = validateCriterionForm({ type: "", description: " ", order: "" });
     expect(errors.type).toBe("Selecione o tipo do critério.");
     expect(errors.description).toBe("Informe a descrição do critério.");
-    expect(errors.order).toBe("Informe a ordem de exibição.");
+    expect(errors.order).toBeUndefined(); // ordem é opcional
   });
 
-  it("limita a descrição entre 5 e 500 caracteres", () => {
-    expect(validateCriterionForm({ ...valid, description: "abcd" }).description).toBeTruthy();
-    expect(validateCriterionForm({ ...valid, description: "a".repeat(501) }).description).toBeTruthy();
-    expect(validateCriterionForm({ ...valid, description: "a".repeat(5) }).description).toBeUndefined();
-    expect(validateCriterionForm({ ...valid, description: "a".repeat(500) }).description).toBeUndefined();
+  it("limita a descrição a 1000 caracteres", () => {
+    expect(validateCriterionForm({ ...valid, description: "a" }).description).toBeUndefined();    
+    expect(validateCriterionForm({ ...valid, description: "a".repeat(1001) }).description).toBeTruthy();
+    expect(validateCriterionForm({ ...valid, description: "a".repeat(1000) }).description).toBeUndefined();
   });
 
   it("rejeita ordem inválida e aceita as bordas", () => {
@@ -52,20 +51,23 @@ describe("toCriterionPayload", () => {
       toCriterionPayload({ type: "EXCLUSAO", description: "  Gestante   ou lactante ", order: "2" }),
     ).toEqual({ type: "EXCLUSAO", description: "Gestante ou lactante", order: 2 });
   });
+
+  it("omite a ordem quando o campo está vazio", () => {
+    const payload = toCriterionPayload({ ...valid, order: " " });
+    expect(payload).toEqual({ type: "INCLUSAO", description: "Tem 18 anos ou mais." });
+    expect("order" in payload).toBe(false);
+  });
 });
 
-describe("nextOrder", () => {
-  const criteria: Criterion[] = [
-    { id: "a", studyId: "s", type: "INCLUSAO", description: "x", order: 1 },
-    { id: "b", studyId: "s", type: "INCLUSAO", description: "y", order: 3 },
-    { id: "c", studyId: "s", type: "EXCLUSAO", description: "z", order: 1 },
-  ];
-  it("calcula a próxima ordem por grupo", () => {
-    expect(nextOrder(criteria, "INCLUSAO")).toBe(4);
-    expect(nextOrder(criteria, "EXCLUSAO")).toBe(2);
-    expect(nextOrder([], "INCLUSAO")).toBe(1);
+describe("conversões do formulário", () => {
+  it("emptyCriterionForm começa sem ordem", () => {
+    expect(emptyCriterionForm("EXCLUSAO")).toEqual({ type: "EXCLUSAO", description: "", order: "" });
+    expect(emptyCriterionForm()).toEqual({ type: "", description: "", order: "" });
   });
-  it("emptyCriterionForm usa o tipo e a ordem informados", () => {
-    expect(emptyCriterionForm("EXCLUSAO", 2)).toEqual({ type: "EXCLUSAO", description: "", order: "2" });
+ 
+  it("criterionToFormValues preenche tipo, descrição e ordem", () => {
+    expect(
+      criterionToFormValues({ id: "1", studyId: "s", type: "INCLUSAO", description: "x", order: 3 }),
+    ).toEqual({ type: "INCLUSAO", description: "x", order: "3" });
   });
 });
