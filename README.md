@@ -976,7 +976,7 @@ a seguir temos a **tabela de mapeamento de funcionalidades desenvolvidas**. Uma 
 | RF06 | Definir visitas previstas e atividades | Web | Sem implementação confirmada |
 | RF07 | Gerenciar estados: planejamento, recrutamento, execução e encerrado | Web | Sem implementação confirmada (o estado já existe no estudo, iniciando em planejamento, mas ainda não há operação para alterá-lo) |
 | RF08 | Cadastrar candidatos vinculados a um estudo | Web | Sem implementação confirmada |
-| RF09 | Registrar avaliação de elegibilidade | Web | Parcial: API registra e consulta avaliações com resultado calculado a partir dos critérios; cada reavaliação cria um novo registro para manter o histórico. Interface web não confirmada |
+| RF09 | Registrar avaliação de elegibilidade | Web | Parcial: API registra e consulta avaliações com resultado ELEGIVEL, INELEGIVEL ou PENDENTE; resposta PENDENTE é válida, enquanto critério omitido é rejeitado. Cada reavaliação cria um novo registro. Interface web não confirmada |
 | RF10 | Registrar consentimento simulado | Web | Sem implementação confirmada |
 | RF11 | Incluir elegíveis com consentimento, respeitando vagas | Web | Sem implementação confirmada |
 | RF12 | Agendar visitas para participantes incluídos | Web | Sem implementação confirmada |
