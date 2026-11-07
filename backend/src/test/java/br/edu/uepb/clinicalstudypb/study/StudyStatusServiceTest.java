@@ -70,32 +70,33 @@ class StudyStatusServiceTest {
 
     @ParameterizedTest
     @CsvSource({
+            "PLANEJAMENTO, PLANEJAMENTO",
             "PLANEJAMENTO, EXECUCAO",
             "PLANEJAMENTO, ENCERRADO",
-            "PLANEJAMENTO, PLANEJAMENTO",
             "RECRUTAMENTO, PLANEJAMENTO",
+            "RECRUTAMENTO, RECRUTAMENTO",
             "RECRUTAMENTO, ENCERRADO",
-            "EXECUCAO, RECRUTAMENTO"})
+            "EXECUCAO, PLANEJAMENTO",
+            "EXECUCAO, RECRUTAMENTO",
+            "EXECUCAO, EXECUCAO",
+            "ENCERRADO, PLANEJAMENTO",
+            "ENCERRADO, RECRUTAMENTO",
+            "ENCERRADO, EXECUCAO",
+            "ENCERRADO, ENCERRADO"})
     @DisplayName("transição inválida devolve 409 com o estado permitido e não grava")
     void invalidTransition(StudyStatus from, StudyStatus to) {
         Study s = studyIn(from);
 
-        assertThatThrownBy(() -> studyService.changeStatus(s.getId(), to))
-                .isInstanceOf(ConflictException.class)
-                .hasMessageContaining(from + " → " + to)
-                .hasMessageContaining(from.allowedNext().iterator().next().name());
+        var exception = assertThatThrownBy(() -> studyService.changeStatus(s.getId(), to))
+                .isInstanceOf(ConflictException.class);
+        if (from.allowedNext().isEmpty()) {
+            exception.hasMessageContaining(from.name())
+                    .hasMessageContaining("não pode mudar de estado");
+        } else {
+            exception.hasMessageContaining(from + " → " + to)
+                    .hasMessageContaining(from.allowedNext().iterator().next().name());
+        }
         assertThat(s.getStatus()).isEqualTo(from);
-        verify(studyRepository, never()).save(any());
-    }
-
-    @Test
-    @DisplayName("estudo ENCERRADO não muda mais de estado")
-    void closedStudyCannotChange() {
-        Study s = studyIn(StudyStatus.ENCERRADO);
-
-        assertThatThrownBy(() -> studyService.changeStatus(s.getId(), StudyStatus.EXECUCAO))
-                .isInstanceOf(ConflictException.class)
-                .hasMessageContaining("ENCERRADO");
         verify(studyRepository, never()).save(any());
     }
 
