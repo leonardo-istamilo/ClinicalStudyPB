@@ -9,6 +9,9 @@ export const routePermissions = {
   // RF05: leitura para PESQUISADOR e COORDENADOR; escrita só para PESQUISADOR.
   criteriaRead: ["PESQUISADOR", "COORDENADOR"],
   criteriaWrite: ["PESQUISADOR"],
+  // RF06 (suposição até o backend definir): leitura para PESQUISADOR e COORDENADOR; escrita só para PESQUISADOR.
+  visitsRead: ["PESQUISADOR", "COORDENADOR"],
+  visitsWrite: ["PESQUISADOR"],
   // RF07: a transição de estado é separada da edição de dados do estudo.
   studiesStatusWrite: ["PESQUISADOR", "COORDENADOR"],
   // RF08: contrato real do CandidateController.

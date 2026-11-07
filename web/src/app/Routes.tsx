@@ -20,6 +20,11 @@ import { CriteriaProvider } from "../features/studies/criteria/context/CriteriaP
 import { StudyCriteriaPage } from "../features/studies/criteria/pages/StudyCriteriaPage";
 import { CriterionFormPage } from "../features/studies/criteria/pages/CriterionFormPage";
 
+import { VisitsProvider } from "../features/studies/visits/context/VisitsProvider";
+import { StudyVisitsPage } from "../features/studies/visits/pages/StudyVisitsPage";
+import { VisitFormPage } from "../features/studies/visits/pages/VisitFormPage";
+import { ActivityFormPage } from "../features/studies/visits/pages/ActivityFormPage";
+
 // Layout compartilhado
 import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
 import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
@@ -46,7 +51,9 @@ export const router = createBrowserRouter([
           <StudiesProvider>
             <CandidatesProvider>
               <CriteriaProvider>
-                <AppLayout />
+                <VisitsProvider>
+                  <AppLayout />
+                </VisitsProvider>
               </CriteriaProvider>
             </CandidatesProvider>
           </StudiesProvider>
@@ -97,7 +104,7 @@ export const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
-      // RF05 / Task #3615: gerenciamento de critérios de elegibilidade.
+      // RF05 / Task #3591: gerenciamento de critérios.
       {
         path: "/studies/:studyId/criteria",
         element: (
@@ -122,6 +129,43 @@ export const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+      // RF06 / Task #3599: gerenciamento de visitas e atividades.
+      { 
+        path: "/studies/:studyId/visits",
+         element: (
+          <ProtectedRoute allowedRoles={routePermissions.visitsRead}>
+            <StudyVisitsPage />
+          </ProtectedRoute>) 
+      },
+      { 
+        path: "/studies/:studyId/visits/new", 
+          element: (
+            <ProtectedRoute allowedRoles={routePermissions.visitsWrite}>
+              <VisitFormPage mode="create" />
+            </ProtectedRoute>) 
+      },
+      { 
+        path: "/studies/:studyId/visits/:visitId/edit", 
+          element: (
+            <ProtectedRoute allowedRoles={routePermissions.visitsWrite}>
+              <VisitFormPage mode="edit" />
+            </ProtectedRoute>) 
+      },
+      { 
+        path: "/studies/:studyId/visits/:visitId/activities/new", 
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.visitsWrite}>
+            <ActivityFormPage mode="create" />
+          </ProtectedRoute>) 
+      },
+      { 
+        path: "/studies/:studyId/visits/:visitId/activities/:activityId/edit", 
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.visitsWrite}>
+            <ActivityFormPage mode="edit" />
+          </ProtectedRoute>) 
+      },
+
       // Gerenciamento de usuários
       {
         path: "/users",

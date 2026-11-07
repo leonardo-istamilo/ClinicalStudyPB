@@ -62,15 +62,17 @@ function StudyActions({
   canEdit,
   canChangeStatus,
   canViewCriteria,
+  canViewVisits,
   onOpenStatus,
 }: {
   study: Study;
   canEdit: boolean;
   canChangeStatus: boolean;
   canViewCriteria: boolean;
+  canViewVisits: boolean;
   onOpenStatus: (id: string) => void;
 }) {
-  if (!canEdit && !canChangeStatus && !canViewCriteria) return null;
+  if (!canEdit && !canChangeStatus && !canViewCriteria && !canViewVisits) return null;
   return (
     <div className="flex flex-wrap gap-2">
       {canViewCriteria && (
@@ -82,6 +84,17 @@ function StudyActions({
           Critérios
         </Link>
       )}
+
+      {canViewVisits && (
+        <Link
+          to={`/studies/${study.id}/visits`}
+          aria-label={`Visitas de ${study.title}`}
+          className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          Visitas
+        </Link>
+      )}
+
       {canEdit && (
         <Link
           to={`/studies/${study.id}/edit`}
@@ -91,6 +104,7 @@ function StudyActions({
           Editar
         </Link>
       )}
+
       {canChangeStatus && (
         <button
           type="button"
@@ -127,6 +141,10 @@ export function StudiesPage() {
   const canViewCriteria = canAccessRole(
     user?.role,
     routePermissions.criteriaRead,
+  );
+  const canViewVisits = canAccessRole(
+    user?.role, 
+    routePermissions.visitsRead
   );
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("TODOS");
@@ -358,6 +376,7 @@ export function StudiesPage() {
                           canEdit={canEdit}
                           canChangeStatus={canChangeStatus}
                           canViewCriteria={canViewCriteria}
+                          canViewVisits={canViewVisits}
                           onOpenStatus={setEditingStatusId}
                         />
                       </td>
@@ -392,6 +411,7 @@ export function StudiesPage() {
                     canEdit={canEdit}
                     canChangeStatus={canChangeStatus}
                     canViewCriteria={canViewCriteria}
+                    canViewVisits={canViewVisits}
                     onOpenStatus={setEditingStatusId}
                   />
                 </article>
