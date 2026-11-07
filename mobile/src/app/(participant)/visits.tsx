@@ -1,18 +1,82 @@
-import { View, Text, StyleSheet } from 'react-native';
+
+import { useState } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
+
+import { ScreenState } from '../../components/ScreenState';
+import { theme } from '../../theme';
+
+type ViewState = 'empty' | 'error';
 
 export default function VisitsScreen() {
+  const [state, setState] = useState<ViewState>('empty');
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.heading}>Próximas Visitas e Histórico</Text>
-      <Text style={styles.description}>
-        Aqui serão exibidas suas visitas agendadas, histórico de comparecimento (RF18) e opções de confirmação ou reagendamento (RF19).
+    <ScrollView
+      style={styles.page}
+      contentContainerStyle={styles.content}
+    >
+      <Text style={styles.intro}>
+        Acompanhe suas próximas visitas e o
+        histórico de comparecimento.
       </Text>
-    </View>
+
+      {state === 'empty' ? (
+        <ScreenState
+          title="Nenhuma visita encontrada"
+          description="Suas visitas agendadas aparecerão aqui quando estiverem disponíveis."
+        />
+      ) : (
+        <ScreenState
+          title="Erro ao carregar visitas"
+          description="Não foi possível obter as visitas."
+          onRetry={() => setState('empty')}
+        />
+      )}
+
+      {__DEV__ && (
+        <TouchableOpacity
+          testID="visits-toggle-error"
+          style={styles.demo}
+          onPress={() =>
+            setState(current =>
+              current === 'empty' ? 'error' : 'empty'
+            )
+          }
+        >
+          <Text style={styles.demoText}>
+            Simular {state === 'empty' ? 'erro' : 'lista vazia'}
+          </Text>
+        </TouchableOpacity>
+      )}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, justifyContent: 'center', alignItems: 'center' },
-  heading: { fontSize: 20, fontWeight: 'bold', marginBottom: 12, textAlign: 'center' },
-  description: { fontSize: 14, color: '#475569', textAlign: 'center' },
+  page: {
+    flex: 1,
+    backgroundColor: theme.white,
+  },
+  content: {
+    padding: 20,
+    flexGrow: 1,
+  },
+  intro: {
+    fontSize: 12,
+    color: theme.muted,
+  },
+  demo: {
+    alignItems: 'center',
+    marginTop: 30,
+    padding: 12,
+  },
+  demoText: {
+    fontSize: 12,
+    color: theme.teal,
+  },
 });
