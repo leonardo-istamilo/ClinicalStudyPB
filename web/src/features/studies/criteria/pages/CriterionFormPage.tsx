@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useAuth } from "../../../auth/context/AuthContext";
 import { useApiErrorHandler } from "../../../auth/hooks/useApiErrorHandler";
 import { CriterionForm } from "../components/CriterionForm";
 import { useCriteria } from "../context/CriteriaContext";
@@ -7,7 +8,6 @@ import type { Criterion, CriterionType } from "../types";
 import {
   criterionToFormValues,
   emptyCriterionForm,
-  nextOrder,
   toCriterionPayload,
 } from "../validation/CriterionValidation";
 import type { CriterionFormValues } from "../validation/CriterionValidation";
@@ -20,25 +20,57 @@ function parseType(value: string | null): CriterionType | "" {
 
 export function CriterionFormPage({ mode }: CriterionFormPageProps) {
   const { studyId = "", criterionId } = useParams();
-  const { getCriteria } = useCriteria();
+  const { getCriteria, getState, loadCriteria } = useCriteria();
   const criteria = getCriteria(studyId);
+
+  useEffect(() => {
+    if (mode !== "edit") return;
+    const controller = new AbortController();
+    void loadCriteria(studyId, controller.signal);
+    return () => controller.abort();
+  }, [mode, studyId, loadCriteria]);
+ 
+  const { loading, error } = getState(studyId);
+  
   const editingCriterion =
     mode === "edit" ? criteria.find((criterion) => criterion.id === criterionId) : undefined;
+
   const listPath = `/studies/${studyId}/criteria`;
+
+  if (mode === "edit" && loading && !editingCriterion) {
+    return (
+      <main role="status" className="p-8">
+        Carregando critério...
+      </main>
+    );
+  }
 
   if (mode === "edit" && !editingCriterion) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-8">
-        <h1 className="text-2xl font-bold text-slate-900">Critério não encontrado</h1>
+        <h1 className="text-2xl font-bold text-slate-900">
+          {error ? "Não foi possível carregar o critério" : "Critério não encontrado"}
+        </h1>
         <p className="mt-2 text-sm text-slate-500">
-          O critério solicitado não existe ou foi removido.
+          {error ?? "O critério solicitado não existe ou foi removido."}
         </p>
-        <Link
-          to={listPath}
-          className="mt-6 inline-block rounded-xl border border-teal-700 px-5 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-50"
-        >
-          Voltar para critérios
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {error && (
+            <button
+              type="button"
+              onClick={() => void loadCriteria(studyId)}
+              className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+            >
+              Tentar novamente
+            </button>
+          )}
+          <Link
+            to={listPath}
+            className="inline-block rounded-xl border border-teal-700 px-5 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-50"
+          >
+            Voltar para critérios
+          </Link>
+        </div>
       </main>
     );
   }
@@ -49,7 +81,6 @@ export function CriterionFormPage({ mode }: CriterionFormPageProps) {
       key={`${mode}:${studyId}:${criterionId ?? "new"}`}
       mode={mode}
       studyId={studyId}
-      criteria={criteria}
       editingCriterion={editingCriterion}
     />
   );
@@ -58,26 +89,24 @@ export function CriterionFormPage({ mode }: CriterionFormPageProps) {
 function CriterionFormEditor({
   mode,
   studyId,
-  criteria,
   editingCriterion,
 }: CriterionFormPageProps & {
   studyId: string;
-  criteria: Criterion[];
   editingCriterion?: Criterion;
 }) {
   const isEdit = mode === "edit";
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { isDemo } = useAuth();
   const { createCriterion, updateCriterion } = useCriteria();
   const handleApiError = useApiErrorHandler();
   const [submitting, setSubmitting] = useState(false);
   const [requestError, setRequestError] = useState<string | null>(null);
   const listPath = `/studies/${studyId}/criteria`;
 
-  const presetType = parseType(searchParams.get("type"));
   const initialValues: CriterionFormValues = editingCriterion
     ? criterionToFormValues(editingCriterion)
-    : emptyCriterionForm(presetType, presetType ? nextOrder(criteria, presetType) : 1);
+    : emptyCriterionForm(parseType(searchParams.get("type")));
 
   async function handleSubmit(values: CriterionFormValues) {
     setSubmitting(true);
@@ -89,12 +118,13 @@ function CriterionFormEditor({
       } else if (!isEdit) {
         await createCriterion(studyId, payload);
       }
+      const done = isEdit ? "atualizado" : "cadastrado";
       navigate(listPath, {
         replace: true,
         state: {
-          notice: isEdit
-            ? "Critério atualizado nesta demonstração (somente em memória)."
-            : "Critério cadastrado nesta demonstração (somente em memória).",
+          notice: isDemo
+            ? `Critério ${done} nesta demonstração (somente em memória).`
+            : `Critério ${done} com sucesso.`,
         },
       });
     } catch (err) {

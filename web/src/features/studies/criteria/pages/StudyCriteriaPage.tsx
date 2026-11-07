@@ -11,8 +11,8 @@ import { useCriteria } from "../context/CriteriaContext";
 
 export function StudyCriteriaPage() {
   const { studyId = "" } = useParams();
-  const { user } = useAuth();
-  const { getCriteria } = useCriteria();
+  const { user, isDemo } = useAuth();
+  const { getCriteria, getState, loadCriteria } = useCriteria();
   const { studies, findStudyById } = useStudies();
   const handleApiError = useApiErrorHandler();
   const navigate = useNavigate();
@@ -39,8 +39,16 @@ export function StudyCriteriaPage() {
     };
   }, [studyId, isKnown, findStudyById, handleApiError]);
 
+  // Busca os critérios do estudo sempre que a tela é aberta.
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadCriteria(studyId, controller.signal);
+    return () => controller.abort();
+  }, [studyId, loadCriteria]);
+
   const studyTitle = knownStudy?.title ?? fetchedStudy?.title ?? "Estudo";
   const criteria = getCriteria(studyId);
+  const { loading, error } = getState(studyId);
   const inclusion = criteria.filter((criterion) => criterion.type === "INCLUSAO");
   const exclusion = criteria.filter((criterion) => criterion.type === "EXCLUSAO");
 
@@ -97,16 +105,40 @@ export function StudyCriteriaPage() {
         </p>
       )}
 
-      <div className="mt-8 space-y-6">
-        <CriteriaGroup studyId={studyId} type="INCLUSAO" criteria={inclusion} canWrite={canWrite} />
-        <CriteriaGroup studyId={studyId} type="EXCLUSAO" criteria={exclusion} canWrite={canWrite} />
-      </div>
+      {error && (
+        <div className="mt-6">
+          <FeedbackMessage tone="error">
+            <span>{error}</span>{" "}
+            <button
+              type="button"
+              onClick={() => void loadCriteria(studyId)}
+              className="ml-2 font-semibold underline"
+            >
+              Tentar novamente
+            </button>
+          </FeedbackMessage>
+        </div>
+      )}
+      {loading && (
+        <p role="status" className="mt-6 text-sm text-teal-700">
+          Carregando critérios...
+        </p>
+      )}
 
-      <p className="mt-6 text-xs leading-relaxed text-slate-500">
-        Ambiente demonstrativo: os critérios ficam somente em memória e voltam
-        ao original ao atualizar a página. A integração com a API será feita em
-        outra task.
-      </p>
+      {!loading && !error && (
+        <div className="mt-8 space-y-6">
+          <CriteriaGroup studyId={studyId} type="INCLUSAO" criteria={inclusion} canWrite={canWrite} />
+          <CriteriaGroup studyId={studyId} type="EXCLUSAO" criteria={exclusion} canWrite={canWrite} />
+        </div>
+      )}
+
+      {isDemo && (
+        <p className="mt-6 text-xs leading-relaxed text-slate-500">
+          Ambiente demonstrativo: os critérios ficam somente em memória e voltam
+          ao original ao atualizar a página. A integração com a API será feita em
+          outra task.
+        </p>
+      )}
     </main>
   );
 }
