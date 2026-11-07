@@ -10,25 +10,21 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import { StudyCard } from '../../components/StudyCard';
+import { StudyList } from '../../components/StudyList';
 import { ScreenState } from '../../components/ScreenState';
 import { mockStudies } from '../../mocks/studies';
 import { theme } from '../../theme';
 
-type ListState =
-  | 'success'
-  | 'loading'
-  | 'empty'
-  | 'error';
+type ListState = 'success' | 'loading' | 'empty' | 'error';
 
 export default function StudiesScreen() {
   const router = useRouter();
 
+  // Controla o estado atual da tela.
   const [state, setState] = useState<ListState>('success');
 
+  // Logout provisório até a implementação da autenticação.
   const handleLogout = () => {
-    // Logout provisório até a implementação
-    // do gerenciamento de autenticação.
     router.replace('/');
   };
 
@@ -37,11 +33,12 @@ export default function StudiesScreen() {
       style={styles.container}
       contentContainerStyle={styles.content}
     >
+      {/* Texto introdutório */}
       <Text style={styles.intro}>
-        Acompanhe os estudos clínicos dos quais
-        você participa.
+        Acompanhe os estudos clínicos dos quais você participa.
       </Text>
 
+      {/* Estado de carregamento */}
       {state === 'loading' && (
         <View style={styles.loading}>
           <ActivityIndicator
@@ -56,17 +53,12 @@ export default function StudiesScreen() {
         </View>
       )}
 
+      {/* Estado de sucesso: lista de estudos fictícios */}
       {state === 'success' && (
-        <View testID="studies-list">
-          {mockStudies.map(study => (
-            <StudyCard
-              key={study.id}
-              study={study}
-            />
-          ))}
-        </View>
+        <StudyList studies={mockStudies} />
       )}
 
+      {/* Estado de lista vazia */}
       {state === 'empty' && (
         <ScreenState
           title="Nenhum estudo encontrado"
@@ -74,6 +66,7 @@ export default function StudiesScreen() {
         />
       )}
 
+      {/* Estado de erro */}
       {state === 'error' && (
         <ScreenState
           title="Erro ao carregar estudos"
@@ -82,6 +75,7 @@ export default function StudiesScreen() {
         />
       )}
 
+      {/* Botões para simular os estados durante o desenvolvimento */}
       {__DEV__ && (
         <View style={styles.demoArea}>
           <Text style={styles.demoTitle}>
@@ -89,8 +83,8 @@ export default function StudiesScreen() {
           </Text>
 
           <View style={styles.demoButtons}>
-            {(['success', 'loading', 'empty', 'error'] as const)
-              .map(item => (
+            {(['success', 'loading', 'empty', 'error'] as const).map(
+              item => (
                 <TouchableOpacity
                   key={item}
                   style={styles.demoButton}
@@ -102,15 +96,29 @@ export default function StudiesScreen() {
                     {item}
                   </Text>
                 </TouchableOpacity>
-              ))}
+              )
+            )}
           </View>
         </View>
       )}
 
+      {/* Espaço reservado para a funcionalidade RF20 */}
+      <View style={styles.withdrawalArea}>
+        <Text style={styles.withdrawalTitle}>
+          Retirada voluntária (RF20)
+        </Text>
+
+        <Text style={styles.withdrawalDescription}>
+          Funcionalidade reservada para implementação futura.
+        </Text>
+      </View>
+
+      {/* Botão de saída */}
       <TouchableOpacity
         onPress={handleLogout}
         style={styles.logoutButton}
         accessibilityRole="button"
+        testID="logout-button"
       >
         <Text style={styles.logoutText}>
           Sair da conta
@@ -125,25 +133,30 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.background,
   },
+
   content: {
     flexGrow: 1,
     padding: 20,
   },
+
   intro: {
     fontSize: 13,
     color: theme.muted,
     marginBottom: 20,
     lineHeight: 20,
   },
+
   loading: {
     alignItems: 'center',
     justifyContent: 'center',
     padding: 40,
   },
+
   loadingText: {
     color: theme.muted,
     marginTop: 12,
   },
+
   demoArea: {
     marginTop: 20,
     padding: 12,
@@ -151,30 +164,58 @@ const styles = StyleSheet.create({
     borderColor: theme.border,
     borderRadius: 8,
   },
+
   demoTitle: {
     fontSize: 12,
     color: theme.muted,
     marginBottom: 10,
   },
+
   demoButtons: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
   },
+
   demoButton: {
     backgroundColor: theme.pale,
     padding: 8,
     borderRadius: 6,
   },
+
   demoButtonText: {
     fontSize: 11,
     color: theme.tealDark,
   },
+
+  withdrawalArea: {
+    marginTop: 24,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 10,
+    backgroundColor: theme.white,
+  },
+
+  withdrawalTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: theme.navy,
+    marginBottom: 6,
+  },
+
+  withdrawalDescription: {
+    fontSize: 12,
+    color: theme.muted,
+    lineHeight: 18,
+  },
+
   logoutButton: {
     marginTop: 24,
     alignItems: 'center',
     padding: 12,
   },
+
   logoutText: {
     fontSize: 14,
     fontWeight: '600',
