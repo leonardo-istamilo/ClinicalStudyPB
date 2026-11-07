@@ -99,6 +99,26 @@ class EligibilityEvaluationServiceTest {
     }
 
     @Test
+    void createCalculatesPendingWhenAResponseIsPending() {
+        EvaluationResponse response = evaluationService.create(studyId, candidateId, request(
+                new EvaluationAnswerRequest(inclusionId, CriterionAnswer.ATENDE),
+                new EvaluationAnswerRequest(exclusionId, CriterionAnswer.PENDENTE)));
+
+        assertThat(response.result()).isEqualTo(EligibilityResult.PENDENTE);
+        assertThat(response.answers()).extracting(EvaluationAnswerResponse::answer)
+                .contains(CriterionAnswer.PENDENTE);
+    }
+
+    @Test
+    void ineligibleResultTakesPrecedenceOverPendingResponses() {
+        EvaluationResponse response = evaluationService.create(studyId, candidateId, request(
+                new EvaluationAnswerRequest(inclusionId, CriterionAnswer.NAO_ATENDE),
+                new EvaluationAnswerRequest(exclusionId, CriterionAnswer.PENDENTE)));
+
+        assertThat(response.result()).isEqualTo(EligibilityResult.INELEGIVEL);
+    }
+
+    @Test
     void createRejectsCriteriaFromAnotherStudy() {
         UUID foreignCriterionId = UUID.randomUUID();
 
@@ -113,7 +133,7 @@ class EligibilityEvaluationServiceTest {
     }
 
     @Test
-    void createRejectsIncompleteAnswers() {
+    void createRejectsMissingCriterionResponse() {
         assertThatThrownBy(() -> evaluationService.create(studyId, candidateId, request(
                 new EvaluationAnswerRequest(inclusionId, CriterionAnswer.ATENDE))))
                 .isInstanceOf(BusinessException.class)
