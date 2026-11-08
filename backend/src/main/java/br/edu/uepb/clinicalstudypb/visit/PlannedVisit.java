@@ -44,6 +44,9 @@ public class PlannedVisit {
     @Column(nullable = false, length = 100)
     private String name;
 
+    @Column(length = 500)
+    private String description;
+
     /** Posição da visita na sequência do protocolo (1, 2, 3...), única por estudo. */
     @Column(name = "visit_order", nullable = false)
     private Integer visitOrder;

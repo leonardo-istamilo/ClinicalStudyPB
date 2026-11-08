@@ -10,6 +10,9 @@ import br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandler;
 import br.edu.uepb.clinicalstudypb.security.SecurityConfig;
 import br.edu.uepb.clinicalstudypb.study.StudyController;
 import br.edu.uepb.clinicalstudypb.user.UserController;
+import br.edu.uepb.clinicalstudypb.visit.PlannedVisitController;
+import br.edu.uepb.clinicalstudypb.visit.VisitActivityController;
+
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.TestPropertySource;
@@ -23,7 +26,8 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @WebMvcTest(controllers = {AuthController.class, UserController.class, StudyController.class, CriterionController.class,
-        CandidateController.class, EligibilityEvaluationController.class})
+        CandidateController.class, EligibilityEvaluationController.class, PlannedVisitController.class,
+        VisitActivityController.class})
 @Import({SecurityConfig.class, JwtAuthenticationFilter.class, RestSecurityErrorHandler.class, JwtService.class})
 @TestPropertySource(properties = {
         "app.jwt.secret=segredo-de-teste-com-mais-de-32-caracteres-ok",
