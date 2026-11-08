@@ -46,10 +46,10 @@ export function CandidatesPage() {
   >(null);
   const [inclusionNotice, setInclusionNotice] = useState<string | null>(null);
   const canWrite = canAccessRole(user?.role, routePermissions.candidatesWrite);
-  const canPrepareInclusion = canAccessRole(
-    user?.role,
-    routePermissions.inclusionPreviewWrite,
-  );
+  // A prévia da #3638 usa avaliação LOCAL. A #3622 agora salva na API;
+  // não exibir ação de prévia incompatível na sessão autenticada.
+  const canPrepareInclusion =
+    isDemo && canAccessRole(user?.role, routePermissions.inclusionPreviewWrite);
   const canEvaluate = canAccessRole(
     user?.role,
     routePermissions.eligibilityRead,
@@ -119,12 +119,11 @@ export function CandidatesPage() {
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
           <strong>
-            RF08 integrado à API (Task #3614); RF09/RF10/RF11 ainda
-            demonstrativos.
+            RF08 e RF09 integrados à API; RF10/RF11 ainda demonstrativos.
           </strong>{" "}
           {isDemo
             ? "Modo DEV: candidatos, avaliações, consentimentos e prévias são locais e desaparecem ao atualizar."
-            : "Os candidatos são cadastrados e consultados na API RF08. Avaliações, consentimentos e prévias de inclusão continuam somente nesta sessão, sem persistência. A edição real não está disponível no backend."}{" "}
+            : "Candidatos e avaliações de elegibilidade são persistidos nas APIs RF08/RF09. Consulte o histórico de avaliações na tela de critérios. Consentimentos e prévias de inclusão ainda são locais. A edição real de candidatos não está disponível no backend."}{" "}
           Utilize apenas nomes e identificadores fictícios; nenhuma inclusão
           real é feita.
         </div>
@@ -308,7 +307,7 @@ export function CandidatesPage() {
                       Consentimento (simulação)
                     </th>
                     <th scope="col" className="px-6 py-4">
-                      Elegibilidade (simulação)
+                      Elegibilidade
                     </th>
                     <th scope="col" className="px-6 py-4">
                       Inclusão (prévia)
@@ -343,9 +342,11 @@ export function CandidatesPage() {
                         </span>
                       </td>
                       <td className="px-6 py-4 text-xs text-slate-600">
-                        {getEvaluation(candidate.id)
-                          ? "Avaliada localmente"
-                          : "Não avaliada"}
+                        {isDemo
+                          ? getEvaluation(candidate.id)
+                            ? "Avaliada localmente"
+                            : "Não avaliada"
+                          : "Ver resultado no histórico"}
                       </td>
                       <td className="px-6 py-4 text-xs text-slate-600">
                         {getInclusionPreview(candidate.id)
@@ -372,7 +373,9 @@ export function CandidatesPage() {
                               className="font-semibold text-teal-700 hover:underline"
                               to={`/candidates/${candidate.id}/eligibility`}
                             >
-                              Avaliar critérios
+                              {isDemo
+                                ? "Avaliar critérios"
+                                : "Avaliações / histórico"}
                             </Link>
                           )}
                           <Link
@@ -427,9 +430,11 @@ export function CandidatesPage() {
                   </p>
                   <p className="text-slate-600">
                     Elegibilidade:{" "}
-                    {getEvaluation(candidate.id)
-                      ? "Avaliada localmente"
-                      : "Não avaliada"}
+                    {isDemo
+                      ? getEvaluation(candidate.id)
+                        ? "Avaliada localmente"
+                        : "Não avaliada"
+                      : "Ver resultado no histórico"}
                   </p>
                   <p className="text-slate-600">
                     Consentimento:{" "}
@@ -460,7 +465,9 @@ export function CandidatesPage() {
                         className="font-semibold text-teal-700"
                         to={`/candidates/${candidate.id}/eligibility`}
                       >
-                        Avaliar critérios
+                        {isDemo
+                          ? "Avaliar critérios"
+                          : "Avaliações / histórico"}
                       </Link>
                     )}
                     <Link

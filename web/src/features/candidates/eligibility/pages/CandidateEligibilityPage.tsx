@@ -10,6 +10,7 @@ import {
   validateEligibilityAnswers,
 } from "../eligibilityValidation";
 import type { LocalEligibilityEvaluation, StudyCriterion } from "../types";
+import { RealEligibilityEditor } from "./RealEligibilityEditor";
 
 const inputClass = "accent-teal-700 size-4";
 
@@ -17,7 +18,7 @@ export function CandidateEligibilityPage() {
   const { candidateId } = useParams();
   const { findCandidate, getEvaluation, saveEvaluation, loadingCandidates } =
     useCandidates();
-  const { user, isDemo } = useAuth();
+  const { user, isDemo, token } = useAuth();
   const candidate = candidateId ? findCandidate(candidateId) : undefined;
   const { criteria, error, loading, reload } = useStudyCriteria(
     candidate?.studyId ?? "",
@@ -61,7 +62,7 @@ export function CandidateEligibilityPage() {
         ← Voltar para candidatos
       </Link>
       <p className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
-        Recrutamento / RF09 · Task #3621
+        Recrutamento / RF09 · Tasks #3621 e #3622
       </p>
       <h1 className="mt-3 text-3xl font-bold text-slate-900">
         Avaliar critérios de elegibilidade
@@ -74,12 +75,20 @@ export function CandidateEligibilityPage() {
         role="note"
         className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
       >
-        <strong>Interface de avaliação (#3621).</strong> Respostas e registros
-        ficam apenas nesta sessão do navegador.
-        {isDemo
-          ? " Os critérios exibidos são exemplos fictícios DEV."
-          : " Os critérios são consultados da API RF05, mas nenhuma avaliação é enviada à API."}{" "}
-        Persistência e decisão oficial de elegibilidade pertencem à Task #3622.
+        {isDemo ? (
+          <>
+            <strong>Modo DEV:</strong> os critérios são exemplos fictícios.
+            Persistência e decisão oficial não estão disponíveis na simulação;
+            nenhuma avaliação é enviada à API.
+          </>
+        ) : (
+          <>
+            <strong>Integração RF09:</strong> critérios da API RF05 e avaliações
+            oficiais da API RF09. Consulte o histórico para verificar resultados
+            persistidos. Consentimento e prévia de inclusão ainda são
+            demonstrativos nesta interface.
+          </>
+        )}
       </div>
       {loading ? (
         <p role="status" className="mt-6 text-sm text-slate-600">
@@ -107,16 +116,33 @@ export function CandidateEligibilityPage() {
           cadastrar os critérios RF05 antes de avaliar candidatos.
         </div>
       )}
-      {!loading && !error && criteria.length > 0 && (
-        <EligibilityEditor
-          key={`${candidate.id}:${signature}`}
-          criteria={criteria}
-          canWrite={canWrite}
-          previous={currentPrevious}
-          outdated={Boolean(previous && !currentPrevious)}
-          onSave={(answers) => saveEvaluation(candidate.id, criteria, answers)}
-        />
-      )}
+      {!loading &&
+        (!isDemo || (!error && criteria.length > 0)) &&
+        (isDemo ? (
+          <EligibilityEditor
+            key={`${candidate.id}:${signature}`}
+            criteria={criteria}
+            canWrite={canWrite}
+            previous={currentPrevious}
+            outdated={Boolean(previous && !currentPrevious)}
+            onSave={(answers) =>
+              saveEvaluation(candidate.id, criteria, answers)
+            }
+          />
+        ) : token ? (
+          <RealEligibilityEditor
+            key={`${candidate.id}:${signature}`}
+            candidateId={candidate.id}
+            studyId={candidate.studyId}
+            criteria={criteria}
+            token={token}
+            canWrite={canWrite}
+          />
+        ) : (
+          <FeedbackMessage tone="error">
+            Sessão expirada. Faça login novamente.
+          </FeedbackMessage>
+        ))}
     </main>
   );
 }
