@@ -3,22 +3,25 @@ package br.edu.uepb.clinicalstudypb.candidate;
 import br.edu.uepb.clinicalstudypb.exception.ApiError;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/studies/{studyId}/candidates/{candidateId}/inclusion")
+@RequestMapping("/api/studies/{studyId}")
 @Tag(name = "Participantes incluídos", description = "Inclusão transacional de candidato elegível (RF11).")
 public class IncludedParticipantController {
 
@@ -28,7 +31,7 @@ public class IncludedParticipantController {
         this.includedParticipantService = includedParticipantService;
     }
 
-    @PostMapping
+    @PostMapping("/candidates/{candidateId}/inclusion")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('COORDENADOR')")
     @Operation(
@@ -55,5 +58,26 @@ public class IncludedParticipantController {
     public IncludedParticipantResponse include(
             @PathVariable UUID studyId, @PathVariable UUID candidateId) {
         return includedParticipantService.include(studyId, candidateId);
+    }
+
+    @GetMapping("/included-participants")
+    @PreAuthorize("hasAnyRole('PESQUISADOR','COORDENADOR')")
+    @Operation(
+            summary = "Listar participantes incluídos no estudo",
+            description = "Retorna os participantes incluídos, do mais antigo para o mais recente. "
+                    + "Lista vazia se ainda não houver inclusões. Retorna 404 se o estudo não existir.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Lista de participantes incluídos",
+                    content = @Content(array = @ArraySchema(
+                            schema = @Schema(implementation = IncludedParticipantResponse.class)))),
+            @ApiResponse(responseCode = "401", description = "Autenticação obrigatória",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "403", description = "Perfil sem permissão de consulta",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "404", description = "Estudo não encontrado",
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public List<IncludedParticipantResponse> list(@PathVariable UUID studyId) {
+        return includedParticipantService.listByStudy(studyId);
     }
 }

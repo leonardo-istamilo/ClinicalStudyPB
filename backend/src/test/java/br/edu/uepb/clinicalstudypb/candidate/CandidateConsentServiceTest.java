@@ -69,6 +69,49 @@ class CandidateConsentServiceTest {
         verify(consentRepository, never()).save(any());
     }
 
+    @Test
+    void getReturnsRegisteredConsent() {
+        UUID studyId = UUID.randomUUID();
+        Candidate candidate = candidate(studyId);
+        CandidateConsent consent = new CandidateConsent();
+        consent.setId(UUID.randomUUID());
+        consent.setCandidate(candidate);
+        consent.onCreate();
+        when(candidateRepository.findByIdAndStudyId(candidate.getId(), studyId)).thenReturn(Optional.of(candidate));
+        when(consentRepository.findByCandidateId(candidate.getId())).thenReturn(Optional.of(consent));
+
+        CandidateConsentResponse response = consentService.get(studyId, candidate.getId());
+
+        assertThat(response.id()).isEqualTo(consent.getId());
+        assertThat(response.studyId()).isEqualTo(studyId);
+        assertThat(response.candidateId()).isEqualTo(candidate.getId());
+        assertThat(response.acceptedAt()).isNotNull();
+    }
+
+    @Test
+    void getRejectsCandidateNotFoundInStudy() {
+        UUID studyId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        when(candidateRepository.findByIdAndStudyId(candidateId, studyId)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> consentService.get(studyId, candidateId))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("Candidato não encontrado");
+        verify(consentRepository, never()).findByCandidateId(any());
+    }
+
+    @Test
+    void getRejectsCandidateWithoutConsent() {
+        UUID studyId = UUID.randomUUID();
+        Candidate candidate = candidate(studyId);
+        when(candidateRepository.findByIdAndStudyId(candidate.getId(), studyId)).thenReturn(Optional.of(candidate));
+        when(consentRepository.findByCandidateId(candidate.getId())).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> consentService.get(studyId, candidate.getId()))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("O candidato ainda não possui consentimento registrado");
+    }
+
     private Candidate candidate(UUID studyId) {
         Study study = new Study();
         study.setId(studyId);

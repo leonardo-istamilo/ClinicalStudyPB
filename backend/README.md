@@ -55,6 +55,11 @@ guarda `included_at` e impede mais de um vínculo para o mesmo par
 `V11__create_candidate_consents.sql`, que persiste o aceite simulado e seu timestamp
 em `accepted_at`, com no máximo um aceite por candidato.
 
+Para recuperar o aceite depois de recarregar a aplicação, use
+`GET /api/studies/{studyId}/candidates/{candidateId}/consent`, liberado para
+`COORDENADOR` e `PESQUISADOR`. Retorna 200 com o mesmo corpo do registro; candidato
+inexistente no estudo ou sem consentimento registrado retorna 404.
+
 O coordenador registra o aceite simulado com
 `POST /api/studies/{studyId}/candidates/{candidateId}/consent`. A inclusão é feita
 por `POST /api/studies/{studyId}/candidates/{candidateId}/inclusion`. Em uma única
@@ -71,6 +76,12 @@ inclusão documenta no Swagger as respostas 201, 400, 401, 403, 404, 409 e 422,
 incluindo o schema `ApiError` e a distinção entre conflito por duplicidade/limite e
 regra de elegibilidade/consentimento. Os testes de API verificam os códigos HTTP e
 mensagens específicas desses casos.
+
+A listagem dos participantes incluídos de um estudo é feita por
+`GET /api/studies/{studyId}/included-participants`, liberada para `COORDENADOR` e
+`PESQUISADOR` e ordenada por `included_at`. Estudo inexistente retorna 404; estudo
+sem inclusões retorna lista vazia. Serve para atualizar a tela depois de recarregar a
+aplicação, mostrando a inclusão real.
 
 **Validação de persistência (2026-11-08):** com PostgreSQL saudável, uma inicialização
 não web de `mvn spring-boot:run` validou as 11 migrations, aplicou V11 e iniciou a
