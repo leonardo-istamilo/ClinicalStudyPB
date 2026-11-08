@@ -4,9 +4,9 @@ API REST do ClinicalStudyPB, construída com Java 21 e Spring Boot. A configura�
 e as dependências estão em [`pom.xml`](pom.xml).
 
 > **Escopo deste documento:** este README foi criado na Task 3607 e atualizado nas
-> Tasks 3615, 3628, 3635, 3636 e 3637. Registra somente os testes/documentação dessas tasks e o
-> modelo, o aceite simulado de consentimento e o fluxo transacional de inclusão de
-> participante (RF10/RF11); não descreve as funcionalidades anteriores fora desse escopo.
+> Tasks 3598, 3615, 3628, 3635, 3636 e 3637. Registra os testes/documentação dessas tasks,
+> o cronograma de visitas previstas (RF06), o consentimento simulado e a inclusão de
+> participantes (RF10/RF11).
 
 ## Testes
 
@@ -15,6 +15,12 @@ Execute os comandos a partir da pasta `backend`:
 ```powershell
 # Testes unitários do serviço de transição de estados (RF07)
 mvn "-Dtest=StudyStatusServiceTest" test
+
+# API de visitas previstas e atividades (RF06)
+mvn "-DforkCount=0" "-Dtest=PlannedVisitApiTest" test
+
+# Testes unitários do serviço de visitas previstas (Task 3601)
+mvn "-DforkCount=0" "-Dtest=PlannedVisitServiceTest" test
 
 # Inclusão transacional e aceite de consentimento (RF10/RF11)
 mvn "-Dtest=IncludedParticipantServiceTest,CandidateConsentServiceTest,ParticipantInclusionApiTest" test
@@ -104,6 +110,30 @@ aplicação, mostrando a inclusão real.
 não web de `mvn spring-boot:run` validou as migrations e iniciou a aplicação com
 `ddl-auto=validate`. A aplicação encerrou normalmente após confirmar o contexto Spring
 e o mapeamento JPA.
+
+## Visitas previstas e atividades (RF06)
+
+As visitas previstas são o cronograma do protocolo, não agendamentos de participantes.
+O pesquisador pode criar e alterar visitas e atividades; pesquisador e coordenador podem
+consultá-las. A API publica:
+
+| Método | Endpoint | Acesso |
+|---|---|---|
+| `POST` | `/api/studies/{studyId}/visits` | PESQUISADOR |
+| `GET` | `/api/studies/{studyId}/visits` | PESQUISADOR, COORDENADOR |
+| `PUT` | `/api/studies/{studyId}/visits/{visitId}` | PESQUISADOR |
+| `POST` | `/api/studies/{studyId}/visits/{visitId}/activities` | PESQUISADOR |
+| `GET` | `/api/studies/{studyId}/visits/{visitId}/activities` | PESQUISADOR, COORDENADOR |
+| `PUT` | `/api/studies/{studyId}/visits/{visitId}/activities/{activityId}` | PESQUISADOR |
+
+O nome é obrigatório. A ordem da visita é única por estudo e a ordem da atividade é
+única por visita; quando omitida na criação, a ordem é atribuída ao final. Conflitos
+de ordem retornam 409, dados inválidos 400 e estudo/visita inexistente 404. A descrição
+da visita é persistida pela migration `V13__add_description_to_planned_visits.sql`.
+As respostas de visitas incluem as atividades em ordem; também há endpoint próprio para
+consultá-las. Os contratos, permissões e respostas estão documentados no Swagger.
+`PlannedVisitServiceTest` cobre criação válida, atribuição automática de ordem, estudo
+inexistente e rejeição de ordem duplicada.
 
 ## Estados do estudo (RF07)
 
