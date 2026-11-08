@@ -3,10 +3,10 @@
 API REST do ClinicalStudyPB, construída com Java 21 e Spring Boot. A configuração Maven
 e as dependências estão em [`pom.xml`](pom.xml).
 
-> **Escopo deste documento:** este README foi criado na Task 3607 e atualizado na
-> Task 3615. Registra somente os testes e a documentação adicionados nessas tasks
-> (transições de estado RF07 e cadastro de candidatos RF08); não descreve as
-> funcionalidades do backend implementadas antes delas.
+> **Escopo deste documento:** este README foi criado na Task 3607 e atualizado nas
+> Tasks 3615 e 3635. Registra somente os testes/documentação dessas tasks e a entidade
+> de participante incluído com sua migration (RF11); não descreve as funcionalidades
+> do backend implementadas antes delas nem os fluxos de inclusão das tasks seguintes.
 
 ## Testes
 
@@ -37,7 +37,25 @@ mvn "-Dtest=CandidateServiceTest,CandidateApiTest" test
 `CandidateServiceTest` cobre cadastro válido, estudo inexistente e identificador
 duplicado no mesmo estudo. `CandidateApiTest` verifica as permissões de cadastro e
 consulta por perfil. Na validação da Task 3615, os 18 testes dessas classes passaram;
-a suíte completa passou com 182 testes e o gate JaCoCo atendido.
+a suíte completa passou com 183 testes e o gate JaCoCo atendido na validação da Task 3635.
+
+## Participante incluído — modelo de persistência (RF11)
+
+A Task 3635 adiciona a entidade `IncludedParticipant` e a migration
+`V10__create_included_participants.sql`. O registro referencia estudo e candidato,
+guarda `included_at` e impede mais de um vínculo para o mesmo par
+`(study_id, candidate_id)`.
+
+Esta task entrega somente o modelo e a migration. A validação de elegibilidade,
+consentimento, disponibilidade de vagas e a operação transacional de inclusão ficam
+para as tasks seguintes. A suíte completa mais recente passou com 183 testes e o
+gate JaCoCo atendido.
+
+**Validação de persistência (2026-11-08):** com PostgreSQL saudável, o comando
+`mvn spring-boot:run` iniciou a aplicação com `ddl-auto=validate`. O Flyway validou
+10 migrations e aplicou V9 e V10; o log confirmou a inicialização do Spring Boot.
+Uma consulta ao PostgreSQL confirmou a constraint única
+`uq_included_participants_study_candidate` na tabela `included_participants`.
 
 ## Estados do estudo (RF07)
 
