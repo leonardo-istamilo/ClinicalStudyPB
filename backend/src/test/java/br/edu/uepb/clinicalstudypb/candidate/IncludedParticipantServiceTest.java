@@ -62,7 +62,8 @@ class IncludedParticipantServiceTest {
     private void stubEligibilityAndConsent() {
         when(evaluationRepository.findFirstByCandidateIdOrderByEvaluatedAtDescIdDesc(candidate.getId()))
                 .thenReturn(Optional.of(evaluation));
-        when(consentRepository.existsByCandidateId(candidate.getId())).thenReturn(true);
+        when(consentRepository.existsByCandidateIdAndDecision(candidate.getId(), ConsentDecision.ACEITO))
+                .thenReturn(true);
     }
 
     private void stubNoDuplicate() {
@@ -146,7 +147,7 @@ class IncludedParticipantServiceTest {
         assertThatThrownBy(() -> includedParticipantService.include(study.getId(), candidate.getId()))
                 .isInstanceOf(BusinessException.class)
                 .hasMessageContaining("não é ELEGIVEL");
-        verify(consentRepository, never()).existsByCandidateId(any());
+        verify(consentRepository, never()).existsByCandidateIdAndDecision(any(), any());
         verify(includedParticipantRepository, never()).save(any());
     }
 
@@ -157,7 +158,8 @@ class IncludedParticipantServiceTest {
         stubNoDuplicate();
         when(evaluationRepository.findFirstByCandidateIdOrderByEvaluatedAtDescIdDesc(candidate.getId()))
                 .thenReturn(Optional.of(evaluation));
-        when(consentRepository.existsByCandidateId(candidate.getId())).thenReturn(false);
+        when(consentRepository.existsByCandidateIdAndDecision(candidate.getId(), ConsentDecision.ACEITO))
+                .thenReturn(false);
 
         assertThatThrownBy(() -> includedParticipantService.include(study.getId(), candidate.getId()))
                 .isInstanceOf(BusinessException.class)

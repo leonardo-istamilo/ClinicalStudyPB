@@ -50,7 +50,7 @@ public class IncludedParticipantService {
         if (latestEvaluation.getResult() != EligibilityResult.ELEGIVEL) {
             throw new BusinessException("A avaliação mais recente do candidato não é ELEGIVEL");
         }
-        if (!consentRepository.existsByCandidateId(candidateId)) {
+        if (!consentRepository.existsByCandidateIdAndDecision(candidateId, ConsentDecision.ACEITO)) {
             throw new BusinessException("O candidato não possui consentimento aceito");
         }
         if (includedParticipantRepository.countByStudyId(studyId) >= study.getParticipantLimit()) {

@@ -9,5 +9,7 @@ public interface CandidateConsentRepository extends JpaRepository<CandidateConse
 
     boolean existsByCandidateId(UUID candidateId);
 
+    boolean existsByCandidateIdAndDecision(UUID candidateId, ConsentDecision decision);
+
     Optional<CandidateConsent> findByCandidateId(UUID candidateId);
 }

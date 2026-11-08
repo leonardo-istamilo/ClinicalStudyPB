@@ -1,6 +1,8 @@
 package br.edu.uepb.clinicalstudypb.candidate;
 
+import br.edu.uepb.clinicalstudypb.exception.BusinessException;
 import br.edu.uepb.clinicalstudypb.exception.ResourceNotFoundException;
+import br.edu.uepb.clinicalstudypb.support.TestData;
 import br.edu.uepb.clinicalstudypb.security.JwtAuthenticationFilter;
 import br.edu.uepb.clinicalstudypb.security.JwtService;
 import br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandler;
@@ -18,9 +20,12 @@ import org.springframework.test.context.TestPropertySource;
 import java.time.Instant;
 import java.util.UUID;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -40,8 +45,48 @@ class CandidateConsentGetApiTest extends AbstractApiTest {
     protected CandidateConsentService candidateConsentService;
 
     private CandidateConsentResponse consent(UUID studyId, UUID candidateId) {
-        return new CandidateConsentResponse(UUID.randomUUID(), studyId, candidateId,
-                Instant.parse("2026-11-08T10:00:00Z"));
+        return consent(studyId, candidateId, ConsentDecision.ACEITO);
+    }
+
+    private CandidateConsentResponse consent(UUID studyId, UUID candidateId, ConsentDecision decision) {
+        return new CandidateConsentResponse(UUID.randomUUID(), studyId, candidateId, decision,
+                Instant.parse("2026-11-08T10:00:00Z"), UUID.randomUUID(), "Observação fictícia");
+    }
+
+    @Test
+    void coordinatorCanRegisterConsentDecision() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        CandidateConsentResponse response = consent(studyId, candidateId, ConsentDecision.RECUSADO);
+        when(candidateConsentService.accept(
+                eq(studyId), eq(candidateId), any(), eq(TestData.email(Role.COORDENADOR)))).thenReturn(response);
+
+        mvc.perform(post(URL, studyId, candidateId)
+                        .header("Authorization", bearer(Role.COORDENADOR))
+                        .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                        .content(json(new CandidateConsentRequest(ConsentDecision.RECUSADO, "Recusa fictícia"))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.decision").value("RECUSADO"))
+                .andExpect(jsonPath("$.registeredById").exists())
+                .andExpect(jsonPath("$.note").value("Observação fictícia"));
+    }
+
+    @Test
+    void invalidCandidateOrStudyStatusReturns422() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        when(candidateConsentService.accept(
+                eq(studyId), eq(candidateId), any(), eq(TestData.email(Role.COORDENADOR))))
+                .thenThrow(new BusinessException("O estudo deve estar em RECRUTAMENTO para registrar consentimento"));
+
+        mvc.perform(post(URL, studyId, candidateId)
+                        .header("Authorization", bearer(Role.COORDENADOR))
+                        .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                        .content(json(new CandidateConsentRequest(ConsentDecision.ACEITO, null))))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.status").value(422))
+                .andExpect(jsonPath("$.message").value(
+                        "O estudo deve estar em RECRUTAMENTO para registrar consentimento"));
     }
 
     @ParameterizedTest
@@ -57,7 +102,9 @@ class CandidateConsentGetApiTest extends AbstractApiTest {
                 .andExpect(jsonPath("$.id").value(response.id().toString()))
                 .andExpect(jsonPath("$.studyId").value(studyId.toString()))
                 .andExpect(jsonPath("$.candidateId").value(candidateId.toString()))
-                .andExpect(jsonPath("$.acceptedAt").exists());
+                .andExpect(jsonPath("$.decision").value("ACEITO"))
+                .andExpect(jsonPath("$.acceptedAt").exists())
+                .andExpect(jsonPath("$.note").value("Observação fictícia"));
     }
 
     @ParameterizedTest

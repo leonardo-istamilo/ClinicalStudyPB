@@ -40,7 +40,10 @@ describe("Task #3630 — listagem de consentimentos reais", () => {
           id: "co1",
           candidateId: "c1",
           studyId: "s1",
+          decision: "ACEITO",
           acceptedAt: "2026-11-08T12:00:00Z",
+          registeredById: null,
+          note: null,
         };
       throw new Error("falha");
     });
