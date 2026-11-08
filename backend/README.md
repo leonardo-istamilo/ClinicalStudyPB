@@ -4,9 +4,9 @@ API REST do ClinicalStudyPB, construída com Java 21 e Spring Boot. A configura�
 e as dependências estão em [`pom.xml`](pom.xml).
 
 > **Escopo deste documento:** este README foi criado na Task 3607 e atualizado nas
-> Tasks 3615 e 3635. Registra somente os testes/documentação dessas tasks e a entidade
-> de participante incluído com sua migration (RF11); não descreve as funcionalidades
-> do backend implementadas antes delas nem os fluxos de inclusão das tasks seguintes.
+> Tasks 3615, 3635 e 3636. Registra somente os testes/documentação dessas tasks e o
+> modelo, o aceite simulado de consentimento e o fluxo transacional de inclusão de
+> participante (RF10/RF11); não descreve as funcionalidades anteriores fora desse escopo.
 
 ## Testes
 
@@ -15,6 +15,9 @@ Execute os comandos a partir da pasta `backend`:
 ```powershell
 # Testes unitários do serviço de transição de estados (RF07)
 mvn "-Dtest=StudyStatusServiceTest" test
+
+# Inclusão transacional e aceite de consentimento (RF10/RF11)
+mvn "-Dtest=IncludedParticipantServiceTest,CandidateConsentServiceTest,ParticipantInclusionApiTest" test
 
 # Suíte completa e verificação de cobertura
 mvn verify
@@ -28,6 +31,9 @@ Os relatórios são gerados em `target/site/jacoco/` e `target/surefire-reports/
 tentativas de alteração após o estado final e estudo inexistente. Os casos inválidos
 devem retornar conflito sem persistir a alteração.
 
+Na validação da Task 3636, a suíte completa passou com 200 testes e o gate JaCoCo
+atendido.
+
 Para os testes unitários do cadastro de candidatos (RF08) e os testes de permissão da API:
 
 ```powershell
@@ -39,23 +45,32 @@ duplicado no mesmo estudo. `CandidateApiTest` verifica as permissões de cadastr
 consulta por perfil. Na validação da Task 3615, os 18 testes dessas classes passaram;
 a suíte completa passou com 183 testes e o gate JaCoCo atendido na validação da Task 3635.
 
-## Participante incluído — modelo de persistência (RF11)
+## Consentimento e inclusão de participante (RF10/RF11)
 
 A Task 3635 adiciona a entidade `IncludedParticipant` e a migration
 `V10__create_included_participants.sql`. O registro referencia estudo e candidato,
 guarda `included_at` e impede mais de um vínculo para o mesmo par
-`(study_id, candidate_id)`.
+`(study_id, candidate_id)`. A Task 3636 adiciona `CandidateConsent` e a migration
+`V11__create_candidate_consents.sql`, que persiste o aceite simulado e seu timestamp
+em `accepted_at`, com no máximo um aceite por candidato.
 
-Esta task entrega somente o modelo e a migration. A validação de elegibilidade,
-consentimento, disponibilidade de vagas e a operação transacional de inclusão ficam
-para as tasks seguintes. A suíte completa mais recente passou com 183 testes e o
-gate JaCoCo atendido.
+O coordenador registra o aceite simulado com
+`POST /api/studies/{studyId}/candidates/{candidateId}/consent`. A inclusão é feita
+por `POST /api/studies/{studyId}/candidates/{candidateId}/inclusion`. Em uma única
+transação, o serviço bloqueia o estudo, confirma que o candidato pertence a ele,
+rejeita duplicidade, consulta a avaliação mais recente, exige resultado `ELEGIVEL`
+e consentimento aceito, verifica o limite de vagas e persiste o participante. O
+bloqueio pessimista da linha do estudo serializa inclusões concorrentes no mesmo
+estudo; a constraint única do banco também protege contra duplicidade.
 
-**Validação de persistência (2026-11-08):** com PostgreSQL saudável, o comando
-`mvn spring-boot:run` iniciou a aplicação com `ddl-auto=validate`. O Flyway validou
-10 migrations e aplicou V9 e V10; o log confirmou a inicialização do Spring Boot.
-Uma consulta ao PostgreSQL confirmou a constraint única
-`uq_included_participants_study_candidate` na tabela `included_participants`.
+Estudo ou candidato inexistente retorna 404. Avaliação ausente/não elegível ou
+consentimento ausente retorna 422; duplicidade ou limite de vagas atingido retorna
+409. Os dois endpoints de escrita exigem o perfil `COORDENADOR`.
+
+**Validação de persistência (2026-11-08):** com PostgreSQL saudável, uma inicialização
+não web de `mvn spring-boot:run` validou as 11 migrations, aplicou V11 e iniciou a
+aplicação com `ddl-auto=validate`. A aplicação encerrou normalmente após confirmar o
+contexto Spring e o mapeamento JPA.
 
 ## Estados do estudo (RF07)
 

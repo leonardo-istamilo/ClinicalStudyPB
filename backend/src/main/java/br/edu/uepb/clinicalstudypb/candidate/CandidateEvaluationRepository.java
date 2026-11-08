@@ -11,4 +11,6 @@ public interface CandidateEvaluationRepository extends JpaRepository<CandidateEv
     List<CandidateEvaluation> findByCandidateIdOrderByEvaluatedAtDesc(UUID candidateId);
 
     Optional<CandidateEvaluation> findByIdAndCandidateId(UUID id, UUID candidateId);
+
+    Optional<CandidateEvaluation> findFirstByCandidateIdOrderByEvaluatedAtDescIdDesc(UUID candidateId);
 }
