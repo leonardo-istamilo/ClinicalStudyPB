@@ -22,6 +22,9 @@ mvn "-Dtest=IncludedParticipantServiceTest,CandidateConsentServiceTest,Participa
 # API de registro e consulta de consentimento (RF10)
 mvn "-Dtest=CandidateConsentServiceTest,CandidateConsentGetApiTest" test
 
+# Cobertura da Task 3631: duplicidade, candidato ausente e estados inválidos
+mvn "-Dtest=CandidateConsentServiceTest" test
+
 # Suíte completa e verificação de cobertura
 mvn verify
 ```
@@ -37,7 +40,10 @@ devem retornar conflito sem persistir a alteração.
 Na validação da Task 3628, a suíte completa passou com 227 testes e o gate JaCoCo
 atendido. Os testes de consentimento verificam registro e consulta autorizados,
 decisão e observação persistidas, candidato/consentimento ausente e bloqueio de
-inclusão quando a decisão não é `ACEITO`.
+inclusão quando a decisão não é `ACEITO`. Na Task 3631, o consentimento só é
+registrado para candidato `CADASTRADO` em estudo `RECRUTAMENTO`; duplicidade,
+candidato ausente e estados incompatíveis são cobertos nos testes de serviço/API.
+A suíte completa passou com 230 testes e o gate JaCoCo atendido.
 
 Para os testes unitários do cadastro de candidatos (RF08) e os testes de permissão da API:
 

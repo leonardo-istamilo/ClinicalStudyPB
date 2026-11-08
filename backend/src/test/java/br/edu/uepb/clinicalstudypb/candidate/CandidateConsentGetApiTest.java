@@ -1,5 +1,6 @@
 package br.edu.uepb.clinicalstudypb.candidate;
 
+import br.edu.uepb.clinicalstudypb.exception.BusinessException;
 import br.edu.uepb.clinicalstudypb.exception.ResourceNotFoundException;
 import br.edu.uepb.clinicalstudypb.support.TestData;
 import br.edu.uepb.clinicalstudypb.security.JwtAuthenticationFilter;
@@ -68,6 +69,24 @@ class CandidateConsentGetApiTest extends AbstractApiTest {
                 .andExpect(jsonPath("$.decision").value("RECUSADO"))
                 .andExpect(jsonPath("$.registeredById").exists())
                 .andExpect(jsonPath("$.note").value("Observação fictícia"));
+    }
+
+    @Test
+    void invalidCandidateOrStudyStatusReturns422() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        when(candidateConsentService.accept(
+                eq(studyId), eq(candidateId), any(), eq(TestData.email(Role.COORDENADOR))))
+                .thenThrow(new BusinessException("O estudo deve estar em RECRUTAMENTO para registrar consentimento"));
+
+        mvc.perform(post(URL, studyId, candidateId)
+                        .header("Authorization", bearer(Role.COORDENADOR))
+                        .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                        .content(json(new CandidateConsentRequest(ConsentDecision.ACEITO, null))))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.status").value(422))
+                .andExpect(jsonPath("$.message").value(
+                        "O estudo deve estar em RECRUTAMENTO para registrar consentimento"));
     }
 
     @ParameterizedTest

@@ -55,6 +55,8 @@ public class CandidateConsentController {
             @ApiResponse(responseCode = "404", description = "Candidato ou usuário autenticado não encontrado",
                     content = @Content(schema = @Schema(implementation = ApiError.class))),
             @ApiResponse(responseCode = "409", description = "Consentimento já registrado para o candidato",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "422", description = "Candidato ou estudo em situação incompatível",
                     content = @Content(schema = @Schema(implementation = ApiError.class)))
     })
     public CandidateConsentResponse accept(

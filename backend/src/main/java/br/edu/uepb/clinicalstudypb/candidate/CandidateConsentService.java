@@ -1,7 +1,9 @@
 package br.edu.uepb.clinicalstudypb.candidate;
 
+import br.edu.uepb.clinicalstudypb.exception.BusinessException;
 import br.edu.uepb.clinicalstudypb.exception.ConflictException;
 import br.edu.uepb.clinicalstudypb.exception.ResourceNotFoundException;
+import br.edu.uepb.clinicalstudypb.study.StudyStatus;
 import br.edu.uepb.clinicalstudypb.user.User;
 import br.edu.uepb.clinicalstudypb.user.UserRepository;
 import org.springframework.stereotype.Service;
@@ -30,6 +32,12 @@ public class CandidateConsentService {
             UUID studyId, UUID candidateId, CandidateConsentRequest request, String registeredByEmail) {
         Candidate candidate = candidateRepository.findByIdAndStudyId(candidateId, studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Candidato não encontrado"));
+        if (candidate.getStatus() != CandidateStatus.CADASTRADO) {
+            throw new BusinessException("O candidato deve estar com status CADASTRADO para registrar consentimento");
+        }
+        if (candidate.getStudy().getStatus() != StudyStatus.RECRUTAMENTO) {
+            throw new BusinessException("O estudo deve estar em RECRUTAMENTO para registrar consentimento");
+        }
         if (consentRepository.existsByCandidateId(candidateId)) {
             throw new ConflictException("O consentimento deste candidato já foi registrado");
         }

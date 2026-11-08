@@ -1,8 +1,10 @@
 package br.edu.uepb.clinicalstudypb.candidate;
 
+import br.edu.uepb.clinicalstudypb.exception.BusinessException;
 import br.edu.uepb.clinicalstudypb.exception.ConflictException;
 import br.edu.uepb.clinicalstudypb.exception.ResourceNotFoundException;
 import br.edu.uepb.clinicalstudypb.study.Study;
+import br.edu.uepb.clinicalstudypb.study.StudyStatus;
 import br.edu.uepb.clinicalstudypb.user.Role;
 import br.edu.uepb.clinicalstudypb.user.User;
 import br.edu.uepb.clinicalstudypb.user.UserRepository;
@@ -153,10 +155,44 @@ class CandidateConsentServiceTest {
     private Candidate candidate(UUID studyId) {
         Study study = new Study();
         study.setId(studyId);
+        study.setStatus(StudyStatus.RECRUTAMENTO);
         Candidate candidate = new Candidate();
         candidate.setId(UUID.randomUUID());
         candidate.setStudy(study);
+        candidate.setStatus(CandidateStatus.CADASTRADO);
         return candidate;
+    }
+
+    @Test
+    void rejectsCandidateWithInvalidStatus() {
+        UUID studyId = UUID.randomUUID();
+        Candidate candidate = candidate(studyId);
+        candidate.setStatus(null);
+        when(candidateRepository.findByIdAndStudyId(candidate.getId(), studyId)).thenReturn(Optional.of(candidate));
+
+        assertThatThrownBy(() -> consentService.accept(
+                studyId, candidate.getId(), new CandidateConsentRequest(ConsentDecision.ACEITO, null),
+                "coordinator@test.local"))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("O candidato deve estar com status CADASTRADO para registrar consentimento");
+        verify(consentRepository, never()).save(any());
+        verify(userRepository, never()).findByEmail(any());
+    }
+
+    @Test
+    void rejectsStudyOutsideRecruitment() {
+        UUID studyId = UUID.randomUUID();
+        Candidate candidate = candidate(studyId);
+        candidate.getStudy().setStatus(StudyStatus.PLANEJAMENTO);
+        when(candidateRepository.findByIdAndStudyId(candidate.getId(), studyId)).thenReturn(Optional.of(candidate));
+
+        assertThatThrownBy(() -> consentService.accept(
+                studyId, candidate.getId(), new CandidateConsentRequest(ConsentDecision.ACEITO, null),
+                "coordinator@test.local"))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("O estudo deve estar em RECRUTAMENTO para registrar consentimento");
+        verify(consentRepository, never()).save(any());
+        verify(userRepository, never()).findByEmail(any());
     }
 
     private User user() {
