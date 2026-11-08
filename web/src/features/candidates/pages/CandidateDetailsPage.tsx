@@ -4,12 +4,14 @@ import { useAuth } from "../../auth/context/AuthContext";
 import { getErrorMessage } from "../../../shared/api/apiErrors";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useCandidates } from "../context/CandidatesContext";
+import { canAccessRole, routePermissions } from "../../auth/access";
+import { RealCandidateConsentPanel } from "../consent/RealCandidateConsentPanel";
 import { fromCandidateApi, getCandidateById } from "../services/CandidatesApi";
 import type { Candidate } from "../types";
 
 export function CandidateDetailsPage() {
   const { studyId, candidateId } = useParams();
-  const { token, isDemo } = useAuth();
+  const { token, isDemo, user } = useAuth();
   const { candidates, studies } = useCandidates();
   const [record, setRecord] = useState<Candidate | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -118,10 +120,18 @@ export function CandidateDetailsPage() {
             {new Date(record.createdAt).toLocaleString("pt-BR")}
           </p>
           <p className="text-xs text-slate-500">
-            Consulta por ID à API RF08. Elegibilidade, consentimento e inclusão
-            ainda dependem de integrações próprias.
+            Consulta por ID à API RF08. Elegibilidade RF09 e consentimento RF10
+            usam registros persistidos; inclusão real pertence à Task #3639.
           </p>
         </section>
+      )}
+      {record && !loading && !isDemo && token && (
+        <RealCandidateConsentPanel
+          key={`${record.studyId}:${record.id}`}
+          candidate={record}
+          token={token}
+          canRegister={canAccessRole(user?.role, routePermissions.consentWrite)}
+        />
       )}
     </main>
   );

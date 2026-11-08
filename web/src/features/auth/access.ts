@@ -20,6 +20,9 @@ export const routePermissions = {
   // RF09: perfis confirmados no EligibilityEvaluationController.
   eligibilityRead: ["PESQUISADOR", "COORDENADOR"],
   eligibilityWrite: ["COORDENADOR"],
+  // RF10: POST exclusivo do COORDENADOR; GET para COORDENADOR e PESQUISADOR.
+  consentRead: ["COORDENADOR", "PESQUISADOR"],
+  consentWrite: ["COORDENADOR"],
   // RF11 / #3638: ação de prévia LOCAL, sem autorização de inclusão real.
   inclusionPreviewWrite: ["COORDENADOR"]
 } as const satisfies Record<string, readonly UserRole[]>;
