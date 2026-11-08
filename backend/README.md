@@ -19,6 +19,9 @@ mvn "-Dtest=StudyStatusServiceTest" test
 # API de visitas previstas e atividades (RF06)
 mvn "-DforkCount=0" "-Dtest=PlannedVisitApiTest" test
 
+# Testes unitários do serviço de visitas previstas (Task 3601)
+mvn "-DforkCount=0" "-Dtest=PlannedVisitServiceTest" test
+
 # Inclusão transacional e aceite de consentimento (RF10/RF11)
 mvn "-Dtest=IncludedParticipantServiceTest,CandidateConsentServiceTest,ParticipantInclusionApiTest" test
 
@@ -129,6 +132,8 @@ de ordem retornam 409, dados inválidos 400 e estudo/visita inexistente 404. A d
 da visita é persistida pela migration `V13__add_description_to_planned_visits.sql`.
 As respostas de visitas incluem as atividades em ordem; também há endpoint próprio para
 consultá-las. Os contratos, permissões e respostas estão documentados no Swagger.
+`PlannedVisitServiceTest` cobre criação válida, atribuição automática de ordem, estudo
+inexistente e rejeição de ordem duplicada.
 
 ## Estados do estudo (RF07)
 
