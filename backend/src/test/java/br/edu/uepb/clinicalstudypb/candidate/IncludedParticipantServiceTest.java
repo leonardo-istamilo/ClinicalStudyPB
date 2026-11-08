@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -190,5 +191,56 @@ class IncludedParticipantServiceTest {
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("limite");
         verify(includedParticipantRepository, never()).save(any());
+    }
+
+    @Test
+    void listsParticipantsOfStudyInRepositoryOrder() {
+        setUpEntities();
+        Candidate other = new Candidate();
+        other.setId(UUID.randomUUID());
+        other.setStudy(study);
+        IncludedParticipant first = includedAt(candidate, "2026-11-08T10:00:00Z");
+        IncludedParticipant second = includedAt(other, "2026-11-08T11:00:00Z");
+        when(studyRepository.existsById(study.getId())).thenReturn(true);
+        when(includedParticipantRepository.findByStudyIdOrderByIncludedAtAscIdAsc(study.getId()))
+                .thenReturn(List.of(first, second));
+
+        List<IncludedParticipantResponse> response = includedParticipantService.listByStudy(study.getId());
+
+        assertThat(response).extracting(IncludedParticipantResponse::candidateId)
+                .containsExactly(candidate.getId(), other.getId());
+        assertThat(response).extracting(IncludedParticipantResponse::studyId)
+                .containsOnly(study.getId());
+        assertThat(response.get(0).includedAt()).isEqualTo(Instant.parse("2026-11-08T10:00:00Z"));
+    }
+
+    @Test
+    void listsNothingWhenStudyHasNoInclusions() {
+        setUpEntities();
+        when(studyRepository.existsById(study.getId())).thenReturn(true);
+        when(includedParticipantRepository.findByStudyIdOrderByIncludedAtAscIdAsc(study.getId()))
+                .thenReturn(List.of());
+
+        assertThat(includedParticipantService.listByStudy(study.getId())).isEmpty();
+    }
+
+    @Test
+    void listRejectsMissingStudy() {
+        UUID studyId = UUID.randomUUID();
+        when(studyRepository.existsById(studyId)).thenReturn(false);
+
+        assertThatThrownBy(() -> includedParticipantService.listByStudy(studyId))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("Estudo não encontrado");
+        verify(includedParticipantRepository, never()).findByStudyIdOrderByIncludedAtAscIdAsc(any());
+    }
+
+    private IncludedParticipant includedAt(Candidate participantCandidate, String includedAt) {
+        IncludedParticipant participant = new IncludedParticipant();
+        participant.setId(UUID.randomUUID());
+        participant.setStudy(study);
+        participant.setCandidate(participantCandidate);
+        participant.setIncludedAt(Instant.parse(includedAt));
+        return participant;
     }
 }

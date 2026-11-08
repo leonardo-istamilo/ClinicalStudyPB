@@ -32,4 +32,14 @@ public class CandidateConsentService {
         consent.setCandidate(candidate);
         return CandidateConsentResponse.from(consentRepository.save(consent));
     }
+
+    /** Consulta o consentimento já registrado, para recuperar o estado após recarregar a aplicação. */
+    @Transactional(readOnly = true)
+    public CandidateConsentResponse get(UUID studyId, UUID candidateId) {
+        candidateRepository.findByIdAndStudyId(candidateId, studyId)
+                .orElseThrow(() -> new ResourceNotFoundException("Candidato não encontrado"));
+        CandidateConsent consent = consentRepository.findByCandidateId(candidateId)
+                .orElseThrow(() -> new ResourceNotFoundException("O candidato ainda não possui consentimento registrado"));
+        return CandidateConsentResponse.from(consent);
+    }
 }

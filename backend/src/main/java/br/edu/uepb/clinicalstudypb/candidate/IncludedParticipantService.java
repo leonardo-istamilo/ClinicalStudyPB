@@ -8,6 +8,7 @@ import br.edu.uepb.clinicalstudypb.study.StudyRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -60,5 +61,16 @@ public class IncludedParticipantService {
         participant.setStudy(study);
         participant.setCandidate(candidate);
         return IncludedParticipantResponse.from(includedParticipantRepository.save(participant));
+    }
+
+    /** Lista os participantes incluídos no estudo, do mais antigo para o mais recente. */
+    @Transactional(readOnly = true)
+    public List<IncludedParticipantResponse> listByStudy(UUID studyId) {
+        if (!studyRepository.existsById(studyId)) {
+            throw new ResourceNotFoundException("Estudo não encontrado");
+        }
+        return includedParticipantRepository.findByStudyIdOrderByIncludedAtAscIdAsc(studyId).stream()
+                .map(IncludedParticipantResponse::from)
+                .toList();
     }
 }
