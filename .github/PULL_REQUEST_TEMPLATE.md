@@ -1,4 +1,4 @@
-# [US-XX | BUG-XX] <Título curto da alteração>
+# [PBI-XX_Task #XXX| BUG-XX] <Título curto da alteração>
 
 ### Metadados
 * **Autor:** @usuario-github
