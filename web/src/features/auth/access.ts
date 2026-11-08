@@ -17,7 +17,7 @@ export const routePermissions = {
   // RF08: contrato real do CandidateController.
   candidatesRead: ["COORDENADOR", "PESQUISADOR"],
   candidatesWrite: ["COORDENADOR"],
-  // RF09: perfis provisórios para interface, confirmar com backend da #3622.
+  // RF09: perfis confirmados no EligibilityEvaluationController.
   eligibilityRead: ["PESQUISADOR", "COORDENADOR"],
   eligibilityWrite: ["COORDENADOR"],
   // RF11 / #3638: ação de prévia LOCAL, sem autorização de inclusão real.
