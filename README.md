@@ -977,8 +977,8 @@ a seguir temos a **tabela de mapeamento de funcionalidades desenvolvidas**. Uma 
 | RF07 | Gerenciar estados: planejamento, recrutamento, execução e encerrado | Web | Parcial: API e interface web permitem avançar sequencialmente de PLANEJAMENTO para RECRUTAMENTO, EXECUCAO e ENCERRADO; somente PESQUISADOR e COORDENADOR podem alterar. Testes do service cobrem as transições válidas e inválidas. |
 | RF08 | Cadastrar candidatos vinculados a um estudo | Web | Parcial: API e interface web permitem cadastrar e consultar candidatos vinculados a estudos; COORDENADOR cadastra, enquanto COORDENADOR e PESQUISADOR consultam. Estudo inexistente retorna 404 e identificador duplicado no mesmo estudo retorna 409. Testes unitários e de permissões cobrem esses casos. |
 | RF09 | Registrar avaliação de elegibilidade | Web | Parcial: API registra e consulta avaliações com resultado ELEGIVEL, INELEGIVEL ou PENDENTE; resposta PENDENTE é válida, enquanto critério omitido é rejeitado. Cada reavaliação cria um novo registro. Interface web não confirmada |
-| RF10 | Registrar consentimento simulado | Web | Sem implementação confirmada |
-| RF11 | Incluir elegíveis com consentimento, respeitando vagas | Web | Sem implementação confirmada |
+| RF10 | Registrar consentimento simulado | Web | Parcial: API do coordenador registra o aceite simulado com timestamp persistido e impede duplicidade; interface web não confirmada |
+| RF11 | Incluir elegíveis com consentimento, respeitando vagas | Web | Parcial: API transacional inclui apenas candidato do estudo com avaliação mais recente ELEGIVEL, consentimento aceito e vaga disponível; duplicidade/limite retornam 409, elegibilidade/consentimento retornam 422 com mensagens e schemas documentados no Swagger. O bloqueio pessimista do estudo serializa inclusões concorrentes. Interface web não confirmada |
 | RF12 | Agendar visitas para participantes incluídos | Web | Sem implementação confirmada |
 | RF13 | Registrar realização, ausência ou cancelamento de visita | Web | Sem implementação confirmada |
 | RF14 | Registrar resultados fictícios de avaliações | Web | Sem implementação confirmada |
@@ -1201,7 +1201,7 @@ A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização.
 
 | Nível | O que verificar | Situação comprovada |
 |---|---|---|
-| Unitários backend | Regras de elegibilidade, cadastro de candidatos, estados e demais regras relevantes | `CandidateServiceTest` cobre cadastro válido, estudo inexistente e duplicidade; `StudyStatusServiceTest` cobre 3 transições válidas, 13 inválidas e estudo inexistente. `mvn -f backend\pom.xml verify` passou com 182 testes e o gate JaCoCo. |
+| Unitários backend | Regras de elegibilidade, cadastro de candidatos, estados e demais regras relevantes | `CandidateServiceTest` cobre cadastro válido, estudo inexistente e duplicidade; `StudyStatusServiceTest` cobre 3 transições válidas, 13 inválidas e estudo inexistente. `IncludedParticipantTest` cobre timestamp inicial. `mvn -f backend\pom.xml verify` passou com 183 testes e o gate JaCoCo. |
 | Integração backend | Principais endpoints, serviços, repositórios e banco | Sem resultados fornecidos |
 | Componentes web | Formulários, ações, mensagens e validações | 21 testes passando com Vitest (login, usuários, badges de status), `npm test` em `web/` |
 | Componentes mobile | Login, estudos, visitas e confirmações | Sem resultados fornecidos |
@@ -1229,7 +1229,7 @@ Para executar toda a suíte e verificar a cobertura:
 mvn -f backend\pom.xml verify
 ```
 
-O JaCoCo está configurado no `backend/pom.xml` com gate mínimo de 80% de cobertura de linhas. Na última validação desta branch, `verify` passou com 182 testes e o gate de cobertura atendido.
+O JaCoCo está configurado no `backend/pom.xml` com gate mínimo de 80% de cobertura de linhas. Na última validação desta branch, `verify` passou com 183 testes e o gate de cobertura atendido.
 
 **Web** (`web/`, Node 24):
 
@@ -1250,9 +1250,9 @@ O relatório HTML é gerado em `backend/target/site/jacoco/`; os relatórios ind
 
 | Indicador da versão entregue | Resultado |
 |---|---|
-| Tag / commit avaliado | `7d1c7d2` (branch da Task 3615) |
+| Tag / commit avaliado | `fa2ebe2` (branch da Task 3635) |
 | Data e ambiente da execução | 2026-11-08; Windows |
-| Testes executados / aprovados / falhos / ignorados | `mvn -f backend\pom.xml verify`: 182 / 182 / 0 / 0 |
+| Testes executados / aprovados / falhos / ignorados | `mvn -f backend\pom.xml verify`: 183 / 183 / 0 / 0 |
 | Linhas de negócio cobertas / total | Não registrado nesta atualização |
 | Percentual de cobertura | Não registrado nesta atualização |
 | Atendimento à meta de 80% | Gate JaCoCo mínimo de 80% aprovado |
@@ -1260,6 +1260,14 @@ O relatório HTML é gerado em `backend/target/site/jacoco/`; os relatórios ind
 | Execução da CI correspondente | Pendente |
 
 O relatório da release deverá incluir comandos, resultados, falhas, escopo da cobertura e links para evidências. Caminhos comuns como `backend/target/site/jacoco/index.html` e `backend/target/surefire-reports/` só devem ser usados depois de confirmar a configuração. Relatórios gerados podem ser publicados como artefatos da CI; vincular a execução correspondente à tag entregue.
+
+### Validação da migration RF11
+
+Na validação local de 2026-11-08, o PostgreSQL estava saudável e `mvn spring-boot:run`
+iniciou a aplicação com `ddl-auto=validate`. O Flyway validou as 10 migrations e aplicou
+as pendentes V9 e V10; o log confirmou `Started ClinicalStudyPbApplication`. A consulta
+à constraint única de `included_participants` retornou
+`uq_included_participants_study_candidate`.
 
 ## 7. Documentação da API
 
