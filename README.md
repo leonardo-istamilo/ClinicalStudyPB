@@ -975,7 +975,7 @@ a seguir temos a **tabela de mapeamento de funcionalidades desenvolvidas**. Uma 
 | RF05 | Definir critérios de inclusão e exclusão | Web | Sem implementação confirmada |
 | RF06 | Definir visitas previstas e atividades | Web | Sem implementação confirmada |
 | RF07 | Gerenciar estados: planejamento, recrutamento, execução e encerrado | Web | Parcial: API e interface web permitem avançar sequencialmente de PLANEJAMENTO para RECRUTAMENTO, EXECUCAO e ENCERRADO; somente PESQUISADOR e COORDENADOR podem alterar. Testes do service cobrem as transições válidas e inválidas. |
-| RF08 | Cadastrar candidatos vinculados a um estudo | Web | Sem implementação confirmada |
+| RF08 | Cadastrar candidatos vinculados a um estudo | Web | Parcial: API e interface web permitem cadastrar e consultar candidatos vinculados a estudos; COORDENADOR cadastra, enquanto COORDENADOR e PESQUISADOR consultam. Estudo inexistente retorna 404 e identificador duplicado no mesmo estudo retorna 409. Testes unitários e de permissões cobrem esses casos. |
 | RF09 | Registrar avaliação de elegibilidade | Web | Parcial: API registra e consulta avaliações com resultado ELEGIVEL, INELEGIVEL ou PENDENTE; resposta PENDENTE é válida, enquanto critério omitido é rejeitado. Cada reavaliação cria um novo registro. Interface web não confirmada |
 | RF10 | Registrar consentimento simulado | Web | Sem implementação confirmada |
 | RF11 | Incluir elegíveis com consentimento, respeitando vagas | Web | Sem implementação confirmada |
@@ -1201,7 +1201,7 @@ A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização.
 
 | Nível | O que verificar | Situação comprovada |
 |---|---|---|
-| Unitários backend | Regras de elegibilidade, vagas, estados e demais regras relevantes | Testes de service existentes; `StudyStatusServiceTest` cobre 3 transições válidas, 13 inválidas e estudo inexistente. `mvn -f backend\pom.xml verify` passou com 179 testes e o gate JaCoCo. |
+| Unitários backend | Regras de elegibilidade, cadastro de candidatos, estados e demais regras relevantes | `CandidateServiceTest` cobre cadastro válido, estudo inexistente e duplicidade; `StudyStatusServiceTest` cobre 3 transições válidas, 13 inválidas e estudo inexistente. `mvn -f backend\pom.xml verify` passou com 182 testes e o gate JaCoCo. |
 | Integração backend | Principais endpoints, serviços, repositórios e banco | Sem resultados fornecidos |
 | Componentes web | Formulários, ações, mensagens e validações | 21 testes passando com Vitest (login, usuários, badges de status), `npm test` em `web/` |
 | Componentes mobile | Login, estudos, visitas e confirmações | Sem resultados fornecidos |
@@ -1217,13 +1217,19 @@ Backend Maven. Para executar somente os testes de transição de estados:
 mvn -f backend\pom.xml "-Dtest=StudyStatusServiceTest" test
 ```
 
+Para executar os testes de cadastro de candidatos e permissões da API:
+
+```powershell
+mvn -f backend\pom.xml "-Dtest=CandidateServiceTest,CandidateApiTest" test
+```
+
 Para executar toda a suíte e verificar a cobertura:
 
 ```powershell
 mvn -f backend\pom.xml verify
 ```
 
-O JaCoCo está configurado no `backend/pom.xml` com gate mínimo de 80% de cobertura de linhas. Na última validação desta branch, `verify` passou com 179 testes e o gate de cobertura atendido.
+O JaCoCo está configurado no `backend/pom.xml` com gate mínimo de 80% de cobertura de linhas. Na última validação desta branch, `verify` passou com 182 testes e o gate de cobertura atendido.
 
 **Web** (`web/`, Node 24):
 
@@ -1244,9 +1250,9 @@ O relatório HTML é gerado em `backend/target/site/jacoco/`; os relatórios ind
 
 | Indicador da versão entregue | Resultado |
 |---|---|
-| Tag / commit avaliado | `f177e2a` (branch da Task 3607) |
-| Data e ambiente da execução | 2026-11-07; Windows |
-| Testes executados / aprovados / falhos / ignorados | `mvn -f backend\pom.xml verify`: 179 / 179 / 0 / 0 |
+| Tag / commit avaliado | `7d1c7d2` (branch da Task 3615) |
+| Data e ambiente da execução | 2026-11-08; Windows |
+| Testes executados / aprovados / falhos / ignorados | `mvn -f backend\pom.xml verify`: 182 / 182 / 0 / 0 |
 | Linhas de negócio cobertas / total | Não registrado nesta atualização |
 | Percentual de cobertura | Não registrado nesta atualização |
 | Atendimento à meta de 80% | Gate JaCoCo mínimo de 80% aprovado |
