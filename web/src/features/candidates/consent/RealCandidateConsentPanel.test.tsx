@@ -27,7 +27,10 @@ const saved = {
   id: "consent-1",
   studyId: "study-1",
   candidateId: "candidate-1",
+  decision: "ACEITO" as const,
   acceptedAt: "2026-11-08T13:00:00Z",
+  registeredById: null,
+  note: null,
 };
 
 beforeEach(() => {

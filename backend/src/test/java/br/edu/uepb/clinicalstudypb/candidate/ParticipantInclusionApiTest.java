@@ -3,6 +3,7 @@ package br.edu.uepb.clinicalstudypb.candidate;
 import br.edu.uepb.clinicalstudypb.exception.BusinessException;
 import br.edu.uepb.clinicalstudypb.exception.ConflictException;
 import br.edu.uepb.clinicalstudypb.support.AbstractApiTest;
+import br.edu.uepb.clinicalstudypb.support.TestData;
 import br.edu.uepb.clinicalstudypb.security.JwtAuthenticationFilter;
 import br.edu.uepb.clinicalstudypb.security.JwtService;
 import br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandler;
@@ -21,6 +22,8 @@ import java.time.Instant;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -52,10 +55,12 @@ class ParticipantInclusionApiTest extends AbstractApiTest {
         UUID studyId = UUID.randomUUID();
         UUID candidateId = UUID.randomUUID();
         CandidateConsentResponse consent = new CandidateConsentResponse(
-                UUID.randomUUID(), studyId, candidateId, Instant.parse("2026-11-08T10:00:00Z"));
+                UUID.randomUUID(), studyId, candidateId, ConsentDecision.ACEITO,
+                Instant.parse("2026-11-08T10:00:00Z"), null, null);
         IncludedParticipantResponse included = new IncludedParticipantResponse(
                 UUID.randomUUID(), studyId, candidateId, Instant.parse("2026-11-08T10:01:00Z"));
-        when(candidateConsentService.accept(studyId, candidateId)).thenReturn(consent);
+        when(candidateConsentService.accept(
+                eq(studyId), eq(candidateId), isNull(), eq(TestData.email(Role.COORDENADOR)))).thenReturn(consent);
         when(includedParticipantService.include(studyId, candidateId)).thenReturn(included);
         String token = bearer(Role.COORDENADOR);
 
@@ -80,7 +85,7 @@ class ParticipantInclusionApiTest extends AbstractApiTest {
         mvc.perform(post(INCLUSION_URL, studyId, candidateId).header("Authorization", token))
                 .andExpect(status().isForbidden());
 
-        verify(candidateConsentService, never()).accept(eq(studyId), eq(candidateId));
+        verify(candidateConsentService, never()).accept(eq(studyId), eq(candidateId), any(), any());
         verify(includedParticipantService, never()).include(eq(studyId), eq(candidateId));
     }
 

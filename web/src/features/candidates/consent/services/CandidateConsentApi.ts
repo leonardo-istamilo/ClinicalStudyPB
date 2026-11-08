@@ -1,12 +1,15 @@
 import { apiRequest } from "../../../../shared/api/apiClient";
 import { ApiHttpError } from "../../../../shared/api/apiErrors";
 
-/** Resposta do backend RF10: o POST não recebe body (note/decision não fazem parte do contrato). */
+/** Resposta do backend RF10. O POST pode omitir o body para registrar ACEITO por padrão. */
 export type CandidateConsentResponse = {
   id: string;
   studyId: string;
   candidateId: string;
+  decision: "ACEITO" | "RECUSADO";
   acceptedAt: string;
+  registeredById: string | null;
+  note: string | null;
 };
 
 function consentPath(studyId: string, candidateId: string): string {

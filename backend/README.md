@@ -4,7 +4,7 @@ API REST do ClinicalStudyPB, construída com Java 21 e Spring Boot. A configura�
 e as dependências estão em [`pom.xml`](pom.xml).
 
 > **Escopo deste documento:** este README foi criado na Task 3607 e atualizado nas
-> Tasks 3615, 3635, 3636 e 3637. Registra somente os testes/documentação dessas tasks e o
+> Tasks 3615, 3628, 3635, 3636 e 3637. Registra somente os testes/documentação dessas tasks e o
 > modelo, o aceite simulado de consentimento e o fluxo transacional de inclusão de
 > participante (RF10/RF11); não descreve as funcionalidades anteriores fora desse escopo.
 
@@ -19,6 +19,9 @@ mvn "-Dtest=StudyStatusServiceTest" test
 # Inclusão transacional e aceite de consentimento (RF10/RF11)
 mvn "-Dtest=IncludedParticipantServiceTest,CandidateConsentServiceTest,ParticipantInclusionApiTest" test
 
+# API de registro e consulta de consentimento (RF10)
+mvn "-Dtest=CandidateConsentServiceTest,CandidateConsentGetApiTest" test
+
 # Suíte completa e verificação de cobertura
 mvn verify
 ```
@@ -31,9 +34,10 @@ Os relatórios são gerados em `target/site/jacoco/` e `target/surefire-reports/
 tentativas de alteração após o estado final e estudo inexistente. Os casos inválidos
 devem retornar conflito sem persistir a alteração.
 
-Na validação da Task 3637, a suíte completa passou com 203 testes e o gate JaCoCo
-atendido. Os nove testes de `ParticipantInclusionApiTest` verificam sucesso,
-permissões e respostas 409/422 com mensagens específicas.
+Na validação da Task 3628, a suíte completa passou com 227 testes e o gate JaCoCo
+atendido. Os testes de consentimento verificam registro e consulta autorizados,
+decisão e observação persistidas, candidato/consentimento ausente e bloqueio de
+inclusão quando a decisão não é `ACEITO`.
 
 Para os testes unitários do cadastro de candidatos (RF08) e os testes de permissão da API:
 
@@ -52,20 +56,27 @@ A Task 3635 adiciona a entidade `IncludedParticipant` e a migration
 `V10__create_included_participants.sql`. O registro referencia estudo e candidato,
 guarda `included_at` e impede mais de um vínculo para o mesmo par
 `(study_id, candidate_id)`. A Task 3636 adiciona `CandidateConsent` e a migration
-`V11__create_candidate_consents.sql`, que persiste o aceite simulado e seu timestamp
-em `accepted_at`, com no máximo um aceite por candidato.
+`V11__create_candidate_consents.sql`; a migration V12 acrescenta decisão simulada,
+usuário que registrou e observação fictícia, sem dados clínicos reais.
 
 Para recuperar o aceite depois de recarregar a aplicação, use
 `GET /api/studies/{studyId}/candidates/{candidateId}/consent`, liberado para
-`COORDENADOR` e `PESQUISADOR`. Retorna 200 com o mesmo corpo do registro; candidato
-inexistente no estudo ou sem consentimento registrado retorna 404.
+`COORDENADOR` e `PESQUISADOR`. Retorna 200 com decisão, data/hora, usuário registrador
+e observação; candidato inexistente no estudo ou sem consentimento registrado retorna
+404.
 
-O coordenador registra o aceite simulado com
-`POST /api/studies/{studyId}/candidates/{candidateId}/consent`. A inclusão é feita
+Na Task 3628, o coordenador registra a decisão simulada com
+`POST /api/studies/{studyId}/candidates/{candidateId}/consent`. O corpo opcional aceita
+`decision` (`ACEITO` ou `RECUSADO`) e uma `note` fictícia de até 500 caracteres. Se o
+corpo for omitido, a decisão padrão é `ACEITO`, mantendo compatibilidade com o cliente
+web. O usuário autenticado é associado ao registro. Não informe dados clínicos reais.
+O Swagger documenta o contrato, permissões e respostas 201, 400, 401, 403, 404 e 409.
+
+A inclusão é feita
 por `POST /api/studies/{studyId}/candidates/{candidateId}/inclusion`. Em uma única
 transação, o serviço bloqueia o estudo, confirma que o candidato pertence a ele,
 rejeita duplicidade, consulta a avaliação mais recente, exige resultado `ELEGIVEL`
-e consentimento aceito, verifica o limite de vagas e persiste o participante. O
+e decisão `ACEITO` registrada, verifica o limite de vagas e persiste o participante. O
 bloqueio pessimista da linha do estudo serializa inclusões concorrentes no mesmo
 estudo; a constraint única do banco também protege contra duplicidade.
 
@@ -84,9 +95,9 @@ sem inclusões retorna lista vazia. Serve para atualizar a tela depois de recarr
 aplicação, mostrando a inclusão real.
 
 **Validação de persistência (2026-11-08):** com PostgreSQL saudável, uma inicialização
-não web de `mvn spring-boot:run` validou as 11 migrations, aplicou V11 e iniciou a
-aplicação com `ddl-auto=validate`. A aplicação encerrou normalmente após confirmar o
-contexto Spring e o mapeamento JPA.
+não web de `mvn spring-boot:run` validou as migrations e iniciou a aplicação com
+`ddl-auto=validate`. A aplicação encerrou normalmente após confirmar o contexto Spring
+e o mapeamento JPA.
 
 ## Estados do estudo (RF07)
 
