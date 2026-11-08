@@ -85,8 +85,8 @@ export function CandidateEligibilityPage() {
           <>
             <strong>Integração RF09:</strong> critérios da API RF05 e avaliações
             oficiais da API RF09. Consulte o histórico para verificar resultados
-            persistidos. Consentimento e prévia de inclusão ainda são
-            demonstrativos nesta interface.
+            persistidos. Consentimento RF10 e inclusão RF11 também usam APIs
+            reais; a prévia de inclusão fica disponível apenas em DEV.
           </>
         )}
       </div>
