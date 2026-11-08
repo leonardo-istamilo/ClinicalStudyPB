@@ -1,6 +1,7 @@
 package br.edu.uepb.clinicalstudypb.candidate;
 
 import br.edu.uepb.clinicalstudypb.exception.BusinessException;
+import br.edu.uepb.clinicalstudypb.exception.ConflictException;
 import br.edu.uepb.clinicalstudypb.support.AbstractApiTest;
 import br.edu.uepb.clinicalstudypb.security.JwtAuthenticationFilter;
 import br.edu.uepb.clinicalstudypb.security.JwtService;
@@ -122,5 +123,48 @@ class ParticipantInclusionApiTest extends AbstractApiTest {
                         .header("Authorization", bearer(Role.COORDENADOR)))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.message").value("O candidato não possui consentimento aceito"));
+    }
+
+    @Test
+    void ineligibleCandidateReturnsUnprocessableEntity() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        when(includedParticipantService.include(studyId, candidateId))
+                .thenThrow(new BusinessException("A avaliação mais recente do candidato não é ELEGIVEL"));
+
+        mvc.perform(post(INCLUSION_URL, studyId, candidateId)
+                        .header("Authorization", bearer(Role.COORDENADOR)))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.status").value(422))
+                .andExpect(jsonPath("$.message").value(
+                        "A avaliação mais recente do candidato não é ELEGIVEL"));
+    }
+
+    @Test
+    void duplicateInclusionReturnsConflict() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        when(includedParticipantService.include(studyId, candidateId))
+                .thenThrow(new ConflictException("O candidato já está incluído neste estudo"));
+
+        mvc.perform(post(INCLUSION_URL, studyId, candidateId)
+                        .header("Authorization", bearer(Role.COORDENADOR)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409))
+                .andExpect(jsonPath("$.message").value("O candidato já está incluído neste estudo"));
+    }
+
+    @Test
+    void fullStudyReturnsConflict() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        when(includedParticipantService.include(studyId, candidateId))
+                .thenThrow(new ConflictException("O limite de participantes do estudo foi atingido"));
+
+        mvc.perform(post(INCLUSION_URL, studyId, candidateId)
+                        .header("Authorization", bearer(Role.COORDENADOR)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409))
+                .andExpect(jsonPath("$.message").value("O limite de participantes do estudo foi atingido"));
     }
 }

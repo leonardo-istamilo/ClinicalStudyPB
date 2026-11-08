@@ -1,7 +1,12 @@
 package br.edu.uepb.clinicalstudypb.candidate;
 
+import br.edu.uepb.clinicalstudypb.exception.ApiError;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,7 +31,27 @@ public class IncludedParticipantController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('COORDENADOR')")
-    @Operation(summary = "Incluir candidato elegível no estudo (COORDENADOR)")
+    @Operation(
+            summary = "Incluir candidato elegível no estudo (COORDENADOR)",
+            description = "Retorna 409 se o candidato já estiver incluído ou se o limite de vagas foi atingido. "
+                    + "Retorna 422 se não houver avaliação ELEGIVEL mais recente ou consentimento aceito.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Candidato incluído com sucesso",
+                    content = @Content(schema = @Schema(implementation = IncludedParticipantResponse.class))),
+            @ApiResponse(responseCode = "400", description = "Identificador de estudo ou candidato inválido",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "401", description = "Autenticação obrigatória",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "403", description = "Apenas coordenadores podem incluir candidatos",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "404", description = "Estudo ou candidato não encontrado",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "409", description = "Candidato já incluído ou limite de vagas atingido",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "422",
+                    description = "Avaliação ausente/não elegível ou consentimento não aceito",
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
     public IncludedParticipantResponse include(
             @PathVariable UUID studyId, @PathVariable UUID candidateId) {
         return includedParticipantService.include(studyId, candidateId);

@@ -4,7 +4,7 @@ API REST do ClinicalStudyPB, construída com Java 21 e Spring Boot. A configura�
 e as dependências estão em [`pom.xml`](pom.xml).
 
 > **Escopo deste documento:** este README foi criado na Task 3607 e atualizado nas
-> Tasks 3615, 3635 e 3636. Registra somente os testes/documentação dessas tasks e o
+> Tasks 3615, 3635, 3636 e 3637. Registra somente os testes/documentação dessas tasks e o
 > modelo, o aceite simulado de consentimento e o fluxo transacional de inclusão de
 > participante (RF10/RF11); não descreve as funcionalidades anteriores fora desse escopo.
 
@@ -31,8 +31,9 @@ Os relatórios são gerados em `target/site/jacoco/` e `target/surefire-reports/
 tentativas de alteração após o estado final e estudo inexistente. Os casos inválidos
 devem retornar conflito sem persistir a alteração.
 
-Na validação da Task 3636, a suíte completa passou com 200 testes e o gate JaCoCo
-atendido.
+Na validação da Task 3637, a suíte completa passou com 203 testes e o gate JaCoCo
+atendido. Os nove testes de `ParticipantInclusionApiTest` verificam sucesso,
+permissões e respostas 409/422 com mensagens específicas.
 
 Para os testes unitários do cadastro de candidatos (RF08) e os testes de permissão da API:
 
@@ -65,7 +66,11 @@ estudo; a constraint única do banco também protege contra duplicidade.
 
 Estudo ou candidato inexistente retorna 404. Avaliação ausente/não elegível ou
 consentimento ausente retorna 422; duplicidade ou limite de vagas atingido retorna
-409. Os dois endpoints de escrita exigem o perfil `COORDENADOR`.
+409. Os dois endpoints de escrita exigem o perfil `COORDENADOR`. A operação de
+inclusão documenta no Swagger as respostas 201, 400, 401, 403, 404, 409 e 422,
+incluindo o schema `ApiError` e a distinção entre conflito por duplicidade/limite e
+regra de elegibilidade/consentimento. Os testes de API verificam os códigos HTTP e
+mensagens específicas desses casos.
 
 **Validação de persistência (2026-11-08):** com PostgreSQL saudável, uma inicialização
 não web de `mvn spring-boot:run` validou as 11 migrations, aplicou V11 e iniciou a
