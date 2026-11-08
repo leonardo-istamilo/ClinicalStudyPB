@@ -6,6 +6,7 @@ import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useCandidates } from "../context/CandidatesContext";
 import { canAccessRole, routePermissions } from "../../auth/access";
 import { RealCandidateConsentPanel } from "../consent/RealCandidateConsentPanel";
+import { RealCandidateInclusionPanel } from "../inclusion/RealCandidateInclusionPanel";
 import { fromCandidateApi, getCandidateById } from "../services/CandidatesApi";
 import type { Candidate } from "../types";
 
@@ -120,8 +121,9 @@ export function CandidateDetailsPage() {
             {new Date(record.createdAt).toLocaleString("pt-BR")}
           </p>
           <p className="text-xs text-slate-500">
-            Consulta por ID à API RF08. Elegibilidade RF09 e consentimento RF10
-            usam registros persistidos; inclusão real pertence à Task #3639.
+            Consulta por ID à API RF08. Elegibilidade, consentimento e inclusão
+            são consultados e persistidos pelas APIs RF09, RF10 e RF11. O status
+            cadastral é independente da inclusão.
           </p>
         </section>
       )}
@@ -131,6 +133,17 @@ export function CandidateDetailsPage() {
           candidate={record}
           token={token}
           canRegister={canAccessRole(user?.role, routePermissions.consentWrite)}
+        />
+      )}
+      {record && !loading && !isDemo && token && (
+        <RealCandidateInclusionPanel
+          key={`${record.studyId}:${record.id}:inclusion`}
+          candidate={record}
+          token={token}
+          canInclude={canAccessRole(
+            user?.role,
+            routePermissions.inclusionWrite,
+          )}
         />
       )}
     </main>
