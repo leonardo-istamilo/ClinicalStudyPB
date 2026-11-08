@@ -1,10 +1,12 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { canAccessRole, routePermissions } from "../../auth/access";
 import { useAuth } from "../../auth/context/AuthContext";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useCandidates } from "../context/CandidatesContext";
 import { CandidateConsentDialog } from "../components/CandidateConsentDialog";
+import { RealCandidateConsentPanel } from "../consent/RealCandidateConsentPanel";
+import { useCandidateConsents } from "../consent/hooks/useCandidateConsents";
 import { CandidateInclusionDialog } from "../components/CandidateInclusionDialog";
 
 function normalize(value: string) {
@@ -32,7 +34,8 @@ export function CandidatesPage() {
     getInclusionPreview,
     prepareInclusionPreview,
   } = useCandidates();
-  const { user, isDemo } = useAuth();
+  const { user, isDemo, token } = useAuth();
+  const consentOverview = useCandidateConsents(candidates, token, !isDemo);
   const location = useLocation();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
@@ -46,6 +49,11 @@ export function CandidatesPage() {
   >(null);
   const [inclusionNotice, setInclusionNotice] = useState<string | null>(null);
   const canWrite = canAccessRole(user?.role, routePermissions.candidatesWrite);
+  const canRegisterConsent = canAccessRole(
+    user?.role,
+    routePermissions.consentWrite,
+  );
+  const closeRealConsent = useCallback(() => setConsentCandidateId(null), []);
   // A prévia da #3638 usa avaliação LOCAL. A #3622 agora salva na API;
   // não exibir ação de prévia incompatível na sessão autenticada.
   const canPrepareInclusion =
@@ -54,6 +62,20 @@ export function CandidatesPage() {
     user?.role,
     routePermissions.eligibilityRead,
   );
+  const consentStatus = (id: string): string => {
+    if (isDemo)
+      return getConsent(id) ? "Registrado (simulado)" : "Não registrado";
+    const info = consentOverview.lookup(id);
+    if (info.status === "registered") return "Registrado (API)";
+    if (info.status === "none") return "Não registrado";
+    if (info.status === "error") return "Erro na consulta";
+    return "Consultando...";
+  };
+  const consentAction = (id: string): string => {
+    if (consentStatus(id).startsWith("Registrado")) return "Ver registro";
+    if (isDemo || canRegisterConsent) return "Registrar consentimento";
+    return "Consultar consentimento";
+  };
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
   const notice = typeof noticeValue === "string" ? noticeValue : null;
 
@@ -119,13 +141,15 @@ export function CandidatesPage() {
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
           <strong>
-            RF08 e RF09 integrados à API; RF10/RF11 ainda demonstrativos.
+            {isDemo
+              ? "Modo DEV: RF08–RF11 demonstrativos."
+              : "RF08, RF09 e RF10 integrados à API; RF11 ainda demonstrativo."}
           </strong>{" "}
           {isDemo
-            ? "Modo DEV: candidatos, avaliações, consentimentos e prévias são locais e desaparecem ao atualizar."
-            : "Candidatos e avaliações de elegibilidade são persistidos nas APIs RF08/RF09. Consulte o histórico de avaliações na tela de critérios. Consentimentos e prévias de inclusão ainda são locais. A edição real de candidatos não está disponível no backend."}{" "}
+            ? "Candidatos, avaliações, consentimentos e prévias são locais e desaparecem ao atualizar."
+            : "Candidatos, avaliações e consentimentos são persistidos nas APIs RF08/RF09/RF10. Consulte a elegibilidade no histórico. Inclusão permanece apenas prévia em DEV; edição de candidatos indisponível."}{" "}
           Utilize apenas nomes e identificadores fictícios; nenhuma inclusão
-          real é feita.
+          real é feita nesta Task.
         </div>
         {inclusionNotice && (
           <FeedbackMessage
@@ -180,6 +204,22 @@ export function CandidatesPage() {
           </button>
         </div>
       )}
+      {!isDemo && consentOverview.errorCount > 0 && (
+        <div className="mt-4 flex items-center gap-3">
+          <FeedbackMessage tone="error">
+            Não foi possível consultar o consentimento de{" "}
+            {consentOverview.errorCount} candidato(s). Não interprete falhas de
+            conexão como ausência de consentimento.
+          </FeedbackMessage>
+          <button
+            type="button"
+            onClick={consentOverview.refresh}
+            className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800"
+          >
+            Reconsultar
+          </button>
+        </div>
+      )}
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-sm text-slate-500">
@@ -199,10 +239,16 @@ export function CandidatesPage() {
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-sm text-slate-500">
-            Consentimentos simulados nesta sessão
+            {isDemo
+              ? "Consentimentos simulados nesta sessão"
+              : "Consentimentos confirmados pela API"}
           </p>
           <strong className="mt-1 block text-3xl text-slate-900">
-            {simulatedConsentCount}
+            {isDemo
+              ? simulatedConsentCount
+              : consentOverview.loading
+                ? "…"
+                : `${consentOverview.registeredCount}${consentOverview.errorCount ? " (parcial)" : ""}`}
           </strong>
         </div>
       </div>
@@ -304,7 +350,7 @@ export function CandidatesPage() {
                       Estudo vinculado
                     </th>
                     <th scope="col" className="px-6 py-4">
-                      Consentimento (simulação)
+                      Consentimento {isDemo ? "(simulação)" : "(API)"}
                     </th>
                     <th scope="col" className="px-6 py-4">
                       Elegibilidade
@@ -334,11 +380,9 @@ export function CandidatesPage() {
                       </td>
                       <td className="px-6 py-4">
                         <span
-                          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${getConsent(candidate.id) ? "bg-teal-50 text-teal-800" : "bg-slate-100 text-slate-600"}`}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${consentStatus(candidate.id).startsWith("Registrado") ? "bg-teal-50 text-teal-800" : "bg-slate-100 text-slate-600"}`}
                         >
-                          {getConsent(candidate.id)
-                            ? "Registrado (simulado)"
-                            : "Não registrado"}
+                          {consentStatus(candidate.id)}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-xs text-slate-600">
@@ -392,7 +436,11 @@ export function CandidatesPage() {
                               Editar (DEV)
                             </Link>
                           )}
-                          {canWrite || getConsent(candidate.id) ? (
+                          {(
+                            isDemo
+                              ? canWrite || !!getConsent(candidate.id)
+                              : true
+                          ) ? (
                             <button
                               type="button"
                               onClick={() =>
@@ -400,9 +448,7 @@ export function CandidatesPage() {
                               }
                               className="font-semibold text-teal-700 hover:underline"
                             >
-                              {getConsent(candidate.id)
-                                ? "Ver registro"
-                                : "Registrar consentimento"}
+                              {consentAction(candidate.id)}
                             </button>
                           ) : (
                             <span className="text-slate-400">
@@ -437,10 +483,7 @@ export function CandidatesPage() {
                       : "Ver resultado no histórico"}
                   </p>
                   <p className="text-slate-600">
-                    Consentimento:{" "}
-                    {getConsent(candidate.id)
-                      ? "Registrado (simulado)"
-                      : "Não registrado"}
+                    Consentimento: {consentStatus(candidate.id)}
                   </p>
                   <p className="text-slate-600">
                     Inclusão:{" "}
@@ -484,15 +527,15 @@ export function CandidatesPage() {
                         Editar (DEV)
                       </Link>
                     )}
-                    {(canWrite || getConsent(candidate.id)) && (
+                    {(isDemo
+                      ? canWrite || !!getConsent(candidate.id)
+                      : true) && (
                       <button
                         type="button"
                         onClick={() => setConsentCandidateId(candidate.id)}
                         className="font-semibold text-teal-700"
                       >
-                        {getConsent(candidate.id)
-                          ? "Ver registro"
-                          : "Registrar consentimento"}
+                        {consentAction(candidate.id)}
                       </button>
                     )}
                   </div>
@@ -523,22 +566,37 @@ export function CandidatesPage() {
           }}
         />
       )}
-      {consentCandidate && (
-        <CandidateConsentDialog
-          key={consentCandidate.id}
-          candidate={consentCandidate}
-          existingConsent={getConsent(consentCandidate.id)}
-          canRegister={canWrite}
-          onClose={() => setConsentCandidateId(null)}
-          onSave={(candidateId, draft) => {
-            recordConsent(candidateId, draft);
-            setConsentCandidateId(null);
-            setConsentNotice(
-              "Consentimento SIMULADO registrado somente nesta sessão. Nenhum dado foi enviado à API.",
-            );
-          }}
-        />
-      )}
+      {consentCandidate &&
+        (isDemo ? (
+          <CandidateConsentDialog
+            key={consentCandidate.id}
+            candidate={consentCandidate}
+            existingConsent={getConsent(consentCandidate.id)}
+            canRegister={canWrite}
+            onClose={() => setConsentCandidateId(null)}
+            onSave={(candidateId, draft) => {
+              recordConsent(candidateId, draft);
+              setConsentCandidateId(null);
+              setConsentNotice(
+                "Consentimento SIMULADO registrado somente nesta sessão. Nenhum dado foi enviado à API.",
+              );
+            }}
+          />
+        ) : token ? (
+          <RealCandidateConsentPanel
+            key={consentCandidate.id}
+            candidate={consentCandidate}
+            token={token}
+            canRegister={canRegisterConsent}
+            onClose={closeRealConsent}
+            onRegistered={() => {
+              consentOverview.refresh();
+              setConsentNotice(
+                "Consentimento confirmado pela API RF10; dados recuperáveis após novo login.",
+              );
+            }}
+          />
+        ) : null)}
     </main>
   );
 }
