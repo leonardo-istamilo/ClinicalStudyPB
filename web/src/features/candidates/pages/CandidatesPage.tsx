@@ -1,11 +1,15 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { canAccessRole, routePermissions } from "../../auth/access";
 import { useAuth } from "../../auth/context/AuthContext";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useCandidates } from "../context/CandidatesContext";
 import { CandidateConsentDialog } from "../components/CandidateConsentDialog";
+import { RealCandidateConsentPanel } from "../consent/RealCandidateConsentPanel";
+import { useCandidateConsents } from "../consent/hooks/useCandidateConsents";
 import { CandidateInclusionDialog } from "../components/CandidateInclusionDialog";
+import { RealCandidateInclusionPanel } from "../inclusion/RealCandidateInclusionPanel";
+import { useIncludedParticipants } from "../inclusion/hooks/useIncludedParticipants";
 
 function normalize(value: string) {
   return value
@@ -32,7 +36,9 @@ export function CandidatesPage() {
     getInclusionPreview,
     prepareInclusionPreview,
   } = useCandidates();
-  const { user, isDemo } = useAuth();
+  const { user, isDemo, token } = useAuth();
+  const consentOverview = useCandidateConsents(candidates, token, !isDemo);
+  const inclusionOverview = useIncludedParticipants(candidates, token, !isDemo);
   const location = useLocation();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
@@ -46,14 +52,60 @@ export function CandidatesPage() {
   >(null);
   const [inclusionNotice, setInclusionNotice] = useState<string | null>(null);
   const canWrite = canAccessRole(user?.role, routePermissions.candidatesWrite);
-  const canPrepareInclusion = canAccessRole(
+  const canRegisterConsent = canAccessRole(
     user?.role,
-    routePermissions.inclusionPreviewWrite,
+    routePermissions.consentWrite,
   );
+  const closeRealConsent = useCallback(() => setConsentCandidateId(null), []);
+  // A prévia da #3638 permanece apenas no DEV; a inclusão RF11 real usa a API.
+  const canPrepareInclusion =
+    isDemo && canAccessRole(user?.role, routePermissions.inclusionPreviewWrite);
+  const canViewInclusion = canAccessRole(
+    user?.role,
+    routePermissions.inclusionRead,
+  );
+  const canInclude = canAccessRole(user?.role, routePermissions.inclusionWrite);
   const canEvaluate = canAccessRole(
     user?.role,
     routePermissions.eligibilityRead,
   );
+  const consentStatus = (id: string): string => {
+    if (isDemo)
+      return getConsent(id) ? "Registrado (simulado)" : "Não registrado";
+    const info = consentOverview.lookup(id);
+    if (info.status === "registered")
+      return info.consent.decision === "RECUSADO"
+        ? "Recusado (API)"
+        : "Registrado (API)";
+    if (info.status === "none") return "Não registrado";
+    if (info.status === "error") return "Erro na consulta";
+    return "Consultando...";
+  };
+  const consentAction = (id: string): string => {
+    if (
+      consentStatus(id).startsWith("Registrado") ||
+      consentStatus(id).startsWith("Recusado")
+    )
+      return "Ver registro";
+    if (isDemo || canRegisterConsent) return "Registrar consentimento";
+    return "Consultar consentimento";
+  };
+  const inclusionStatus = (candidateId: string, studyId: string): string => {
+    if (isDemo)
+      return getInclusionPreview(candidateId)
+        ? "Prévia registrada (local)"
+        : "Não solicitada";
+    const result = inclusionOverview.lookup(studyId, candidateId);
+    if (result.status === "included") return "Incluído (API)";
+    if (result.status === "not_included") return "Não incluído";
+    if (result.status === "error") return "Erro na consulta";
+    return "Consultando...";
+  };
+  const inclusionAction = (candidateId: string, studyId: string) => {
+    const lookup = inclusionOverview.lookup(studyId, candidateId);
+    if (lookup.status === "included") return "Ver inclusão";
+    return canInclude ? "Incluir participante" : "Consultar inclusão";
+  };
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
   const notice = typeof noticeValue === "string" ? noticeValue : null;
 
@@ -119,14 +171,15 @@ export function CandidatesPage() {
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
           <strong>
-            RF08 integrado à API (Task #3614); RF09/RF10/RF11 ainda
-            demonstrativos.
+            {isDemo
+              ? "Modo DEV: RF08–RF11 demonstrativos."
+              : "RF08–RF11 integrados à API."}
           </strong>{" "}
           {isDemo
-            ? "Modo DEV: candidatos, avaliações, consentimentos e prévias são locais e desaparecem ao atualizar."
-            : "Os candidatos são cadastrados e consultados na API RF08. Avaliações, consentimentos e prévias de inclusão continuam somente nesta sessão, sem persistência. A edição real não está disponível no backend."}{" "}
-          Utilize apenas nomes e identificadores fictícios; nenhuma inclusão
-          real é feita.
+            ? "Candidatos, avaliações, consentimentos e prévias são locais e desaparecem ao atualizar."
+            : "Candidatos, avaliações, consentimentos e inclusões são persistidos nas APIs RF08–RF11. Inclusão ocupa uma vaga; a prévia local fica apenas em DEV. Edição de candidatos indisponível."}{" "}
+          Utilize apenas nomes e identificadores fictícios. No modo real, a
+          inclusão é efetiva e validada pelo servidor.
         </div>
         {inclusionNotice && (
           <FeedbackMessage
@@ -181,7 +234,39 @@ export function CandidatesPage() {
           </button>
         </div>
       )}
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      {!isDemo && consentOverview.errorCount > 0 && (
+        <div className="mt-4 flex items-center gap-3">
+          <FeedbackMessage tone="error">
+            Não foi possível consultar o consentimento de{" "}
+            {consentOverview.errorCount} candidato(s). Não interprete falhas de
+            conexão como ausência de consentimento.
+          </FeedbackMessage>
+          <button
+            type="button"
+            onClick={consentOverview.refresh}
+            className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800"
+          >
+            Reconsultar
+          </button>
+        </div>
+      )}
+      {!isDemo && inclusionOverview.errorCount > 0 && (
+        <div className="mt-4 flex items-center gap-3">
+          <FeedbackMessage tone="error">
+            Não foi possível consultar os participantes incluídos em{" "}
+            {inclusionOverview.errorCount} estudo(s). Não interprete falhas de
+            consulta como ausência de inclusão.
+          </FeedbackMessage>
+          <button
+            type="button"
+            onClick={inclusionOverview.refresh}
+            className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800"
+          >
+            Reconsultar inclusões
+          </button>
+        </div>
+      )}
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-sm text-slate-500">
             {isDemo
@@ -200,10 +285,32 @@ export function CandidatesPage() {
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-sm text-slate-500">
-            Consentimentos simulados nesta sessão
+            {isDemo
+              ? "Consentimentos simulados nesta sessão"
+              : "Consentimentos confirmados pela API"}
           </p>
           <strong className="mt-1 block text-3xl text-slate-900">
-            {simulatedConsentCount}
+            {isDemo
+              ? simulatedConsentCount
+              : consentOverview.loading
+                ? "…"
+                : `${consentOverview.registeredCount}${consentOverview.errorCount ? " (parcial)" : ""}`}
+          </strong>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-sm text-slate-500">
+            {isDemo
+              ? "Prévias locais de inclusão"
+              : "Participantes incluídos (API)"}
+          </p>
+          <strong className="mt-1 block text-3xl text-slate-900">
+            {isDemo
+              ? candidates.filter((candidate) =>
+                  Boolean(getInclusionPreview(candidate.id)),
+                ).length
+              : inclusionOverview.loading
+                ? "…"
+                : `${inclusionOverview.includedCount}${inclusionOverview.errorCount ? " (parcial)" : ""}`}
           </strong>
         </div>
       </div>
@@ -305,13 +412,13 @@ export function CandidatesPage() {
                       Estudo vinculado
                     </th>
                     <th scope="col" className="px-6 py-4">
-                      Consentimento (simulação)
+                      Consentimento {isDemo ? "(simulação)" : "(API)"}
                     </th>
                     <th scope="col" className="px-6 py-4">
-                      Elegibilidade (simulação)
+                      Elegibilidade
                     </th>
                     <th scope="col" className="px-6 py-4">
-                      Inclusão (prévia)
+                      Inclusão {isDemo ? "(prévia)" : "(API)"}
                     </th>
                     <th scope="col" className="px-6 py-4">
                       Ações
@@ -335,22 +442,31 @@ export function CandidatesPage() {
                       </td>
                       <td className="px-6 py-4">
                         <span
-                          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${getConsent(candidate.id) ? "bg-teal-50 text-teal-800" : "bg-slate-100 text-slate-600"}`}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${consentStatus(candidate.id).startsWith("Registrado") ? "bg-teal-50 text-teal-800" : "bg-slate-100 text-slate-600"}`}
                         >
-                          {getConsent(candidate.id)
-                            ? "Registrado (simulado)"
-                            : "Não registrado"}
+                          {consentStatus(candidate.id)}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-xs text-slate-600">
-                        {getEvaluation(candidate.id)
-                          ? "Avaliada localmente"
-                          : "Não avaliada"}
+                        {isDemo
+                          ? getEvaluation(candidate.id)
+                            ? "Avaliada localmente"
+                            : "Não avaliada"
+                          : "Ver resultado no histórico"}
                       </td>
                       <td className="px-6 py-4 text-xs text-slate-600">
-                        {getInclusionPreview(candidate.id)
-                          ? "Prévia registrada (local)"
-                          : "Não solicitada"}
+                        <span
+                          className={`rounded-full px-2.5 py-1 font-semibold ${
+                            inclusionOverview.lookup(
+                              candidate.studyId,
+                              candidate.id,
+                            ).status === "included" && !isDemo
+                              ? "bg-teal-50 text-teal-800"
+                              : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {inclusionStatus(candidate.id, candidate.studyId)}
+                        </span>
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex flex-wrap items-center gap-3">
@@ -367,12 +483,25 @@ export function CandidatesPage() {
                                 : "Solicitar inclusão"}
                             </button>
                           )}
+                          {!isDemo && canViewInclusion && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setInclusionCandidateId(candidate.id)
+                              }
+                              className="font-semibold text-teal-700 hover:underline"
+                            >
+                              {inclusionAction(candidate.id, candidate.studyId)}
+                            </button>
+                          )}
                           {canEvaluate && (
                             <Link
                               className="font-semibold text-teal-700 hover:underline"
                               to={`/candidates/${candidate.id}/eligibility`}
                             >
-                              Avaliar critérios
+                              {isDemo
+                                ? "Avaliar critérios"
+                                : "Avaliações / histórico"}
                             </Link>
                           )}
                           <Link
@@ -389,7 +518,11 @@ export function CandidatesPage() {
                               Editar (DEV)
                             </Link>
                           )}
-                          {canWrite || getConsent(candidate.id) ? (
+                          {(
+                            isDemo
+                              ? canWrite || !!getConsent(candidate.id)
+                              : true
+                          ) ? (
                             <button
                               type="button"
                               onClick={() =>
@@ -397,9 +530,7 @@ export function CandidatesPage() {
                               }
                               className="font-semibold text-teal-700 hover:underline"
                             >
-                              {getConsent(candidate.id)
-                                ? "Ver registro"
-                                : "Registrar consentimento"}
+                              {consentAction(candidate.id)}
                             </button>
                           ) : (
                             <span className="text-slate-400">
@@ -427,21 +558,17 @@ export function CandidatesPage() {
                   </p>
                   <p className="text-slate-600">
                     Elegibilidade:{" "}
-                    {getEvaluation(candidate.id)
-                      ? "Avaliada localmente"
-                      : "Não avaliada"}
+                    {isDemo
+                      ? getEvaluation(candidate.id)
+                        ? "Avaliada localmente"
+                        : "Não avaliada"
+                      : "Ver resultado no histórico"}
                   </p>
                   <p className="text-slate-600">
-                    Consentimento:{" "}
-                    {getConsent(candidate.id)
-                      ? "Registrado (simulado)"
-                      : "Não registrado"}
+                    Consentimento: {consentStatus(candidate.id)}
                   </p>
                   <p className="text-slate-600">
-                    Inclusão:{" "}
-                    {getInclusionPreview(candidate.id)
-                      ? "Prévia registrada (local)"
-                      : "Não solicitada"}
+                    Inclusão: {inclusionStatus(candidate.id, candidate.studyId)}
                   </p>
                   <div className="flex flex-wrap gap-3">
                     {canPrepareInclusion && (
@@ -455,12 +582,23 @@ export function CandidatesPage() {
                           : "Solicitar inclusão"}
                       </button>
                     )}
+                    {!isDemo && canViewInclusion && (
+                      <button
+                        type="button"
+                        onClick={() => setInclusionCandidateId(candidate.id)}
+                        className="font-semibold text-teal-700"
+                      >
+                        {inclusionAction(candidate.id, candidate.studyId)}
+                      </button>
+                    )}
                     {canEvaluate && (
                       <Link
                         className="font-semibold text-teal-700"
                         to={`/candidates/${candidate.id}/eligibility`}
                       >
-                        Avaliar critérios
+                        {isDemo
+                          ? "Avaliar critérios"
+                          : "Avaliações / histórico"}
                       </Link>
                     )}
                     <Link
@@ -477,15 +615,15 @@ export function CandidatesPage() {
                         Editar (DEV)
                       </Link>
                     )}
-                    {(canWrite || getConsent(candidate.id)) && (
+                    {(isDemo
+                      ? canWrite || !!getConsent(candidate.id)
+                      : true) && (
                       <button
                         type="button"
                         onClick={() => setConsentCandidateId(candidate.id)}
                         className="font-semibold text-teal-700"
                       >
-                        {getConsent(candidate.id)
-                          ? "Ver registro"
-                          : "Registrar consentimento"}
+                        {consentAction(candidate.id)}
                       </button>
                     )}
                   </div>
@@ -516,22 +654,52 @@ export function CandidatesPage() {
           }}
         />
       )}
-      {consentCandidate && (
-        <CandidateConsentDialog
-          key={consentCandidate.id}
-          candidate={consentCandidate}
-          existingConsent={getConsent(consentCandidate.id)}
-          canRegister={canWrite}
-          onClose={() => setConsentCandidateId(null)}
-          onSave={(candidateId, draft) => {
-            recordConsent(candidateId, draft);
-            setConsentCandidateId(null);
-            setConsentNotice(
-              "Consentimento SIMULADO registrado somente nesta sessão. Nenhum dado foi enviado à API.",
+      {inclusionCandidate && !isDemo && token && canViewInclusion && (
+        <RealCandidateInclusionPanel
+          key={`${inclusionCandidate.studyId}:${inclusionCandidate.id}`}
+          candidate={inclusionCandidate}
+          token={token}
+          canInclude={canInclude}
+          onClose={() => setInclusionCandidateId(null)}
+          onIncluded={() => {
+            inclusionOverview.refresh();
+            setInclusionNotice(
+              "Inclusão confirmada pela API RF11. A situação será recuperada após atualizar a aplicação.",
             );
           }}
         />
       )}
+      {consentCandidate &&
+        (isDemo ? (
+          <CandidateConsentDialog
+            key={consentCandidate.id}
+            candidate={consentCandidate}
+            existingConsent={getConsent(consentCandidate.id)}
+            canRegister={canWrite}
+            onClose={() => setConsentCandidateId(null)}
+            onSave={(candidateId, draft) => {
+              recordConsent(candidateId, draft);
+              setConsentCandidateId(null);
+              setConsentNotice(
+                "Consentimento SIMULADO registrado somente nesta sessão. Nenhum dado foi enviado à API.",
+              );
+            }}
+          />
+        ) : token ? (
+          <RealCandidateConsentPanel
+            key={consentCandidate.id}
+            candidate={consentCandidate}
+            token={token}
+            canRegister={canRegisterConsent}
+            onClose={closeRealConsent}
+            onRegistered={() => {
+              consentOverview.refresh();
+              setConsentNotice(
+                "Consentimento confirmado pela API RF10; dados recuperáveis após novo login.",
+              );
+            }}
+          />
+        ) : null)}
     </main>
   );
 }

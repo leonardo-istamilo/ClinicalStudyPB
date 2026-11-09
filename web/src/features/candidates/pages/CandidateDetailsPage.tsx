@@ -4,12 +4,15 @@ import { useAuth } from "../../auth/context/AuthContext";
 import { getErrorMessage } from "../../../shared/api/apiErrors";
 import { FeedbackMessage } from "../../../shared/components/FeedbackMessage";
 import { useCandidates } from "../context/CandidatesContext";
+import { canAccessRole, routePermissions } from "../../auth/access";
+import { RealCandidateConsentPanel } from "../consent/RealCandidateConsentPanel";
+import { RealCandidateInclusionPanel } from "../inclusion/RealCandidateInclusionPanel";
 import { fromCandidateApi, getCandidateById } from "../services/CandidatesApi";
 import type { Candidate } from "../types";
 
 export function CandidateDetailsPage() {
   const { studyId, candidateId } = useParams();
-  const { token, isDemo } = useAuth();
+  const { token, isDemo, user } = useAuth();
   const { candidates, studies } = useCandidates();
   const [record, setRecord] = useState<Candidate | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -119,9 +122,29 @@ export function CandidateDetailsPage() {
           </p>
           <p className="text-xs text-slate-500">
             Consulta por ID à API RF08. Elegibilidade, consentimento e inclusão
-            ainda dependem de integrações próprias.
+            são consultados e persistidos pelas APIs RF09, RF10 e RF11. O status
+            cadastral é independente da inclusão.
           </p>
         </section>
+      )}
+      {record && !loading && !isDemo && token && (
+        <RealCandidateConsentPanel
+          key={`${record.studyId}:${record.id}`}
+          candidate={record}
+          token={token}
+          canRegister={canAccessRole(user?.role, routePermissions.consentWrite)}
+        />
+      )}
+      {record && !loading && !isDemo && token && (
+        <RealCandidateInclusionPanel
+          key={`${record.studyId}:${record.id}:inclusion`}
+          candidate={record}
+          token={token}
+          canInclude={canAccessRole(
+            user?.role,
+            routePermissions.inclusionWrite,
+          )}
+        />
       )}
     </main>
   );

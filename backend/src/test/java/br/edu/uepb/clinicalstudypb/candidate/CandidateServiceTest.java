@@ -69,8 +69,11 @@ class CandidateServiceTest {
         assertThat(saved.getValue().getCode()).isEqualTo("CAND-001");
         assertThat(saved.getValue().getName()).isEqualTo("Maria Fictícia");
         assertThat(saved.getValue().getStatus()).isEqualTo(CandidateStatus.CADASTRADO);
+        verify(candidateRepository).existsByStudyIdAndCode(s.getId(), "CAND-001");
         assertThat(res.studyId()).isEqualTo(s.getId());
         assertThat(res.code()).isEqualTo("CAND-001");
+        assertThat(res.name()).isEqualTo("Maria Fictícia");
+        assertThat(res.status()).isEqualTo(CandidateStatus.CADASTRADO);
     }
 
     @Test
@@ -82,6 +85,7 @@ class CandidateServiceTest {
         assertThatThrownBy(() -> candidateService.create(s.getId(), new CandidateRequest("cand-001", "Outro Nome")))
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("CAND-001");
+        verify(candidateRepository).existsByStudyIdAndCode(s.getId(), "CAND-001");
         verify(candidateRepository, never()).save(any());
     }
 
@@ -92,6 +96,7 @@ class CandidateServiceTest {
 
         assertThatThrownBy(() -> candidateService.create(id, new CandidateRequest("CAND-001", "Maria")))
                 .isInstanceOf(ResourceNotFoundException.class);
+        verify(candidateRepository, never()).existsByStudyIdAndCode(any(), any());
         verify(candidateRepository, never()).save(any());
     }
 

@@ -973,12 +973,12 @@ a seguir temos a **tabela de mapeamento de funcionalidades desenvolvidas**. Uma 
 | RF03 | Restringir funcionalidades conforme perfil | Web/Mobile | Parcial: autorização por perfil aplicada na API (401 sem token, 403 sem permissão); restrições nas interfaces web e mobile não confirmadas |
 | RF04 | Cadastrar estudos com título, objetivo, responsável, datas e limite | Web | Parcial: API implementada (cadastro, listagem paginada, busca e atualização, com regras de datas, limite e responsável); interface web não confirmada |
 | RF05 | Definir critérios de inclusão e exclusão | Web | Sem implementação confirmada |
-| RF06 | Definir visitas previstas e atividades | Web | Sem implementação confirmada |
-| RF07 | Gerenciar estados: planejamento, recrutamento, execução e encerrado | Web | Sem implementação confirmada (o estado já existe no estudo, iniciando em planejamento, mas ainda não há operação para alterá-lo) |
-| RF08 | Cadastrar candidatos vinculados a um estudo | Web | Sem implementação confirmada |
-| RF09 | Registrar avaliação de elegibilidade | Web | Parcial: API registra e consulta avaliações com resultado calculado a partir dos critérios; cada reavaliação cria um novo registro para manter o histórico. Interface web não confirmada |
-| RF10 | Registrar consentimento simulado | Web | Sem implementação confirmada |
-| RF11 | Incluir elegíveis com consentimento, respeitando vagas | Web | Sem implementação confirmada |
+| RF06 | Definir visitas previstas e atividades | Web | Parcial: API cria, consulta e altera visitas previstas e atividades; pesquisador escreve e pesquisador/coordenador consultam. Ordens duplicadas são rejeitadas, e as visitas previstas não são agendamentos de participantes. Integração web com a API não confirmada |
+| RF07 | Gerenciar estados: planejamento, recrutamento, execução e encerrado | Web | Parcial: API e interface web permitem avançar sequencialmente de PLANEJAMENTO para RECRUTAMENTO, EXECUCAO e ENCERRADO; somente PESQUISADOR e COORDENADOR podem alterar. Testes do service cobrem as transições válidas e inválidas. |
+| RF08 | Cadastrar candidatos vinculados a um estudo | Web | Parcial: API e interface web permitem cadastrar e consultar candidatos vinculados a estudos; COORDENADOR cadastra, enquanto COORDENADOR e PESQUISADOR consultam. Estudo inexistente retorna 404 e identificador duplicado no mesmo estudo retorna 409. Testes unitários e de permissões cobrem esses casos. |
+| RF09 | Registrar avaliação de elegibilidade | Web | Parcial: API registra e consulta avaliações com resultado ELEGIVEL, INELEGIVEL ou PENDENTE; resposta PENDENTE é válida, enquanto critério omitido é rejeitado. Cada reavaliação cria um novo registro. Interface web não confirmada |
+| RF10 | Registrar consentimento simulado | Web | Parcial: API registra e consulta decisão simulada ACEITO/RECUSADO com data/hora, coordenador registrador e observação fictícia; coordenador grava e coordenador/pesquisador consultam. Observação sem dados clínicos reais; interface web ainda registra aceite sem corpo por compatibilidade. |
+| RF11 | Incluir elegíveis com consentimento, respeitando vagas | Web | Parcial: API transacional inclui apenas candidato do estudo com avaliação mais recente ELEGIVEL, consentimento ACEITO e vaga disponível; duplicidade/limite retornam 409, elegibilidade/consentimento retornam 422 com mensagens e schemas documentados no Swagger. O bloqueio pessimista do estudo serializa inclusões concorrentes. Interface web não confirmada |
 | RF12 | Agendar visitas para participantes incluídos | Web | Sem implementação confirmada |
 | RF13 | Registrar realização, ausência ou cancelamento de visita | Web | Sem implementação confirmada |
 | RF14 | Registrar resultados fictícios de avaliações | Web | Sem implementação confirmada |
@@ -1201,7 +1201,7 @@ A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização.
 
 | Nível | O que verificar | Situação comprovada |
 |---|---|---|
-| Unitários backend | Regras de elegibilidade, vagas, estados e demais regras relevantes | Sem resultados fornecidos; ainda não há classes de teste em `backend/src/test` |
+| Unitários backend | Regras de elegibilidade, cadastro de candidatos, estados e demais regras relevantes | `CandidateServiceTest` cobre cadastro válido, estudo inexistente e duplicidade; `StudyStatusServiceTest` cobre 3 transições válidas, 13 inválidas e estudo inexistente. `IncludedParticipantTest` cobre timestamp inicial. `mvn -f backend\pom.xml verify` passou com 183 testes e o gate JaCoCo. |
 | Integração backend | Principais endpoints, serviços, repositórios e banco | Sem resultados fornecidos |
 | Componentes web | Formulários, ações, mensagens e validações | 21 testes passando com Vitest (login, usuários, badges de status), `npm test` em `web/` |
 | Componentes mobile | Login, estudos, visitas e confirmações | Sem resultados fornecidos |
@@ -1211,14 +1211,25 @@ A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização.
 
 ### Comandos de teste
 
-Backend Maven, depois de o projeto estar configurado:
+Backend Maven. Para executar somente os testes de transição de estados:
 
-```bash
-cd backend
-./mvnw verify
+```powershell
+mvn -f backend\pom.xml "-Dtest=StudyStatusServiceTest" test
 ```
 
-Windows: `./mvnw.cmd verify`. A execução de testes de integração e a geração de cobertura dependem dos plugins e fases configurados no `pom.xml`.
+Para executar os testes de cadastro de candidatos e permissões da API:
+
+```powershell
+mvn -f backend\pom.xml "-Dtest=CandidateServiceTest,CandidateApiTest" test
+```
+
+Para executar toda a suíte e verificar a cobertura:
+
+```powershell
+mvn -f backend\pom.xml verify
+```
+
+O JaCoCo está configurado no `backend/pom.xml` com gate mínimo de 80% de cobertura de linhas. Na última validação desta branch, `verify` passou com 183 testes e o gate de cobertura atendido.
 
 **Web** (`web/`, Node 24):
 
@@ -1233,22 +1244,30 @@ Comandos de componentes mobile, cobertura e E2E ainda pendentes de confirmação
 
 ### Cobertura mínima
 
-O enunciado exige comprovar **pelo menos 80% das linhas do código de negócio do backend**, excluindo código gerado e configurações. Essa é uma meta de avaliação; não representa uma cobertura já atingida.
+O enunciado exige comprovar **pelo menos 80% das linhas do código de negócio do backend**, excluindo código gerado e configurações. O JaCoCo está configurado para aplicar um gate mínimo de 80% das linhas ao bundle durante `mvn verify`; a última execução nesta branch passou pelo gate.
 
-Com JaCoCo configurado, registrar os pacotes considerados código de negócio, as exclusões justificadas e os contadores de linhas cobertas e totais. Configurar o gate de cobertura para o mesmo escopo do relatório.
+O relatório HTML é gerado em `backend/target/site/jacoco/`; os relatórios individuais dos testes ficam em `backend/target/surefire-reports/`. A métrica do pacote `study` deve ser consultada no relatório JaCoCo, sem inferi-la apenas pelo resultado do gate global.
 
 | Indicador da versão entregue | Resultado |
 |---|---|
-| Tag / commit avaliado | Não informado |
-| Data e ambiente da execução | Não informados |
-| Testes executados / aprovados / falhos / ignorados | Não medidos |
-| Linhas de negócio cobertas / total | Não medidas |
-| Percentual de cobertura | Não medido |
-| Atendimento à meta de 80% | Não comprovado |
-| Relatório de testes e relatório JaCoCo | Pendentes |
+| Tag / commit avaliado | `fa2ebe2` (branch da Task 3635) |
+| Data e ambiente da execução | 2026-11-08; Windows |
+| Testes executados / aprovados / falhos / ignorados | `mvn -f backend\pom.xml verify`: 183 / 183 / 0 / 0 |
+| Linhas de negócio cobertas / total | Não registrado nesta atualização |
+| Percentual de cobertura | Não registrado nesta atualização |
+| Atendimento à meta de 80% | Gate JaCoCo mínimo de 80% aprovado |
+| Relatório de testes e relatório JaCoCo | Gerados em `backend/target/surefire-reports/` e `backend/target/site/jacoco/` |
 | Execução da CI correspondente | Pendente |
 
 O relatório da release deverá incluir comandos, resultados, falhas, escopo da cobertura e links para evidências. Caminhos comuns como `backend/target/site/jacoco/index.html` e `backend/target/surefire-reports/` só devem ser usados depois de confirmar a configuração. Relatórios gerados podem ser publicados como artefatos da CI; vincular a execução correspondente à tag entregue.
+
+### Validação da migration RF11
+
+Na validação local de 2026-11-08, o PostgreSQL estava saudável e `mvn spring-boot:run`
+iniciou a aplicação com `ddl-auto=validate`. O Flyway validou as 10 migrations e aplicou
+as pendentes V9 e V10; o log confirmou `Started ClinicalStudyPbApplication`. A consulta
+à constraint única de `included_participants` retornou
+`uq_included_participants_study_candidate`.
 
 ## 7. Documentação da API
 

@@ -5,6 +5,9 @@ import br.edu.uepb.clinicalstudypb.candidate.CandidateService;
 import br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationService;
 import br.edu.uepb.clinicalstudypb.criteria.CriterionService;
 import br.edu.uepb.clinicalstudypb.security.JwtService;
+import br.edu.uepb.clinicalstudypb.visit.PlannedVisitService;
+import br.edu.uepb.clinicalstudypb.visit.VisitActivityService;
+
 import br.edu.uepb.clinicalstudypb.study.StudyService;
 import br.edu.uepb.clinicalstudypb.user.Role;
 import br.edu.uepb.clinicalstudypb.user.User;
@@ -33,6 +36,8 @@ public abstract class AbstractApiTest {
     @MockBean protected CriterionService criterionService;
     @MockBean protected CandidateService candidateService;
     @MockBean protected EligibilityEvaluationService eligibilityEvaluationService;
+    @MockBean protected PlannedVisitService plannedVisitService;
+    @MockBean protected VisitActivityService visitActivityService;
 
     /** Cabeçalho Authorization com um JWT real de um usuário ativo do perfil informado. */
     protected String bearer(Role role) {

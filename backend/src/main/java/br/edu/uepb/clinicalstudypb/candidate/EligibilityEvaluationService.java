@@ -98,13 +98,16 @@ public class EligibilityEvaluationService {
     }
 
     private EligibilityResult calculateResult(List<StudyCriterion> criteria, Map<UUID, CriterionAnswer> answers) {
-        boolean eligible = criteria.stream().allMatch(criterion -> {
+        boolean ineligible = criteria.stream().anyMatch(criterion -> {
             CriterionAnswer answer = answers.get(criterion.getId());
-            return criterion.getType() == CriterionType.INCLUSAO
-                    ? answer == CriterionAnswer.ATENDE
-                    : answer == CriterionAnswer.NAO_ATENDE;
+            return (criterion.getType() == CriterionType.INCLUSAO && answer == CriterionAnswer.NAO_ATENDE)
+                    || (criterion.getType() == CriterionType.EXCLUSAO && answer == CriterionAnswer.ATENDE);
         });
-        return eligible ? EligibilityResult.ELEGIVEL : EligibilityResult.INELEGIVEL;
+        if (ineligible) {
+            return EligibilityResult.INELEGIVEL;
+        }
+        boolean pending = answers.values().stream().anyMatch(answer -> answer == CriterionAnswer.PENDENTE);
+        return pending ? EligibilityResult.PENDENTE : EligibilityResult.ELEGIVEL;
     }
 
     private CandidateCriterionResponse response(
