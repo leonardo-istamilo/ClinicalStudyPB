@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -13,23 +14,72 @@ import {
 import { useRouter } from 'expo-router';
 
 import { theme } from '../theme';
+import {
+  AuthenticationError,
+  mockLogin,
+} from '../services/mockAuth';
 
 export default function LoginScreen() {
   const router = useRouter();
 
-  const [identifier, setIdentifier] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleLogin = () => {
-    // Temporário: autenticação real será implementada
-    // nas tasks #3695, #3696 e #3697.
-    router.replace('/(participant)/studies');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const validateFields = (): boolean => {
+    const normalizedEmail = email.trim();
+
+    if (!normalizedEmail || !password) {
+      setError('Preencha o e-mail e a senha.');
+      return false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(normalizedEmail)) {
+      setError('Informe um e-mail válido.');
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleLogin = async () => {
+    if (loading) return;
+
+    setError('');
+
+    if (!validateFields()) return;
+
+    setLoading(true);
+
+    try {
+      await mockLogin(email.trim(), password);
+
+      // Navegação demonstrativa.
+      // A autenticação real será integrada posteriormente.
+      router.replace('/(participant)/studies');
+    } catch (err) {
+      if (err instanceof AuthenticationError) {
+        setError(err.message);
+      } else {
+        setError(
+          'Ocorreu um erro inesperado. Tente novamente.'
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={
+        Platform.OS === 'ios' ? 'padding' : undefined
+      }
     >
       <ScrollView
         contentContainerStyle={styles.content}
@@ -45,18 +95,21 @@ export default function LoginScreen() {
           </Text>
 
           <Text style={styles.label}>
-            CPF ou E-mail
+            E-mail
           </Text>
 
           <TextInput
             style={styles.input}
-            placeholder="Digite seu CPF ou e-mail"
+            placeholder="Digite seu e-mail"
             placeholderTextColor={theme.muted}
-            value={identifier}
-            onChangeText={setIdentifier}
+            keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
-            testID="login-identifier"
+            autoComplete="email"
+            value={email}
+            onChangeText={setEmail}
+            editable={!loading}
+            testID="login-email"
           />
 
           <Text style={styles.label}>
@@ -67,26 +120,58 @@ export default function LoginScreen() {
             style={styles.input}
             placeholder="Digite sua senha"
             placeholderTextColor={theme.muted}
+            secureTextEntry
             value={password}
             onChangeText={setPassword}
-            secureTextEntry
+            editable={!loading}
             testID="login-password"
           />
 
+          {error !== '' && (
+            <View
+              style={styles.errorContainer}
+              testID="login-error"
+              accessibilityRole="alert"
+            >
+              <Text style={styles.errorText}>
+                {error}
+              </Text>
+            </View>
+          )}
+
           <TouchableOpacity
-            style={styles.button}
+            style={[
+              styles.button,
+              loading && styles.buttonDisabled,
+            ]}
             onPress={handleLogin}
+            disabled={loading}
             testID="login-button"
             accessibilityRole="button"
+            accessibilityLabel="Entrar"
           >
-            <Text style={styles.buttonText}>
-              Entrar
-            </Text>
+            {loading ? (
+              <View style={styles.loadingContent}>
+                <ActivityIndicator
+                  color={theme.white}
+                  size="small"
+                  testID="login-loading"
+                />
+
+                <Text style={styles.buttonText}>
+                  Entrando...
+                </Text>
+              </View>
+            ) : (
+              <Text style={styles.buttonText}>
+                Entrar
+              </Text>
+            )}
           </TouchableOpacity>
 
           {__DEV__ && (
             <Text style={styles.demoText}>
-              Modo de demonstração: login ainda sem autenticação.
+              Modo de demonstração: autenticação simulada.
             </Text>
           )}
         </View>
@@ -100,17 +185,20 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.white,
   },
+
   content: {
     flexGrow: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
     paddingVertical: 36,
   },
+
   form: {
     width: '100%',
     maxWidth: 420,
     alignSelf: 'center',
   },
+
   title: {
     fontSize: 24,
     fontWeight: '800',
@@ -118,18 +206,21 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 8,
   },
+
   subtitle: {
     fontSize: 14,
     color: theme.muted,
     textAlign: 'center',
     marginBottom: 30,
   },
+
   label: {
     fontSize: 12,
     fontWeight: '700',
     color: theme.navy,
     marginBottom: 6,
   },
+
   input: {
     borderWidth: 1,
     borderColor: theme.border,
@@ -141,18 +232,45 @@ const styles = StyleSheet.create({
     color: theme.navy,
     marginBottom: 16,
   },
+
+  errorContainer: {
+    backgroundColor: '#FDECEC',
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 16,
+  },
+
+  errorText: {
+    color: theme.danger,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+
   button: {
     backgroundColor: theme.teal,
     paddingVertical: 14,
+    paddingHorizontal: 16,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 10,
   },
+
+  buttonDisabled: {
+    opacity: 0.7,
+  },
+
   buttonText: {
     color: theme.white,
     fontWeight: '700',
     fontSize: 15,
   },
+
+  loadingContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+
   demoText: {
     marginTop: 18,
     color: theme.muted,
