@@ -21,10 +21,10 @@ describe("validateActivityForm", () => {
     expect(errors.description).toBeUndefined();
   });
 
-  it("limita o nome entre 3 e 100 caracteres", () => {
-    expect(validateActivityForm({ ...valid, name: "ab" }).name).toBeTruthy();
-    expect(validateActivityForm({ ...valid, name: "a".repeat(101) }).name).toBeTruthy();
-    expect(validateActivityForm({ ...valid, name: "abc" }).name).toBeUndefined();
+  it("limita o nome a 150 caracteres, como o backend", () => {
+    expect(validateActivityForm({ ...valid, name: "a" }).name).toBeUndefined();
+    expect(validateActivityForm({ ...valid, name: "a".repeat(150) }).name).toBeUndefined();
+    expect(validateActivityForm({ ...valid, name: "a".repeat(151) }).name).toBeTruthy();
   });
 
   it("rejeita ordem inválida e aceita as bordas", () => {

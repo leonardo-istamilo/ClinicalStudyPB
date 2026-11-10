@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useAuth } from "../../../auth/context/AuthContext";
 import { useApiErrorHandler } from "../../../auth/hooks/useApiErrorHandler";
 import { ActivityForm } from "../components/ActivityForm";
 import { useVisits } from "../context/VisitsContext";
@@ -15,27 +16,58 @@ type ActivityFormPageProps = { mode: "create" | "edit" };
 
 export function ActivityFormPage({ mode }: ActivityFormPageProps) {
   const { studyId = "", visitId, activityId } = useParams();
-  const { getVisits } = useVisits();
+  const { getVisits, getState, loadVisits } = useVisits();
   const listPath = `/studies/${studyId}/visits`;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadVisits(studyId, controller.signal);
+    return () => controller.abort();
+  }, [studyId, loadVisits]);
+ 
+  const { loading, error } = getState(studyId);
   const visit = getVisits(studyId).find((item) => item.id === visitId);
   const editingActivity =
     mode === "edit" ? visit?.activities.find((item) => item.id === activityId) : undefined;
+
+  if (loading && (!visit || (mode === "edit" && !editingActivity))) {
+    return (
+      <main role="status" className="p-8">
+        Carregando visita...
+      </main>
+    );
+  }
 
   if (!visit || (mode === "edit" && !editingActivity)) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-8">
         <h1 className="text-2xl font-bold text-slate-900">
-          {visit ? "Atividade não encontrada" : "Visita não encontrada"}
+          {error
+            ? "Não foi possível carregar os dados"
+            : visit
+              ? "Atividade não encontrada"
+              : "Visita não encontrada"}
         </h1>
         <p className="mt-2 text-sm text-slate-500">
-          O item solicitado não existe ou foi removido.
+          {error ?? "O item solicitado não existe ou foi removido."}
         </p>
-        <Link
-          to={listPath}
-          className="mt-6 inline-block rounded-xl border border-teal-700 px-5 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-50"
-        >
-          Voltar para visitas
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {error && (
+            <button
+              type="button"
+              onClick={() => void loadVisits(studyId)}
+              className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+            >
+              Tentar novamente
+            </button>
+          )}
+          <Link
+            to={listPath}
+            className="inline-block rounded-xl border border-teal-700 px-5 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-50"
+          >
+            Voltar para visitas
+          </Link>
+        </div>
       </main>
     );
   }
@@ -63,6 +95,7 @@ function ActivityFormEditor({
 }) {
   const isEdit = mode === "edit";
   const navigate = useNavigate();
+  const { isDemo } = useAuth();
   const { createActivity, updateActivity } = useVisits();
   const handleApiError = useApiErrorHandler();
   const [submitting, setSubmitting] = useState(false);
@@ -79,12 +112,13 @@ function ActivityFormEditor({
       } else if (!isEdit) {
         await createActivity(studyId, visit.id, payload);
       }
+      const done = isEdit ? "atualizada" : "cadastrada";
       navigate(listPath, {
         replace: true,
         state: {
-          notice: isEdit
-            ? "Atividade atualizada nesta demonstração (somente em memória)."
-            : "Atividade cadastrada nesta demonstração (somente em memória).",
+          notice: isDemo
+            ? `Atividade ${done} nesta demonstração (somente em memória).`
+            : `Atividade ${done} com sucesso.`,
         },
       });
     } catch (err) {

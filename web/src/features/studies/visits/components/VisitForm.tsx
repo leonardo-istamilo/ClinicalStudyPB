@@ -26,7 +26,14 @@ type VisitFormProps = {
   onSubmit: (values: VisitFormValues) => void | Promise<void>;
 };
 
-const fieldOrder: VisitFormField[] = ["name", "day", "description"];
+const fieldOrder: VisitFormField[] = [
+  "name",
+  "order",
+  "day",
+  "windowBeforeDays",
+  "windowAfterDays",
+  "description",
+];
 
 export function VisitForm({
   initialValues,
@@ -106,11 +113,31 @@ export function VisitForm({
         </div>
 
         <FormField
+          id="order"
+          label="Ordem"
+          error={errors.order}
+          hint="Opcional. Posição da visita no protocolo; em branco, vai para o fim (na edição, mantém a atual)."
+        >
+          <input
+            id="order"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            step={1}
+            value={values.order}
+            onChange={handleChange("order")}
+            aria-invalid={Boolean(errors.order)}
+            aria-describedby={describedBy("order", true)}
+            className={inputClass(Boolean(errors.order))}
+          />
+        </FormField>
+
+        <FormField
           id="day"
           label="Dia previsto"
           required
           error={errors.day}
-          hint="Dias após a inclusão do participante. Use 0 para o dia da inclusão."
+          hint="Dias após o início do acompanhamento. Use 0 para a visita inicial."
         >
           <input
             id="day"
@@ -125,7 +152,47 @@ export function VisitForm({
             className={inputClass(Boolean(errors.day))}
           />
         </FormField>
-
+ 
+        <FormField
+          id="windowBeforeDays"
+          label="Tolerância antes (dias)"
+          error={errors.windowBeforeDays}
+          hint="Opcional. Em branco, vale 0."
+        >
+          <input
+            id="windowBeforeDays"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            step={1}
+            value={values.windowBeforeDays}
+            onChange={handleChange("windowBeforeDays")}
+            aria-invalid={Boolean(errors.windowBeforeDays)}
+            aria-describedby={describedBy("windowBeforeDays", true)}
+            className={inputClass(Boolean(errors.windowBeforeDays))}
+          />
+        </FormField>
+ 
+        <FormField
+          id="windowAfterDays"
+          label="Tolerância depois (dias)"
+          error={errors.windowAfterDays}
+          hint="Opcional. Em branco, vale 0."
+        >
+          <input
+            id="windowAfterDays"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            step={1}
+            value={values.windowAfterDays}
+            onChange={handleChange("windowAfterDays")}
+            aria-invalid={Boolean(errors.windowAfterDays)}
+            aria-describedby={describedBy("windowAfterDays", true)}
+            className={inputClass(Boolean(errors.windowAfterDays))}
+          />
+        </FormField>
+ 
         <div className="sm:col-span-2">
           <FormField
             id="description"
@@ -146,7 +213,7 @@ export function VisitForm({
           </FormField>
         </div>
       </div>
-
+ 
       <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-end">
         <Link
           to={cancelTo}
@@ -165,3 +232,4 @@ export function VisitForm({
     </form>
   );
 }
+ 
