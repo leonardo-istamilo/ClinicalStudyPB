@@ -130,7 +130,7 @@ A matriz abaixo registra o desenho de permissões dos requisitos. A implementaç
 | Leonardo Ferreira | Gerente / Líder técnico | Desenvolvedor Backend |
 | Alissom Rodrigues | Desenvolvedor Backend | Gerente / Líder técnico |
 | Raiff Telecio | Desenvolvedor Web | Desenvolvedor Web |
-| João Gabriel | Desenvolvedor Web | Desenvolvedor Web |
+| João Gabriel Caetano de Aquino Silva | Desenvolvedor Web | Desenvolvedor Web |
 | Joaquim Laureano | Desenvolvedor Mobile | Desenvolvedor Mobile |
 | Antonio Lins | QA | QA |
 
@@ -1389,13 +1389,13 @@ As listagens aceitam `page` (inicia em 0), `size` (padrão 20, máximo 100) e `s
 
 ## 8. Releases e histórico de entregas
 
-Os links abaixo são os destinos exigidos para os documentos de cada release. Os respectivos arquivos devem ser criados e preenchidos no repositório; os links não indicam que as entregas já foram publicadas.
+O README da Release 1 está disponível no caminho exigido. As Releases 2 e 3 têm apenas arquivos-placeholder para manter os links navegáveis; eles não documentam nem confirmam entregas.
 
 | Entrega | Documento | Tag exigida | Situação |
 |---|---|---|---|
 | Release 1 | [README da Release 1](releases/release1/README.md) | `release1` | Documentada; tag/publicação não confirmadas |
-| Release 2 | [README da Release 2](releases/release2/README.md) | `release2` | Documento ainda não criado |
-| Release 3 | [README da Release 3](releases/release3/README.md) | `release3` | Documento ainda não criado |
+| Release 2 | [README da Release 2](releases/release2/README.md) | `release2` | Placeholder; entrega não documentada/publicada |
+| Release 3 | [README da Release 3](releases/release3/README.md) | `release3` | Placeholder; entrega não documentada/publicada |
 
 ### Conteúdo de cada release
 
