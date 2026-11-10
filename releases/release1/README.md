@@ -41,23 +41,23 @@ A tabela registra a situação encontrada no código do repositório para o esco
 
 ## 3. Funcionalidades entregues
 
-O documento do projeto pede capturas reais das interfaces, incluindo exemplos de sucesso e erro/validação. Não há diretório de evidências nem capturas versionadas de Release 1 neste estado do repositório; protótipos não substituem essas evidências.
+O documento do projeto pede capturas reais das interfaces, incluindo exemplos de sucesso e erro/validação. Os gráficos de burndown já estão versionados em `imagens/`; as capturas das interfaces ainda precisam ser adicionadas. Protótipos não substituem evidências da implementação.
 
-| RF | Comportamento implementado | Evidência visual |
-|---|---|---|
-| RF01 — Usuários | Cadastro, consulta, edição, busca, filtro e desativação administrativa; suporte aos quatro perfis. | Pendente: capturas reais de sucesso e validação/erro. |
-| RF02 — Autenticação | Login web com JWT e logout local; sem revogação do token no servidor. Mobile usa autenticação simulada. | Pendente: capturas reais de sucesso e credenciais inválidas; registrar a limitação do logout. |
-| RF03 — Permissões | Restrições por perfil na API e nas rotas/ações web. | Pendente: capturas de acesso permitido e negado. |
-| RF04 — Estudos | Cadastro, consulta/listagem e atualização pela API e pela web, com validação dos dados. | Pendente: capturas reais de sucesso e validação. |
-| RF05 — Critérios | Cadastro, edição, ordenação e consulta de critérios por estudo, integrados à API. | Pendente: capturas reais de sucesso e validação. |
-| RF06 — Visitas previstas | Interface permite cadastrar/editar visitas e atividades, mas não persiste as alterações. | Pendente: capturas e, principalmente, integração/persistência antes de considerar concluído. |
-| RF07 — Estados do estudo | Transições sequenciais com confirmação e validação pela API. | Pendente: capturas de transição válida e inválida. |
-| RF08 — Candidatos | Cadastro e consulta de candidatos por estudo, integrados à API. | Pendente: capturas de sucesso e erro de validação/duplicidade. |
-| RF09 — Elegibilidade | Registro e consulta de avaliações e histórico por critério. | Pendente: capturas de resultados e validação. |
-| RF10 — Consentimento simulado | Registro e consulta do aceite fictício pela API. | Pendente: capturas de sucesso e erro/duplicidade. |
-| RF11 — Inclusão | Inclusão persistida após validação de elegibilidade, aceite e vagas disponíveis. | Pendente: capturas de sucesso e de bloqueio por regra de negócio. |
+| RF | Comportamento implementado | Captura de sucesso | Captura de erro/validação |
+|---|---|---|---|
+| RF01 — Usuários | Cadastro, consulta, edição, busca, filtro e desativação administrativa; suporte aos quatro perfis. | Adicionar `imagens/rf01-usuarios-sucesso.png` | Adicionar `imagens/rf01-usuarios-validacao.png` |
+| RF02 — Autenticação | Login web com JWT e logout local; sem revogação do token no servidor. Mobile usa autenticação simulada. | Adicionar `imagens/rf02-login-sucesso.png` | Adicionar `imagens/rf02-login-credenciais-invalidas.png` |
+| RF03 — Permissões | Restrições por perfil na API e nas rotas/ações web. | Adicionar `imagens/rf03-permissao-acesso.png` | Adicionar `imagens/rf03-permissao-negada.png` |
+| RF04 — Estudos | Cadastro, consulta/listagem e atualização pela API e pela web, com validação dos dados. | Adicionar `imagens/rf04-estudos-sucesso.png` | Adicionar `imagens/rf04-estudos-validacao.png` |
+| RF05 — Critérios | Cadastro, edição, ordenação e consulta de critérios por estudo, integrados à API. | Adicionar `imagens/rf05-criterios-sucesso.png` | Adicionar `imagens/rf05-criterios-validacao.png` |
+| RF06 — Visitas previstas | Interface permite cadastrar/editar visitas e atividades, mas não persiste as alterações. | Adicionar `imagens/rf06-visitas-interface.png` (demonstrar somente o estado atual, sem sugerir persistência) | Adicionar `imagens/rf06-visitas-validacao.png` |
+| RF07 — Estados do estudo | Transições sequenciais com confirmação e validação pela API. | Adicionar `imagens/rf07-transicao-sucesso.png` | Adicionar `imagens/rf07-transicao-invalida.png` |
+| RF08 — Candidatos | Cadastro e consulta de candidatos por estudo, integrados à API. | Adicionar `imagens/rf08-candidatos-sucesso.png` | Adicionar `imagens/rf08-candidatos-validacao.png` |
+| RF09 — Elegibilidade | Registro e consulta de avaliações e histórico por critério. | Adicionar `imagens/rf09-elegibilidade-sucesso.png` | Adicionar `imagens/rf09-elegibilidade-validacao.png` |
+| RF10 — Consentimento simulado | Registro e consulta do aceite fictício pela API. | Adicionar `imagens/rf10-consentimento-sucesso.png` | Adicionar `imagens/rf10-consentimento-validacao.png` |
+| RF11 — Inclusão | Inclusão persistida após validação de elegibilidade, aceite e vagas disponíveis. | Adicionar `imagens/rf11-inclusao-sucesso.png` | Adicionar `imagens/rf11-inclusao-regra-negocio.png` |
 
-Armazenar as evidências em `docs/evidencias/release1/`, organizadas por interface e requisito, e vinculá-las aqui quando forem adicionadas.
+As capturas acima são espaços reservados: salve os arquivos indicados em `releases/release1/imagens/` e transforme os caminhos em links Markdown ou incorpore as imagens, por exemplo `![RF01 — cadastro concluído](imagens/rf01-usuarios-sucesso.png)`. Para o mobile demonstrativo, podem ser adicionadas `imagens/mobile-login.png`, `imagens/mobile-estudos.png` e `imagens/mobile-visitas.png`, identificando-as explicitamente como telas com dados simulados.
 
 ## 4. Arquitetura e stack tecnológica
 
@@ -195,13 +195,17 @@ Planejamento, documentação, testes e revisão de código são responsabilidade
 
 ### 7.4 Burndown
 
-**Sprint 1 — evidência:** gráfico do Azure DevOps não disponível no repositório; adicionar a captura real em `docs/evidencias/release1/`.
+**Sprint 1 — gráfico do Azure DevOps:**
 
-**Análise Sprint 1:** pendente; comparar o planejado e o realizado após obter o gráfico.
+![Burndown da Sprint 1 (13/10/2026 a 26/10/2026)](imagens/Burndown_sprint1.png)
 
-**Sprint 2 — evidência:** gráfico do Azure DevOps não disponível no repositório; adicionar a captura real em `docs/evidencias/release1/`.
+**Análise Sprint 1:** o trabalho restante permaneceu próximo de 120 até 22/10 e caiu para zero no fim do período, enquanto a linha ideal decrescia gradualmente. O relatório indica variação total do escopo de `-121` e `0%` concluído, apesar de `0` trabalho restante; esses indicadores são inconsistentes entre si e devem ser conferidos no Azure DevOps antes de interpretar o desempenho.
 
-**Análise Sprint 2:** pendente; comparar o planejado e o realizado após obter o gráfico.
+**Sprint 2 — gráfico do Azure DevOps:**
+
+![Burndown da Sprint 2 (27/10/2026 a 09/11/2026)](imagens/Burndown_sprint2.png)
+
+**Análise Sprint 2:** o trabalho restante cai acentuadamente no início (de aproximadamente 490 para 120 em 28/10), depois diminui gradualmente até zero no fim do período. O relatório indica variação total do escopo de `-490` e `0%` concluído, embora mostre `0` trabalho restante; validar a configuração e os dados do relatório no Azure DevOps antes de tirar conclusões sobre o progresso planejado versus realizado.
 
 ### 7.5 Revisão das sprints
 
@@ -218,12 +222,12 @@ Antes de considerar este documento concluído, confirmar os seguintes itens:
 - [ ] A tag `release1` existe e aponta para o commit avaliado (não encontrada neste clone).
 - [ ] A data efetiva da entrega foi registrada (a proposta indica 09/11/2026).
 - [x] RF01 a RF11 foram classificados conforme a implementação encontrada no `HEAD`; falta associar à versão histórica da release.
-- [ ] As capturas de tela reais foram adicionadas.
+- [ ] As capturas de tela reais da interface indicadas na seção 3 foram adicionadas; os dois gráficos de burndown já estão incluídos.
 - [x] A suíte backend e o gate JaCoCo foram executados no `HEAD`; resultados registrados acima.
 - [ ] Testes web e mobile executados e resultados vinculados ao commit da release.
 - [x] A cobertura JaCoCo foi medida no backend agregado (89% de linhas; gate mínimo de 80% aprovado).
 - [ ] O GitHub Actions foi executado para a tag e o link correspondente foi registrado.
-- [ ] As informações das Sprints 1 e 2, PBIs/tasks e respectivos burndowns foram documentados.
+- [ ] PBIs/tasks das Sprints 1 e 2 foram documentados; gráficos de burndown incluídos, mas indicadores e análise precisam de validação no Azure DevOps.
 - [ ] O requisito RF06 foi integrado à API e seus dados são persistidos.
 - [x] As limitações e pendências conhecidas foram atualizadas.
 

@@ -230,9 +230,11 @@ ClinicalStudyPB/
 ├── web/
 ├── mobile/
 ├── docs/
-│   ├── organizacao-e-padroes.md
-│   └── releases/
-│       └── release1/README.md
+│   └── organizacao-e-padroes.md
+├── releases/
+│   └── release1/
+│       ├── README.md
+│       └── imagens/
 ├── .env.example
 ├── .gitignore
 ├── docker-compose.yml
@@ -246,7 +248,7 @@ ClinicalStudyPB/
 | `backend/` | API Spring Boot em camadas e pacotes por domínio: `auth`, `user`, `study`, `criteria`, `candidate`, `visit`, `security`, `exception` e `config`; migrations Flyway e testes JUnit. |
 | `web/` | SPA React/TypeScript: autenticação e permissões, usuários, estudos, critérios e recrutamento; integra à API, exceto o estado local de visitas/atividades previstas. |
 | `mobile/` | Aplicativo Expo com login, estudos e visitas demonstrativos; os serviços e dados são mocks e não há integração funcional com a API. |
-| `docs/` | Padrões e histórico das entregas em `docs/releases/`. |
+| `docs/` | Padrões e documentação técnica. Os READMEs das releases ficam em `releases/`. |
 | `.github/workflows/` | Workflow de CI para web e backend. |
 
 
@@ -1044,7 +1046,7 @@ sequenceDiagram
 
 ```
 
-Detalhes adicionais: [README da Release 1](docs/releases/release1/README.md), [README do backend](backend/README.md), [README web](web/README.md), [README mobile](mobile/README.md) e [Organização e padrões](docs/organizacao-e-padroes.md).
+Detalhes adicionais: [README da Release 1](releases/release1/README.md), [README do backend](backend/README.md), [README web](web/README.md), [README mobile](mobile/README.md) e [Organização e padrões](docs/organizacao-e-padroes.md).
 
 ## 3. Funcionalidades desenvolvidas
 
@@ -1391,9 +1393,9 @@ Os links abaixo são os destinos exigidos para os documentos de cada release. Os
 
 | Entrega | Documento | Tag exigida | Situação |
 |---|---|---|---|
-| Release 1 | [README da Release 1](docs/releases/release1/README.md) | `release1` | Documentada; tag/publicação não confirmadas |
-| Release 2 | [README da Release 2](docs/releases/release2/README.md) | `release2` | Documento ainda não criado |
-| Release 3 | [README da Release 3](docs/releases/release3/README.md) | `release3` | Documento ainda não criado |
+| Release 1 | [README da Release 1](releases/release1/README.md) | `release1` | Documentada; tag/publicação não confirmadas |
+| Release 2 | [README da Release 2](releases/release2/README.md) | `release2` | Documento ainda não criado |
+| Release 3 | [README da Release 3](releases/release3/README.md) | `release3` | Documento ainda não criado |
 
 ### Conteúdo de cada release
 
