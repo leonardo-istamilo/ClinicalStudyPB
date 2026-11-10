@@ -3,14 +3,15 @@
 - **Proposta:** Release 1 — Estrutura e recrutamento.
 - **Sprints abrangidas:** Sprint 1 (13/10 a 26/10/2026) e Sprint 2 (27/10 a 09/11/2026), conforme a proposta da release.
 - **Data indicada na proposta:** 09/11/2026.
-- **Estado do repositório consultado:** `32740289ea8f1afc4c79482ef28a1d873d3699b6` (`docs/release1`, 10/11/2026); não equivale a uma versão formalmente identificada como release.
+- **Implementação RF06 verificada:** commit `a8a7d71fe6c8e98db1934a642d7ef4586599f9fe`, incorporado à `main` pelo merge `dd659cd` (PR #56).
+- **Estado deste documento:** atualização da branch `docs/release1`; a ausência de tag formal impede identificar uma versão histórica de entrega.
 - **Tag exigida:** `release1`
 - **Tag encontrada localmente:** não há tag `release1` neste clone.
 - **GitHub Release:** não foi possível confirmar a publicação por consulta ao GitHub neste ambiente.
 - **Commit da release:** não definido enquanto a tag não for criada.
 - **Data efetiva da entrega:** não confirmada pela ausência da tag.
 
-> Este README separa (a) o planejamento da Sprint 1, (b) o estado registrado no relatório do Azure da Sprint 2, e (c) a implementação e os testes verificados neste clone em 10/11/2026. A ausência da tag impede atribuir os resultados atuais ao conteúdo histórico efetivamente entregue.
+> Este README separa (a) o planejamento da Sprint 1, (b) o estado registrado no relatório do Azure da Sprint 2, e (c) a implementação e os testes verificados em commits posteriores. A ausência da tag impede atribuir os resultados atuais ao conteúdo histórico efetivamente entregue.
 
 ## 1. Objetivo da entrega
 
@@ -18,7 +19,7 @@ A proposta da Release 1, intitulada **“Estrutura e recrutamento”**, abrange 
 
 O resultado esperado é uma aplicação web funcional que permita cadastrar um estudo, avaliar candidatos e incluir participantes.
 
-**Veredito: o objetivo principal de fluxo web/API está implementado no estado de código verificado:** cadastrar estudos, configurar critérios, registrar candidatos, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos com persistência no backend. **O escopo da release não pode ser considerado integralmente comprovado:** a UI web de RF06 ainda não consome a API; mobile usa autenticação e dados simulados; o teste de concorrência real de RF11, capturas de interface, vínculo dos resultados à tag e revisão formal das sprints permanecem pendentes de evidência.
+**Veredito: o objetivo principal está implementado no código verificado**, incluindo o fluxo web/API de RF06 para sessões autenticadas: cadastrar estudos, critérios e visitas previstas, registrar candidatos, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos com persistência no backend. O modo demonstrativo de visitas continua usando dados locais. **A comprovação integral da entrega ainda depende de evidências:** mobile usa autenticação e dados simulados; o teste de concorrência real de RF11, capturas de interface, vínculo dos resultados à tag e revisão formal das sprints permanecem pendentes.
 
 ## 2. Requisitos da release
 
@@ -31,7 +32,7 @@ A tabela registra a situação encontrada no código do repositório para o esco
 | RF03 | Restringir funcionalidades conforme o perfil | Parcial | API aplica autorização por perfil e a web protege rotas, menus e ações; as telas do participante não têm área integrada à API. |
 | RF04 | Cadastrar estudos com título, objetivo, responsável, datas e limite de participantes | Implementado na web/API | Cadastro, consulta/listagem paginada e atualização persistidos. `StudyRequest` recebe UUID `responsibleId` e validações; o serviço exige responsável pesquisador ativo. O item foi integrado/complementado na Sprint 2. |
 | RF05 | Definir critérios de inclusão e exclusão para cada estudo | Concluído | A web permite consultar, cadastrar, editar e ordenar critérios; integração com a API. |
-| RF06 | Definir visitas previstas e suas atividades no protocolo | Parcial | Backend contém entidades, persistência, endpoints REST e testes de API/serviço. A tela web usa `VisitsProvider` com estado apenas em memória e não chama esses endpoints. O requisito, portanto, não está integrado de ponta a ponta. O relatório do Azure indicava PBI 12 `Doing` (6/7 Tasks) e a Task #3602 `Doing`; o estado atual do código confirma a pendência de integração web, mas já possui a API. Não confundir RF06 com agendamento individual RF12. |
+| RF06 | Definir visitas previstas e suas atividades no protocolo | Implementado na web/API autenticada | No commit `dd659cd`, `VisitsProvider` consome os endpoints REST para listar, criar e atualizar visitas e atividades; o backend persiste os dados. O modo demonstrativo continua usando estado local. A suíte web passou, mas não há teste E2E dedicado cobrindo o ciclo UI/API. O relatório do Azure registrava PBI 12 `Doing` (6/7 Tasks) e Task #3602 `Doing`; esses estados são um recorte histórico e não foram confirmados como estados finais. Não confundir RF06 com agendamento individual RF12. |
 | RF07 | Gerenciar estados do estudo (planejamento, recrutamento, execução e encerrado) | Concluído | A web e a API permitem avançar sequencialmente entre os estados, com autorização e validação das transições. |
 | RF08 | Cadastrar candidatos vinculados a um estudo | Concluído | Coordenador cadastra candidatos; a interface permite listar, filtrar e consultar dados persistidos pela API. |
 | RF09 | Registrar avaliação dos critérios de elegibilidade | Concluído | A web permite avaliar critérios, consultar o resultado e acessar o histórico; registros integrados à API. |
@@ -51,7 +52,7 @@ O documento do projeto pede capturas reais das interfaces, incluindo exemplos de
 | RF03 — Permissões | Restrições por perfil na API e nas rotas/ações web. | Adicionar `imagens/rf03-permissao-acesso.png` | Adicionar `imagens/rf03-permissao-negada.png` |
 | RF04 — Estudos | Cadastro, consulta/listagem e atualização pela API e pela web, com validação dos dados. | Adicionar `imagens/rf04-estudos-sucesso.png` | Adicionar `imagens/rf04-estudos-validacao.png` |
 | RF05 — Critérios | Cadastro, edição, ordenação e consulta de critérios por estudo, integrados à API. | Adicionar `imagens/rf05-criterios-sucesso.png` | Adicionar `imagens/rf05-criterios-validacao.png` |
-| RF06 — Visitas previstas | API persiste visitas/atividades; a tela web permanece em memória e não consome a API. | Adicionar `imagens/rf06-visitas-interface.png` (identificar como estado local demonstrativo) | Adicionar `imagens/rf06-visitas-validacao.png` |
+| RF06 — Visitas previstas | Em sessão autenticada, listar, criar e atualizar visitas/atividades pela API persistente; no modo demonstrativo, os dados permanecem locais. | Adicionar `imagens/rf06-visitas-sucesso.png` (usar sessão autenticada e demonstrar persistência) | Adicionar `imagens/rf06-visitas-validacao.png` |
 | RF07 — Estados do estudo | Transições sequenciais com confirmação e validação pela API. | Adicionar `imagens/rf07-transicao-sucesso.png` | Adicionar `imagens/rf07-transicao-invalida.png` |
 | RF08 — Candidatos | Cadastro e consulta de candidatos por estudo, integrados à API. | Adicionar `imagens/rf08-candidatos-sucesso.png` | Adicionar `imagens/rf08-candidatos-validacao.png` |
 | RF09 — Elegibilidade | Registro e consulta de avaliações e histórico por critério. | Adicionar `imagens/rf09-elegibilidade-sucesso.png` | Adicionar `imagens/rf09-elegibilidade-validacao.png` |
@@ -68,7 +69,7 @@ O estado implementado consultado está organizado em um monorepositório com bac
 - **Web:** React 19.3.1, TypeScript 5.9.3 e Vite 8.3.4; autenticação, usuários e estudos consomem a API.
 - **Mobile:** React Native 0.88.0, Expo ~58.0.16 e React 19.3.0; protótipo demonstrativo com dados/autenticação simulados, ainda sem integração funcional com a API.
 
-O backend utiliza Controllers, Services e Repositories, com DTOs para transferência e validação de dados. O Docker Compose disponibiliza PostgreSQL 16 na porta local 5433; o backend aplica as migrações Flyway. O fluxo web integrado usa HTTP/JSON e autenticação JWT Bearer. RF06 possui API persistente, porém o frontend ainda usa estado em memória.
+O backend utiliza Controllers, Services e Repositories, com DTOs para transferência e validação de dados. O Docker Compose disponibiliza PostgreSQL 16 na porta local 5433; o backend aplica as migrações Flyway. O fluxo web integrado usa HTTP/JSON e autenticação JWT Bearer. Para RF06, sessões autenticadas usam a API persistente; a sessão demonstrativa permanece baseada em dados locais.
 
 Versões conferidas nos manifests do estado atual: Java 21, Spring Boot 3.3.5, PostgreSQL 16, Node especificado em `web/.nvmrc`, React 19.3.1/TypeScript 5.9.3/Vite 8.3.4 na web, e Expo ~58.0.16/React Native 0.88.0/React 19.3.0 no mobile. O POM declara JaCoCo 0.8.12 e gate de 80% das linhas. Não há Maven Wrapper versionado.
 
@@ -78,20 +79,20 @@ O workflow [.github/workflows/ci.yml](../../.github/workflows/ci.yml) define lin
 
 Para mais detalhes, consultar o [README principal](../../README.md) e o documento de [organização e padrões](../../docs/organizacao-e-padroes.md).
 
-**Limitações verificadas em relação à proposta:** RF06 tem API persistente, mas a interface web não a integra; o logout web é local, sem revogação do JWT no servidor; mobile usa mocks e não está integrado; o teste de concorrência real de RF11 não foi comprovado. A matriz planejada registrada no [README principal](../../README.md) permite cadastro/edição de estudos por ADMIN e PESQUISADOR, assim como o backend atual. **[PENDENTE DE CONFIRMAÇÃO — conferir essa matriz com o documento acadêmico original antes de afirmar divergência de permissão.]** As suítes automatizadas executadas estão descritas abaixo, mas não estão associadas a uma tag.
+**Limitações verificadas em relação à proposta:** RF06 está integrado à API no fluxo autenticado, mas não possui teste E2E dedicado; o logout web é local, sem revogação do JWT no servidor; mobile usa mocks e não está integrado; o teste de concorrência real de RF11 não foi comprovado. A matriz planejada registrada no [README principal](../../README.md) permite cadastro/edição de estudos por ADMIN e PESQUISADOR, assim como o backend atual. **[PENDENTE DE CONFIRMAÇÃO — conferir essa matriz com o documento acadêmico original antes de afirmar divergência de permissão.]** As suítes automatizadas executadas estão descritas abaixo, mas não estão associadas a uma tag.
 
 ## 5. Testes e cobertura
 
-Não há tag `release1` para vincular estes resultados à entrega histórica. As verificações abaixo foram executadas em 10/11/2026 neste clone, no commit `32740289ea8f1afc4c79482ef28a1d873d3699b6` (Windows); portanto descrevem o estado consultado, não uma validação da versão formal da release.
+Não há tag `release1` para vincular estes resultados à entrega histórica. As verificações do backend e mobile abaixo foram executadas em 10/11/2026 neste clone; a validação web da implementação RF06 foi executada no commit `dd659cd` (Windows). Portanto, descrevem estados de código consultados, não uma validação da versão formal da release.
 
 | Indicador | Resultado |
 |---|---|
-| Versão examinada | Commit `32740289ea8f1afc4c79482ef28a1d873d3699b6`, branch `docs/release1`; nenhuma tag `release1` local |
+| Versões examinadas | Backend/mobile: commit `32740289ea8f1afc4c79482ef28a1d873d3699b6`; integração web RF06: merge `dd659cd` (PR #56); nenhuma tag `release1` local |
 | Ambiente e data | Windows, 10/11/2026; Java 21, Node da versão indicada em `web/.nvmrc` |
 | Backend — testes | `mvn -f backend\pom.xml "-DforkCount=1" verify` — BUILD SUCCESS; 241 testes, 0 falhas, 0 erros, 0 ignorados |
 | Backend — JaCoCo | 590/660 linhas cobertas (89,39%); 126/144 branches (87,50%). Gate configurado de 80% das linhas passou. Métrica agregada do bundle, com somente a classe de entrada excluída; não representa isoladamente RF01–RF11 nem uma seleção rigorosa de código de negócio. |
-| Web — testes | `npm test` — 37 arquivos Vitest, 208 testes aprovados; `node --test tests/*.test.mjs` — 59 aprovados; total 267, sem falhas |
-| Web — qualidade | `npm run lint` — aprovado; `npm run build` — aprovado (`tsc -b` + Vite 8.3.4) |
+| Web — testes | No merge `dd659cd` (`main`): `npm test` — 211 testes Vitest aprovados; `node --test tests/*.test.mjs` — 59 aprovados; total 270, sem falhas |
+| Web — qualidade | No merge `dd659cd`: `npm run lint` — aprovado; `npm run build` — aprovado (`tsc -b` + Vite 8.3.4) |
 | Mobile — testes | `npm run test:ci` — 4 suítes, 21 testes aprovados na execução repetida; cobertura de linhas 90%. Uma execução anterior em paralelo com validações web teve 3 timeouts; a repetição isolada passou. Dados/autenticação testados são simulados. |
 | Mobile — lint | `npm run lint` não passou: `expo lint` tentou configurar o ESLint automaticamente e terminou com erro de verificação da versão/configuração. Não há resultado de lint mobile aprovado. |
 | Relatórios locais | `backend/target/site/jacoco/` e `backend/target/surefire-reports/`; gerados localmente e não versionados/publicados |
@@ -112,7 +113,7 @@ npm test
 npm run build
 ```
 
-Executado neste clone em 10/11/2026: testes, lint e build aprovados conforme os resultados acima.
+No merge `dd659cd`, testes, lint e build web foram aprovados conforme os resultados acima.
 
 #### Backend
 
@@ -141,7 +142,7 @@ Registrar nesta seção os problemas identificados durante a validação da rele
 
 | Pendência / divergência | Impacto e evidência atual |
 |---|---|
-| Integrar a tela web RF06 à API de visitas previstas | API REST e testes backend existem; `VisitsProvider` usa somente memória local e a tela informa que os dados são perdidos ao atualizar. RF06 permanece parcial de ponta a ponta. |
+| Testes E2E da integração RF06 | A implementação web autenticada consome a API no merge `dd659cd`, mas não foi identificada uma suíte dedicada que valide o ciclo da interface contra a API e o PostgreSQL; os testes web, lint e build passaram, e os testes backend disponíveis não substituem esse E2E. |
 | Teste de concorrência real de RF11 | O serviço é transacional e solicita lock pessimista do estudo; o teste de serviço usa mocks. O teste de integração concorrente contra PostgreSQL indicado pela Task #3640 não foi verificado no código/testes disponíveis. |
 | RF02 mobile | Código atual usa autenticação simulada; integração com API, armazenamento seguro do token e proteção de rotas ainda não foram comprovados. |
 | RF17/RF18 mobile | Telas e estados são protótipos com dados locais. Não equivalem a acesso autenticado a estudos/visitas reais do participante. |
@@ -375,7 +376,7 @@ RF04 foi descrito como revisão/integração da branch existente, não necessari
 | 3601 | Criar testes unitários de visitas previstas | Leonardo Ferreira | Done |
 | 3602 | Verificar testes de API e componentes de visitas previstas | Leonardo Ferreira | Doing |
 
-O código atual contém API e testes backend de RF06, mas a tela web usa estado em memória. Há divergência entre a Task #3600 `Done` no recorte e o frontend verificado. A Task #3602 é `Doing` no recorte; a suíte backend atual inclui testes API/serviço de visitas, mas isso não valida a integração web.
+O recorte do Azure registra a Task #3600 `Done` e a #3602 `Doing`, mas não comprova os estados finais. Posteriormente, o commit `a8a7d71` integrou o fluxo autenticado da tela web à API e foi incorporado pelo merge `dd659cd` (PR #56). A suíte backend inclui testes API/serviço e a suíte web passou nesse merge; não foi identificado teste E2E dedicado para a integração UI/API.
 
 #### PBI 13 — RF07 — Azure #3603 — Done; 5/5 Tasks; estimativa 10h
 
@@ -472,7 +473,7 @@ As telas usam dados fictícios locais. Não marcar RF17/RF18 como requisitos com
 
 **Leitura do gráfico:** o trabalho restante cai de aproximadamente 490 para 120 em 28/10 e depois diminui gradualmente até perto de zero em 09/11. O painel mostra `0%` concluído, `0` restante e variação de escopo `-490`; os indicadores precisam ser reconciliados com os dados do Azure. **[PENDENTE DE EVIDÊNCIA — confirmar o relatório e registrar a análise formal de planejado versus realizado com a equipe.]**
 
-**Revisão da Sprint 2:** o código verificado entrega o fluxo web/API de recrutamento e a API persistente de visitas previstas; a integração da UI de RF06 permanece pendente e o mobile continua com mocks. **[PENDENTE DE EVIDÊNCIA — review/aceite da sprint, impedimentos encontrados e ações de melhoria definidas para a sprint seguinte não constam no material fornecido; validar com a equipe.]**
+**Revisão da Sprint 2:** o estado atualmente verificado inclui a integração da UI web autenticada de RF06 à API, incorporada posteriormente pelo PR #56; o modo demonstrativo continua usando mocks, assim como o mobile. **[PENDENTE DE EVIDÊNCIA — review/aceite da sprint, impedimentos encontrados e ações de melhoria definidas para a sprint seguinte não constam no material fornecido; validar com a equipe.]**
 
 ## 8. Evidências, versão, tag e GitHub Release
 
@@ -480,8 +481,9 @@ As telas usam dados fictícios locais. Não marcar RF17/RF18 como requisitos com
 
 | Campo | Estado observado em 10/11/2026 |
 |---|---|
-| Commit atual examinado | `32740289ea8f1afc4c79482ef28a1d873d3699b6` |
-| Branch atual | `docs/release1` |
+| Commit backend/mobile examinado | `32740289ea8f1afc4c79482ef28a1d873d3699b6` |
+| Commit com integração RF06 verificado | `dd659cd` (merge do PR #56; implementação `a8a7d71`) |
+| Branch deste documento | `docs/release1` |
 | Tag local `release1` | Não encontrada |
 | GitHub Release associada | Não confirmada; a consulta remota não retornou dados acessíveis neste ambiente |
 | Data formal da entrega | Não confirmada |
@@ -494,7 +496,7 @@ Não criar tag ou GitHub Release até a equipe aprovar o commit de entrega e con
 1. Iniciar PostgreSQL, backend e web conforme o [README principal](../../README.md); usar somente contas e dados fictícios.
 2. Demonstrar login web e uma tentativa inválida; mostrar permissões por perfil.
 3. Demonstrar cadastro/consulta de estudo, critérios, mudança de estado, candidato, avaliação, consentimento simulado e inclusão.
-4. Demonstrar RF06 distinguindo a API persistente da UI demonstrativa em memória; não sugerir que a UI esteja integrada.
+4. Demonstrar RF06 em uma sessão autenticada, criando/atualizando visita e atividade e verificando persistência após recarregar; diferenciar esse fluxo da sessão demonstrativa, que usa dados locais.
 5. Abrir o mobile e identificar explicitamente os dados/autenticação como simulados; RF17/RF18 não são integração funcional.
 6. Exibir resultados de testes e relatórios locais; explicar que não estão associados à tag até sua criação.
 
@@ -506,6 +508,6 @@ Não criar tag ou GitHub Release até a equipe aprovar o commit de entrega e con
 - [ ] Confirmar estados finais das Tasks Sprint 2 no Azure, especialmente #3602, #3640, #3694, #3695, #3697, #3698 e #3705.
 - [ ] Obter a ata/revisão, impedimentos e ações de melhoria das duas sprints.
 - [ ] Validar os indicadores e a análise dos dois burndowns no Azure DevOps.
-- [ ] Corrigir a integração web de RF06 e executar teste concorrente real de RF11 antes de declarar esses pontos integralmente validados.
+- [ ] Adicionar teste E2E para o fluxo web/API de RF06 e executar teste concorrente real de RF11 antes de declarar esses pontos integralmente validados.
 - [ ] Corrigir/configurar o lint mobile e investigar os timeouts observados.
 - [ ] Vincular uma execução de GitHub Actions e os relatórios ao commit/tag aprovado.
