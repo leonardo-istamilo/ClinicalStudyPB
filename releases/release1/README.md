@@ -50,9 +50,9 @@ Esta seção reúne as funcionalidades da Release 1 e as capturas de **sucesso**
 | **RF01** | Gerenciamento de usuários: listagem/cadastro e validações | Sucesso e validação |
 | **RF02** | Autenticação web com JWT; credenciais inválidas | Sucesso e erro |
 | **RF03** | Restrição de rotas e ações por perfil | Acesso permitido e negado |
-| **RF04** | Cadastro e gerenciamento de estudos | **Capturas a inserir por responsável** |
-| **RF05** | Critérios de inclusão/exclusão dos estudos | **Capturas a inserir por responsável** |
-| **RF06** | Visitas previstas e atividades do protocolo | **Capturas a inserir por responsável** |
+| **RF04** | Cadastro e gerenciamento de estudos | Listagem e validação |
+| **RF05** | Critérios de inclusão/exclusão dos estudos | Listagem e validação |
+| **RF06** | Visitas previstas e atividades do protocolo | Listagem e validação |
 | **RF07** | Mudança controlada dos estados dos estudos | Sucesso e transição não permitida |
 | **RF08** | Cadastro e consulta de candidatos vinculados ao estudo | Sucesso e validação |
 | **RF09** | Registro da avaliação de elegibilidade e consulta ao histórico | Sucesso e validação |
@@ -101,19 +101,37 @@ Os menus, rotas e ações web são apresentados conforme o perfil autenticado, c
 
 O módulo permite cadastrar, consultar e atualizar estudos, informando dados de protocolo e limite de participantes. A interface autenticada utiliza a API real.
 
-**Evidências pendentes de inserção pelos responsáveis pelo módulo de estudos:** captura de cadastro/listagem com sucesso e captura de erro de validação. Arquivos sugeridos: `imagens/rf04-estudos-sucesso.png` e `imagens/rf04-estudos-validacao.png`.
+**listagem de estudos**
+![RF04 - estudos: fluxo de sucesso](imagens/rf04-estudos-sucesso.png)
+
+
+**Validação de formulário ou cadastro de estudo**
+![RF04 - estudos: validação](imagens/rf04-estudos-validacao.png)
+
 
 ### 3.5 RF05 — Critérios de inclusão e exclusão
 
 O módulo permite cadastrar, consultar, editar e ordenar critérios de elegibilidade vinculados ao estudo, com persistência na API.
 
-**Evidências pendentes de inserção pelos responsáveis pelo módulo:** captura da lista de critérios cadastrados e captura de validação. Arquivos sugeridos: `imagens/rf05-criterios-sucesso.png` e `imagens/rf05-criterios-validacao.png`.
+**Listagem de critérios**
+![RF05 - Critérios: listagem](imagens/rf05-criterios-sucesso.png)
+
+
+**Validação de formulário de critério**
+![RF05 - critérios: validação](imagens/rf05-criterios-validacao.png)
+
 
 ### 3.6 RF06 — Visitas previstas e atividades
 
 A interface autenticada permite criar e consultar visitas previstas e atividades do protocolo, integradas à API. **Não confundir com agendamentos individuais de participantes**, que são objeto do RF12 e pertencem à Release 2. No modo DEV, a interface pode utilizar dados locais.
 
-**Evidências pendentes de inserção pelos responsáveis pelo módulo:** criação/consulta persistente de visita prevista e validação de formulário, em sessão autenticada. Arquivos sugeridos: `imagens/rf06-visitas-sucesso.png` e `imagens/rf06-visitas-validacao.png`.
+**Consulta de visitas previstas**
+![RF06 - visitas: consulta](imagens/rf06-visitas-sucesso.png)
+
+
+**Validação de formulário de visita**
+![RF06 - visitas: validação](imagens/rf06-visitas-validacao.png)
+
 
 ### 3.7 RF07 — Gerenciamento dos estados dos estudos
 
