@@ -295,9 +295,19 @@ O relatório Azure referido no material fornecido é um recorte, não uma confir
 
 ### 7.1 Sprint 1 — planejamento, equipe, burndown e revisão
 
-**Período:** 13/10/2026–26/10/2026. **Planejamento:** 9 PBIs, 73 Tasks e 119,5 horas estimadas. As horas são estimativas do plano, não horas efetivamente trabalhadas. Não foram fornecidos IDs Azure das Tasks nem estados finais; não inferir conclusão a partir do código atual.
+**Período:** 13/10/2026–26/10/2026. 
+
+**Planejamento:** 9 PBIs, 73 Tasks e 119,5 horas estimadas. 
 
 **Objetivo:** estabelecer arquitetura e estrutura inicial, configurar backend, web e mobile, iniciar RF01–RF04 e criar protótipos navegáveis.
+
+OBS.: Os PBIs foram criados usando templade de EPIC, por inexperiência da equipe com a ferramenta azure DevOps, então, não é possivel ver as PBIs criadas na aba Sprints -> Backlog, mas é possivel ver na aba Boards.
+
+
+**PBIs criadas pra a sprint 1:**
+
+![PBIs sprint 1](imagens/PBIs_sprint1.png)
+
 
 **Papéis e contribuições planejadas:**
 
@@ -310,7 +320,7 @@ O relatório Azure referido no material fornecido é um recorte, não uma confir
 | Joaquim | Mobile; estrutura React Native/Expo, navegação, protótipos, testes e documentação. |
 | Antonio | QA/DevOps; testes, cobertura, CI, evidências e documentação. |
 
-Testes, documentação e revisão de código são responsabilidades compartilhadas. A tabela abaixo registra **tarefas e estimativas planejadas**, não comprova conclusão.
+Testes, documentação e revisão de código são responsabilidades compartilhadas. A tabela abaixo registra **tarefas e estimativas planejadas**.
 
 <details>
 <summary>Backlog detalhado da Sprint 1 — 9 PBIs e 73 Tasks planejadas</summary>
@@ -435,7 +445,14 @@ Testes, documentação e revisão de código são responsabilidades compartilhad
 
 **Estimativa planejada por pessoa:** Leonardo 20h; Alissom 32h; Raiff 21,5h; João Gabriel 11h; Joaquim 10h; Antonio 25h; total 119,5h. Não são horas executadas.
 
+
 </details>
+
+Imagens das tasks ao final da Sprint:
+
+![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part1.png)
+![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part2.png)
+![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part3.png)
 
 **Estado técnico verificado posteriormente:** a referência atual contém API/web para usuários, autenticação e estudos, e app mobile demonstrativo. Isso não comprova quais Tasks da Sprint 1 foram concluídas dentro das datas daquela sprint. O login mobile passou a ser planejado explicitamente como trabalho parcial na Sprint 2.
 
