@@ -122,7 +122,9 @@ A organização é por funcionalidade. Os testes Vitest ficam próximos aos arqu
 
 ### Pré-requisitos
 
-- **Node.js 22.18+ ou 24+**, com npm; use uma versão compatível com as dependências e com a execução de TypeScript nos testes nativos do Node. A verificação desta atualização utilizou Node.js 24.13.0.
+- **Node.js 24 ou superior**, com npm. `web/.nvmrc` indica a versão de referência. A verificação desta atualização utilizou Node.js 24.13.0; a configuração local posterior iniciou a web com Node.js 26.13.0.
+
+Como primeiro passo, execute a [verificação de pré-requisitos do projeto](../README.md#51-verificar-os-pré-requisitos) na raiz do repositório.
 - **JDK 21** e **Maven** para o backend.
 - **Docker Desktop / Docker Compose** para o PostgreSQL local.
 - Monorepo com `web/`, `backend/` e `docker-compose.yml`.
