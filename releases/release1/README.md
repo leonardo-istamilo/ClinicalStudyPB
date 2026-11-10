@@ -19,11 +19,11 @@ A proposta da Release 1, intitulada **“Estrutura e recrutamento”**, abrange 
 
 O resultado esperado é uma aplicação web funcional que permita cadastrar um estudo, avaliar candidatos e incluir participantes.
 
-**Veredito: o objetivo principal está implementado no código verificado**, incluindo o fluxo web/API de RF06 para sessões autenticadas: cadastrar estudos, critérios e visitas previstas, registrar candidatos, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos com persistência no backend. O modo demonstrativo de visitas continua usando dados locais. **A comprovação integral da entrega ainda depende de evidências:** mobile usa autenticação e dados simulados; o teste de concorrência real de RF11, capturas de interface, vínculo dos resultados à tag e revisão formal das sprints permanecem pendentes.
+**Veredito: o objetivo principal está implementado no código verificado**, incluindo o fluxo web/API de RF06 para sessões autenticadas: cadastrar estudos, critérios e visitas previstas, registrar candidatos, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos com persistência no backend. O modo demonstrativo de visitas continua usando dados locais. **A comprovação integral da entrega ainda depende de validações adicionais:** mobile usa autenticação e dados simulados; o teste de concorrência real de RF11, as capturas de RF04–RF06, o vínculo dos resultados à tag e a revisão formal das sprints permanecem pendentes.
 
 ## 2. Requisitos da release
 
-A tabela registra a situação encontrada no código do repositório para o escopo planejado até RF11. As capturas de tela e a associação dos resultados à versão final continuam pendentes.
+A tabela registra a situação encontrada no código do repositório para o escopo planejado até RF11. As capturas web de RF01–RF03 e RF07–RF11 estão referenciadas na seção 3; ainda faltam evidências de RF04–RF06 e a associação formal dos resultados à versão da release.
 
 | RF | Descrição | Situação | Justificativa / evidência |
 |---|---|---|---|
@@ -36,30 +36,146 @@ A tabela registra a situação encontrada no código do repositório para o esco
 | RF07 | Gerenciar estados do estudo (planejamento, recrutamento, execução e encerrado) | Concluído | A web e a API permitem avançar sequencialmente entre os estados, com autorização e validação das transições. |
 | RF08 | Cadastrar candidatos vinculados a um estudo | Concluído | Coordenador cadastra candidatos; a interface permite listar, filtrar e consultar dados persistidos pela API. |
 | RF09 | Registrar avaliação dos critérios de elegibilidade | Concluído | A web permite avaliar critérios, consultar o resultado e acessar o histórico; registros integrados à API. |
-| RF10 | Registrar consentimento simulado do candidato | Concluído | A web registra e consulta o aceite simulado na API. O consentimento é acadêmico, fictício e não equivale a consentimento legal. |
+| RF10 | Registrar consentimento simulado do candidato | Implementado para o aceite na web/API | A web registra e consulta o aceite simulado na API. O backend também admite uma requisição opcional com `decision` (`ACEITO`/`RECUSADO`) e `note`, mas a interface web verificada usa o POST sem corpo, registrando somente o aceite. Não equivale a consentimento legal. |
 | RF11 | Incluir candidatos elegíveis com consentimento, respeitando o limite de vagas | Implementado; teste de concorrência real pendente | Backend transacional valida estudo/candidato, avaliação mais recente, consentimento, duplicidade e limite. `StudyRepository.findByIdForUpdate` usa bloqueio pessimista. Os testes verificados usam repositórios simulados; não foi encontrado teste concorrente contra PostgreSQL. O relatório do Azure registrava PBI 17 `Doing` (6/7 Tasks) e Task #3640 `Doing`; isso é compatível com a pendência de validação de concorrência, não prova falha da implementação. |
 
 RF17 e RF18 foram adiantados como telas prototipadas com dados locais, fora da entrega funcional prevista para a Release 1; não estão integrados à API. RF12–RF16 e RF19–RF22 não fazem parte do escopo de implementação integral desta release. Diagramas ou telas de protótipo não são evidência de requisito integrado.
 
-## 3. Funcionalidades entregues
+## 3. Funcionalidades entregues e evidências das interfaces
 
-O documento do projeto pede capturas reais das interfaces, incluindo exemplos de sucesso e erro/validação. Os únicos arquivos visuais versionados nesta pasta são os dois gráficos de burndown. As capturas de interface abaixo são marcadores de inclusão, não imagens existentes; não use dados pessoais ou clínicos reais.
+Esta seção reúne as funcionalidades da Release 1 e as capturas de **sucesso** e **erro/validação** coletadas na aplicação web. As imagens de RF01–RF03 e RF07–RF11 foram adicionadas pela equipe à pasta `releases/release1/imagens/`, conforme a estrutura de arquivos apresentada no VS Code. Os registros devem utilizar apenas dados fictícios. As capturas de RF04–RF06 ficam sob responsabilidade dos integrantes desses módulos e devem ser incluídas após sua coleta, sem criar referências para arquivos ausentes.
 
-| RF | Comportamento implementado | Captura de sucesso | Captura de erro/validação |
-|---|---|---|---|
-| RF01 — Usuários | Cadastro, consulta, edição, busca, filtro e desativação administrativa; suporte aos quatro perfis. | Adicionar `imagens/rf01-usuarios-sucesso.png` | Adicionar `imagens/rf01-usuarios-validacao.png` |
-| RF02 — Autenticação | Login web com JWT e logout local; sem revogação do token no servidor. Mobile usa autenticação simulada. | Adicionar `imagens/rf02-login-sucesso.png` | Adicionar `imagens/rf02-login-credenciais-invalidas.png` |
-| RF03 — Permissões | Restrições por perfil na API e nas rotas/ações web. | Adicionar `imagens/rf03-permissao-acesso.png` | Adicionar `imagens/rf03-permissao-negada.png` |
-| RF04 — Estudos | Cadastro, consulta/listagem e atualização pela API e pela web, com validação dos dados. | Adicionar `imagens/rf04-estudos-sucesso.png` | Adicionar `imagens/rf04-estudos-validacao.png` |
-| RF05 — Critérios | Cadastro, edição, ordenação e consulta de critérios por estudo, integrados à API. | Adicionar `imagens/rf05-criterios-sucesso.png` | Adicionar `imagens/rf05-criterios-validacao.png` |
-| RF06 — Visitas previstas | Em sessão autenticada, listar, criar e atualizar visitas/atividades pela API persistente; no modo demonstrativo, os dados permanecem locais. | Adicionar `imagens/rf06-visitas-sucesso.png` (usar sessão autenticada e demonstrar persistência) | Adicionar `imagens/rf06-visitas-validacao.png` |
-| RF07 — Estados do estudo | Transições sequenciais com confirmação e validação pela API. | Adicionar `imagens/rf07-transicao-sucesso.png` | Adicionar `imagens/rf07-transicao-invalida.png` |
-| RF08 — Candidatos | Cadastro e consulta de candidatos por estudo, integrados à API. | Adicionar `imagens/rf08-candidatos-sucesso.png` | Adicionar `imagens/rf08-candidatos-validacao.png` |
-| RF09 — Elegibilidade | Registro e consulta de avaliações e histórico por critério. | Adicionar `imagens/rf09-elegibilidade-sucesso.png` | Adicionar `imagens/rf09-elegibilidade-validacao.png` |
-| RF10 — Consentimento simulado | Registro e consulta do aceite fictício pela API. | Adicionar `imagens/rf10-consentimento-sucesso.png` | Adicionar `imagens/rf10-consentimento-validacao.png` |
-| RF11 — Inclusão | Inclusão persistida após validação de elegibilidade, aceite e vagas disponíveis. | Adicionar `imagens/rf11-inclusao-sucesso.png` | Adicionar `imagens/rf11-inclusao-regra-negocio.png` |
+| Requisito | Funcionalidade demonstrada | Evidências nesta seção |
+|---|---|---|
+| **RF01** | Gerenciamento de usuários: listagem/cadastro e validações | Sucesso e validação |
+| **RF02** | Autenticação web com JWT; credenciais inválidas | Sucesso e erro |
+| **RF03** | Restrição de rotas e ações por perfil | Acesso permitido e negado |
+| **RF04** | Cadastro e gerenciamento de estudos | **Capturas a inserir por responsável** |
+| **RF05** | Critérios de inclusão/exclusão dos estudos | **Capturas a inserir por responsável** |
+| **RF06** | Visitas previstas e atividades do protocolo | **Capturas a inserir por responsável** |
+| **RF07** | Mudança controlada dos estados dos estudos | Sucesso e transição não permitida |
+| **RF08** | Cadastro e consulta de candidatos vinculados ao estudo | Sucesso e validação |
+| **RF09** | Registro da avaliação de elegibilidade e consulta ao histórico | Sucesso e validação |
+| **RF10** | Registro e consulta do consentimento simulado | Sucesso e validação |
+| **RF11** | Inclusão de candidato elegível com consentimento e vagas | Sucesso e bloqueio por regra de negócio |
 
-Os nomes acima são espaços reservados: salve as capturas reais em `releases/release1/imagens/` e substitua cada instrução “Adicionar” por um link ou incorporação Markdown, por exemplo `![RF01 — cadastro concluído](imagens/rf01-usuarios-sucesso.png)`. Para demonstrar o protótipo mobile, adicionar `imagens/mobile-login.png`, `imagens/mobile-estudos.png` e `imagens/mobile-visitas.png`, identificando explicitamente que autenticação e dados são simulados. **[PENDENTE DE EVIDÊNCIA — capturas web e mobile dos fluxos de sucesso e erro/validação.]**
+> **Critério para interpretar as imagens:** uma captura mostra o comportamento visível da interface no momento do teste. A persistência deve ser validada também por consulta após atualização da página ou novo login, e os resultados dos testes automatizados são apresentados na seção 5. A documentação não inclui tokens JWT, senhas reais ou dados clínicos reais.
+
+### 3.1 RF01 — Gerenciamento de usuários
+
+O módulo web permite ao administrador cadastrar, listar, consultar e gerenciar usuários, conforme as permissões do sistema.
+
+**Cadastro/listagem de usuários — sucesso**
+
+![RF01 — usuários: fluxo de sucesso](imagens/rf01-usuarios-sucesso.png)
+
+**Validação de formulário ou cadastro de usuários**
+
+![RF01 — usuários: validação](imagens/rf01-usuarios-validacao.png)
+
+### 3.2 RF02 — Login e autenticação
+
+A interface web autentica usuários pela API e controla a sessão no cliente. O logout web encerra a sessão local, mas não revoga o JWT no servidor. A autenticação do aplicativo mobile permanece simulada na versão documentada.
+
+**Login válido — sucesso**
+
+![RF02 — login realizado com sucesso](imagens/rf02-login-sucesso.png)
+
+**Credenciais inválidas — erro apresentado pela interface**
+
+![RF02 — erro de credenciais inválidas](imagens/rf02-login-credenciais-invalidas.png)
+
+### 3.3 RF03 — Controle de permissões
+
+Os menus, rotas e ações web são apresentados conforme o perfil autenticado, com autorização adicional verificada pela API.
+
+**Perfil autorizado — acesso permitido**
+
+![RF03 — acesso permitido](imagens/rf03-permissao-acesso.png)
+
+**Perfil sem permissão — acesso negado**
+
+![RF03 — acesso negado](imagens/rf03-permissao-negada.png)
+
+### 3.4 RF04 — Cadastro e gestão de estudos
+
+O módulo permite cadastrar, consultar e atualizar estudos, informando dados de protocolo e limite de participantes. A interface autenticada utiliza a API real.
+
+**Evidências pendentes de inserção pelos responsáveis pelo módulo de estudos:** captura de cadastro/listagem com sucesso e captura de erro de validação. Arquivos sugeridos: `imagens/rf04-estudos-sucesso.png` e `imagens/rf04-estudos-validacao.png`.
+
+### 3.5 RF05 — Critérios de inclusão e exclusão
+
+O módulo permite cadastrar, consultar, editar e ordenar critérios de elegibilidade vinculados ao estudo, com persistência na API.
+
+**Evidências pendentes de inserção pelos responsáveis pelo módulo:** captura da lista de critérios cadastrados e captura de validação. Arquivos sugeridos: `imagens/rf05-criterios-sucesso.png` e `imagens/rf05-criterios-validacao.png`.
+
+### 3.6 RF06 — Visitas previstas e atividades
+
+A interface autenticada permite criar e consultar visitas previstas e atividades do protocolo, integradas à API. **Não confundir com agendamentos individuais de participantes**, que são objeto do RF12 e pertencem à Release 2. No modo DEV, a interface pode utilizar dados locais.
+
+**Evidências pendentes de inserção pelos responsáveis pelo módulo:** criação/consulta persistente de visita prevista e validação de formulário, em sessão autenticada. Arquivos sugeridos: `imagens/rf06-visitas-sucesso.png` e `imagens/rf06-visitas-validacao.png`.
+
+### 3.7 RF07 — Gerenciamento dos estados dos estudos
+
+As transições de estado seguem a sequência prevista e são validadas pelo backend. A interface apresenta somente as ações permitidas para o estado atual e o perfil autorizado.
+
+**Transição permitida — sucesso**
+
+![RF07 — alteração de estado concluída](imagens/rf07-transicao-sucesso.png)
+
+**Transição inválida ou indisponível — validação/bloqueio**
+
+![RF07 — bloqueio de transição inválida](imagens/rf07-transicao-invalida.png)
+
+### 3.8 RF08 — Cadastro de candidatos por estudo
+
+O COORDENADOR pode cadastrar candidatos com identificadores e nomes fictícios; a listagem recupera os registros pela API. O backend controla a unicidade do identificador dentro de cada estudo.
+
+**Candidato cadastrado e exibido na lista — sucesso**
+
+![RF08 — cadastro e listagem de candidatos](imagens/rf08-candidatos-sucesso.png)
+
+**Identificador repetido ou formulário inválido — validação**
+
+![RF08 — validação do cadastro de candidato](imagens/rf08-candidatos-validacao.png)
+
+### 3.9 RF09 — Avaliação de elegibilidade
+
+O COORDENADOR registra respostas aos critérios do estudo; o backend calcula o resultado oficial (`ELEGIVEL`, `INELEGIVEL` ou `PENDENTE`) e disponibiliza o histórico de avaliações. A interface permite consultar esse resultado persistido.
+
+**Resultado de elegibilidade registrado — sucesso**
+
+![RF09 — avaliação elegível e histórico oficial](imagens/rf09-elegibilidade-sucesso.png)
+
+**Validação ou resultado impeditivo — evidência**
+
+![RF09 — validação ou avaliação inelegível](imagens/rf09-elegibilidade-validacao.png)
+
+### 3.10 RF10 — Consentimento simulado
+
+O sistema registra e consulta o **aceite fictício** do candidato, incluindo a data do registro. No fluxo web documentado, a ação registra o aceite padrão; funcionalidades adicionais de decisão/observação disponíveis no backend não devem ser apresentadas como se estivessem disponíveis nesse formulário web.
+
+**Aceite simulado registrado — sucesso**
+
+![RF10 — consentimento fictício registrado](imagens/rf10-consentimento-sucesso.png)
+
+**Confirmação obrigatória ou tentativa inválida — validação**
+
+![RF10 — validação do consentimento](imagens/rf10-consentimento-validacao.png)
+
+### 3.11 RF11 — Inclusão de participantes
+
+O COORDENADOR solicita a inclusão de candidato com avaliação oficial elegível, consentimento aceito e vaga disponível. A operação efetiva é transacional no backend; a web consulta os participantes incluídos e apresenta o registro persistido, separadamente do status cadastral `CADASTRADO`.
+
+**Participante incluído — sucesso**
+
+![RF11 — inclusão de participante confirmada](imagens/rf11-inclusao-sucesso.png)
+
+**Bloqueio por pré-requisito ou regra de negócio**
+
+![RF11 — inclusão bloqueada por regra de negócio](imagens/rf11-inclusao-regra-negocio.png)
+
+**Limite desta evidência:** as capturas demonstram o comportamento da interface, mas não substituem o teste de concorrência real contra PostgreSQL previsto na Task #3640, descrito como pendente na seção 6.
 
 ## 4. Arquitetura e stack tecnológica
 
@@ -146,7 +262,8 @@ Registrar nesta seção os problemas identificados durante a validação da rele
 | Teste de concorrência real de RF11 | O serviço é transacional e solicita lock pessimista do estudo; o teste de serviço usa mocks. O teste de integração concorrente contra PostgreSQL indicado pela Task #3640 não foi verificado no código/testes disponíveis. |
 | RF02 mobile | Código atual usa autenticação simulada; integração com API, armazenamento seguro do token e proteção de rotas ainda não foram comprovados. |
 | RF17/RF18 mobile | Telas e estados são protótipos com dados locais. Não equivalem a acesso autenticado a estudos/visitas reais do participante. |
-| Capturas de interface | Não há screenshots de interfaces na pasta; incluir exemplos reais de sucesso e erro/validação conforme a seção 3. |
+| Capturas de interface | As 16 imagens web de RF01–RF03 e RF07–RF11 foram adicionadas pelo integrante responsável no repositório local e estão referenciadas na seção 3; verificar sua publicação no GitHub e adicionar as capturas ainda pendentes de RF04–RF06. |
+| Registro de recusa/observação na interface de RF10 | O endpoint de backend aceita `decision` e `note`, mas o fluxo web verificado registra somente o aceite padrão (POST sem corpo). Não apresentar captura de recusa/observação como funcionalidade web entregue. |
 | Identificação da versão | Não há tag `release1` local; commit e relatórios atuais não podem ser tratados como a versão histórica avaliada. |
 | GitHub Release e CI remota | Não foi possível confirmar publicação ou execução remota neste ambiente. O workflow local existe; sua configuração ainda contém comentário obsoleto sobre inexistência de `backend/pom.xml`. |
 | Revisões e impedimentos | O material fornecido não registra ata/review, impedimentos ou melhorias decididas. Não afirmar que não houve; obter confirmação dos integrantes. |
@@ -475,6 +592,47 @@ As telas usam dados fictícios locais. Não marcar RF17/RF18 como requisitos com
 
 **Revisão da Sprint 2:** o estado atualmente verificado inclui a integração da UI web autenticada de RF06 à API, incorporada posteriormente pelo PR #56; o modo demonstrativo continua usando mocks, assim como o mobile. **[PENDENTE DE EVIDÊNCIA — review/aceite da sprint, impedimentos encontrados e ações de melhoria definidas para a sprint seguinte não constam no material fornecido; validar com a equipe.]**
 
+
+### 7.3 Contribuição web de Raiff e rastreabilidade das Tasks
+
+Este resumo identifica as entregas sob responsabilidade de Raiff. **O estado técnico foi conferido no código desta branch;** os estados de Task da Sprint 2 seguem o recorte do relatório do Azure descrito em §7.2. Para a Sprint 1, a atribuição/titulação deve ser confrontada com o histórico final do Azure antes de publicar os IDs como evidência formal.
+
+**Sprint 1 — usuários e autenticação (RF01–RF03):**
+
+| Área | Contribuição de Raiff | Evidência verificável no repositório |
+|---|---|---|
+| Login web | Tela e integração da autenticação JWT | `web/src/features/auth/pages/LoginPage.tsx`; `web/src/features/auth/services/authApi.ts` |
+| Usuários | Listagem e formulário de cadastro/edição, com integração à API | `web/src/features/users/pages/UsersPage.tsx`; `UserFormPage.tsx`; `services/usersApi.ts` |
+| Sessão e autorização | Contexto de autenticação, rotas protegidas e tratamento visual de acesso negado | `web/src/features/auth/context/`; `components/ProtectedRoute.tsx`; `pages/ForbiddenPage.tsx`; `web/src/features/auth/access.ts` |
+
+**Sprint 2 — recrutamento e estados dos estudos:**
+
+| RF | Tasks de Raiff no Azure | Implementação web verificada |
+|---|---|---|
+| RF07 | #3606 | Ação de mudança de estado e feedback na web, com integração à API de estudos |
+| RF08 | #3613 e #3614 | Listagem, formulário, cadastro e consulta de candidatos reais por estudo |
+| RF09 | #3621 e #3622 | Formulário de critérios, envio das respostas para avaliação e consulta do histórico oficial |
+| RF10 | #3629 e #3630 | Registro e consulta de consentimento simulado na web, com persistência do aceite padrão |
+| RF11 | #3638 e #3639 | Diálogo/feedback e inclusão real de candidatos pela API, com leitura dos incluídos |
+
+**Comportamento e limites que precisam constar na apresentação:** o cadastro de candidato e o estado de inclusão são conceitos diferentes; o backend mantém status cadastral `CADASTRADO` e expõe a inclusão pela API de participantes incluídos. A decisão final de elegibilidade, os limites de vagas e as regras de inclusão são validados no backend, não somente na interface. O backend de RF10 permite decisão/observação via corpo opcional, mas o formulário web da versão examinada registra apenas o aceite padrão. A autenticação mobile ainda é simulada e não deve aparecer como entrega integrada da Release 1.
+
+**Participação na documentação:** Raiff organizou as evidências de RF01–RF03 e RF07–RF11 e seus links na seção 3; a equipe deve conferir as capturas no GitHub, validar a coerência das permissões/resultados exibidos e revisar as evidências antes da publicação. A associação de cada captura a uma versão entregue só estará confirmada quando a equipe definir a tag `release1`.
+
+### 7.4 Revisão das sprints — fatos e decisões ainda a validar
+
+O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de melhoria. **Não foi fornecida ata formal que comprove as decisões a seguir**; por isso, separar fatos técnicos verificados de propostas para discussão, sem fabricar uma retrospectiva.
+
+| Sprint | Fato ou pendência documentada | Encaminhamento proposto — sujeito à validação da equipe |
+|---|---|---|
+| 1 | O planejamento inicial abrangeu arquitetura, web, backend, mobile e RF01–RF04; os estados finais históricos das Tasks não estão todos documentados. | Recuperar o fechamento do Azure e registrar quais itens foram aceitos ou migraram para a Sprint 2. |
+| 1 | O burndown apresenta queda concentrada no encerramento e indicadores aparentemente inconsistentes. | Revisar datas e registro do *Remaining Work*; documentar a leitura correta com o responsável pelo Azure. |
+| 2 | RF05–RF11 estão implementados na API/web em diferentes graus de validação, e RF06 teve integração web/API identificada no PR #56. | Demonstrar o fluxo completo com dados fictícios, capturar sucesso/erro e registrar os PRs aprovados. |
+| 2 | A validação concorrente real de RF11 (#3640) não está comprovada; login mobile e RF17/RF18 permanecem com mocks. | Registrar explicitamente os limites da Release 1 e transferir/verificar itens abertos na Sprint 3, sem declará-los concluídos. |
+| 2 | Foram adicionadas referências às capturas de RF01–RF03 e RF07–RF11; faltam evidências de RF04–RF06 e confirmação formal de tag/GitHub Release. | Completar as capturas dos demais módulos, revisar os dados e publicar a release somente após aceite da equipe. |
+
+**Para fechar esta seção:** registrar a data real da Sprint Review, responsáveis presentes, entregas aceitas, impedimentos relatados e decisões efetivamente aprovadas. Se uma informação não estiver disponível, manter “não confirmado”, em vez de preencher como se tivesse ocorrido.
+
 ## 8. Evidências, versão, tag e GitHub Release
 
 ### Versão verificada e identificação formal
@@ -503,7 +661,8 @@ Não criar tag ou GitHub Release até a equipe aprovar o commit de entrega e con
 ### Pendências para fechar o registro histórico
 
 - [ ] Confirmar commit, data de entrega, tag `release1` e GitHub Release.
-- [ ] Adicionar capturas reais de sucesso e erro/validação para web e, se apresentado, mobile demonstrativo.
+- [x] Referenciar as capturas web de sucesso e erro/validação de RF01–RF03 e RF07–RF11 na seção 3 (arquivos presentes no repositório local do integrante).
+- [ ] Adicionar e verificar no GitHub as capturas de RF04–RF06 e, se apresentado, do mobile demonstrativo.
 - [x] Confirmar que “João Gabriel” e “João Caetano” são o mesmo integrante: João Gabriel Caetano de Aquino Silva.
 - [ ] Confirmar estados finais das Tasks Sprint 2 no Azure, especialmente #3602, #3640, #3694, #3695, #3697, #3698 e #3705.
 - [ ] Obter a ata/revisão, impedimentos e ações de melhoria das duas sprints.
