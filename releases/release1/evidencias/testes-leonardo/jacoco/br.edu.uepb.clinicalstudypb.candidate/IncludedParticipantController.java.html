@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>IncludedParticipantController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.candidate</a> &gt; <span class="el_source">IncludedParticipantController.java</span></div><h1>IncludedParticipantController.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.candidate;
+
+import br.edu.uepb.clinicalstudypb.exception.ApiError;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping(&quot;/api/studies/{studyId}&quot;)
+@Tag(name = &quot;Participantes incluídos&quot;, description = &quot;Inclusão transacional de candidato elegível (RF11).&quot;)
+public class IncludedParticipantController {
+
+    private final IncludedParticipantService includedParticipantService;
+
+<span class="fc" id="L30">    public IncludedParticipantController(IncludedParticipantService includedParticipantService) {</span>
+<span class="fc" id="L31">        this.includedParticipantService = includedParticipantService;</span>
+<span class="fc" id="L32">    }</span>
+
+    @PostMapping(&quot;/candidates/{candidateId}/inclusion&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize(&quot;hasRole('COORDENADOR')&quot;)
+    @Operation(
+            summary = &quot;Incluir candidato elegível no estudo (COORDENADOR)&quot;,
+            description = &quot;Retorna 409 se o candidato já estiver incluído ou se o limite de vagas foi atingido. &quot;
+                    + &quot;Retorna 422 se não houver avaliação ELEGIVEL mais recente ou consentimento aceito.&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Candidato incluído com sucesso&quot;,
+                    content = @Content(schema = @Schema(implementation = IncludedParticipantResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Identificador de estudo ou candidato inválido&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Autenticação obrigatória&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Apenas coordenadores podem incluir candidatos&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Estudo ou candidato não encontrado&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;Candidato já incluído ou limite de vagas atingido&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;422&quot;,
+                    description = &quot;Avaliação ausente/não elegível ou consentimento não aceito&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public IncludedParticipantResponse include(
+            @PathVariable UUID studyId, @PathVariable UUID candidateId) {
+<span class="fc" id="L60">        return includedParticipantService.include(studyId, candidateId);</span>
+    }
+
+    @GetMapping(&quot;/included-participants&quot;)
+    @PreAuthorize(&quot;hasAnyRole('PESQUISADOR','COORDENADOR')&quot;)
+    @Operation(
+            summary = &quot;Listar participantes incluídos no estudo&quot;,
+            description = &quot;Retorna os participantes incluídos, do mais antigo para o mais recente. &quot;
+                    + &quot;Lista vazia se ainda não houver inclusões. Retorna 404 se o estudo não existir.&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Lista de participantes incluídos&quot;,
+                    content = @Content(array = @ArraySchema(
+                            schema = @Schema(implementation = IncludedParticipantResponse.class)))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Autenticação obrigatória&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Perfil sem permissão de consulta&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Estudo não encontrado&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public List&lt;IncludedParticipantResponse&gt; list(@PathVariable UUID studyId) {
+<span class="fc" id="L81">        return includedParticipantService.listByStudy(studyId);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

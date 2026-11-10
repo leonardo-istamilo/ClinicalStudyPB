@@ -234,6 +234,8 @@ Para mais detalhes, consultar o [README principal](../../README.md) e o document
 
 ## 5. Testes e cobertura
 
+**Relatório das contribuições backend de Leonardo:** [resultados por classe e cobertura dos serviços](evidencias/testes-leonardo/README.md), com [registro da execução](evidencias/testes-leonardo/execucao.md) no commit `ea5bb2d6d67468a671f82c5edd1a81485b424f62`. A nova execução aprovou 241 testes; o recorte dos oito serviços relacionados apresentou 230/291 linhas cobertas (79,04%), abaixo de 80%, embora o gate agregado do POM tenha passado. O relatório não atribui autoria exclusiva de testes compartilhados. [Passo a passo para reproduzir](../../docs/roteiro-testes-leonardo.md).
+
 Não há tag `release1` para vincular estes resultados à entrega histórica. As verificações do backend e mobile abaixo foram executadas em 10/11/2026 neste clone; a validação web da implementação RF06 foi executada no commit `dd659cd` (Windows). Portanto, descrevem estados de código consultados, não uma validação da versão formal da release.
 
 | Indicador | Resultado |
