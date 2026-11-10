@@ -1,288 +1,352 @@
-# ClinicalStudyPB — Frontend Web
+﻿# ClinicalStudyPB — Frontend Web
 
-Interface web do **ClinicalStudyPB**, sistema acadêmico de gestão de estudos clínicos desenvolvido na disciplina de **Engenharia de Software II da UEPB**. O frontend oferece autenticação, gerenciamento de usuários e telas de estudos clínicos, com uma interface responsiva e integração parcial à API REST do projeto.
+Interface web do **ClinicalStudyPB**, projeto acadêmico de **Engenharia de Software II da UEPB**, construída com React e TypeScript para gestão de estudos clínicos e recrutamento de candidatos fictícios.
 
-> **Estado da Sprint 1 — 26/10/2026:** autenticação e gerenciamento de usuários **integrados à API Spring Boot/PostgreSQL**; interface de estudos **implementada com dados fictícios em memória**, aguardando integração com a API. Os dados utilizados para demonstrações são fictícios.
+> **Atualização da Sprint 2 — 09/11/2026:** autenticação, usuários, estudos, critérios, transições de estado, candidatos, avaliações de elegibilidade, consentimento simulado e inclusão estão integrados à API. **Visitas e atividades previstas continuam em memória no frontend**, inclusive após login real, embora seus endpoints já existam no backend. Use somente dados fictícios nas demonstrações.
 
-## 1. Tecnologias
+## 1. Escopo e entregas da Sprint 2
+
+O monorepo reúne `web/` (React), `backend/` (Spring Boot/PostgreSQL) e `mobile/` (React Native/Expo). A persistência da aplicação web ocorre pela API REST; o navegador não acessa o banco diretamente. O mobile mantém seu próprio fluxo demonstrativo, descrito no [README mobile](../mobile/README.md).
+
+Em relação à Sprint 1, o frontend passou a consumir os endpoints de estudos, separou permissões de consulta e escrita e acrescentou o gerenciamento de critérios, visitas previstas e o fluxo de recrutamento até a inclusão.
+
+| Requisito | Funcionalidades disponíveis no web | Situação dos dados |
+| --- | --- | --- |
+| **RF01 — Usuários** | Listagem paginada, consulta individual, cadastro, edição, busca e filtro por perfil | API real / PostgreSQL |
+| **RF02 — Autenticação** | Login por e-mail/senha, JWT, confirmação via `/api/auth/me` e logout local | API real; sessão em memória |
+| **RF03 — Controle de acesso** | Rotas protegidas, menus e ações por perfil; tratamento de 401/403 nos fluxos que usam o handler de autenticação | Frontend e autorização no backend |
+| **RF04 — Estudos** | Listagem paginada, consulta, cadastro e edição com responsável, datas e limite de participantes | **Integrado à API nesta evolução**; dados locais em sessão DEV demonstrativa |
+| **RF05 — Critérios** | Listagem por estudo, agrupamento em inclusão/exclusão, cadastro, edição e ordenação | API real; dados locais em sessão DEV demonstrativa |
+| **RF06 — Visitas e atividades previstas** | Listagem, cadastro e edição de visitas do protocolo e de suas atividades | **Somente memória no web**, para qualquer sessão |
+| **RF07 — Estado do estudo** | Ação com confirmação, indicação das transições permitidas e atualização após resposta do servidor | API real; simulação em sessão DEV demonstrativa |
+| **RF08 — Candidatos** | Cadastro, listagem agregada por estudo, filtros e consulta individual | API real; edição disponível somente na demonstração local |
+| **RF09 — Elegibilidade** | Formulário por critério, envio de avaliação, resultado, histórico e consulta de detalhes | API real; avaliação local separada no modo DEV |
+| **RF10 — Consentimento simulado** | Consulta e registro de aceite acadêmico com confirmação explícita | Persistido na API; simulação local separada no modo DEV |
+| **RF11 — Inclusão** | Consulta de inclusões por estudo, verificações prévias e confirmação da inclusão do candidato | Persistido na API; prévia local separada no modo DEV |
+
+O consentimento é **acadêmico e simulado**, mesmo quando salvo no PostgreSQL: não constitui assinatura ou consentimento legal. As visitas do RF06 representam o planejamento do protocolo, não agendamentos individuais ou visitas realizadas.
+
+### Fluxo de uso da Sprint 2
+
+1. Como `ADMIN` ou `PESQUISADOR`, cadastre o estudo com título, objetivo, responsável, datas e limite de participantes. O responsável deve ser pesquisador ativo.
+2. Como `PESQUISADOR`, cadastre critérios de inclusão e exclusão. Visitas e atividades também podem ser demonstradas, mas permanecem locais no web.
+3. Como `PESQUISADOR` ou `COORDENADOR`, avance o estudo para recrutamento.
+4. Como `COORDENADOR`, cadastre um candidato fictício e responda aos critérios de elegibilidade.
+5. Consulte o resultado calculado pelo backend e o histórico de avaliações. Para inclusão, a avaliação mais recente deve ser `ELEGIVEL`.
+6. Como `COORDENADOR`, registre o aceite simulado. O backend exige candidato `CADASTRADO` em estudo `RECRUTAMENTO` e permite apenas um consentimento por candidato.
+7. Consulte as verificações de inclusão e confirme a operação. A API valida novamente elegibilidade, consentimento aceito, vínculo com o estudo, duplicidade e disponibilidade de vagas.
+
+A inclusão efetiva ocupa uma vaga e cria um registro persistente. O frontend mantém o sucesso confirmado pelo POST mesmo que uma consulta posterior falhe; falhas de consulta não são interpretadas como ausência de consentimento ou inclusão.
+
+## 2. Tecnologias
 
 | Tecnologia | Utilização |
 | --- | --- |
-| **React 19** | Construção da interface por componentes |
-| **TypeScript 5.9** | Tipagem dos dados e das funcionalidades |
-| **Vite 8** | Ambiente de desenvolvimento e build |
-| **Tailwind CSS 4** | Estilização e responsividade |
+| **React 19** e **React DOM 19** | Interface por componentes |
+| **TypeScript 5.9** | Tipagem e validação na compilação |
+| **Vite 8** | Desenvolvimento, build e prévia local |
+| **Tailwind CSS 4** | Estilos e responsividade |
 | **React Router 7** | Navegação e proteção de rotas |
-| **Context API** | Estado de autenticação, usuários e estudos |
-| **Fetch API** | Requisições HTTP ao backend |
-| **Node.js `node:test`** | Testes automatizados das regras e contratos |
+| **Context API** e hooks | Autenticação, estado por funcionalidade e consultas |
+| **Fetch API** | Comunicação HTTP/JSON com JWT Bearer |
+| **Vitest 5**, **Testing Library** e **jsdom** | Testes de componentes, hooks, regras e contratos |
+| **Node.js `node:test`** | Suíte adicional em `tests/*.test.mjs` |
+| **ESLint 10** | Análise estática |
 
-As dependências e versões efetivamente instaladas são determinadas por [`package.json`](package.json) e `package-lock.json`.
+Consulte [`package.json`](package.json) para as faixas de versões e [`package-lock.json`](package-lock.json) para as versões fixadas na instalação.
 
-## 2. Funcionalidades e situação atual
+## 3. Perfis e permissões
 
-| Módulo | Funcionalidades | Persistência |
-| --- | --- | --- |
-| **Autenticação (RF02)** | Login com e-mail e senha, verificação de sessão via `/api/auth/me`, JWT e logout local | **API real** para login e consulta de sessão |
-| **Usuários (RF01)** | Listagem paginada, consulta individual, cadastro, edição, validações, busca e filtro na página atual | **API real / PostgreSQL** |
-| **Controle de acesso (RF03)** | Rotas protegidas, menus por perfil e tratamento dos erros HTTP 401/403 | **Frontend + autorização no backend** |
-| **Estudos (RF04)** | Listagem, cadastro, edição, filtros e validações de formulários | **Simulada em memória**; integração HTTP pendente |
-| **Interface** | Layout compartilhado, mensagens de feedback, estados de carregamento e navegação responsiva | — |
+As permissões da interface estão centralizadas em [`src/features/auth/access.ts`](src/features/auth/access.ts). As rotas usam `ProtectedRoute`; menus e ações reutilizam a mesma matriz.
 
-**Atenção:** a tela de estudos ainda **não grava dados no PostgreSQL**. Alterações feitas nessa tela são perdidas ao recarregar a aplicação. O backend possui operações para estudos, mas conectá-las ao frontend é uma etapa separada.
+| Operação | ADMIN | PESQUISADOR | COORDENADOR | PARTICIPANTE |
+| --- | :---: | :---: | :---: | :---: |
+| Gerenciar usuários | Sim | — | — | — |
+| Consultar estudos | Sim | Sim | Sim | — |
+| Criar/editar dados de estudos | Sim | Sim | — | — |
+| Alterar estado do estudo | — | Sim | Sim | — |
+| Consultar critérios e visitas previstas | — | Sim | Sim | — |
+| Criar/editar critérios e visitas previstas | — | Sim | — | — |
+| Consultar candidatos, avaliações, consentimentos e inclusões | — | Sim | Sim | — |
+| Cadastrar candidatos, avaliar, registrar aceite e incluir | — | — | Sim | — |
 
-### Perfis de acesso
+A permissão de escrita de estudos foi separada da consulta: `COORDENADOR` já não acessa os formulários de criação/edição. `ADMIN` não recebe acesso automático às demais funcionalidades clínicas. O perfil `PARTICIPANTE` existe no domínio, mas não possui área funcional neste frontend.
 
-Os perfis atualmente previstos são `ADMIN`, `PESQUISADOR`, `COORDENADOR` e `PARTICIPANTE`.
+Ocultar ações no React não substitui a autorização do Spring Security. O backend continua responsável por validar perfis e regras de negócio.
 
-| Perfil | Gerenciar usuários | Consultar estudos | Criar/editar estudos no backend |
-| --- | :---: | :---: | :---: |
-| `ADMIN` | Sim | Sim | Sim |
-| `PESQUISADOR` | Não | Sim | Sim |
-| `COORDENADOR` | Não | Sim | **Não** |
-| `PARTICIPANTE` | Não | Não | Não |
-
-**Pendência conhecida:** no frontend da Sprint 1, as rotas de criação e edição de estudos ainda compartilham a permissão de consulta (`routePermissions.studies`). Portanto, um coordenador pode abrir esses formulários, embora o backend não autorize as operações de escrita. Essa regra deve ser alinhada durante a integração de estudos. Ocultar menus e proteger rotas no React **não substitui** a autorização do Spring Security.
-
-## 3. Organização do código
+## 4. Organização do código
 
 ```text
 web/
-├── public/                      # Arquivos públicos
+├── public/
 ├── src/
-│   ├── app/
-│   │   └── Routes.tsx           # Definição das rotas e proteções
+│   ├── app/Routes.tsx              # Rotas e composição dos providers
 │   ├── features/
-│   │   ├── auth/
-│   │   │   ├── components/       # ProtectedRoute e painéis de teste DEV
-│   │   │   ├── context/          # AuthContext e AuthProvider
-│   │   │   ├── data/             # Perfis fictícios para desenvolvimento
-│   │   │   ├── hooks/            # Tratamento dos erros da API
-│   │   │   ├── pages/            # Login e página 403
-│   │   │   ├── services/         # Requisições de autenticação
-│   │   │   ├── access.ts         # Matriz de permissões e menus
-│   │   │   └── types.ts
-│   │   ├── users/
-│   │   │   ├── components/       # Identificação visual de perfil/status
-│   │   │   ├── context/          # Estado e operações de usuários
-│   │   │   ├── data/             # Usuários fictícios para testes DEV
-│   │   │   ├── pages/            # Listagem e cadastro/edição
-│   │   │   ├── services/         # Chamadas à API de usuários
-│   │   │   ├── validation/       # Regras dos formulários
-│   │   │   └── types.ts
-│   │   └── studies/
-│   │       ├── components/       # Componentes e formulário de estudos
-│   │       ├── context/          # Estado local em memória
-│   │       ├── data/             # Estudos fictícios
-│   │       ├── pages/            # Listagem e cadastro/edição
-│   │       ├── validation/       # Regras de validação
-│   │       └── types.ts
+│   │   ├── auth/                  # Login, sessão, permissões, proteção e painéis DEV
+│   │   ├── users/                 # Páginas, contexto, serviços e validações de usuários
+│   │   ├── studies/
+│   │   │   ├── components/        # Formulário, badges e diálogo de transição
+│   │   │   ├── context/           # StudiesProvider: API real e modo demo
+│   │   │   ├── pages/             # Listagem e cadastro/edição
+│   │   │   ├── services/          # StudiesApi e StudyStatusApi
+│   │   │   ├── criteria/          # Critérios: páginas, contexto, API e validação
+│   │   │   ├── visits/            # Visitas/atividades: páginas e estado local
+│   │   │   ├── validation/
+│   │   │   └── studyTransitions.ts # Regras de transição da interface
+│   │   └── candidates/
+│   │       ├── components/        # Diálogos do fluxo de recrutamento
+│   │       ├── context/           # Candidatos reais e estado demonstrativo separado
+│   │       ├── hooks/             # Carregamento de opções de estudos
+│   │       ├── pages/             # Listagem, cadastro e detalhes
+│   │       ├── services/          # Contrato HTTP RF08
+│   │       ├── validation/
+│   │       ├── eligibility/       # Avaliação local/real, histórico e payloads RF09
+│   │       ├── consent/           # Consulta e registro de consentimento RF10
+│   │       └── inclusion/         # Verificações, consulta e inclusão RF11
 │   ├── shared/
-│   │   ├── api/                  # Cliente HTTP e tratamento de respostas
-│   │   └── components/           # AppLayout, Brand e FeedbackMessage
-│   ├── App.tsx                   # AuthProvider e RouterProvider
-│   ├── main.tsx                  # Inicialização do React
-│   └── index.css                # Estilos globais / Tailwind
-├── tests/                        # Testes com node:test
-├── .env.example                  # Exemplo da variável da API
+│   │   ├── api/                   # apiClient e interpretação de erros HTTP
+│   │   └── components/            # Layout, marca e mensagens de feedback
+│   ├── test/setup.ts              # Configuração de testes de interface
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── tests/                         # Suíte node:test
+├── .env.example
 ├── package.json
-└── vite.config.ts
+└── vite.config.ts                 # React, Tailwind e Vitest
 ```
 
-A organização segue o princípio de **separação por funcionalidade** (*feature-based*). Cada módulo reúne páginas, estado, serviços e validações correspondentes. Recursos reutilizáveis ficam em `shared/`.
+A organização é por funcionalidade. Os testes Vitest ficam próximos aos arquivos testados (`*.test.ts` e `*.test.tsx`); a suíte nativa do Node permanece em `tests/`.
 
-## 4. Pré-requisitos
+## 5. Configuração e execução local
 
-- **Node.js 22** ou versão mais recente compatível com as dependências do projeto, com `npm` disponível.
-- **Java 21**, Maven e **Docker Desktop** para executar a API e o PostgreSQL localmente.
-- Código do monorepo ClinicalStudyPB, contendo `web/`, `backend/` e `docker-compose.yml` na raiz.
+### Pré-requisitos
 
-> Se o backend já estiver disponível em outro endereço, não é necessário iniciá-lo na mesma máquina; basta configurar a URL correta no frontend e permitir a origem do navegador no CORS da API.
+- **Node.js 22.18+ ou 24+**, com npm; use uma versão compatível com as dependências e com a execução de TypeScript nos testes nativos do Node. A verificação desta atualização utilizou Node.js 24.13.0.
+- **JDK 21** e **Maven** para o backend.
+- **Docker Desktop / Docker Compose** para o PostgreSQL local.
+- Monorepo com `web/`, `backend/` e `docker-compose.yml`.
 
-## 5. Como executar localmente
+Se a API estiver disponível em outro ambiente, configure sua URL e a origem permitida no CORS. Não é necessário executar o banco e o backend localmente nesse caso.
 
-Os comandos abaixo partem da **raiz do repositório**, exceto quando indicado. Use terminais separados para banco, backend e frontend.
+### Banco e backend
 
-### 5.1. Iniciar o banco de dados
+Na raiz do repositório:
 
-Na raiz do ClinicalStudyPB:
-
-```bash
+```powershell
 docker compose up -d db
 docker compose ps
 ```
 
-A configuração atual do Compose expõe o PostgreSQL em **`localhost:5433`**; a porta interna do contêiner é `5432`.
+O PostgreSQL é exposto em `localhost:5433` (porta interna `5432`). Em outro terminal, partindo da raiz:
 
-### 5.2. Iniciar o backend
-
-Em outro terminal:
-
-```bash
+```powershell
 cd backend
-mvn clean package
 mvn spring-boot:run
 ```
 
-O backend requer **Java 21 também no Maven** (confira com `mvn -version`). Por padrão, a API fica em **`http://localhost:8080`** e o Swagger em **`http://localhost:8080/swagger-ui.html`**.
+Confira Java 21 com `mvn -version` e aguarde a inicialização do Spring Boot e a validação das migrations Flyway (atualmente V1–V13).
 
-Confirme nos logs que o Spring Boot iniciou, que o PostgreSQL conectou e que o Flyway executou/validou as migrações.
+- API: `http://localhost:8080`
+- Swagger: `http://localhost:8080/swagger-ui.html`
+- Configuração e contratos completos: [README do backend](../backend/README.md).
 
-### 5.3. Configurar e iniciar o frontend
+### Frontend
 
-Em um terceiro terminal, partindo da raiz:
-
-```bash
-cd web
-npm ci
-```
-
-Crie `web/.env.local` a partir do modelo:
+Em outro terminal, partindo da raiz:
 
 ```powershell
-# PowerShell (Windows), dentro de web/
+cd web
+npm ci
 Copy-Item .env.example .env.local
-```
-
-Ou, no Git Bash:
-
-```bash
-cp .env.example .env.local
-```
-
-Confirme o conteúdo de `web/.env.local`:
-
-```dotenv
-VITE_API_BASE_URL=http://localhost:8080
-```
-
-Inicie o Vite:
-
-```bash
 npm run dev
 ```
 
-Abra o endereço exibido pelo Vite, normalmente **`http://localhost:5173/login`**.
+No Git Bash, use `cp .env.example .env.local` para copiar o modelo. Se o PowerShell bloquear `npm.ps1` por política de execução, execute os mesmos comandos com **`npm.cmd`** (por exemplo, `npm.cmd ci` e `npm.cmd run dev`).
 
-> `web/.env.local` é ignorado pelo Git pelo padrão `*.local`. Variáveis `VITE_` são disponibilizadas ao navegador: **nunca coloque nelas senha, segredo JWT ou token de sessão**. Reinicie o Vite depois de alterar o arquivo.
+Abra a URL informada pelo Vite, normalmente `http://localhost:5173/login`.
+
+| Variável | Configuração |
+| --- | --- |
+| `VITE_API_BASE_URL` | Base da API, sem `/api` ao final; padrão `http://localhost:8080` |
+| `VITE_RF07_STATUS_API_ENABLED` | Consta no modelo com valor `true`, mas **não é consultada pelo código atual**; a integração de status depende da sessão real/demo |
+
+O `.env.local` é ignorado pelo Git. Variáveis `VITE_` são públicas no navegador: não inclua senhas, segredos ou tokens. Reinicie o Vite após alterá-las. Se o Vite escolher outra porta, ajuste `CORS_ORIGINS` no backend para a origem utilizada.
+
+### Contas demonstrativas da API
+
+Com `SEED_ENABLED=true`, o backend cria contas fictícias se ainda não existirem:
+
+| Perfil | E-mail |
+| --- | --- |
+| `ADMIN` | `admin@clinicalstudypb.local` |
+| `PESQUISADOR` | `pesquisador@clinicalstudypb.local` |
+| `COORDENADOR` | `coordenador@clinicalstudypb.local` |
+| `PARTICIPANTE` | `participante@clinicalstudypb.local` |
+
+A senha inicial é definida por `SEED_PASSWORD` no backend (padrão local: `Senha@123`). Alterar essa variável não redefine automaticamente contas já existentes. As credenciais padrão destinam-se apenas ao desenvolvimento local.
 
 ## 6. Rotas do frontend
 
-| Rota | Página | Regra atual |
+Todas as rotas funcionais exigem sessão; o modo demonstrativo é permitido apenas em desenvolvimento.
+
+| Rota | Finalidade | Perfis |
 | --- | --- | --- |
 | `/login` | Login | Pública |
 | `/403` | Acesso negado | Pública |
-| `/users` | Listagem de usuários | `ADMIN` |
-| `/users/new` | Cadastro de usuário | `ADMIN` |
-| `/users/:userId/edit` | Edição de usuário | `ADMIN` |
-| `/studies` | Listagem de estudos | `ADMIN`, `COORDENADOR`, `PESQUISADOR` |
-| `/studies/new` | Cadastro demonstrativo de estudos | Mesma permissão de consulta **(a ajustar)** |
-| `/studies/:studyId/edit` | Edição demonstrativa de estudos | Mesma permissão de consulta **(a ajustar)** |
+| `/users` | Listagem de usuários | ADMIN |
+| `/users/new` | Cadastro de usuário | ADMIN |
+| `/users/:userId/edit` | Edição de usuário | ADMIN |
+| `/studies` | Listagem de estudos | ADMIN, PESQUISADOR, COORDENADOR |
+| `/studies/new` | Cadastro de estudo | ADMIN, PESQUISADOR |
+| `/studies/:studyId/edit` | Edição de estudo | ADMIN, PESQUISADOR |
+| `/studies/:studyId/criteria` | Critérios do estudo | PESQUISADOR, COORDENADOR |
+| `/studies/:studyId/criteria/new` | Cadastro de critério | PESQUISADOR |
+| `/studies/:studyId/criteria/:criterionId/edit` | Edição de critério | PESQUISADOR |
+| `/studies/:studyId/visits` | Visitas previstas (locais) | PESQUISADOR, COORDENADOR |
+| `/studies/:studyId/visits/new` | Cadastro de visita local | PESQUISADOR |
+| `/studies/:studyId/visits/:visitId/edit` | Edição de visita local | PESQUISADOR |
+| `/studies/:studyId/visits/:visitId/activities/new` | Cadastro de atividade local | PESQUISADOR |
+| `/studies/:studyId/visits/:visitId/activities/:activityId/edit` | Edição de atividade local | PESQUISADOR |
+| `/candidates` | Listagem de candidatos | PESQUISADOR, COORDENADOR |
+| `/candidates/new` | Cadastro de candidato | COORDENADOR |
+| `/candidates/:candidateId/edit` | Edição **somente em modo demo**; indisponível com API real | COORDENADOR |
+| `/studies/:studyId/candidates/:candidateId` | Consulta individual, consentimento e inclusão | PESQUISADOR, COORDENADOR |
+| `/candidates/:candidateId/eligibility` | Avaliação e histórico | PESQUISADOR, COORDENADOR; registro exclusivo de COORDENADOR |
 
-A rota administrativa exige sessão válida para navegação. Em **desenvolvimento**, o painel de simulação de perfis também permite testar a navegação sem login real; isso não representa autenticação no backend.
+A mudança de estado é uma ação na listagem de estudos. Consentimento e inclusão aparecem em painéis/diálogos e nos detalhes do candidato, sem rotas próprias. Caminhos não reconhecidos redirecionam para `/login`.
 
-## 7. Comunicação com a API
+## 7. Integração com a API e regras do fluxo
 
-O arquivo `src/shared/api/apiClient.ts` centraliza as chamadas HTTP com `fetch`. Requisições autenticadas enviam o cabeçalho `Authorization: Bearer <token>`; as falhas são convertidas em erros estruturados por `src/shared/api/apiErrors.ts`.
+[`apiClient.ts`](src/shared/api/apiClient.ts) centraliza `fetch`, JSON, cancelamento via `AbortSignal` e o cabeçalho `Authorization: Bearer <token>`. [`apiErrors.ts`](src/shared/api/apiErrors.ts) interpreta falhas em respostas HTTP.
 
-### Autenticação
+### Endpoints consumidos
 
-| Método | Endpoint | Uso |
+Os caminhos abaixo são relativos a `VITE_API_BASE_URL`. IDs reais são UUIDs. Para abreviar, `C = /api/studies/{studyId}/candidates/{candidateId}`.
+
+| Método | Endpoint | Uso no web |
 | --- | --- | --- |
-| `POST` | `/api/auth/login` | Autenticar com e-mail/senha e obter JWT |
-| `GET` | `/api/auth/me` | Confirmar o usuário da sessão |
+| POST | `/api/auth/login` | Obter token |
+| GET | `/api/auth/me` | Validar sessão e consultar usuário autenticado |
+| GET / POST | `/api/users` | Listar usuários / cadastrar |
+| GET / PUT | `/api/users/{id}` | Consultar / editar |
+| GET / POST | `/api/studies` | Listar estudos paginados / cadastrar |
+| GET / PUT | `/api/studies/{id}` | Consultar / editar |
+| PATCH | `/api/studies/{id}/status` | Avançar estado com `{ status }` |
+| GET / POST | `/api/studies/{studyId}/criteria` | Listar / cadastrar critérios |
+| PUT | `/api/studies/{studyId}/criteria/{criterionId}` | Editar critério |
+| GET / POST | `/api/studies/{studyId}/candidates` | Listar / cadastrar candidatos |
+| GET | `C` | Consultar candidato individual |
+| GET / POST | `C/evaluations` | Histórico / registrar nova avaliação |
+| GET | `C/evaluations/{evaluationId}` | Detalhes da avaliação |
+| GET / POST | `C/consent` | Consultar / registrar aceite simulado |
+| POST | `C/inclusion` | Efetivar inclusão |
+| GET | `/api/studies/{studyId}/included-participants` | Consultar participantes incluídos |
 
-**Fluxo:** `LoginPage` → `AuthProvider.login()` → `authApi` → `POST /api/auth/login` → `GET /api/auth/me` → sessão `authenticated` no `AuthContext` → rota conforme perfil.
+Não há chamadas web aos endpoints de visitas/atividades nesta versão. O backend também oferece desativação lógica de usuário via DELETE, mas a interface não possui botão específico para essa operação.
 
-O **token fica apenas na memória do React**: atualizar a página encerra a sessão local. O botão **Sair** descarta essa sessão e redireciona para `/login`. A API atual não fornece revogação de JWT no servidor; o token emitido permanece válido até expirar, salvo se rejeitado por outras verificações do backend.
+### Sessão e demonstração local
 
-### Gerenciamento de usuários
+O login executa `POST /api/auth/login` e confirma o token com `GET /api/auth/me`. O JWT permanece **somente em memória**; recarregar a página exige novo login. Sair descarta a sessão local. Não há refresh automático nem endpoint de revogação de JWT nesta versão.
 
-| Método | Endpoint | Uso |
-| --- | --- | --- |
-| `GET` | `/api/users?page=0&size=10` | Listagem paginada |
-| `GET` | `/api/users/{id}` | Buscar um usuário |
-| `POST` | `/api/users` | Cadastrar |
-| `PUT` | `/api/users/{id}` | Atualizar |
+Os painéis DEV permitem simular perfis e erros HTTP. A sessão demo não possui JWT e mantém os dados demonstrativos em memória, sem autenticar na API. As prévias locais de elegibilidade, consentimento e inclusão não efetivam inclusões no banco. Os painéis não aparecem no build de produção.
 
-O backend identifica usuários por **UUID**. A listagem retorna `content`, `page`, `size`, `totalElements` e `totalPages`. O cadastro exige nome, e-mail, senha (8–72 caracteres) e perfil; na edição, o **e-mail não é alterável** pelo contrato atual. O backend também disponibiliza `DELETE /api/users/{id}` para desativação lógica, mas essa operação **não possui botão específico de exclusão** na interface web atual.
+### Estudos, critérios e paginação
 
-A pesquisa textual e os filtros de perfil da listagem atuam apenas nos registros da **página carregada**; não executam uma busca global no banco.
+- Estudos usam páginas de 10 registros. Busca, filtro de estado e contagens da tela consideram os registros carregados, não todo o banco.
+- `ADMIN` escolhe o responsável entre pesquisadores ativos obtidos da primeira página de até 200 usuários. Para `PESQUISADOR`, a opção de responsável é o próprio usuário autenticado.
+- As transições seguem `PLANEJAMENTO → RECRUTAMENTO → EXECUCAO → ENCERRADO`. Saltos, retornos e repetição são rejeitados pelo backend. A interface aplica o estado confirmado na resposta do PATCH.
+- Critérios pertencem ao estudo e possuem tipo `INCLUSAO` ou `EXCLUSAO`, descrição e ordem. O modo autenticado consulta e grava na API; a sessão demo mantém estado separado.
 
-### Tratamento de erros
+### Candidatos e elegibilidade
 
-| Código | Comportamento principal |
+- Não existe endpoint global `/api/candidates`: a listagem web agrega candidatos consultados por estudo, com até quatro requisições simultâneas e aviso de falhas parciais.
+- As opções de estudos carregam até 20 páginas de 50 registros (até 1.000 estudos), com indicação de truncamento quando necessário.
+- O cadastro exige nome fictício de até 150 caracteres e identificador de 3–30 caracteres (letras, números, ponto, hífen ou sublinhado). O identificador é normalizado para maiúsculas e deve ser único no estudo.
+- O formulário adapta seus campos ao contrato da API. Não há PUT de candidatos; a edição real é bloqueada e permanece somente na demonstração.
+- A avaliação real envia uma resposta por critério: `ATENDE`, `NAO_ATENDE` ou `PENDENTE`. O servidor calcula `ELEGIVEL`, `INELEGIVEL` ou `PENDENTE`; novas avaliações são acrescentadas ao histórico.
+- Para inclusão, vale a avaliação mais recente. No modo demo, a avaliação e a prévia usam regras locais e não substituem esse resultado persistido.
+
+### Consentimento e inclusão
+
+O formulário web de consentimento envia **POST sem corpo**, registrando `ACEITO` pelo padrão da API. O contrato atual do backend também aceita `RECUSADO` e `note`, mas a tela ainda não oferece esses campos. Parte dos textos da interface ainda descreve o contrato anterior; consulte o [README do backend](../backend/README.md) para o contrato atualizado.
+
+A inclusão consulta avaliações, consentimento e registros de incluídos antes de habilitar a confirmação. Somente `COORDENADOR` pode enviar o POST. O backend verifica novamente as condições e protege a operação contra duplicidade e concorrência no preenchimento de vagas.
+
+### Erros e feedback
+
+| Situação | Tratamento |
 | --- | --- |
-| `401` no login | Mostra mensagem de credenciais inválidas |
-| `401` em operação protegida | Encerra sessão local e volta ao login |
-| `403` | Mostra página de acesso negado, mantendo a sessão |
-| `400`, `409`, `422` | Apresenta feedback de validação/conflito |
-| `5xx` e falhas de conexão | Apresenta mensagem genérica sem expor detalhes internos |
+| 401 no login | Mensagem de credenciais inválidas |
+| 401 em fluxo que utiliza `useApiErrorHandler` | Limpa sessão e redireciona ao login |
+| 403 em fluxo que utiliza `useApiErrorHandler` | Redireciona para acesso negado |
+| 400, 409 e 422 | Feedback de validação, conflito ou regra de negócio |
+| 404 ao consultar consentimento de candidato já conhecido | Tratado como ausência de registro |
+| Falha de consulta de inclusão/consentimento | Mostra erro e permite nova tentativa; não presume ausência |
+| Falha de rede ou servidor | Mensagem de erro no fluxo correspondente |
 
-Os painéis **“Teste de permissões (somente DEV)”** e **“Teste de erros HTTP (somente DEV)”** são ferramentas locais de simulação. O segundo gera respostas artificiais e **não envia requisições ao backend**. Eles não são exibidos na versão de produção.
+O tratamento de sessão não é um interceptor global: alguns hooks e painéis de candidatos usam `getErrorMessage` e exibem o erro localmente. O painel DEV de erros produz respostas artificiais e não comprova uma chamada ao backend.
 
 ## 8. Comandos e testes
 
-Execute todos os comandos abaixo em `web/`, com as dependências instaladas via `npm ci`.
+Execute em `web/`, após `npm ci`:
 
-```bash
-npm run dev       # Ambiente de desenvolvimento
-npm run build     # Compilação TypeScript e build do Vite
-npm run lint      # Análise estática com ESLint
-npm run preview   # Prévia local da compilação de produção
+```powershell
+npm run dev        # Desenvolvimento
+npm run build      # TypeScript + build de produção Vite
+npm run lint       # ESLint
+npm run preview    # Prévia do build gerado
+npm test           # Vitest seguido da suíte node:test
+npm run test:watch # Vitest em modo de acompanhamento
 ```
 
-Testes automatizados com o executor nativo do Node e suporte a TypeScript:
+Para executar as suítes separadamente:
 
-```bash
-node --experimental-strip-types --test tests/*.test.mjs
+```powershell
+npx vitest run
+node --test tests/*.test.mjs
 ```
 
-Os arquivos em `tests/` cobrem:
+O Vitest usa jsdom e a configuração de `src/test/setup.ts`. Os testes existentes abrangem autenticação, usuários, estudos e transições, critérios, cadastro/listagem/detalhes de candidatos, providers, contratos HTTP, avaliações e histórico, consentimento, inclusão, validações e cenários de erro. A suíte nativa cobre erros da API, permissões, contrato de usuários e validações de usuários/estudos.
 
-- `apiErrors.test.mjs` — interpretação de respostas HTTP e mensagens;
-- `routePermissions.test.mjs` — permissões de rotas e menus;
-- `userApiContract.test.mjs` — caminhos, métodos e payloads das chamadas à API;
-- `userValidation.test.mjs` — validação dos formulários de usuários;
-- `studyValidation.test.mjs` — validação dos formulários de estudos.
+Esses testes usam respostas simuladas e não substituem testes ponta a ponta com a API e o PostgreSQL. O projeto web não define script nem meta de cobertura no `package.json` atual. Registre resultados e evidências da versão efetivamente executada.
 
-Esses testes **não substituem** testes integrados com a API, testes end-to-end nem testes de autorização no backend. Execute `build`, `lint` e a suíte antes de solicitar aprovação de um PR.
+**Verificação desta atualização (09/11/2026):** `npm test` aprovado, com 37 arquivos e 208 testes Vitest, mais 59 testes Node (267 testes no total); `npm run build` e `npm run lint` aprovados. Não foi executada validação manual com backend/PostgreSQL nesta revisão documental.
 
-### Roteiro de verificação manual
+### Verificação manual da Sprint 2
 
-1. Faça login com uma **conta fictícia cadastrada no backend** (configurada pelo `DataSeeder` no ambiente local).
-2. Como `ADMIN`, abra `/users` e confira se a listagem contém os mesmos dados do PostgreSQL.
-3. Cadastre e edite um usuário de teste; confirme as alterações consultando a API.
-4. Teste campos inválidos e e-mail duplicado.
-5. Verifique os menus e as rotas como `PESQUISADOR`, `COORDENADOR` e `PARTICIPANTE`.
-6. Teste logout, acesso sem sessão e respostas 401/403 com requisições reais quando aplicável.
-7. Verifique o layout em telas menores e confira se as páginas de estudos continuam funcionando **com dados simulados**.
-
-Não utilize dados pessoais ou clínicos reais nas demonstrações.
+1. Inicie banco, backend e web; autentique com as contas fictícias de cada perfil.
+2. Como `ADMIN`, valide listagem/cadastro/edição de usuários e cadastro de estudo com pesquisador ativo como responsável.
+3. Como `PESQUISADOR`, crie/edite estudos e critérios. Confira a persistência após sair e entrar novamente.
+4. Teste a transição sequencial do estudo e mensagens de rejeição de transições inválidas pela API.
+5. Como `COORDENADOR`, cadastre um candidato, consulte detalhes e teste identificador duplicado/inválido. Confira que a edição real está indisponível.
+6. Registre avaliações com resultados elegível, inelegível e pendente; consulte histórico e detalhes como coordenador e pesquisador.
+7. Em estudo em recrutamento, registre aceite simulado e consulte o registro após novo login. Teste duplicidade e falha de consulta.
+8. Com última avaliação elegível e aceite registrado, confirme inclusão. Consulte o vínculo persistido e teste bloqueios de duplicidade, falta de consentimento e limite de vagas.
+9. Confira menus, ações e acesso direto a rotas com cada perfil; teste logout e falhas de autenticação/autorização.
+10. Demonstre visitas e atividades e recarregue a aplicação para verificar que essas alterações **não foram persistidas**. Confira o layout em telas menores e o modo DEV separado.
 
 ## 9. Limitações e próximos passos
 
-- **Estudos:** substituir `mockStudies` e `StudiesProvider` em memória por requisições aos endpoints de estudos; alinhar DTOs, UUIDs, paginação e responsável (`responsibleId`).
-- **Permissões de estudos:** separar consulta de escrita; o backend não autoriza coordenador a cadastrar/editar estudos.
-- **Sessão:** o JWT é descartado no recarregamento; não existem renovação automática nem revogação remota de token nesta versão.
-- **Pesquisa de usuários:** filtros e busca funcionam na página atual da listagem, não em todas as páginas do servidor.
-- **Tratamento pós-cadastro:** se um cadastro for aceito, mas a consulta de atualização da lista falhar, o fluxo deve distinguir o sucesso do POST da falha de atualização.
-- **Qualidade:** ampliar testes integrados e automáticos e registrar evidências para a revisão da Sprint e a Release 1.
+- **RF06 web:** conectar `VisitsProvider` aos endpoints existentes, alinhando DTOs, IDs, ordenação, dia relativo e janelas de visita. O provider atual contém um comentário anterior à entrega da API; a pendência agora é a integração do frontend.
+- **Consentimento:** expor recusa e observação, se fizerem parte do escopo da interface, e atualizar os textos que ainda descrevem a API anterior.
+- **Candidatos:** não há edição persistente sem evolução do backend; a agregação atual pode ficar incompleta por limite de estudos ou falhas parciais informadas na tela.
+- **Sessão:** JWT em memória, sem renovação automática ou revogação remota. Uniformizar o tratamento de 401/403 nos painéis que hoje apenas exibem erros locais.
+- **Buscas e seleções:** filtros de usuários/estudos limitados à página carregada e seleção administrativa de responsável limitada aos primeiros 200 usuários.
+- **Confirmação de cadastro:** usuários e estudos ainda podem confundir uma gravação bem-sucedida com falha na consulta posterior da lista; o fluxo de candidatos já utiliza a resposta do POST como confirmação.
+- **Escopo futuro:** agendamento individual, visitas realizadas, resultados, retirada, área funcional de participante, indicadores e relatórios não são entregues por estas telas. O fluxo mobile é independente e demonstrativo.
+- **Qualidade:** ampliar validação integrada com API/PostgreSQL e registrar evidências reais da Sprint 2. Não inferir conclusão funcional apenas pela existência de protótipos, endpoints ou testes com mocks.
 
-## 10. Trabalho em equipe
+## 10. Colaboração e documentação relacionada
 
-O frontend web foi dividido por funcionalidade durante a Sprint 1:
+As entregas são organizadas por funcionalidade, versionadas em branches e integradas por Pull Requests vinculados às tarefas do Azure DevOps. O histórico da Sprint 2 registra integrações de estudos, critérios, estado, candidatos, elegibilidade, consentimento e inclusão, além da interface local de visitas e atividades.
 
-| Área | Responsável |
-| --- | --- |
-| Autenticação, usuários, permissões e integração web de usuários | **Raiff** |
-| Layout compartilhado, estudos web e colaboração no logout | **João Gabriel** |
-| API REST e persistência | **Alissom** |
-| Coordenação técnica e revisão | **Leonardo** |
-| Qualidade, testes e revisão | **Antonio** |
+Antes de abrir um PR, execute testes, lint e build e revise se a documentação distingue dados persistidos e demonstrativos. Evidências devem usar dados fictícios e omitir tokens e credenciais pessoais.
 
-O código é versionado em branches de funcionalidade e integrado mediante **Pull Requests**, com associação às Tasks do Azure DevOps. Antes de abrir PR, execute os testes, revise as alterações e anexe evidências sem expor credenciais ou tokens.
+- [README principal](../README.md)
+- [Backend: execução, regras, endpoints e migrations](../backend/README.md)
+- [Mobile: funcionalidades e limites da demonstração](../mobile/README.md)
+- [Organização e padrões de desenvolvimento](../docs/organizacao-e-padroes.md)
+- [Documento da Release 1](../releases/release1/README.md)
 
----
-
-**Documentação geral e demais módulos:** consulte o [README principal](../README.md) e as pastas [`backend/`](../backend/) e [`mobile/`](../mobile/).
+Os documentos gerais de planejamento e release podem conter seções ainda pendentes de atualização; este README descreve o estado do código web analisado para a Sprint 2.
