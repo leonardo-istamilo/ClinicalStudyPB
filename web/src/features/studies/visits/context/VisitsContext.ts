@@ -1,8 +1,12 @@
 import { createContext, useContext } from "react";
 import type { ActivityInput, PlannedVisit, VisitInput } from "../types";
 
+export type VisitsState = { loading: boolean; error: string | null };
+
 export type VisitsStore = {
   getVisits: (studyId: string) => PlannedVisit[];
+  getState: (studyId: string) => VisitsState;
+  loadVisits: (studyId: string, signal?: AbortSignal) => Promise<void>;
   createVisit: (studyId: string, input: VisitInput) => Promise<void>;
   updateVisit: (studyId: string, visitId: string, input: VisitInput) => Promise<void>;
   createActivity: (studyId: string, visitId: string, input: ActivityInput) => Promise<void>;

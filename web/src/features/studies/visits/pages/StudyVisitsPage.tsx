@@ -11,8 +11,8 @@ import { useVisits } from "../context/VisitsContext";
 
 export function StudyVisitsPage() {
   const { studyId = "" } = useParams();
-  const { user } = useAuth();
-  const { getVisits } = useVisits();
+  const { user, isDemo } = useAuth();
+  const { getVisits, getState, loadVisits } = useVisits();
   const { studies, findStudyById } = useStudies();
   const handleApiError = useApiErrorHandler();
   const navigate = useNavigate();
@@ -39,10 +39,15 @@ export function StudyVisitsPage() {
     };
   }, [studyId, isKnown, findStudyById, handleApiError]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadVisits(studyId, controller.signal);
+    return () => controller.abort();
+  }, [studyId, loadVisits]);
+
   const studyTitle = knownStudy?.title ?? fetchedStudy?.title ?? "Estudo";
-  const visits = [...getVisits(studyId)].sort(
-    (a, b) => a.day - b.day || a.name.localeCompare(b.name, "pt-BR"),
-  );
+  const { loading, error } = getState(studyId);
+  const visits = [...getVisits(studyId)].sort((a, b) => a.order - b.order);
 
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
   const notice = typeof noticeValue === "string" ? noticeValue : undefined;
@@ -95,13 +100,34 @@ export function StudyVisitsPage() {
         </p>
       )}
 
-      {visits.length > 0 ? (
+      {error && (
+        <div className="mt-6">
+          <FeedbackMessage tone="error">
+            <span>{error}</span>{" "}
+            <button
+              type="button"
+              onClick={() => void loadVisits(studyId)}
+              className="ml-2 font-semibold underline"
+            >
+              Tentar novamente
+            </button>
+          </FeedbackMessage>
+        </div>
+      )}
+      {loading && (
+        <p role="status" className="mt-6 text-sm text-teal-700">
+          Carregando visitas...
+        </p>
+      )}
+
+      {!loading && !error && visits.length > 0 && (
         <div className="mt-8 space-y-6">
           {visits.map((visit) => (
             <VisitCard key={visit.id} visit={visit} canWrite={canWrite} />
           ))}
         </div>
-      ) : (
+      )}
+      {!loading && !error && visits.length === 0 && (
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
           <p className="font-semibold text-slate-700">
             Nenhuma visita prevista cadastrada para este estudo.
@@ -114,11 +140,13 @@ export function StudyVisitsPage() {
         </div>
       )}
 
-      <p className="mt-6 text-xs leading-relaxed text-slate-500">
-        Ambiente demonstrativo: as visitas e atividades ficam somente em memória e
-        voltam ao original ao atualizar a página. A integração com a API será feita
-        quando o backend estiver disponível.
-      </p>
+      {isDemo && (
+        <p className="mt-6 text-xs leading-relaxed text-slate-500">
+          Sessão demonstrativa: as visitas e atividades ficam somente em memória e
+          voltam ao original ao atualizar a página.
+        </p>
+      )}
+      
     </main>
   );
 }

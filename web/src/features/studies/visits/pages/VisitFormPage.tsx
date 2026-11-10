@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useAuth } from "../../../auth/context/AuthContext";
 import { useApiErrorHandler } from "../../../auth/hooks/useApiErrorHandler";
 import { VisitForm } from "../components/VisitForm";
 import { useVisits } from "../context/VisitsContext";
@@ -15,24 +16,55 @@ type VisitFormPageProps = { mode: "create" | "edit" };
 
 export function VisitFormPage({ mode }: VisitFormPageProps) {
   const { studyId = "", visitId } = useParams();
-  const { getVisits } = useVisits();
+  const { getVisits, getState, loadVisits } = useVisits();
   const listPath = `/studies/${studyId}/visits`;
+
+  useEffect(() => {
+    if (mode !== "edit") return;
+    const controller = new AbortController();
+    void loadVisits(studyId, controller.signal);
+    return () => controller.abort();
+  }, [mode, studyId, loadVisits]);
+ 
+  const { loading, error } = getState(studyId);
+
   const editingVisit =
     mode === "edit" ? getVisits(studyId).find((visit) => visit.id === visitId) : undefined;
 
+  if (mode === "edit" && loading && !editingVisit) {
+      return (
+        <main role="status" className="p-8">
+          Carregando visita...
+        </main>
+      );
+    }
+  
   if (mode === "edit" && !editingVisit) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-8">
-        <h1 className="text-2xl font-bold text-slate-900">Visita não encontrada</h1>
+        <h1 className="text-2xl font-bold text-slate-900">
+          {error ? "Não foi possível carregar a visita" : "Visita não encontrada"}
+        </h1>
         <p className="mt-2 text-sm text-slate-500">
-          A visita solicitada não existe ou foi removida.
+          {error ?? "A visita solicitada não existe ou foi removida."}
         </p>
-        <Link
-          to={listPath}
-          className="mt-6 inline-block rounded-xl border border-teal-700 px-5 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-50"
-        >
-          Voltar para visitas
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {error && (
+            <button
+              type="button"
+              onClick={() => void loadVisits(studyId)}
+              className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+            >
+              Tentar novamente
+            </button>
+          )}
+          <Link
+            to={listPath}
+            className="inline-block rounded-xl border border-teal-700 px-5 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-50"
+          >
+            Voltar para visitas
+          </Link>
+        </div>
       </main>
     );
   }
@@ -55,6 +87,7 @@ function VisitFormEditor({
 }: VisitFormPageProps & { studyId: string; editingVisit?: PlannedVisit }) {
   const isEdit = mode === "edit";
   const navigate = useNavigate();
+  const { isDemo } = useAuth();
   const { createVisit, updateVisit } = useVisits();
   const handleApiError = useApiErrorHandler();
   const [submitting, setSubmitting] = useState(false);
@@ -71,12 +104,13 @@ function VisitFormEditor({
       } else if (!isEdit) {
         await createVisit(studyId, payload);
       }
+      const done = isEdit ? "atualizada" : "cadastrada";
       navigate(listPath, {
         replace: true,
         state: {
-          notice: isEdit
-            ? "Visita atualizada nesta demonstração (somente em memória)."
-            : "Visita cadastrada nesta demonstração (somente em memória).",
+          notice: isDemo
+            ? `Visita ${done} nesta demonstração (somente em memória).`
+            : `Visita ${done} com sucesso.`,
         },
       });
     } catch (err) {

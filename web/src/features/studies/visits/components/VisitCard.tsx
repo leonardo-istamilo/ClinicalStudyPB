@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { formatVisitDay } from "../types";
+import { formatVisitDay, formatVisitWindow } from "../types";
 import type { PlannedVisit } from "../types";
 
 type VisitCardProps = {
@@ -11,6 +11,7 @@ export function VisitCard({ visit, canWrite }: VisitCardProps) {
   const base = `/studies/${visit.studyId}/visits/${visit.id}`;
   const headingId = `visit-${visit.id}-heading`;
   const activities = [...visit.activities].sort((a, b) => a.order - b.order);
+  const windowLabel = formatVisitWindow(visit.windowBeforeDays, visit.windowAfterDays);
 
   return (
     <section
@@ -19,7 +20,10 @@ export function VisitCard({ visit, canWrite }: VisitCardProps) {
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            Visita {visit.order}
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-3">
             <h2 id={headingId} className="text-lg font-bold text-slate-800">
               {visit.name}
             </h2>
@@ -27,6 +31,7 @@ export function VisitCard({ visit, canWrite }: VisitCardProps) {
               {formatVisitDay(visit.day)}
             </span>
           </div>
+          {windowLabel && <p className="mt-1 text-xs text-slate-500">{windowLabel}</p>}
           {visit.description && (
             <p className="mt-1 break-words text-sm text-slate-500">{visit.description}</p>
           )}
@@ -49,7 +54,7 @@ export function VisitCard({ visit, canWrite }: VisitCardProps) {
           </div>
         )}
       </div>
-
+ 
       {activities.length > 0 ? (
         <ol className="divide-y divide-slate-100">
           {activities.map((activity) => (
