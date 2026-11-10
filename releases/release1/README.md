@@ -520,6 +520,17 @@ Essas ações são comprovadas pelo histórico como melhorias executadas durante
 
 **Distribuição de Tasks no recorte do PDF:** Leonardo 18 (15 `Done`, 3 `Doing`); Alissom 13 (13/0); Raiff 9 (9/0); Joaquim 9 (5/4); João Gabriel Caetano de Aquino Silva (registrado como “João Caetano”) 8 (8/0); Antonio 6 (6/0). Os números referem-se às Tasks descritas no relatório, não ao esforço consumido.
 
+**Fechamento e correção de responsabilidade — informação de Leonardo e capturas do Azure:** todas as Tasks da Sprint 2 foram concluídas, exceto as sete relacionadas abaixo, transferidas para a Sprint 3. Leonardo informou ter concluído todas as suas atribuições originais da Sprint 2. As Tasks #3602, #3640 e #3705 eram originalmente de Antonio (QA) e foram reatribuídas a Leonardo na Sprint 3; sua aparição com o nome de Leonardo no recorte não representa pendências de suas atribuições de backend na Sprint 2. Considerando as 63 Tasks listadas, o fechamento informado corresponde a **56 concluídas e 7 migradas**.
+
+| Tasks migradas | Responsável na Sprint 2 | Responsável na Sprint 3 | Destino e estado exibidos nas capturas |
+|---|---|---|---|
+| #3602 — Verificar testes de API e componentes de visitas previstas | Antonio (QA), conforme esclarecimento de Leonardo | Leonardo Ferreira | PBI #3930 — Pendências de QA; Task `Doing`, PBI `To Do` |
+| #3640 — Criar teste de integração de limite e concorrência | Antonio (QA), conforme esclarecimento de Leonardo | Leonardo Ferreira | PBI #3930 — Pendências de QA; Task `Doing`, PBI `To Do` |
+| #3705 — Validar Meus Estudos e Minhas Visitas em emulador/dispositivo | Antonio (QA), conforme esclarecimento de Leonardo | Leonardo Ferreira | PBI #3930 — Pendências de QA; Task `Doing`, PBI `To Do` |
+| #3694, #3695, #3697 e #3698 — contrato, cliente HTTP, sessão segura e testes de login mobile real | Joaquim Laureano | Joaquim Laureano | PBI #3835 — RF17: Consultar estudos do participante no aplicativo mobile; Tasks `Doing`, PBI `To Do` |
+
+As tabelas detalhadas abaixo preservam os estados e responsáveis exibidos no relatório exportado, para manter a rastreabilidade da fonte. Para interpretar o fechamento e a atribuição por sprint, aplicar a correção acima. A migração organiza o trabalho restante; não comprova execução dos testes de QA nem integração do mobile à API. As capturas foram fornecidas na conversa e ainda não possuem arquivos vinculados neste repositório.
+
 | ID Azure | PBI / requisito | Estado no relatório | Tasks Done/Total | Estimativa do PBI |
 |---:|---|---|---:|---:|
 | 3508 | PBI 10 — RF04 — Revisar e integrar estudos à API | Done | 5/5 | 8h |
@@ -574,7 +585,7 @@ RF04 foi descrito como revisão/integração da branch existente, não necessari
 | 3601 | Criar testes unitários de visitas previstas | Leonardo Ferreira | Done |
 | 3602 | Verificar testes de API e componentes de visitas previstas | Leonardo Ferreira | Doing |
 
-O recorte do Azure registra a Task #3600 `Done` e a #3602 `Doing`, mas não comprova os estados finais. Posteriormente, o commit `a8a7d71` integrou o fluxo autenticado da tela web à API e foi incorporado pelo merge `dd659cd` (PR #56). A suíte backend inclui testes API/serviço e a suíte web passou nesse merge; não foi identificado teste E2E dedicado para a integração UI/API.
+O recorte do Azure registra a Task #3600 `Done` e a #3602 `Doing`. No fechamento informado por Leonardo, #3602 permaneceu pendente e foi migrada de Antonio para Leonardo na Sprint 3, sob o PBI #3930. Posteriormente, o commit `a8a7d71` integrou o fluxo autenticado da tela web à API e foi incorporado pelo merge `dd659cd` (PR #56). A suíte backend inclui testes API/serviço e a suíte web passou nesse merge; não foi identificado teste E2E dedicado para a integração UI/API.
 
 #### PBI 13 — RF07 — Azure #3603 — Done; 5/5 Tasks; estimativa 10h
 
@@ -647,7 +658,7 @@ O código atual faz transação e lock pessimista no estudo, e a suíte possui t
 | 3698 | Atualizar testes mobile para login real | Joaquim Laureano | Doing |
 | 3699 | Validar login/logout mobile contra API real e registrar evidências | Antonio Lins | Done |
 
-Quatro Tasks (#3694, #3695, #3697 e #3698) estavam `Doing` no relatório. A tela de login e a Task #3699 `Done` não provam que o fluxo completo foi integrado. O código mobile verificado mantém `mockAuth`.
+As quatro Tasks #3694, #3695, #3697 e #3698 não foram concluídas na Sprint 2 e foram transferidas para a Sprint 3, mantendo Joaquim como responsável, sob o PBI #3835, conforme captura fornecida e esclarecimento de Leonardo. A tela de login e a Task #3699 `Done` não provam que o fluxo completo foi integrado. O código mobile verificado mantém `mockAuth`.
 
 #### PBI 19 — RF17/RF18 — Azure #3700 — Doing; 4/5 Tasks; sem estimativa
 
@@ -744,7 +755,7 @@ Os merges comprovam sua atuação na integração. A realização de revisão fo
 | RF / área | Tasks relacionadas no Azure | Contribuição comprovada no Git | Evidência |
 |---|---|---|---|
 | RF05 — critérios | #3589 e #3593 | Transferiu a ordenação dos critérios para as consultas do repository e ajustou testes de listagem e filtro por tipo | `CriterionService`, `StudyCriterionRepository` e `CriterionServiceTest`; commit [`5170a4f`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/5170a4f) |
-| RF06 — visitas previstas | #3598, #3601 e #3602 | Implementou DTOs, validações, services e controllers de visitas/atividades; adicionou migration de descrição e testes de API e serviço | `PlannedVisitController`, `VisitActivityController`, `PlannedVisitApiTest` e `PlannedVisitServiceTest`; commits [`7fd9be1`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/7fd9be1) e [`e590cd4`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/e590cd4) |
+| RF06 — visitas previstas | #3598 e #3601 | Implementou DTOs, validações, services e controllers de visitas/atividades; adicionou migration de descrição e testes de API e serviço | `PlannedVisitController`, `VisitActivityController`, `PlannedVisitApiTest` e `PlannedVisitServiceTest`; commits [`7fd9be1`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/7fd9be1) e [`e590cd4`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/e590cd4) |
 | RF07 — estados dos estudos | #3607 | Ampliou os testes das transições inválidas, incluindo tentativas após `ENCERRADO`, verificando que alterações inválidas não são persistidas | `StudyStatusServiceTest`; commit [`f177e2a`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/f177e2a) |
 | RF08 — candidatos | #3611 e #3615 | Adicionou índice de candidatos por estudo e reforçou testes de cadastro, normalização, duplicidade e estudo inexistente | Migration `V5__index_candidates_by_study.sql` e `CandidateServiceTest`; commits [`269c05a`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/269c05a) e [`7d1c7d2`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/7d1c7d2) |
 | RF09 — elegibilidade | #3619, #3620 e #3623 | Criou persistência de avaliações/respostas, implementou cálculo e endpoints de elegibilidade e acrescentou suporte ao resultado `PENDENTE`, com testes | `CandidateEvaluation`, `CandidateCriterionResponse`, `EligibilityEvaluationService`, controller, migrations V6–V8 e testes; commits [`b3d02a2`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/b3d02a2), [`63dedc5`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/63dedc5) e [`f13e1c0`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/f13e1c0) |
@@ -754,6 +765,8 @@ Os merges comprovam sua atuação na integração. A realização de revisão fo
 | Documentação backend | Atividade compartilhada | Atualizou instruções, funcionalidades, contratos e testes do backend para a Release 1 | `backend/README.md`; commit [`bad8f28`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/bad8f28), além das atualizações junto às implementações |
 
 **Complementação da documentação após o encerramento das sprints**
+
+**Responsabilidades transferidas para Leonardo na Sprint 3:** #3602, #3640 e #3705, originalmente de Antonio (QA), foram agrupadas no PBI #3930. Essas atividades não compõem as atribuições originais de Leonardo na Sprint 2, que ele informa ter concluído integralmente. A transferência e os estados atuais estão detalhados em §7.2.
 
 | Área | Contribuição | Evidência |
 |---|---|---|
@@ -771,7 +784,7 @@ O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de
 | 1 | O fechamento reconstruído em §7.1 identifica entregas integradas até 26/10 e a integração web/API de estudos incorporada em 28/10, na Sprint 2. | Conciliar os estados das Tasks no Azure com essas datas e complementar o aceite formal da Sprint Review. |
 | 1 | O burndown apresenta queda concentrada no encerramento e indicadores aparentemente inconsistentes. | Revisar datas e registro do *Remaining Work*; documentar a leitura correta com o responsável pelo Azure. |
 | 2 | RF05–RF11 estão implementados na API/web em diferentes graus de validação, e RF06 teve integração web/API identificada no PR #56. | Demonstrar o fluxo completo com dados fictícios, capturar sucesso/erro e registrar os PRs aprovados. |
-| 2 | A validação concorrente real de RF11 (#3640) não está comprovada; login mobile e RF17/RF18 permanecem com mocks. | Registrar explicitamente os limites da Release 1 e transferir/verificar itens abertos na Sprint 3, sem declará-los concluídos. |
+| 2 | Sete Tasks ficaram pendentes e foram migradas para a Sprint 3: QA #3602, #3640 e #3705 (Antonio → Leonardo, PBI #3930) e mobile #3694, #3695, #3697 e #3698 (Joaquim, PBI #3835). As demais foram concluídas, conforme informação de Leonardo. | Acompanhar as sete Tasks nos PBIs de destino; manter explícitos os limites de validação e integração da Release 1. |
 | 2 | Foram adicionadas referências às capturas de RF01–RF03 e RF07–RF11; faltam evidências de RF04–RF06 e confirmação formal de tag/GitHub Release. | Completar as capturas dos demais módulos, revisar os dados e publicar a release somente após aceite da equipe. |
 
 **Para fechar esta seção:** registrar a data real da Sprint Review, responsáveis presentes, entregas aceitas, impedimentos relatados e decisões efetivamente aprovadas. Se uma informação não estiver disponível, manter “não confirmado”, em vez de preencher como se tivesse ocorrido.
@@ -807,7 +820,8 @@ Não criar tag ou GitHub Release até a equipe aprovar o commit de entrega e con
 - [x] Referenciar as capturas web de sucesso e erro/validação de RF01–RF03 e RF07–RF11 na seção 3 (arquivos presentes no repositório local do integrante).
 - [ ] Adicionar e verificar no GitHub as capturas de RF04–RF06 e, se apresentado, do mobile demonstrativo.
 - [x] Confirmar que “João Gabriel” e “João Caetano” são o mesmo integrante: João Gabriel Caetano de Aquino Silva.
-- [ ] Confirmar estados finais das Tasks Sprint 2 no Azure, especialmente #3602, #3640, #3694, #3695, #3697, #3698 e #3705.
+- [x] Registrar o fechamento informado por Leonardo: 56 Tasks concluídas e 7 migradas para a Sprint 3; corrigir a origem QA/Antonio de #3602, #3640 e #3705, reatribuídas a Leonardo no PBI #3930; registrar as quatro Tasks mobile de Joaquim no PBI #3835.
+- [ ] Vincular ao README os arquivos das capturas do Azure que mostram os PBIs #3930 e #3835 e suas Tasks migradas.
 - [ ] Obter a ata/revisão, impedimentos e ações de melhoria das duas sprints.
 - [ ] Validar os indicadores e a análise dos dois burndowns no Azure DevOps.
 - [ ] Adicionar teste E2E para o fluxo web/API de RF06 e executar teste concorrente real de RF11 antes de declarar esses pontos integralmente validados.
