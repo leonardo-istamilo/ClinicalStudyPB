@@ -1,159 +1,340 @@
 # Backend — ClinicalStudyPB
 
-API REST do ClinicalStudyPB, construída com Java 21 e Spring Boot. A configuração Maven
-e as dependências estão em [`pom.xml`](pom.xml).
+API REST do ClinicalStudyPB, construída com Java 21, Spring Boot 3.3.5 e PostgreSQL 16.
+O backend implementa autenticação, autorização por perfil e operações de gestão de
+estudos, critérios, candidatos, elegibilidade, consentimento simulado, inclusão e
+cronograma previsto de visitas. O projeto é acadêmico/demonstrativo: use somente dados
+fictícios; não armazene dados clínicos ou pessoais reais.
 
-> **Escopo deste documento:** este README foi criado na Task 3607 e atualizado nas
-> Tasks 3598, 3615, 3628, 3635, 3636 e 3637. Registra os testes/documentação dessas tasks,
-> o cronograma de visitas previstas (RF06), o consentimento simulado e a inclusão de
-> participantes (RF10/RF11).
+## Sumário
 
-## Testes
+- [Escopo da Release 1](#escopo-da-release-1)
+- [Arquitetura e tecnologias](#arquitetura-e-tecnologias)
+- [Configuração e execução local](#configuração-e-execução-local)
+- [Autenticação e perfis](#autenticação-e-perfis)
+- [Referência da API](#referência-da-api)
+- [Regras de negócio e respostas HTTP](#regras-de-negócio-e-respostas-http)
+- [Persistência e migrations](#persistência-e-migrations)
+- [Testes e cobertura](#testes-e-cobertura)
+- [Limites conhecidos da entrega](#limites-conhecidos-da-entrega)
 
-Execute os comandos a partir da pasta `backend`:
+## Escopo da Release 1
 
-```powershell
-# Testes unitários do serviço de transição de estados (RF07)
-mvn "-Dtest=StudyStatusServiceTest" test
+Esta documentação descreve o backend existente no repositório, e não presume que
+funcionalidades planejadas ou de outros clientes estejam concluídas.
 
-# API de visitas previstas e atividades (RF06)
-mvn "-DforkCount=0" "-Dtest=PlannedVisitApiTest" test
-
-# Testes unitários do serviço de visitas previstas (Task 3601)
-mvn "-DforkCount=0" "-Dtest=PlannedVisitServiceTest" test
-
-# Inclusão transacional e aceite de consentimento (RF10/RF11)
-mvn "-Dtest=IncludedParticipantServiceTest,CandidateConsentServiceTest,ParticipantInclusionApiTest" test
-
-# API de registro e consulta de consentimento (RF10)
-mvn "-Dtest=CandidateConsentServiceTest,CandidateConsentGetApiTest" test
-
-# Cobertura da Task 3631: duplicidade, candidato ausente e estados inválidos
-mvn "-Dtest=CandidateConsentServiceTest" test
-
-# Suíte completa e verificação de cobertura
-mvn verify
-```
-
-O JaCoCo aplica um limite mínimo de 80% de cobertura de linhas ao bundle durante `verify`.
-Os relatórios são gerados em `target/site/jacoco/` e `target/surefire-reports/`.
-
-`StudyStatusServiceTest` verifica as transições válidas
-(`PLANEJAMENTO → RECRUTAMENTO → EXECUCAO → ENCERRADO`), transições inválidas,
-tentativas de alteração após o estado final e estudo inexistente. Os casos inválidos
-devem retornar conflito sem persistir a alteração.
-
-Na validação da Task 3628, a suíte completa passou com 227 testes e o gate JaCoCo
-atendido. Os testes de consentimento verificam registro e consulta autorizados,
-decisão e observação persistidas, candidato/consentimento ausente e bloqueio de
-inclusão quando a decisão não é `ACEITO`. Na Task 3631, o consentimento só é
-registrado para candidato `CADASTRADO` em estudo `RECRUTAMENTO`; duplicidade,
-candidato ausente e estados incompatíveis são cobertos nos testes de serviço/API.
-A suíte completa passou com 230 testes e o gate JaCoCo atendido.
-
-Para os testes unitários do cadastro de candidatos (RF08) e os testes de permissão da API:
-
-```powershell
-mvn "-Dtest=CandidateServiceTest,CandidateApiTest" test
-```
-
-`CandidateServiceTest` cobre cadastro válido, estudo inexistente e identificador
-duplicado no mesmo estudo. `CandidateApiTest` verifica as permissões de cadastro e
-consulta por perfil. Na validação da Task 3615, os 18 testes dessas classes passaram;
-a suíte completa passou com 183 testes e o gate JaCoCo atendido na validação da Task 3635.
-
-## Consentimento e inclusão de participante (RF10/RF11)
-
-A Task 3635 adiciona a entidade `IncludedParticipant` e a migration
-`V10__create_included_participants.sql`. O registro referencia estudo e candidato,
-guarda `included_at` e impede mais de um vínculo para o mesmo par
-`(study_id, candidate_id)`. A Task 3636 adiciona `CandidateConsent` e a migration
-`V11__create_candidate_consents.sql`; a migration V12 acrescenta decisão simulada,
-usuário que registrou e observação fictícia, sem dados clínicos reais.
-
-Para recuperar o aceite depois de recarregar a aplicação, use
-`GET /api/studies/{studyId}/candidates/{candidateId}/consent`, liberado para
-`COORDENADOR` e `PESQUISADOR`. Retorna 200 com decisão, data/hora, usuário registrador
-e observação; candidato inexistente no estudo ou sem consentimento registrado retorna
-404.
-
-Na Task 3628, o coordenador registra a decisão simulada com
-`POST /api/studies/{studyId}/candidates/{candidateId}/consent`. O corpo opcional aceita
-`decision` (`ACEITO` ou `RECUSADO`) e uma `note` fictícia de até 500 caracteres. Se o
-corpo for omitido, a decisão padrão é `ACEITO`, mantendo compatibilidade com o cliente
-web. O usuário autenticado é associado ao registro. Não informe dados clínicos reais.
-O Swagger documenta o contrato, permissões e respostas 201, 400, 401, 403, 404 e 409.
-
-A inclusão é feita
-por `POST /api/studies/{studyId}/candidates/{candidateId}/inclusion`. Em uma única
-transação, o serviço bloqueia o estudo, confirma que o candidato pertence a ele,
-rejeita duplicidade, consulta a avaliação mais recente, exige resultado `ELEGIVEL`
-e decisão `ACEITO` registrada, verifica o limite de vagas e persiste o participante. O
-bloqueio pessimista da linha do estudo serializa inclusões concorrentes no mesmo
-estudo; a constraint única do banco também protege contra duplicidade.
-
-Estudo ou candidato inexistente retorna 404. Avaliação ausente/não elegível ou
-consentimento ausente retorna 422; duplicidade ou limite de vagas atingido retorna
-409. Os dois endpoints de escrita exigem o perfil `COORDENADOR`. A operação de
-inclusão documenta no Swagger as respostas 201, 400, 401, 403, 404, 409 e 422,
-incluindo o schema `ApiError` e a distinção entre conflito por duplicidade/limite e
-regra de elegibilidade/consentimento. Os testes de API verificam os códigos HTTP e
-mensagens específicas desses casos.
-
-A listagem dos participantes incluídos de um estudo é feita por
-`GET /api/studies/{studyId}/included-participants`, liberada para `COORDENADOR` e
-`PESQUISADOR` e ordenada por `included_at`. Estudo inexistente retorna 404; estudo
-sem inclusões retorna lista vazia. Serve para atualizar a tela depois de recarregar a
-aplicação, mostrando a inclusão real.
-
-**Validação de persistência (2026-11-08):** com PostgreSQL saudável, uma inicialização
-não web de `mvn spring-boot:run` validou as migrations e iniciou a aplicação com
-`ddl-auto=validate`. A aplicação encerrou normalmente após confirmar o contexto Spring
-e o mapeamento JPA.
-
-## Visitas previstas e atividades (RF06)
-
-As visitas previstas são o cronograma do protocolo, não agendamentos de participantes.
-O pesquisador pode criar e alterar visitas e atividades; pesquisador e coordenador podem
-consultá-las. A API publica:
-
-| Método | Endpoint | Acesso |
-|---|---|---|
-| `POST` | `/api/studies/{studyId}/visits` | PESQUISADOR |
-| `GET` | `/api/studies/{studyId}/visits` | PESQUISADOR, COORDENADOR |
-| `PUT` | `/api/studies/{studyId}/visits/{visitId}` | PESQUISADOR |
-| `POST` | `/api/studies/{studyId}/visits/{visitId}/activities` | PESQUISADOR |
-| `GET` | `/api/studies/{studyId}/visits/{visitId}/activities` | PESQUISADOR, COORDENADOR |
-| `PUT` | `/api/studies/{studyId}/visits/{visitId}/activities/{activityId}` | PESQUISADOR |
-
-O nome é obrigatório. A ordem da visita é única por estudo e a ordem da atividade é
-única por visita; quando omitida na criação, a ordem é atribuída ao final. Conflitos
-de ordem retornam 409, dados inválidos 400 e estudo/visita inexistente 404. A descrição
-da visita é persistida pela migration `V13__add_description_to_planned_visits.sql`.
-As respostas de visitas incluem as atividades em ordem; também há endpoint próprio para
-consultá-las. Os contratos, permissões e respostas estão documentados no Swagger.
-`PlannedVisitServiceTest` cobre criação válida, atribuição automática de ordem, estudo
-inexistente e rejeição de ordem duplicada.
-
-## Estados do estudo (RF07)
-
-O estado só pode avançar pelo ciclo sequencial abaixo; não são permitidos saltos,
-retornos ou repetição do estado atual:
-
-| Estado atual | Próximo estado permitido |
+| Requisito | Situação no backend |
 |---|---|
-| `PLANEJAMENTO` | `RECRUTAMENTO` |
-| `RECRUTAMENTO` | `EXECUCAO` |
-| `EXECUCAO` | `ENCERRADO` |
-| `ENCERRADO` | Nenhum; é estado final |
+| RF01 — Gerenciar usuários e perfis | Implementado: operações administrativas e desativação lógica |
+| RF02 — Autenticar usuários | Implementado: login JWT e consulta do usuário autenticado; não há endpoint de logout |
+| RF03 — Controlar acesso por perfil | Implementado na API com autenticação stateless e autorização por método |
+| RF04 — Cadastrar e consultar estudos | Implementado: criação, consulta paginada, busca, alteração e transição de estado |
+| RF05 — Definir critérios | Implementado: criação, consulta e alteração de critérios de inclusão/exclusão |
+| RF06 — Definir visitas e atividades previstas | Implementado: CRUD parcial (criar, consultar e alterar) do cronograma do protocolo |
+| RF07 — Gerenciar estado do estudo | Implementado: transições sequenciais até o estado encerrado |
+| RF08 — Cadastrar candidatos | Implementado: criação e consulta de candidatos fictícios |
+| RF09 — Avaliar elegibilidade | Implementado: registrar e consultar avaliações e histórico |
+| RF10 — Registrar consentimento simulado | Implementado: registrar e consultar decisão fictícia |
+| RF11 — Incluir candidato elegível | Implementado: inclusão transacional, limite de vagas e consulta dos incluídos |
+| RF12 em diante | Não confirmado/fora do backend descrito nesta Release 1; ver [limites conhecidos](#limites-conhecidos-da-entrega) |
 
-O endpoint `PATCH /api/studies/{id}/status` aceita alteração por usuários
-`PESQUISADOR` e `COORDENADOR`. Uma transição não permitida retorna HTTP 409; estudo
-inexistente retorna HTTP 404. Os demais detalhes da API estão disponíveis no Swagger
-quando a aplicação estiver em execução: `http://localhost:8080/swagger-ui.html`.
+O cronograma do RF06 representa visitas previstas no protocolo; não representa datas
+ou agendamentos individuais de participantes.
 
-## Cadastro de candidatos (RF08)
+## Arquitetura e tecnologias
 
-Os testes documentados para esta task verificam cadastro vinculado a estudo existente,
-rejeição de estudo inexistente e duplicidade de identificador dentro do mesmo estudo.
-Na API, o coordenador pode cadastrar; coordenador e pesquisador podem consultar.
+- **API:** Spring MVC, Spring Security, Spring Data JPA e Jakarta Validation.
+- **Autenticação:** JWT Bearer, sessão stateless e hash de senha BCrypt.
+- **Banco:** PostgreSQL; Flyway aplica as migrations no startup.
+- **ORM:** Hibernate com `ddl-auto: validate`; o Hibernate valida o schema e não o cria.
+- **Documentação:** Springdoc OpenAPI / Swagger UI.
+- **Testes:** JUnit 5, Mockito, AssertJ, Spring MVC Test e JaCoCo.
+
+Os pacotes seguem os domínios funcionais (`auth`, `user`, `study`, `criteria`,
+`candidate`, `visit`, `security`, `exception` e `config`), com controllers, services,
+repositories, entidades e DTOs. Os testes MVC exercitam controllers e segurança real,
+mas usam serviços/repositórios mockados; não substituem testes de integração contra
+banco.
+
+## Configuração e execução local
+
+### Pré-requisitos
+
+- JDK 21 e Maven compatível instalados e disponíveis no `PATH`.
+- Docker Desktop com Docker Compose, para iniciar o PostgreSQL pelo repositório.
+
+### Banco de dados
+
+Na raiz do repositório:
+
+```powershell
+docker compose up -d db
+```
+
+O serviço `db` usa PostgreSQL 16, expõe a porta `5433` no host e persiste os dados no
+volume Docker `pgdata`. O `docker-compose.yml` define os padrões locais abaixo; ajuste
+as variáveis se a configuração local for diferente:
+
+| Variável | Padrão local | Uso |
+|---|---|---|
+| `POSTGRES_DB` | `clinicalstudypb` | Banco inicial do container |
+| `POSTGRES_USER` | `clinical` | Usuário inicial do container |
+| `POSTGRES_PASSWORD` | `clinical` | Senha inicial do container |
+
+### Backend
+
+Execute a partir da pasta `backend`:
+
+```powershell
+mvn spring-boot:run
+```
+
+Flyway valida e executa as migrations pendentes, e o Hibernate valida o mapeamento
+contra o schema. A API fica em `http://localhost:8080`; Swagger UI:
+`http://localhost:8080/swagger-ui.html`; OpenAPI JSON:
+`http://localhost:8080/v3/api-docs`.
+
+### Propriedades configuráveis
+
+As propriedades são definidas em `src/main/resources/application.yml`; os valores
+podem ser sobrescritos pelas variáveis de ambiente:
+
+| Variável | Padrão de desenvolvimento | Descrição |
+|---|---|---|
+| `DB_URL` | `jdbc:postgresql://localhost:5433/clinicalstudypb` | JDBC do PostgreSQL |
+| `DB_USER` | `clinical` | Usuário do banco |
+| `DB_PASSWORD` | `clinical` | Senha do banco |
+| `JWT_SECRET` | Valor de demonstração presente no YAML | Segredo usado para assinar tokens; configure um segredo privado apropriado fora de desenvolvimento |
+| `JWT_EXPIRATION_MINUTES` | `120` | Validade do JWT em minutos |
+| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000,http://localhost:8081` | Origens aceitas pelo CORS |
+| `SEED_ENABLED` | `true` | Habilita a criação de contas demonstrativas |
+| `SEED_PASSWORD` | `Senha@123` | Senha inicial comum das contas demonstrativas |
+
+**Atenção:** os segredos e senhas padrão são apenas para desenvolvimento local. Não
+os reutilize em ambientes compartilhados ou de produção.
+
+Com `SEED_ENABLED` ativo, a aplicação cria, se ainda não existirem, usuários fictícios
+para os quatro perfis. A senha inicial é controlada por `SEED_PASSWORD`.
+
+| Perfil | E-mail demonstrativo |
+|---|---|
+| `ADMIN` | `admin@clinicalstudypb.local` |
+| `PESQUISADOR` | `pesquisador@clinicalstudypb.local` |
+| `COORDENADOR` | `coordenador@clinicalstudypb.local` |
+| `PARTICIPANTE` | `participante@clinicalstudypb.local` |
+
+## Autenticação e perfis
+
+`POST /api/auth/login` é público e retorna um token JWT. Para chamar endpoints
+protegidos, envie `Authorization: Bearer <token>`. `GET /api/auth/me` retorna o usuário
+associado ao token. Swagger/OpenAPI e requisições CORS `OPTIONS` também são públicos;
+as demais rotas exigem autenticação.
+
+As permissões abaixo são aplicadas no backend. `ADMIN` não recebe acesso automático
+aos dados dos estudos: cada rota declara explicitamente os perfis autorizados.
+
+| Perfil | Acesso implementado |
+|---|---|
+| `ADMIN` | Gerenciamento de usuários; criação, consulta e alteração de estudos |
+| `PESQUISADOR` | Consultar estudos; criar/alterar estudos; gerenciar critérios e visitas previstas; consultar candidatos, avaliações, consentimentos e inclusões; alterar status do estudo |
+| `COORDENADOR` | Consultar estudos; alterar status; consultar critérios; cadastrar e consultar candidatos; registrar avaliações e consentimentos; incluir candidatos; consultar inclusões e visitas previstas |
+| `PARTICIPANTE` | Existe no domínio e no seed demonstrativo, mas não possui acesso funcional às rotas de participante descritas nesta entrega |
+
+## Referência da API
+
+Todas as rotas abaixo são relativas à raiz `http://localhost:8080`. Corpos e respostas
+usam JSON; endpoints de escrita com `@Valid` rejeitam campos inválidos. Os contratos
+completos estão no Swagger.
+
+### Autenticação e usuários
+
+| Método e rota | Perfis | Resultado |
+|---|---|---|
+| `POST /api/auth/login` | Público | Autentica e retorna JWT |
+| `GET /api/auth/me` | Autenticado | Consulta o usuário do token |
+| `POST /api/users` | `ADMIN` | Cadastra usuário (`201`) |
+| `GET /api/users` | `ADMIN` | Lista usuários paginados |
+| `GET /api/users/{id}` | `ADMIN` | Busca usuário |
+| `PUT /api/users/{id}` | `ADMIN` | Atualiza nome, perfil, situação e, opcionalmente, senha |
+| `DELETE /api/users/{id}` | `ADMIN` | Desativa usuário (exclusão lógica, `204`) |
+
+O e-mail de usuário é validado e não é alterado pela operação de atualização. Senhas
+são armazenadas com BCrypt.
+
+### Estudos e critérios
+
+| Método e rota | Perfis | Resultado |
+|---|---|---|
+| `POST /api/studies` | `ADMIN`, `PESQUISADOR` | Cadastra estudo (`201`) |
+| `GET /api/studies` | `ADMIN`, `PESQUISADOR`, `COORDENADOR` | Lista estudos paginados |
+| `GET /api/studies/{id}` | `ADMIN`, `PESQUISADOR`, `COORDENADOR` | Consulta estudo |
+| `PUT /api/studies/{id}` | `ADMIN`, `PESQUISADOR` | Altera dados do estudo |
+| `PATCH /api/studies/{id}/status` | `PESQUISADOR`, `COORDENADOR` | Avança o estado do estudo |
+| `POST /api/studies/{studyId}/criteria` | `PESQUISADOR` | Cadastra critério (`201`) |
+| `GET /api/studies/{studyId}/criteria` | `PESQUISADOR`, `COORDENADOR` | Lista critérios; permite filtro `type` |
+| `PUT /api/studies/{studyId}/criteria/{criterionId}` | `PESQUISADOR` | Altera critério |
+
+Estudo requer título, objetivo, responsável, datas e limite positivo de participantes.
+O responsável precisa ser um pesquisador ativo e a data final não pode anteceder a
+inicial. Critérios são do tipo `INCLUSAO` ou `EXCLUSAO`, com descrição e ordem.
+
+### Candidatos e elegibilidade
+
+| Método e rota | Perfis | Resultado |
+|---|---|---|
+| `POST /api/studies/{studyId}/candidates` | `COORDENADOR` | Cadastra candidato fictício (`201`) |
+| `GET /api/studies/{studyId}/candidates` | `PESQUISADOR`, `COORDENADOR` | Lista candidatos |
+| `GET /api/studies/{studyId}/candidates/{candidateId}` | `PESQUISADOR`, `COORDENADOR` | Consulta candidato |
+| `POST /api/studies/{studyId}/candidates/{candidateId}/evaluations` | `COORDENADOR` | Registra avaliação (`201`) |
+| `GET /api/studies/{studyId}/candidates/{candidateId}/evaluations` | `PESQUISADOR`, `COORDENADOR` | Lista histórico de avaliações |
+| `GET /api/studies/{studyId}/candidates/{candidateId}/evaluations/{evaluationId}` | `PESQUISADOR`, `COORDENADOR` | Consulta avaliação |
+
+O identificador do candidato deve ter entre 3 e 30 caracteres alfanuméricos, ponto,
+hífen ou sublinhado; ele é normalizado para maiúsculas e não pode se repetir no estudo.
+Nome e identificador devem ser fictícios. Candidato é criado com status `CADASTRADO`.
+
+Uma avaliação precisa responder exatamente uma vez a cada critério do estudo. O
+resultado é calculado como `ELEGIVEL`, `INELEGIVEL` ou `PENDENTE`, de acordo com as
+respostas e tipos de critério. Novas avaliações são acrescentadas ao histórico; a
+inclusão considera a mais recente.
+
+### Consentimento e inclusão
+
+| Método e rota | Perfis | Resultado |
+|---|---|---|
+| `POST /api/studies/{studyId}/candidates/{candidateId}/consent` | `COORDENADOR` | Registra decisão simulada (`201`) |
+| `GET /api/studies/{studyId}/candidates/{candidateId}/consent` | `PESQUISADOR`, `COORDENADOR` | Consulta consentimento |
+| `POST /api/studies/{studyId}/candidates/{candidateId}/inclusion` | `COORDENADOR` | Inclui candidato elegível (`201`) |
+| `GET /api/studies/{studyId}/included-participants` | `PESQUISADOR`, `COORDENADOR` | Lista incluídos em ordem cronológica |
+
+O corpo opcional de consentimento aceita `decision` (`ACEITO` ou `RECUSADO`) e
+`note` fictícia de até 500 caracteres. Se omitido, registra `ACEITO` para manter
+compatibilidade com o cliente web. O coordenador autenticado é associado ao registro.
+Só se registra consentimento para candidato `CADASTRADO` em estudo `RECRUTAMENTO`, e
+há um único registro de consentimento por candidato.
+
+A inclusão é transacional e exige candidato vinculado ao estudo, avaliação mais
+recente `ELEGIVEL`, consentimento `ACEITO`, ausência de inclusão prévia e vaga
+disponível. O bloqueio pessimista do estudo serializa inclusões concorrentes do mesmo
+estudo; uma constraint única no banco também protege contra duplicidade.
+
+### Visitas previstas e atividades
+
+Visitas e atividades são o cronograma do protocolo, não agendamentos individuais.
+Pesquisador cria/altera e pesquisador/coordenador consultam.
+
+| Método e rota | Perfis | Resultado |
+|---|---|---|
+| `POST /api/studies/{studyId}/visits` | `PESQUISADOR` | Cria visita prevista (`201`) |
+| `GET /api/studies/{studyId}/visits` | `PESQUISADOR`, `COORDENADOR` | Lista visitas e atividades |
+| `PUT /api/studies/{studyId}/visits/{visitId}` | `PESQUISADOR` | Altera visita prevista |
+| `POST /api/studies/{studyId}/visits/{visitId}/activities` | `PESQUISADOR` | Cria atividade prevista (`201`) |
+| `GET /api/studies/{studyId}/visits/{visitId}/activities` | `PESQUISADOR`, `COORDENADOR` | Lista atividades da visita |
+| `PUT /api/studies/{studyId}/visits/{visitId}/activities/{activityId}` | `PESQUISADOR` | Altera atividade prevista |
+
+Nome é obrigatório. A ordem é única por estudo para visitas e por visita para
+atividades; se omitida durante a criação, é atribuída ao final. Visitas também guardam
+dia relativo e janelas antes/depois; atividades podem ter descrição. Ordenações são
+retornadas em ordem crescente.
+
+## Regras de negócio e respostas HTTP
+
+| HTTP | Uso na API |
+|---|---|
+| `200` | Consulta ou alteração concluída |
+| `201` | Recurso criado |
+| `204` | Usuário desativado sem corpo |
+| `400` | Validação de campo, parâmetro ou corpo inválido |
+| `401` | Token ausente/inválido ou credenciais de login inválidas |
+| `403` | Perfil autenticado sem permissão |
+| `404` | Estudo, candidato, usuário ou recurso relacionado não encontrado |
+| `409` | Duplicidade, violação de integridade ou transição de estado inválida |
+| `422` | Regra de negócio não atendida, como elegibilidade, consentimento ou capacidade |
+| `405` | Método HTTP não suportado |
+| `500` | Falha inesperada; registrada no log do servidor |
+
+Erros seguem o formato `ApiError`, com data/hora, status, título, mensagem, caminho e,
+quando aplicável, detalhes por campo.
+
+O estudo avança somente neste ciclo:
+
+`PLANEJAMENTO → RECRUTAMENTO → EXECUCAO → ENCERRADO`
+
+Saltos, retornos, repetição do estado ou mudança após `ENCERRADO` retornam `409`.
+
+## Persistência e migrations
+
+Flyway mantém o schema PostgreSQL versionado em `src/main/resources/db/migration`.
+As migrations atuais são V1–V13:
+
+| Versão | Conteúdo |
+|---|---|
+| V1 | Usuários e perfis |
+| V2 | Estudos |
+| V3 | Critérios de estudo |
+| V4 | Candidatos |
+| V5 | Índice de candidatos por estudo |
+| V6 | Avaliações de elegibilidade e respostas |
+| V7 | Resultado da avaliação |
+| V8 | Respostas pendentes |
+| V9 | Visitas previstas e atividades do protocolo |
+| V10 | Vínculo de participantes incluídos |
+| V11 | Consentimentos |
+| V12 | Decisão, usuário registrador e observação do consentimento |
+| V13 | Descrição da visita prevista |
+
+O schema utiliza constraints para relações, faixas e unicidade, incluindo identificador
+de candidato por estudo, ordem de visita por estudo, ordem de atividade por visita e
+vínculo único (estudo, candidato) de participante incluído.
+
+## Testes e cobertura
+
+Execute da raiz do repositório:
+
+```powershell
+# Verifica compilação e configuração Maven
+mvn -f backend\pom.xml -DskipTests validate
+
+# Testes de visitas previstas (use JAVA_TOOL_OPTIONS como abaixo em máquinas com pouca RAM)
+mvn -f backend\pom.xml "-Dtest=PlannedVisitApiTest,PlannedVisitServiceTest" test
+
+# Suíte completa, relatório JaCoCo e gate de cobertura
+mvn -f backend\pom.xml "-DforkCount=1" verify
+```
+
+Em máquinas com memória limitada, pode-se limitar heap e processadores antes de rodar
+os testes no PowerShell:
+
+```powershell
+$env:JAVA_TOOL_OPTIONS = "-Xms64m -Xmx512m -XX:ActiveProcessorCount=2"
+mvn -f backend\pom.xml "-DforkCount=1" verify
+Remove-Item Env:\JAVA_TOOL_OPTIONS
+```
+
+O JaCoCo gera relatórios em `backend/target/site/jacoco/` e o Surefire gera relatórios
+de teste em `backend/target/surefire-reports/`. `verify` aplica a meta mínima de 80%
+de cobertura de linhas ao bundle, excluindo somente a classe de entrada
+`ClinicalStudyPbApplication`.
+
+Os testes incluem serviços e APIs de autenticação, usuários, estudos, critérios,
+candidatos, elegibilidade, consentimento, inclusão, visitas/atividades, segurança e
+semeadura. Os testes de API usam `@WebMvcTest` com autorização real e dependências de
+serviço simuladas; a persistência real pode ser validada iniciando a aplicação com o
+PostgreSQL disponível e confirmando as mensagens do Flyway e do Hibernate.
+
+## Limites conhecidos da entrega
+
+- RF12 em diante — agendamento de participante, registro de visitas realizadas,
+  resultados, retirada, visão do participante, indicadores e relatórios — não possuem
+  endpoints confirmados nesta versão do backend.
+- Visitas/atividades do RF06 são exclusivamente planejamento de protocolo; não criam
+  agendamentos de participantes.
+- Não há endpoints de atualização de candidato, exclusão de critérios, visitas ou
+  atividades, nem endpoint de logout.
+- O perfil `PARTICIPANTE` é criado no seed, mas não possui fluxo de API de participante
+  entregue aqui.
+- Autorização é por perfil; a validação de vínculo individual do usuário com cada
+  estudo não está implementada de forma geral nas rotas descritas.
+- Os testes MVC não cobrem integração ponta a ponta com PostgreSQL. O Swagger e as
+  respostas documentadas descrevem a API, mas não substituem testes de implantação e
+  evidências de uso.
