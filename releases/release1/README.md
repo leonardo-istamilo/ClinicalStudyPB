@@ -15,11 +15,17 @@
 
 ## 1. Objetivo da entrega
 
-A proposta da Release 1, intitulada **“Estrutura e recrutamento”**, abrange as Sprints 1 e 2: configurar repositório e arquitetura; estabelecer backend, web e mobile; implementar RF01–RF11; criar protótipos navegáveis; integrar as telas web ao backend; e testar/corrigir defeitos.
+A proposta da Release 1, intitulada **“Estrutura e recrutamento”**, abrange as Sprints 1 e 2:
+ - configurar repositório e arquitetura;
+ -  estabelecer backend, web e mobile; 
+ - implementar RF01–RF11;
+ -  criar protótipos navegáveis; 
+ - integrar as telas web ao backend;
+ -  e testar/corrigir defeitos.
 
 O resultado esperado é uma aplicação web funcional que permita cadastrar um estudo, avaliar candidatos e incluir participantes.
 
-**Veredito: o objetivo principal está implementado no código verificado**, incluindo o fluxo web/API de RF06 para sessões autenticadas: cadastrar estudos, critérios e visitas previstas, registrar candidatos, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos com persistência no backend. O modo demonstrativo de visitas continua usando dados locais. **A comprovação integral da entrega ainda depende de validações adicionais:** mobile usa autenticação e dados simulados; o teste de concorrência real de RF11, as capturas de RF04–RF06, o vínculo dos resultados à tag e a revisão formal das sprints permanecem pendentes.
+**Veredito: o objetivo principal está implementado**, incluindo o fluxo web/API de RF06 para sessões autenticadas: cadastrar estudos, critérios e visitas previstas, registrar candidatos, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos com persistência no backend. O modo demonstrativo de visitas continua usando dados locais. 
 
 ## 2. Requisitos da release
 
@@ -323,7 +329,7 @@ OBS.: Os PBIs foram criados usando templade de EPIC, por inexperiência da equip
 Testes, documentação e revisão de código são responsabilidades compartilhadas. A tabela abaixo registra **tarefas e estimativas planejadas**.
 
 <details>
-<summary>Backlog detalhado da Sprint 1 — 9 PBIs e 73 Tasks planejadas</summary>
+<summary> (Clique para ver mais) Backlog detalhado da Sprint 1 — 9 PBIs e 73 Tasks planejadas</summary>
 
 #### PBI 01 — Configuração do repositório e arquitetura (11h; 8 Tasks)
 
@@ -448,25 +454,28 @@ Testes, documentação e revisão de código são responsabilidades compartilhad
 
 </details>
 
-Imagens das tasks ao final da Sprint:
+
+**Imagens das tasks que foram concluidas na sprint 1:**
 
 ![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part1.png)
 ![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part2.png)
 ![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part3.png)
 
-**Estado técnico verificado posteriormente:** a referência atual contém API/web para usuários, autenticação e estudos, e app mobile demonstrativo. Isso não comprova quais Tasks da Sprint 1 foram concluídas dentro das datas daquela sprint. O login mobile passou a ser planejado explicitamente como trabalho parcial na Sprint 2.
+**Estado técnico da sprint:** Como demostrado na imagem, todas as tasks propostas para sprint 1 foram concluidas.
 
-**Burndown Sprint 1 — imagem recebida:**
+**Burndown Sprint 1:**
 
 ![Burndown da Sprint 1 (13/10/2026 a 26/10/2026)](imagens/Burndown_sprint1.png)
 
-**Leitura do gráfico:** a linha de trabalho restante permanece próxima de 120 até 22/10 e cai para perto de zero no encerramento, enquanto a linha ideal desce gradualmente. O painel mostra `0%` concluído, `0` restante e variação de escopo `-121`; esses indicadores não são coerentes entre si. **[PENDENTE DE EVIDÊNCIA — validar a configuração/dados do relatório no Azure DevOps e registrar a análise do planejado versus realizado com a equipe.]**
+**Leitura do gráfico:** a linha de trabalho restante permanece próxima de 120 até 22/10 e cai para perto de zero no encerramento, enquanto a linha ideal desce gradualmente. Houve demora para inicia as tasks por parte de alguns membros do time, outrora houve falta de atualizações diarias de progresso nas tasks, resultando do declemento acentuado de horas no ultimo dia da sprint. Todavia, vale resaltar que foi o inicio do uso da ferramenta, e metodologia de trabalho, por maioria da equipe.
 
-**Revisão da Sprint 1:** entregas observáveis hoje incluem base backend/web/mobile, usuários, autenticação e estudos. Não há ata ou registro fornecido de review, impedimentos, aceite ou ações de melhoria daquela sprint. **[PENDENTE DE EVIDÊNCIA — confirmar review, impedimentos e melhorias com a equipe; não presumir que não houve impedimentos.]**
+
 
 ### 7.2 Sprint 2 — registro do Azure, implementação verificada, burndown e revisão
 
-**Período:** 27/10/2026–09/11/2026. **Objetivo:** integrar RF04 web/API; avançar RF05–RF11 e suas validações; continuar login mobile e preparar telas de participante.
+**Período:** 27/10/2026–09/11/2026. 
+
+**Objetivo:** integrar RF04 web/API; avançar RF05–RF11 e suas validações; continuar login mobile e preparar telas de participante.
 
 **Recorte do relatório Azure fornecido:** 10 PBIs, 63 Tasks (56 `Done`, 7 `Doing`); 103h estimadas nos oito PBIs que têm estimativa; PBIs 18 e 19 não têm estimativa. Não há horas consumidas ou estimativas por Task no relatório. As Tasks #3535 e #3541 aparecem como `DESCONSIDERAR` e não entram na contagem. O material identifica o arquivo `Sprint2_TEAM6_PBIs_e_Tasks.pdf` (20 páginas), que não está versionado neste repositório. Os estados são do relatório exportado, não confirmação do estado final em 09/11.
 
@@ -654,7 +663,69 @@ Este resumo identifica as entregas sob responsabilidade de Raiff. **O estado té
 
 **Participação na documentação:** Raiff organizou as evidências de RF01–RF03 e RF07–RF11 e seus links na seção 3; a equipe deve conferir as capturas no GitHub, validar a coerência das permissões/resultados exibidos e revisar as evidências antes da publicação. A associação de cada captura a uma versão entregue só estará confirmada quando a equipe definir a tag `release1`.
 
-### 7.4 Revisão das sprints — fatos e decisões ainda a validar
+
+
+
+### 7.4 Contribuição de Leonardo e rastreabilidade das Tasks
+
+**Merges de Pull Requests:** o histórico local de todas as branches registra **18 merges de PRs com autoria de Leonardo Istamilo (`leonardo-istamilo`)**, até 10/11/2026:
+
+| Período | Quantidade | PRs integrados |
+|---|---:|---|
+| Sprint 1 — 13/10 a 26/10/2026 | 8 | [#3](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/3), [#4](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/4), [#5](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/5), [#6](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/6), [#7](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/7), [#8](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/8), [#10](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/10) e [#20](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/20) |
+| Sprint 2 — 27/10 a 09/11/2026 | 7 | [#35](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/35), [#39](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/39), [#42](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/42), [#48](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/48), [#50](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/50), [#53](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/53) e [#55](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/55) |
+ Após as sprints (documentação) — 10/11/2026 | 3 | [#56](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/56), [#57](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/57) e [#58](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/58) |
+| **Total** | **18** | **15 durante as sprints e 3 após o encerramento** |
+
+Contagem dos commits únicos retornados por `git log --all --merges --author="Leonardo Istamilo"`, considerando somente mensagens iniciadas por `Merge pull request #`. Os dois merges de sincronização de branches foram excluídos.
+
+**Pull Requests abertos por Leonardo:** **15 PRs**, todos integrados, com **0 em aberto e 15 fechados**, conforme [captura do GitHub fornecida por Leonardo](imagens/PRs_Leonardo.png) com o filtro `is:pr author:leonardo-istamilo`. A listagem comprova a autoria das solicitações; os 18 merges acima contabilizam a atuação de Leonardo na integração de PRs.
+
+| Indicador | Quantidade | Evidência |
+|---|---:|---|
+| PRs abertos por `leonardo-istamilo` | **15** | [#20](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/20), [#31](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/31), [#35](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/35), [#37](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/37), [#38](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/38), [#40](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/40), [#41](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/41), [#43](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/43), [#44](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/44), [#49](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/49), [#51](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/51), [#54](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/54), [#57](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/57), [#58](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/58), [#59](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/59) |
+| PRs ainda em aberto na captura | 0 | Filtro `is:pr author:leonardo-istamilo` — contador Open |
+| PRs fechados e integrados na captura | 15 | Contador Closed e indicação de merge nos 15 resultados |
+
+**Sprint 1 — gerente/líder técnico**
+
+| Área | Contribuição de Leonardo | Evidência verificável |
+|---|---|---|
+| Estrutura do projeto | Criou a estrutura inicial do monorepositório e o `.gitignore`, com diretórios para backend, web, mobile e documentação | [Commit `63c4dde`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/63c4dde) |
+| Arquitetura e organização | Documentou arquitetura, organização por funcionalidade, responsabilidades das camadas e convenções; adicionou o diagrama de arquitetura | `docs/organizacao-e-padroes.md`; commits [ `80546a5`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/80546a5) e [`604fdd5`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/604fdd5) |
+| Padrões de colaboração | Definiu a padronização de commits e criou o modelo de Pull Request | `docs/padronizacao_commit.md` e `.github/PULL_REQUEST_TEMPLATE.md`; commits [`d1f2f28`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/d1f2f28) e [`6f032fa`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/6f032fa) |
+| Estrutura inicial do backend | Adicionou esqueletos do módulo de usuários e corrigiu declarações de pacotes Java | Commits [`55c7185`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/55c7185) e [`755c9e7`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/755c9e7); esses registros não representam o módulo funcional completo |
+| Modelagem e fluxos | Documentou diagramas de sequência, casos de uso, fluxo de autenticação e proposta de navegação | `README.md`; commits [`bb61b5e`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/bb61b5e), [`d6e72c0`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/d6e72c0) e [`d55d7ea`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/d55d7ea) |
+| Permissões | Registrou a matriz inicial de permissões dos perfis | `README.md`; commit [`b7930bd`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/b7930bd) |
+| Integração da equipe | Efetuou merges de PRs de protótipos, login, usuários, layout e documentação | PRs [#3](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/3), [#4](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/4), [#5](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/5), [#6](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/6), [#7](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/7), [#8](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/8), [#10](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/10) e [#20](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/20) |
+| Documentação | Adequou o README aos requisitos da disciplina e organizou os sumários dos documentos | Commits [`8ca7800`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/8ca7800) e [`665a44b`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/665a44b) |
+
+Os merges comprovam sua atuação na integração. A realização de revisão formal ou aprovação precisa ser demonstrada pelos registros de review dos PRs.
+
+**Sprint 2 — desenvolvimento backend**
+
+| RF / área | Tasks relacionadas no Azure | Contribuição comprovada no Git | Evidência |
+|---|---|---|---|
+| RF05 — critérios | #3589 e #3593 | Transferiu a ordenação dos critérios para as consultas do repository e ajustou testes de listagem e filtro por tipo | `CriterionService`, `StudyCriterionRepository` e `CriterionServiceTest`; commit [`5170a4f`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/5170a4f) |
+| RF06 — visitas previstas | #3598, #3601 e #3602 | Implementou DTOs, validações, services e controllers de visitas/atividades; adicionou migration de descrição e testes de API e serviço | `PlannedVisitController`, `VisitActivityController`, `PlannedVisitApiTest` e `PlannedVisitServiceTest`; commits [`7fd9be1`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/7fd9be1) e [`e590cd4`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/e590cd4) |
+| RF07 — estados dos estudos | #3607 | Ampliou os testes das transições inválidas, incluindo tentativas após `ENCERRADO`, verificando que alterações inválidas não são persistidas | `StudyStatusServiceTest`; commit [`f177e2a`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/f177e2a) |
+| RF08 — candidatos | #3611 e #3615 | Adicionou índice de candidatos por estudo e reforçou testes de cadastro, normalização, duplicidade e estudo inexistente | Migration `V5__index_candidates_by_study.sql` e `CandidateServiceTest`; commits [`269c05a`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/269c05a) e [`7d1c7d2`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/7d1c7d2) |
+| RF09 — elegibilidade | #3619, #3620 e #3623 | Criou persistência de avaliações/respostas, implementou cálculo e endpoints de elegibilidade e acrescentou suporte ao resultado `PENDENTE`, com testes | `CandidateEvaluation`, `CandidateCriterionResponse`, `EligibilityEvaluationService`, controller, migrations V6–V8 e testes; commits [`b3d02a2`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/b3d02a2), [`63dedc5`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/63dedc5) e [`f13e1c0`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/f13e1c0) |
+| RF10 — consentimento | #3628 e #3631 | Implementou e complementou registro/consulta de consentimento; adicionou validações e testes de duplicidade e status | `CandidateConsentController`, `CandidateConsentService` e testes; commits [`a27c503`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/a27c503), [`00d59de`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/00d59de) e [`6c912b6`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/6c912b6) |
+| RF11 — inclusão | #3635, #3636 e #3637 | Criou entidade/migration de participante incluído; implementou inclusão transacional com bloqueio do estudo e validações de elegibilidade, consentimento, duplicidade e vagas; documentou respostas da API e adicionou testes | `IncludedParticipant`, `IncludedParticipantService`, controller, migration V10 e testes; commits [`b48ae7e`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/b48ae7e), [`a27c503`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/a27c503) e [`e0ddf9d`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/e0ddf9d) |
+| Integração contínua | Sem Task confirmada nesta análise | Ajustou o workflow para executar em pushes de todas as branches | `.github/workflows/ci.yml`; commit [`5b6f1ee`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/5b6f1ee) |
+| Documentação backend | Atividade compartilhada | Atualizou instruções, funcionalidades, contratos e testes do backend para a Release 1 | `backend/README.md`; commit [`bad8f28`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/bad8f28), além das atualizações junto às implementações |
+
+**Complementação da documentação após o encerramento das sprints**
+
+| Área | Contribuição | Evidência |
+|---|---|---|
+| Registro da Release 1 | Atualizou o README principal e o relatório da release, adicionou burndowns e imagens do planejamento/Tasks da Sprint 1 | Commits [`0a2b2b7`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/0a2b2b7), [`3274028`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/3274028), [`29d665a`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/29d665a) e [`be69967`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/be69967), de 10/11/2026 |
+| Integração RF06 web/API | Efetuou o merge da implementação web de João | [PR #56](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/56), merge [`dd659cd`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/dd659cd), em 10/11/2026 |
+
+
+
+### 7.5 Revisão das sprints — fatos e decisões ainda a validar
 
 O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de melhoria. **Não foi fornecida ata formal que comprove as decisões a seguir**; por isso, separar fatos técnicos verificados de propostas para discussão, sem fabricar uma retrospectiva.
 
