@@ -213,7 +213,18 @@ O backend utiliza Controllers, Services e Repositories, com DTOs para transferê
 
 Versões conferidas nos manifests do estado atual: Java 21, Spring Boot 3.3.5, PostgreSQL 16, Node especificado em `web/.nvmrc`, React 19.3.1/TypeScript 5.9.3/Vite 8.3.4 na web, e Expo ~58.0.16/React Native 0.88.0/React 19.3.0 no mobile. O POM declara JaCoCo 0.8.12 e gate de 80% das linhas. Não há Maven Wrapper versionado.
 
-**Alterações em relação ao plano:** sem tag `release1` ou baseline histórica, não é possível determinar de forma confiável a diferença entre a arquitetura planejada e a arquitetura no commit de entrega. No código atual há API REST, persistência de estudos, critérios, recrutamento e visitas previstas, Swagger/OpenAPI e autenticação Bearer. **[PENDENTE DE EVIDÊNCIA — versão/tag da release e registro das alterações arquiteturais efetivamente feitas durante as sprints.]**
+**Decisões técnicas e evolução em relação ao plano:** a arquitetura inicial documentada por Leonardo em `80546a5` (17/10), complementada pelo diagrama em `604fdd5` (26/10), foi mantida no código examinado: monorepositório com clientes web/mobile separados, backend Spring Boot único, API REST, pacotes por funcionalidade e camadas Controller → Service → Repository com DTOs. A Sprint 2 ampliou o modelo de domínio e as regras transacionais dentro dessa estrutura.
+
+| Período / decisão | Evolução verificada e finalidade | Evidência no Git |
+|---|---|---|
+| Sprint 1 — concretização da arquitetura | Implementação da base de autenticação JWT, usuários, estudos e persistência relacional com JPA/PostgreSQL/Flyway; a integração web de login e usuários passou a consumir a API | `b0b9314`, `52ca694`, `8e8c305` e `6ad9c30`; backend integrado pelo PR #18 e web pelo PR #19 em 26/10 |
+| Sprint 1 — qualidade automatizada | Inclusão de testes backend e JaCoCo e de CI com lint, testes e build web, mantendo as aplicações separadas no monorepositório | `7df1fd5` e `6afc802` (26/10) |
+| Sprint 2 — expansão por funcionalidade | Acréscimo de critérios e transições de estudo, candidatos, avaliações/respostas, consentimento, inclusão e visitas previstas; evolução do banco por migrations versionadas | `ed619ba`, `47e93d7`, `b3d02a2`, `372bae9`, `b48ae7e`, `a27c503` e `7fd9be1` |
+| Sprint 2 — integridade da inclusão | Inclusão de participante em uma transação com bloqueio pessimista do estudo e validações de elegibilidade, consentimento, duplicidade e vagas | `a27c503` (08/11), em `IncludedParticipantService` e `StudyRepository`; a comprovação de concorrência real continua pendente |
+| Sprint 2 — evolução da elegibilidade | Introdução do resultado `PENDENTE`, com atualização das regras, restrições do banco e testes | `f13e1c0` (07/11), migration V8 e `EligibilityEvaluationService` |
+| Limite da implementação dos clientes | Web avançou na integração REST; mobile permaneceu demonstrativo. A integração autenticada de visitas web/API foi incorporada em 10/11, após o encerramento da Sprint 2 | Estudos: `7ce1399` / PR #23 (merge em 28/10); visitas: `a8a7d71` / PR #56 (`dd659cd`, 10/11) |
+
+O diff de `ed9046a` (26/10) remove apenas a versão explícita do driver PostgreSQL no POM. Apesar de sua mensagem mencionar JPA/MongoDB, ele não comprova troca do banco ou retirada de JPA; não foi identificado nesse registro um desvio da arquitetura relacional planejada. As versões acima descrevem o estado examinado, sem evidência de uma migração de stack nas duas sprints. A associação desta evolução à versão formal entregue ainda depende da definição da tag `release1`.
 
 O workflow [.github/workflows/ci.yml](../../.github/workflows/ci.yml) define lint, testes e build web, além de `mvn verify` para o backend quando o POM existe; não possui job mobile. O arquivo ainda contém comentários antigos que dizem que o backend não tem `pom.xml`, embora ele exista e o job Maven esteja ativo. Não foi possível confirmar uma execução remota da CI para uma tag Release 1.
 
@@ -457,9 +468,9 @@ Testes, documentação e revisão de código são responsabilidades compartilhad
 
 **Imagens das tasks que foram concluidas na sprint 1:**
 
-![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part1.png)
-![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part2.png)
-![Tasks realizadas na sprint 1 (13/11/26 - 26/11/26)](imagens/Sprint1_part3.png)
+![Tasks realizadas na sprint 1 (13/10/26 - 26/10/26)](imagens/Sprint1_part1.png)
+![Tasks realizadas na sprint 1 (13/10/26 - 26/10/26)](imagens/Sprint1_part2.png)
+![Tasks realizadas na sprint 1 (13/10/26 - 26/10/26)](imagens/Sprint1_part3.png)
 
 **Estado técnico da sprint:** Como demostrado na imagem, todas as tasks propostas para sprint 1 foram concluidas.
 
@@ -468,6 +479,32 @@ Testes, documentação e revisão de código são responsabilidades compartilhad
 ![Burndown da Sprint 1 (13/10/2026 a 26/10/2026)](imagens/Burndown_sprint1.png)
 
 **Leitura do gráfico:** a linha de trabalho restante permanece próxima de 120 até 22/10 e cai para perto de zero no encerramento, enquanto a linha ideal desce gradualmente. Houve demora para inicia as tasks por parte de alguns membros do time, outrora houve falta de atualizações diarias de progresso nas tasks, resultando do declemento acentuado de horas no ultimo dia da sprint. Todavia, vale resaltar que foi o inicio do uso da ferramenta, e metodologia de trabalho, por maioria da equipe.
+
+**Fechamento da Sprint 1 — entregas integradas e limites do aceite**
+
+O histórico identifica as entregas incorporadas ao repositório até 26/10. Os merges evidenciam integração ao código compartilhado; o aceite formal em Sprint Review, sua data e os participantes não estão registrados nos commits consultados.
+
+| Entrega no fechamento | Evidência | Situação |
+|---|---|---|
+| Estrutura, arquitetura, padrões e documentação inicial | `63c4dde`, `80546a5`, `d1f2f28`, `604fdd5`; PR #20 | Integrados na Sprint 1 |
+| Backend de usuários, autenticação e estudos | PR #18 (`5643e89`, 26/10) | Base backend incorporada; não comprova por si só todos os critérios de aceite |
+| Web de usuários/login e controle de acesso | PRs #8, #10, #11, #13, #14, #15, #16 e #19 | Formulários, sessão, permissões, logout local e integração de usuários/login incorporados |
+| Web de estudos | PRs #9 e #12 | Listagem e formulário incorporados; integração à API ocorreu em `7ce1399` (27/10), com merge pelo PR #23 em 28/10, na Sprint 2 |
+| Base mobile, navegação, protótipo e testes | PRs #2, #17 e #22; `465d695` e `93d0742` | Estrutura demonstrativa incorporada; não representa autenticação ou dados integrados à API |
+| Testes e integração contínua | `7df1fd5`, `fd1dc65`, `12e10df` e `6afc802` | Testes backend/web e CI adicionados; resultados posteriores não devem ser atribuídos automaticamente ao fechamento da sprint |
+
+**Impedimentos e dificuldades registrados:** o relato do responsável na análise do burndown aponta início tardio de algumas Tasks, atualizações de progresso concentradas no fim e adaptação da equipe ao Azure/metodologia. Esses fatos de processo vêm do relato, pois commits não registram atualizações do Azure. No código, os ajustes de JWT (`8e8c305`), dos testes ao login real (`12e10df`) e da dependência PostgreSQL (`ed9046a`) mostram correções no encerramento; não permitem medir isoladamente o tempo de bloqueio. A integração web de estudos ultrapassou o período da Sprint 1, conforme PR #23.
+
+**Melhorias efetivamente aplicadas na Sprint 2**
+
+| Ação aplicada | Evidência e resultado observado |
+|---|---|
+| Ampliar a execução da CI para pushes de todas as branches | Leonardo alterou o gatilho de `push` de `main` para `**` em `5b6f1ee` (04/11), permitindo validações nas branches de trabalho; PRs já eram cobertos pelo workflow |
+| Explicitar PBI e Task no modelo de PR | Leonardo ajustou o cabeçalho do template em `59fb3ab` (08/11), de US para `PBI-XX_Task #XXX`, facilitando a ligação entre alteração e planejamento |
+| Completar a integração de estudos iniciada na Sprint 1 | `7ce1399` (27/10) e merge #23 (28/10) incorporaram o consumo da API pela web |
+| Ampliar testes junto às regras de recrutamento | Commits `f13e1c0`, `f177e2a`, `7d1c7d2`, `6c912b6` e `e590cd4` acrescentaram ou reforçaram testes de elegibilidade, transições, cadastro, consentimento e visitas |
+
+Essas ações são comprovadas pelo histórico como melhorias executadas durante a Sprint 2. Não foi localizado registro que permita afirmar quando foram combinadas em retrospectiva. A atualização diária de Tasks e o início antecipado das atividades são encaminhamentos coerentes com o relato do burndown, mas sua adoção como acordo e seu cumprimento precisam ser confirmados pela equipe.
 
 
 
@@ -731,7 +768,7 @@ O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de
 
 | Sprint | Fato ou pendência documentada | Encaminhamento proposto — sujeito à validação da equipe |
 |---|---|---|
-| 1 | O planejamento inicial abrangeu arquitetura, web, backend, mobile e RF01–RF04; os estados finais históricos das Tasks não estão todos documentados. | Recuperar o fechamento do Azure e registrar quais itens foram aceitos ou migraram para a Sprint 2. |
+| 1 | O fechamento reconstruído em §7.1 identifica entregas integradas até 26/10 e a integração web/API de estudos incorporada em 28/10, na Sprint 2. | Conciliar os estados das Tasks no Azure com essas datas e complementar o aceite formal da Sprint Review. |
 | 1 | O burndown apresenta queda concentrada no encerramento e indicadores aparentemente inconsistentes. | Revisar datas e registro do *Remaining Work*; documentar a leitura correta com o responsável pelo Azure. |
 | 2 | RF05–RF11 estão implementados na API/web em diferentes graus de validação, e RF06 teve integração web/API identificada no PR #56. | Demonstrar o fluxo completo com dados fictícios, capturar sucesso/erro e registrar os PRs aprovados. |
 | 2 | A validação concorrente real de RF11 (#3640) não está comprovada; login mobile e RF17/RF18 permanecem com mocks. | Registrar explicitamente os limites da Release 1 e transferir/verificar itens abertos na Sprint 3, sem declará-los concluídos. |
