@@ -2,7 +2,7 @@
 
 Projeto acadêmico de **Engenharia de Software II — 2026.2**, da Universidade Estadual da Paraíba (UEPB).
 
-> **Estado do repositório — 09/11/2026:** backend e web implementam o fluxo de estudos e recrutamento até a inclusão de candidatos (RF01–RF11, com RF06 parcialmente integrado no web). O app mobile contém telas demonstrativas com dados simulados e ainda não consome a API. Os diagramas de requisitos que excedem esse escopo representam o sistema proposto, não funcionalidades já entregues. Use somente dados fictícios.
+> **Estado do repositório — 10/11/2026:** backend e web implementam o fluxo de estudos e recrutamento até a inclusão de candidatos (RF01–RF11, incluindo a integração web/API de RF06 em sessões autenticadas). O modo demonstrativo de visitas e o app mobile usam dados simulados; o mobile ainda não consome a API. Os diagramas de requisitos que excedem esse escopo representam o sistema proposto, não funcionalidades já entregues. Use somente dados fictícios.
 
 ## Sumário
 
@@ -56,7 +56,7 @@ Projeto acadêmico de **Engenharia de Software II — 2026.2**, da Universidade 
 
 ## 1. Apresentação e escopo do sistema
 
-O ClinicalStudyPB é um sistema acadêmico para apoiar o gerenciamento de estudos clínicos com dados fictícios. No escopo implementado, a aplicação web permite gerenciar usuários e estudos, configurar critérios, conduzir o recrutamento, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos. As telas de visitas previstas existem, mas ainda não persistem suas alterações; o mobile é um protótipo navegável que usa dados e autenticação simulados.
+O ClinicalStudyPB é um sistema acadêmico para apoiar o gerenciamento de estudos clínicos com dados fictícios. No escopo implementado, a aplicação web permite gerenciar usuários e estudos, configurar critérios e visitas previstas, conduzir o recrutamento, avaliar elegibilidade, registrar consentimento simulado e incluir candidatos. Em sessões autenticadas, visitas e atividades são persistidas pela API; a demonstração usa dados locais. O mobile é um protótipo navegável que usa dados e autenticação simulados.
 
 O projeto utiliza **dados fictícios**. Não realiza diagnósticos nem decisões clínicas automatizadas. Seu objetivo é apoiar a organização, a execução e o acompanhamento dos estudos.
 
@@ -75,7 +75,7 @@ O projeto utiliza **dados fictícios**. Não realiza diagnósticos nem decisões
 - Gerenciamento de usuários, login JWT e controle de acesso por perfil no backend e na web.
 - Cadastro e edição de estudos, critérios de inclusão/exclusão e transições de estado.
 - Cadastro de candidatos, avaliação de elegibilidade, consentimento simulado e inclusão com validação de vagas.
-- Telas demonstrativas de visitas previstas no web (dados em memória, sem persistência).
+- Gerenciamento web de visitas previstas e atividades integrado à API em sessões autenticadas; modo demonstrativo com dados em memória.
 - Protótipo mobile com login e telas de estudos e visitas usando mocks, sem integração à API.
 - Agendamento individual, acompanhamento de visitas e relatórios (RF12–RF22): previstos, mas ainda sem implementação confirmada.
 
@@ -144,7 +144,7 @@ O projeto adota um **monorepo** com backend, web, mobile e documentação. O bac
 
 ```mermaid
 flowchart TB
-    WEB["Web — React + TypeScript<br/>RF01–RF11 (RF06 local)"] -->|"HTTP REST / JSON / JWT"| API["Backend — Java 21 / Spring Boot"]
+    WEB["Web — React + TypeScript<br/>RF01–RF11 (RF06 integrado; demo local)"] -->|"HTTP REST / JSON / JWT"| API["Backend — Java 21 / Spring Boot"]
     MOBILE["Mobile — React Native + Expo<br/>protótipo com mocks"] -.-> MOCK["Serviços e dados simulados"]
     MOBILE -. "integração com API ainda não implementada" .-> API
     API -->|"JPA / Hibernate"| DB[("PostgreSQL 16")]
@@ -275,7 +275,7 @@ O pacote raiz é `br.edu.uepb.clinicalstudypb`; `src/main/java` não faz parte d
 
 ### Casos de uso 
 
-Os diagramas abaixo representam o escopo funcional proposto RF01–RF22, não o status da implementação. No código atual, o escopo web/backend chega a RF11 (RF06 com integração web pendente); RF12–RF22 e os fluxos funcionais do participante permanecem planejados.
+Os diagramas abaixo representam o escopo funcional proposto RF01–RF22, não o status da implementação. No código atual, o escopo web/backend chega a RF11, incluindo RF06 integrado na sessão autenticada; RF12–RF22 e os fluxos funcionais do participante permanecem planejados.
 
 ```mermaid
 flowchart LR
@@ -537,7 +537,7 @@ classDiagram
     PlannedVisit "1" --> "0..*" VisitActivity : contains
 ```
 
-O backend persiste os dados do cronograma previsto; a interface web atual ainda mantém as alterações de RF06 somente em memória. `IncludedParticipant` registra a inclusão, não uma entidade completa de conta do participante.
+O backend persiste os dados do cronograma previsto e a interface web autenticada consome essa API. O modo demonstrativo de RF06 mantém seus dados em memória. `IncludedParticipant` registra a inclusão, não uma entidade completa de conta do participante.
 
 Os diagramas de sequência a seguir representam os fluxos efetivamente implementados quando identificados como web/API. Os diagramas de RF12–RF22 representam o comportamento planejado, ainda não entregue.
 
@@ -629,7 +629,7 @@ sequenceDiagram
 
 ### Fluxo web implementado: estudo até inclusão (RF04, RF07–RF11)
 
-O frontend e a API compartilham esse fluxo. RF06 não está incluído porque o web ainda não persiste visitas e atividades previstas.
+O frontend e a API compartilham esse fluxo, incluindo RF06 para sessões autenticadas; o modo demonstrativo de visitas usa dados locais.
 
 ```mermaid
 sequenceDiagram
@@ -852,7 +852,7 @@ sequenceDiagram
 
 
 ### Diagrama de Sequência - Cadastrar e configurar estudo — RF04 a RF06
-O cadastro do estudo, a definição dos critérios e a configuração das visitas são operações separadas no backend. O web já integra RF04 e RF05; apesar de a API do RF06 persistir visitas/atividades, a interface web ainda mantém essas alterações somente em memória.
+O cadastro do estudo, a definição dos critérios e a configuração das visitas são operações separadas no backend. A web integra RF04, RF05 e RF06; sessões autenticadas persistem visitas e atividades pela API, enquanto a demonstração de RF06 usa dados locais.
 
 ```mermaid
 sequenceDiagram
@@ -1050,7 +1050,7 @@ Detalhes adicionais: [README da Release 1](releases/release1/README.md), [README
 
 ## 3. Funcionalidades desenvolvidas
 
-Situação baseada no código e na documentação dos módulos consultados em 09/11/2026. **Concluído** significa disponível no escopo indicado; **Parcial** indica limitação relevante; **Não implementado** indica que não há funcionalidade confirmada.
+Situação consolidada em 10/11/2026 a partir do código e da documentação dos módulos consultados, incluindo a integração web de RF06 no merge `dd659cd`. **Concluído** significa disponível no escopo indicado; **Parcial** indica limitação relevante; **Não implementado** indica que não há funcionalidade confirmada.
 
 | RF | Comportamento esperado | Interface | Situação documental |
 |---|---|---|---|
@@ -1059,7 +1059,7 @@ Situação baseada no código e na documentação dos módulos consultados em 09
 | RF03 | Restringir funcionalidades por perfil | Web/API | **Parcial:** API e rotas/menus/ações web aplicam permissões; participante não tem fluxo funcional no mobile. |
 | RF04 | Cadastrar e consultar estudos | Web/API | **Concluído:** cadastro, listagem paginada, busca e atualização; valida responsável, datas e limite. |
 | RF05 | Definir critérios de inclusão/exclusão | Web/API | **Concluído:** cadastro, consulta, edição e ordenação de critérios por estudo. |
-| RF06 | Definir visitas previstas e atividades | Backend; tela web | **Parcial:** API persiste cronograma, mas o frontend mantém suas alterações em memória e não consome esses endpoints. |
+| RF06 | Definir visitas previstas e atividades | Web/API | **Concluído no fluxo autenticado:** a interface lista, cria e atualiza visitas e atividades pela API persistente. O modo demonstrativo usa dados locais; não foi identificado teste E2E dedicado para o ciclo UI/API. |
 | RF07 | Gerenciar estado do estudo | Web/API | **Concluído:** transições sequenciais validadas e protegidas por perfil; testes válidos e inválidos. |
 | RF08 | Cadastrar candidatos | Web/API | **Concluído:** coordenador cadastra; pesquisadores/coordenadores consultam dados integrados à API. |
 | RF09 | Avaliar elegibilidade | Web/API | **Concluído:** registrar respostas por critério, calcular resultado e consultar histórico pela API. |
@@ -1241,7 +1241,7 @@ A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização.
 ### 5.7 Verificar a execução
 
 - Fazer login na web com as contas fictícias e verificar permissões por perfil.
-- Exercitar RF01–RF11, em especial estudo, critérios, estado, candidato, avaliação, consentimento e inclusão. RF06 no web é apenas local; a API tem endpoints para o cronograma previsto.
+- Exercitar RF01–RF11, em especial estudo, critérios, estado, visitas previstas, candidato, avaliação, consentimento e inclusão. Em RF06, usar sessão autenticada para verificar leitura/gravação pela API; a demonstração utiliza dados locais.
 - Testar validações e respostas da API (400, 401, 403, 404, 409 e 422) no Swagger.
 - Reiniciar o backend e confirmar que os registros persistidos permanecem no PostgreSQL.
 - Abrir o mobile e validar o fluxo demonstrativo; não considerar isso um teste de integração com a API.
@@ -1254,7 +1254,7 @@ A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização.
 |---|---|---|
 | Unitários/backend | Serviços e regras de usuários, estudos, critérios, recrutamento, elegibilidade, consentimento e inclusão | JUnit/Mockito; incluídos na execução `verify` abaixo |
 | API/backend | Controllers e segurança via Spring MVC Test | Testes de API usam autorização real, mas dependências de serviço/repositório simuladas; não são E2E com PostgreSQL |
-| Componentes e contratos web | Formulários, interações, permissões, API/erros e validações | 208 testes Vitest + 59 `node:test` aprovados no resultado registrado em `web/README.md` |
+| Componentes e contratos web | Formulários, interações, permissões, API/erros e validações | 211 testes Vitest + 59 `node:test` aprovados no merge `dd659cd` (270 no total) |
 | Componentes mobile | Login e telas de estudos/visitas | 21 testes aprovados em 4 suítes; fluxos usam mocks |
 | E2E web/mobile | Fluxos completos com serviços reais | Não há execução E2E automatizada registrada |
 | CI | Workflow GitHub Actions | Workflow de web/backend existente; execução vinculada a release/commit não registrada aqui |
@@ -1291,7 +1291,7 @@ npm test       # Vitest + node:test
 npm run build  # tsc + vite build
 ```
 
-Resultado registrado em `web/README.md` em 09/11/2026: 208 testes Vitest + 59 Node (267 no total), lint e build aprovados. Não foi reexecutado nesta atualização por ausência de `node_modules`.
+Resultado da execução em checkout isolado do merge `dd659cd`: 211 testes Vitest + 59 Node (270 no total), lint e build aprovados. Essa validação cobre o commit integrado, não a tag formal `release1`.
 
 **Mobile** (`mobile/`), após `npm ci`:
 
