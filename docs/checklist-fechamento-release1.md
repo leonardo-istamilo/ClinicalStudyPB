@@ -29,9 +29,9 @@ Base: seções 7 e 10 do documento acadêmico ProjetoES2-2026.2.pdf, [registro d
 - [x] Implementar usuários, autenticação, sessão e controle de acesso web.
 - [x] Concluir os fluxos web de estados, candidatos, elegibilidade, consentimento e inclusão atribuídos na Sprint 2.
 - [x] Adicionar capturas de RF01–RF03 e RF07–RF11 e documentar suas contribuições.
-- [ ] Conferir se as capturas e descrições correspondem ao comportamento da versão entregue.
-- [ ] Com Antonio, disponibilizar os resultados dos testes web ligados ao commit entregue.
-- [ ] Preparar a demonstração dos fluxos de usuários e recrutamento, incluindo validações e limites conhecidos.
+- [x] Conferir se as capturas e descrições correspondem ao comportamento da versão entregue.
+- [x] Com Antonio, disponibilizar os resultados dos testes web ligados ao commit entregue.
+- [x] Preparar a demonstração dos fluxos de usuários e recrutamento, incluindo validações e limites conhecidos.
 
 ## João Gabriel Caetano — web de estudos
 

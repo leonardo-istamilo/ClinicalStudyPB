@@ -29,7 +29,7 @@ O resultado esperado é uma aplicação web funcional que permita cadastrar um e
 
 ## 2. Requisitos da release
 
-A tabela registra a situação encontrada no código do repositório para o escopo planejado até RF11. As capturas web de RF01–RF03 e RF07–RF11 estão referenciadas na seção 3; ainda faltam evidências de RF04–RF06 e a associação formal dos resultados à versão da release.
+A tabela registra a situação encontrada no código do repositório para o escopo planejado até RF11. As 22 capturas web de RF01–RF11 estão presentes em `releases/release1/imagens/` e referenciadas na seção 3. Falta associar formalmente os resultados à versão identificada pela tag `release1` e conferir o conteúdo das evidências com a equipe.
 
 | RF | Descrição | Situação | Justificativa / evidência |
 |---|---|---|---|
@@ -49,7 +49,7 @@ RF17 e RF18 foram adiantados como telas prototipadas com dados locais, fora da e
 
 ## 3. Funcionalidades entregues e evidências das interfaces
 
-Esta seção reúne as funcionalidades da Release 1 e as capturas de **sucesso** e **erro/validação** coletadas na aplicação web. As imagens de RF01–RF03 e RF07–RF11 foram adicionadas pela equipe à pasta `releases/release1/imagens/`, conforme a estrutura de arquivos apresentada no VS Code. Os registros devem utilizar apenas dados fictícios. As capturas de RF04–RF06 ficam sob responsabilidade dos integrantes desses módulos e devem ser incluídas após sua coleta, sem criar referências para arquivos ausentes.
+Esta seção reúne as funcionalidades da Release 1 e as capturas de **sucesso** e **erro/validação** coletadas na aplicação web. As 22 imagens de RF01–RF11 estão presentes na pasta `releases/release1/imagens/` e referenciadas abaixo, com dois registros por requisito. Os registros utilizam dados fictícios. Antes da publicação, a equipe deve conferir se cada imagem corresponde ao comportamento da versão escolhida para a tag `release1`.
 
 | Requisito | Funcionalidade demonstrada | Evidências nesta seção |
 |---|---|---|
@@ -243,7 +243,7 @@ Não há tag `release1` para vincular estes resultados à entrega histórica. As
 | Backend — testes | `mvn -f backend\pom.xml "-DforkCount=1" verify` — BUILD SUCCESS; 241 testes, 0 falhas, 0 erros, 0 ignorados |
 | Backend — JaCoCo | 590/660 linhas cobertas (89,39%); 126/144 branches (87,50%). Gate configurado de 80% das linhas passou. Métrica agregada do bundle, com somente a classe de entrada excluída; não representa isoladamente RF01–RF11 nem uma seleção rigorosa de código de negócio. |
 | Web — testes | No merge `dd659cd` (`main`): `npm test` — 211 testes Vitest aprovados; `node --test tests/*.test.mjs` — 59 aprovados; total 270, sem falhas |
-| Web — qualidade | No merge `dd659cd`: `npm run lint` — aprovado; `npm run build` — aprovado (`tsc -b` + Vite 8.3.4) |
+| Web — qualidade | No merge `dd659cd`: `npm run lint` — aprovado; `npm run build` — aprovado (`tsc -b` + Vite 8.3.4). Em nova execução local compartilhada por Raiff em 10/11/2026, ambos também passaram. |
 | Mobile — testes | `npm run test:ci` — 4 suítes, 21 testes aprovados na execução repetida; cobertura de linhas 90%. Uma execução anterior em paralelo com validações web teve 3 timeouts; a repetição isolada passou. Dados/autenticação testados são simulados. |
 | Mobile — lint | `npm run lint` não passou: `expo lint` tentou configurar o ESLint automaticamente e terminou com erro de verificação da versão/configuração. Não há resultado de lint mobile aprovado. |
 | Relatórios locais | `backend/target/site/jacoco/` e `backend/target/surefire-reports/`; gerados localmente e não versionados/publicados |
@@ -265,6 +265,22 @@ npm run build
 ```
 
 No merge `dd659cd`, testes, lint e build web foram aprovados conforme os resultados acima.
+
+#### Evidência complementar — validação web executada por Raiff em 10/11/2026
+
+Durante a preparação da documentação da Release 1, Raiff executou os comandos abaixo na pasta `web/`, em ambiente Windows/PowerShell, e compartilhou capturas dos terminais:
+
+| Comando / verificação | Resultado observado | Evidência fornecida |
+|---|---|---|
+| `npm test` — Vitest | **37 arquivos** de teste aprovados; **211 testes aprovados** | Captura do terminal com `Test Files 37 passed (37)` e `Tests 211 passed (211)` |
+| `npm test` — testes nativos Node.js | **59 testes aprovados**, 0 falhas, 0 cancelados e 0 ignorados | Captura do terminal com `tests 59`, `pass 59`, `fail 0` |
+| **Total da execução web** | **270 testes aprovados**, sem falhas reportadas | Soma dos dois resultados anteriores, executados no fluxo de `npm test` |
+| `npm run lint` | **Aprovado:** o ESLint terminou sem reportar erros e retornou ao prompt | Captura do terminal após `eslint .` |
+| `npm run build` | **Aprovado:** TypeScript (`tsc -b`) e Vite 8.3.4 finalizaram a compilação de produção; 112 módulos transformados | Captura do terminal com `built in 749ms` e os artefatos em `dist/` |
+
+Esses resultados são **observações das execuções locais compartilhadas por Raiff**, e não uma garantia de que o mesmo resultado já está vinculado a uma tag ou a uma execução remota de CI. O hash da revisão testada não foi capturado junto aos logs; portanto, para associar formalmente essa evidência à entrega final, registrar o commit escolhido para `release1` e repetir ou conferir o pipeline correspondente.
+
+Os testes web abrangem, entre outros cenários, autenticação, controle de acesso, usuários, estudos, candidatos e fluxos de recrutamento. A aprovação dos comandos não substitui testes ponta a ponta contra banco real para todos os requisitos, nem resolve as pendências de QA listadas na seção 6.
 
 #### Backend
 
@@ -297,7 +313,7 @@ Registrar nesta seção os problemas identificados durante a validação da rele
 | Teste de concorrência real de RF11 | O serviço é transacional e solicita lock pessimista do estudo; o teste de serviço usa mocks. O teste de integração concorrente contra PostgreSQL indicado pela Task #3640 não foi verificado no código/testes disponíveis. |
 | RF02 mobile | Código atual usa autenticação simulada; integração com API, armazenamento seguro do token e proteção de rotas ainda não foram comprovados. |
 | RF17/RF18 mobile | Telas e estados são protótipos com dados locais. Não equivalem a acesso autenticado a estudos/visitas reais do participante. |
-| Capturas de interface | As 16 imagens web de RF01–RF03 e RF07–RF11 foram adicionadas pelo integrante responsável no repositório local e estão referenciadas na seção 3; verificar sua publicação no GitHub e adicionar as capturas ainda pendentes de RF04–RF06. |
+| Capturas de interface | As 22 imagens web de RF01–RF11 constam deste pacote e estão referenciadas na seção 3. Ainda é necessário revisar seu conteúdo com os responsáveis e confirmar sua publicação na versão final da tag `release1`. |
 | Registro de recusa/observação na interface de RF10 | O endpoint de backend aceita `decision` e `note`, mas o fluxo web verificado registra somente o aceite padrão (POST sem corpo). Não apresentar captura de recusa/observação como funcionalidade web entregue. |
 | Identificação da versão | Não há tag `release1` local; commit e relatórios atuais não podem ser tratados como a versão histórica avaliada. |
 | GitHub Release e CI remota | Não foi possível confirmar publicação ou execução remota neste ambiente. O workflow local existe; sua configuração ainda contém comentário obsoleto sobre inexistência de `backend/pom.xml`. |
@@ -711,6 +727,8 @@ Este resumo identifica as entregas sob responsabilidade de Raiff. **O estado té
 
 **Participação na documentação:** Raiff organizou as evidências de RF01–RF03 e RF07–RF11 e seus links na seção 3; a equipe deve conferir as capturas no GitHub, validar a coerência das permissões/resultados exibidos e revisar as evidências antes da publicação. A associação de cada captura a uma versão entregue só estará confirmada quando a equipe definir a tag `release1`.
 
+**Validação web complementar realizada por Raiff:** em 10/11/2026, compartilhou as saídas locais com **211 testes Vitest e 59 testes Node.js aprovados (270 no total)**, além de `npm run lint` e `npm run build` concluídos sem erros. Os resultados e suas limitações de rastreabilidade estão detalhados em §5. O envio das evidências para Antonio, a revisão visual definitiva da versão publicada e a realização/ensaio da demonstração dependem de confirmação externa; não são apresentados como atividades concluídas apenas pela existência deste README.
+
 
 
 
@@ -785,7 +803,7 @@ O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de
 | 1 | O burndown apresenta queda concentrada no encerramento e indicadores aparentemente inconsistentes. | Revisar datas e registro do *Remaining Work*; documentar a leitura correta com o responsável pelo Azure. |
 | 2 | RF05–RF11 estão implementados na API/web em diferentes graus de validação, e RF06 teve integração web/API identificada no PR #56. | Demonstrar o fluxo completo com dados fictícios, capturar sucesso/erro e registrar os PRs aprovados. |
 | 2 | Sete Tasks ficaram pendentes e foram migradas para a Sprint 3: QA #3602, #3640 e #3705 (Antonio → Leonardo, PBI #3930) e mobile #3694, #3695, #3697 e #3698 (Joaquim, PBI #3835). As demais foram concluídas, conforme informação de Leonardo. | Acompanhar as sete Tasks nos PBIs de destino; manter explícitos os limites de validação e integração da Release 1. |
-| 2 | Foram adicionadas referências às capturas de RF01–RF03 e RF07–RF11; faltam evidências de RF04–RF06 e confirmação formal de tag/GitHub Release. | Completar as capturas dos demais módulos, revisar os dados e publicar a release somente após aceite da equipe. |
+| 2 | As 22 capturas de RF01–RF11 estão presentes e referenciadas nesta branch; a tag e a GitHub Release ainda não estão confirmadas. | Revisar as evidências, aprovar o commit de entrega e publicar a release somente após aceite da equipe. |
 
 **Para fechar esta seção:** registrar a data real da Sprint Review, responsáveis presentes, entregas aceitas, impedimentos relatados e decisões efetivamente aprovadas. Se uma informação não estiver disponível, manter “não confirmado”, em vez de preencher como se tivesse ocorrido.
 
@@ -814,11 +832,39 @@ Não criar tag ou GitHub Release até a equipe aprovar o commit de entrega e con
 5. Abrir o mobile e identificar explicitamente os dados/autenticação como simulados; RF17/RF18 não são integração funcional.
 6. Exibir resultados de testes e relatórios locais; explicar que não estão associados à tag até sua criação.
 
+### Roteiro detalhado da demonstração web — Raiff (RF01–RF03 e RF07–RF11)
+
+**Finalidade:** preparar uma demonstração dos fluxos web de autenticação, usuários, permissões e recrutamento, utilizando perfis reais do ambiente de desenvolvimento e dados fictícios. Este roteiro documenta a preparação; não representa, por si só, comprovação de ensaio ou apresentação já realizada.
+
+| Ordem | Requisito | Ação a apresentar na aplicação web | Perfil |
+|---:|---|---|---|
+| 1 | RF02 | Tentar login com credenciais incorretas, observar a mensagem e autenticar-se corretamente | ADMIN |
+| 2 | RF01 | Consultar usuários e mostrar cadastro, edição e validação de formulário | ADMIN |
+| 3 | RF03 | Comparar menus/rotas permitidos e restritos após trocar o perfil | ADMIN / PESQUISADOR |
+| 4 | RF07 | Exibir uma transição permitida de estado de estudo e explicar os bloqueios a transições inválidas | PESQUISADOR |
+| 5 | RF08 | Consultar candidatos de um estudo, demonstrar cadastro fictício e rejeição de código duplicado no mesmo estudo | COORDENADOR |
+| 6 | RF09 | Abrir critérios e histórico; apresentar resultado oficial `ELEGIVEL` e exemplo `INELEGIVEL`/`PENDENTE`, se previamente registrado | COORDENADOR |
+| 7 | RF10 | Mostrar o aceite fictício com registro e data recuperados pela API; explicar a confirmação obrigatória | COORDENADOR |
+| 8 | RF11 | Mostrar bloqueio de inclusão quando faltar requisito e, se houver vaga, incluir um candidato elegível com consentimento aceito | COORDENADOR |
+
+**Preparação sugerida no ambiente de testes (verificar antes da apresentação):**
+
+- Separar um estudo **em `RECRUTAMENTO`**, com critérios de inclusão e exclusão cadastrados e pelo menos uma vaga disponível.
+- Utilizar um candidato fictício cuja última avaliação seja `ELEGIVEL` e cujo consentimento tenha sido aceito, **sem inclusão prévia**, caso a inclusão seja executada ao vivo.
+- Utilizar outro candidato fictício com resultado `INELEGIVEL` para evidenciar a restrição de inclusão, sem modificar dados que a equipe deseje preservar.
+- Manter um candidato já incluído, se disponível, para mostrar a consulta e a persistência do registro após recarregar a página.
+- Confirmar previamente que os perfis ADMIN, PESQUISADOR e COORDENADOR conseguem autenticar-se e que a API e o banco PostgreSQL estão disponíveis.
+- Evitar mudar para `ENCERRADO` o estudo utilizado nos cenários de recrutamento; usar outro estudo fictício para demonstrar transições de estado.
+
+**Limitações a explicar:** a aplicação usa dados fictícios; o consentimento demonstrado é simulado; `CADASTRADO` indica o status do cadastro do candidato e não substitui o registro de inclusão; as regras definitivas de elegibilidade, duplicidade e limite de vagas são verificadas pelo backend. A edição de candidatos não integra o contrato RF08 verificado e a autenticação mobile continua demonstrativa nesta release.
+
+As capturas correspondentes já estão relacionadas na seção 3. As evidências automatizadas da aplicação web constam da seção 5. **A demonstração deverá ser considerada preparada apenas após conferência dos dados e execução ou ensaio dos fluxos pela equipe.**
+
 ### Pendências para fechar o registro histórico
 
 - [ ] Confirmar commit, data de entrega, tag `release1` e GitHub Release.
-- [x] Referenciar as capturas web de sucesso e erro/validação de RF01–RF03 e RF07–RF11 na seção 3 (arquivos presentes no repositório local do integrante).
-- [ ] Adicionar e verificar no GitHub as capturas de RF04–RF06 e, se apresentado, do mobile demonstrativo.
+- [x] Referenciar as capturas web de sucesso e erro/validação de RF01–RF11 na seção 3 (22 imagens presentes neste pacote).
+- [ ] Conferir no GitHub as 22 capturas web RF01–RF11 após o push; acrescentar evidências do mobile demonstrativo apenas se ele fizer parte da apresentação.
 - [x] Confirmar que “João Gabriel” e “João Caetano” são o mesmo integrante: João Gabriel Caetano de Aquino Silva.
 - [x] Registrar o fechamento informado por Leonardo: 56 Tasks concluídas e 7 migradas para a Sprint 3; corrigir a origem QA/Antonio de #3602, #3640 e #3705, reatribuídas a Leonardo no PBI #3930; registrar as quatro Tasks mobile de Joaquim no PBI #3835.
 - [ ] Vincular ao README os arquivos das capturas do Azure que mostram os PBIs #3930 e #3835 e suas Tasks migradas.
