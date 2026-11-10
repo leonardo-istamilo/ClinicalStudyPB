@@ -1,83 +1,450 @@
-# ClinicalStudyPB - Módulo Mobile (Portal do Participante)
+# ClinicalStudyPB — Módulo Mobile (Portal do Participante)
 
-Aplicativo mobile desenvolvido para o sistema de gestão de estudos clínicos **ClinicalStudyPB**, permitindo que os participantes acessem seus estudos, acompanhem cronogramas e interajam com as pesquisas de forma segura e intuitiva.
+Aplicativo mobile do sistema **ClinicalStudyPB**, desenvolvido para permitir que participantes de estudos clínicos acompanhem seus estudos e suas visitas por meio de uma interface simples, organizada e intuitiva.
+
+O módulo utiliza **React Native, Expo, Expo Router e TypeScript**.
+
+Atualmente, o aplicativo possui telas de autenticação, listagem de estudos e acompanhamento de visitas. A implementação utiliza dados e autenticação simulados enquanto a integração com a API do backend não é concluída.
 
 ## Sumário
 
-- [ClinicalStudyPB - Módulo Mobile (Portal do Participante)](#clinicalstudypb---módulo-mobile-portal-do-participante)
-- [Tecnologias Utilizadas](#tecnologias-utilizadas)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Pré-requisitos](#pré-requisitos)
-- [Instalação e Execução](#instalação-e-execução)
-- [Testes Automatizados](#testes-automatizados)
+1. [Tecnologias Utilizadas](#tecnologias-utilizadas)
+2. [Funcionalidades Implementadas](#funcionalidades-implementadas)
+3. [Estrutura do Projeto](#estrutura-do-projeto)
+4. [Pré-requisitos](#pré-requisitos)
+5. [Instalação e Execução](#instalação-e-execução)
+6. [Autenticação de Demonstração](#autenticação-de-demonstração)
+7. [Testes Automatizados](#testes-automatizados)
+8. [Testes Manuais](#testes-manuais)
+9. [Padronização Visual](#padronização-visual)
+10. [Integração com o Backend](#integração-com-o-backend)
+11. [Entregas Realizadas](#entregas-realizadas)
+12. [Limitações e Próximos Passos](#limitações-e-próximos-passos)
 
 ---
 
 ## Tecnologias Utilizadas
 
-O projeto foi construído utilizando as ferramentas mais modernas do ecossistema React Native:
-- **React Native** (`v0.88.0`)
-- **Expo** (SDK 58)
-- **TypeScript**
-- **Expo Router** (Roteamento baseado em arquivos)
-- **Jest & React Native Testing Library** (Testes automatizados e cobertura)
+O módulo mobile utiliza as seguintes tecnologias:
+
+| Tecnologia | Versão / Finalidade |
+|---|---|
+| React Native | 0.88.0 — Desenvolvimento da interface mobile |
+| React | 19.3.0 — Construção de componentes |
+| Expo | SDK 58 — Ambiente de desenvolvimento e execução |
+| Expo Router | Navegação baseada em arquivos |
+| TypeScript | Tipagem estática e organização do código |
+| Jest | Execução dos testes automatizados |
+| React Native Testing Library | 14.1.0 — Testes de componentes e interações |
+
+O aplicativo também pode ser executado no navegador durante o desenvolvimento utilizando o **Expo Web**.
 
 ---
 
-##  Estrutura do Projeto
+## Funcionalidades Implementadas
+
+### 1. Login do participante
+
+A tela inicial disponibiliza um formulário de autenticação com campos de e-mail e senha.
+
+**Funcionalidades disponíveis:**
+
+- Validação de preenchimento obrigatório.
+- Validação do formato do e-mail.
+- Tratamento de credenciais inválidas.
+- Simulação de falhas de conexão.
+- Indicador de carregamento durante a tentativa de login.
+- Bloqueio de novas tentativas enquanto a autenticação está em processamento.
+- Navegação para a tela **Meus Estudos** após autenticação simulada bem-sucedida.
+
+A lógica demonstrativa está implementada no arquivo:
+
+`src/services/mockAuth.ts`
+
+**Importante:** o login ainda não realiza autenticação contra o backend. O serviço atual é utilizado exclusivamente para desenvolvimento e testes.
+
+### 2. Meus Estudos
+
+Tela responsável por apresentar os estudos clínicos associados ao participante.
+
+**Funcionalidades disponíveis:**
+
+- Listagem de estudos utilizando dados simulados.
+- Exibição de informações resumidas dos estudos.
+- Apresentação de título, status, responsável e período.
+- Componente reutilizável para representação dos estudos.
+- Tratamento de estados de carregamento, lista vazia e erro.
+- Opção de tentar novamente em situações de erro.
+- Navegação entre as telas do participante.
+- Ação demonstrativa de saída para retornar ao login.
+
+**Arquivos principais:**
+
+- `src/app/(participant)/studies.tsx`
+- `src/components/StudyCard.tsx`
+- `src/components/StudyList.tsx`
+- `src/types/study.ts`
+- `src/mocks/studies.ts`
+
+Os dados apresentados ainda não são consultados em uma API real.
+
+### 3. Minhas Visitas
+
+Tela destinada ao acompanhamento das visitas previstas e do histórico de visitas do participante.
+
+**Funcionalidades disponíveis:**
+
+- Visualização das próximas visitas.
+- Consulta ao histórico de visitas.
+- Exibição de informações como nome, data e status.
+- Organização visual das visitas em cartões.
+- Tratamento de lista vazia e falhas simuladas.
+- Opção de tentar novamente em situações de erro.
+- Navegação por abas.
+
+**Arquivos principais:**
+
+- `src/app/(participant)/visits.tsx`
+- `src/components/VisitCard.tsx`
+- `src/components/VisitList.tsx`
+- `src/types/visit.ts`
+- `src/mocks/visits.ts`
+
+Os dados de visitas são simulados e serão substituídos por dados provenientes do backend em uma etapa posterior.
+
+### 4. Estados de interface
+
+O módulo possui um componente reutilizável para apresentar diferentes estados das telas.
+
+Arquivo:
+
+`src/components/ScreenState.tsx`
+
+Os estados implementados incluem:
+
+- **Carregamento:** informa que uma operação está em andamento.
+- **Vazio:** informa que não existem dados disponíveis.
+- **Erro:** apresenta uma mensagem de falha e permite nova tentativa.
+- **Sucesso:** apresenta o conteúdo carregado.
+
+Nas telas de estudos e visitas, os estados podem ser simulados durante o desenvolvimento para facilitar a validação da interface.
+
+---
+
+## Estrutura do Projeto
+
+A estrutura principal do módulo mobile está organizada da seguinte forma:
 
 ```text
 mobile/
-├── __tests__/           # Testes unitários e de componentes (Jest)
+├── __tests__/
+│   ├── LoginScreen.test.tsx
+│   ├── StudyComponents.test.tsx
+│   ├── VisitComponents.test.tsx
+│   └── ScreenState.test.tsx
+│
 ├── src/
-│   └── app/             # Rotas e telas baseadas em arquivos (Expo Router)
-│       ├── index.tsx    # Tela de Login
-│       └── ...
-├── package.json         # Dependências e scripts do projeto
-└── tsconfig.json        # Configuração do TypeScript
+│   ├── app/
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx
+│   │   └── (participant)/
+│   │       ├── _layout.tsx
+│   │       ├── studies.tsx
+│   │       └── visits.tsx
+│   │
+│   ├── components/
+│   │   ├── ScreenState.tsx
+│   │   ├── StudyCard.tsx
+│   │   ├── StudyList.tsx
+│   │   ├── VisitCard.tsx
+│   │   └── VisitList.tsx
+│   │
+│   ├── mocks/
+│   │   ├── studies.ts
+│   │   └── visits.ts
+│   │
+│   ├── services/
+│   │   └── mockAuth.ts
+│   │
+│   ├── types/
+│   │   ├── study.ts
+│   │   └── visit.ts
+│   │
+│   └── theme.ts
+│
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+### Organização dos diretórios
+
+| Diretório | Responsabilidade |
+|---|---|
+| `src/app` | Rotas e telas do aplicativo |
+| `src/app/(participant)` | Telas e navegação da área do participante |
+| `src/components` | Componentes visuais reutilizáveis |
+| `src/mocks` | Dados simulados para desenvolvimento |
+| `src/services` | Serviços e regras de comunicação/autenticação |
+| `src/types` | Definições de tipos TypeScript |
+| `__tests__` | Testes automatizados |
+
+O projeto utiliza o **Expo Router**, no qual os arquivos dentro de `src/app` representam as rotas da aplicação.
+
+---
+
+## Pré-requisitos
+
+Antes de executar o projeto, é necessário possuir:
+
+- Node.js instalado, preferencialmente em uma versão LTS compatível com o Expo SDK utilizado.
+- npm instalado.
+- Git para gerenciamento do repositório.
+- Um editor de código, como Visual Studio Code.
+
+Para execução em dispositivos móveis, também é necessário configurar um ambiente compatível com Android ou iOS.
+
+**Observação:** dependendo da versão do Expo e do React Native, o uso do Expo Go pode estar sujeito à compatibilidade do SDK. Quando necessário, utilize um development build ou emulador configurado.
+
+---
+
+## Instalação e Execução
+
+### 1. Acessar o diretório mobile
+
+A partir da raiz do repositório:
+
+```bash
+cd mobile
+```
+
+### 2. Instalar as dependências
+
+```bash
+npm install
+```
+
+### 3. Iniciar o Expo
+
+```bash
+npx expo start
+```
+
+O terminal apresentará as opções disponíveis para execução do aplicativo.
+
+### 4. Executar no navegador
+
+Para iniciar diretamente a versão web:
+
+```bash
+npx expo start --web
+```
+
+Abra o endereço informado no terminal. Normalmente, a aplicação estará disponível em:
+
+`http://localhost:8081`
+
+### 5. Verificar o TypeScript
+
+Para identificar erros de tipagem sem gerar arquivos:
+
+```bash
+npx tsc --noEmit
 ```
 
 ---
 
-##  Pré-requisitos
+## Autenticação de Demonstração
 
-Certifique-se de ter instalado em sua máquina:
-- **Node.js** (versão LTS recomendada)
-- **npm** ou **yarn**
-- Aplicativo **Expo Go** no seu smartphone (opcional para testes físicos) ou um emulador configurado (Android/iOS).
+Enquanto a autenticação real não está integrada ao backend, o aplicativo utiliza um serviço de login simulado.
 
----
+### Credenciais válidas
 
-##  Instalação e Execução
+| Campo | Valor |
+|---|---|
+| E-mail | `participante@exemplo.com` |
+| Senha | `senha123` |
 
-1. Acesse a pasta do módulo mobile a partir da raiz do repositório:
-   ```bash
-   cd mobile
-   ```
+Ao informar as credenciais corretas, o usuário é encaminhado para a tela **Meus Estudos**.
 
-2. Instale as dependências do projeto:
-   ```bash
-   npm install
-   ```
+### Simulação de falhas
 
-3. Inicie o servidor de desenvolvimento do Expo:
-   ```bash
-   npx expo start
-   ```
-   * Siga as instruções no terminal para abrir o aplicativo no emulador ou escaneie o QR Code com o aplicativo Expo Go no seu celular.
+| Cenário | E-mail | Senha |
+|---|---|---|
+| Credenciais inválidas | `errado@exemplo.com` | `senhaerrada` |
+| Falha de rede | `rede@exemplo.com` | `senha123` |
+
+O e-mail `rede@exemplo.com` é utilizado para simular uma falha de comunicação.
+
+**Atenção:** essas credenciais são fictícias e não devem ser utilizadas como mecanismo de autenticação em produção. O fluxo demonstrativo não representa uma sessão autenticada real.
 
 ---
 
-##  Testes Automatizados
+## Testes Automatizados
 
-O projeto conta com testes unitários configurados para validar componentes e fluxos de navegação.
+O módulo utiliza **Jest** e **React Native Testing Library** para verificar componentes, estados visuais e comportamentos do login.
 
-- Para rodar os testes em modo interativo (Watch):
-  ```bash
-  npm test
-  ```
+### Arquivos de testes
 
-- Para rodar os testes em ambiente de Integração Contínua (CI) com relatório de cobertura:
-  ```bash
-  npm run test:ci
-  ```
+| Arquivo | Objetivo |
+|---|---|
+| `LoginScreen.test.tsx` | Validar campos, mensagens de erro e navegação após login |
+| `StudyComponents.test.tsx` | Testar componentes relacionados aos estudos |
+| `VisitComponents.test.tsx` | Testar componentes relacionados às visitas |
+| `ScreenState.test.tsx` | Verificar estados de interface e interações |
+
+### Executar testes
+
+Para executar os testes pelo script do projeto:
+
+```bash
+npm test
+```
+
+Para executar os testes com cobertura, no modo de integração contínua:
+
+```bash
+npm run test:ci
+```
+
+Para executar apenas os testes do login:
+
+```bash
+npx jest LoginScreen.test.tsx --runInBand
+```
+
+### Resultado da última execução registrada
+
+| Indicador | Resultado |
+|---|---|
+| Suítes de teste | 4 aprovadas |
+| Testes automatizados | 21 aprovados |
+| Cobertura de linhas | 90% |
+| Cobertura de instruções | 88,88% |
+| Cobertura de ramificações | 82,25% |
+| Cobertura de funções | 90,9% |
+
+Esses resultados representam uma execução local realizada durante o desenvolvimento e podem mudar após novas alterações.
+
+### Observação sobre os testes
+
+Durante a execução dos testes do login, foram registrados avisos do React relacionados a chamadas sobrepostas de `act()`.
+
+Apesar desses avisos, os 21 testes foram aprovados na execução registrada.
+
+A investigação e eliminação desses avisos permanecem como uma oportunidade de melhoria na configuração dos testes.
+
+Além disso, o arquivo `mockAuth.ts` apresenta cobertura inferior à dos componentes, pois os testes da tela de login substituem a função de autenticação por um mock do Jest.
+
+Testes diretos do serviço poderão ser adicionados para ampliar essa cobertura.
+
+---
+
+## Testes Manuais
+
+Além dos testes automatizados, foram realizados testes manuais no Expo Web.
+
+### Cenários validados
+
+| Teste | Resultado esperado | Status |
+|---|---|---|
+| Campos de login vazios | Exibir mensagem de campos obrigatórios | Aprovado |
+| E-mail com formato inválido | Exibir mensagem de e-mail inválido | Aprovado |
+| Credenciais incorretas | Impedir acesso e informar o erro | Aprovado |
+| Falha de rede simulada | Exibir mensagem de conexão | Aprovado |
+| Login com credenciais corretas | Navegar para Meus Estudos | Aprovado |
+| Senha não informada | Impedir envio e informar campo obrigatório | Aprovado |
+
+Os seis cenários foram executados com sucesso no navegador durante o desenvolvimento.
+
+Os testes manuais devem ser repetidos sempre que houver alterações no fluxo de autenticação.
+
+---
+
+## Padronização Visual
+
+O aplicativo utiliza uma definição centralizada de cores para manter consistência visual entre as telas.
+
+Arquivo responsável:
+
+`src/theme.ts`
+
+O tema contempla cores para elementos principais, fundos, bordas, textos secundários e situações de erro.
+
+Os componentes de estudos, visitas e estados de interface seguem essa padronização, facilitando a manutenção do estilo visual.
+
+A navegação da área do participante utiliza abas, permitindo alternar entre **Meus Estudos** e **Minhas Visitas**.
+
+---
+
+## Integração com o Backend
+
+A arquitetura atual foi organizada para permitir a substituição gradual dos dados simulados por informações obtidas da API.
+
+### Situação atual
+
+| Funcionalidade | Implementação atual | Integração real |
+|---|---|---|
+| Login | Serviço de autenticação simulado | Pendente |
+| Estudos do participante | Dados mockados | Pendente |
+| Próximas visitas | Dados mockados | Pendente |
+| Histórico de visitas | Dados mockados | Pendente |
+| Estados da interface | Implementados | Reutilizáveis na integração |
+| Testes de componentes | Implementados | Podem ser ampliados |
+
+### Contrato de campos
+
+Foi preparada uma documentação de referência para os campos e estados esperados nas telas do participante.
+
+Arquivo localizado na documentação do repositório:
+
+`docs/prototipos/mobile-participantes/contrato-api-participante.md`
+
+Essa documentação auxilia o alinhamento entre frontend e backend.
+
+Os campos documentados ainda dependem de validação definitiva pela equipe, e o contrato não deve ser considerado uma especificação final da API até sua aprovação.
+
+---
+
+## Entregas Realizadas
+
+O desenvolvimento inicial do módulo mobile contemplou as seguintes tasks:
+
+| Task | Descrição | Situação |
+|---|---|---|
+| #3701 | Alinhamento visual e documentação de campos e estados | Implementação/documentação preparada; aprovação pendente |
+| #3702 | Listagem dos estudos do participante | Implementada com dados simulados |
+| #3703 | Próximas visitas e histórico | Implementada com dados simulados |
+| #3704 | Testes automatizados dos componentes e estados | Implementada |
+| #3696 | Login com validações e tratamento de erros | Implementada com autenticação simulada |
+
+As entregas foram desenvolvidas de forma incremental, com separação entre telas, componentes, tipos, dados simulados e testes.
+
+---
+
+## Limitações e Próximos Passos
+
+O aplicativo ainda está em desenvolvimento e não deve ser tratado como uma solução pronta para produção.
+
+As principais pendências são:
+
+- Integrar o login aos serviços reais de autenticação.
+- Implementar o gerenciamento de sessão e a proteção das rotas autenticadas.
+- Substituir os dados simulados de estudos por informações retornadas pela API.
+- Substituir os dados simulados de visitas por informações retornadas pela API.
+- Validar definitivamente o contrato de dados com a equipe de backend.
+- Ampliar os testes dos serviços e das integrações.
+- Investigar os avisos de `act()` apresentados na suíte de testes.
+- Validar o aplicativo em dispositivos móveis e ambientes compatíveis.
+
+As tasks **#3694, #3695, #3697 e #3698** foram identificadas para continuidade das funcionalidades dependentes do backend, conforme o planejamento da equipe.
+
+---
+
+## Considerações Finais
+
+O módulo mobile do ClinicalStudyPB possui uma base funcional para o **Portal do Participante**, incluindo autenticação demonstrativa, listagem de estudos, acompanhamento de visitas, componentes reutilizáveis e testes automatizados.
+
+A separação entre interface, serviços, tipos e dados simulados permite que as próximas etapas avancem para a integração real com o backend sem exigir a reconstrução das telas já desenvolvidas.
+
+O objetivo das próximas entregas é transformar os fluxos demonstrativos em funcionalidades integradas, mantendo a organização do código, a qualidade dos testes e a consistência visual do aplicativo.
