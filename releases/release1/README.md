@@ -254,7 +254,7 @@ Não há tag `release1` para vincular estes resultados à entrega histórica. As
 
 #### Web
 
-Requisitos: Node.js na versão indicada em `web/.nvmrc` e npm compatível com o projeto.
+Requisitos: Node.js 24 ou superior e npm compatível com o projeto. Para rodar o sistema localmente, comece pelo [passo 1: verificar os pré-requisitos](../../README.md#51-verificar-os-pré-requisitos) e siga as instruções de banco, backend e web no README principal.
 
 ```bash
 cd web
