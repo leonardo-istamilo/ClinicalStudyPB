@@ -1068,7 +1068,15 @@ O total confere com a estimativa por pessoa do planejamento da Sprint 1 (Antonio
 | RF10 / PBI 16 | #3632 | Validar fluxo de consentimento e erros | Done |
 | RF02 mobile / PBI 18 | #3699 | Validar login/logout mobile contra API real e registrar evidências | Done (ver esclarecimento abaixo) |
 
-**Pendências de QA transferidas para a Sprint 3:** as Tasks #3602 (testes de API e componentes de visitas previstas), #3640 (teste de integração de limite e concorrência de RF11) e #3705 (validação de Meus Estudos e Minhas Visitas em emulador/dispositivo) eram originalmente de Antonio e foram reatribuídas a Leonardo no PBI #3930 — Pendências de QA (Tasks `Doing`, PBI `To Do`), conforme esclarecimento de Leonardo. Elas não compõem as atribuições originais de Leonardo na Sprint 2. A transferência organiza o trabalho restante; **não comprova** a execução desses testes. Considerando as 63 Tasks da Sprint 2, o fechamento informado é de 56 concluídas e 7 migradas (§7.2).
+**Pendências de QA transferidas para a Sprint 3 (3 Tasks):**
+
+| RF / PBI | Task Azure | Tarefa | Sprint 2 | Sprint 3 e estado exibido |
+|---|---:|---|---|---|
+| RF11 / PBI 17 | #3640 | Criar teste de integração de limite e concorrência | Antonio (QA) | Leonardo Ferreira — PBI #3930; Task `Doing`, PBI `To Do` |
+| RF06 / PBI 12 | #3602 | Verificar testes de API e componentes de visitas previstas | Antonio (QA) | Leonardo Ferreira — PBI #3930; Task `Doing`, PBI `To Do` |
+| RF17/RF18 / PBI 19 | #3705 | Validar telas Meus Estudos e Minhas Visitas no emulador ou dispositivo | Antonio (QA) | Leonardo Ferreira — PBI #3930; Task `Doing`, PBI `To Do` |
+
+A responsabilidade original de Antonio nessas Tasks foi esclarecida por Leonardo; elas não compõem as atribuições originais dele na Sprint 2. A transferência organiza o trabalho restante e **não comprova** a execução desses testes: o teste de concorrência real de RF11 (#3640), o E2E de RF06 (#3602) e a validação das telas mobile (#3705, que usam dados simulados) seguem pendentes. Considerando as 63 Tasks da Sprint 2, o fechamento informado é de 56 concluídas e 7 migradas (§7.2).
 
 **Infraestrutura de qualidade configurada:**
 
@@ -1095,14 +1103,18 @@ Evidências: [relatório de 10/11](evidencias/testes-leonardo/README.md) e [rela
 
 **Esclarecimento sobre a Task #3699:** o registro `Done` no Azure indica que a Task foi fechada, mas não comprova, sozinho, login mobile integrado à API. No código verificado, o app mobile usa autenticação simulada (`mobile/src/services/mockAuth.ts`), e as Tasks de integração (#3694, #3695, #3697 e #3698) foram transferidas para a Sprint 3 sob o PBI #3835. O que está comprovado no repositório é a execução dos testes mobile (`npm run test:ci`: 4 suítes e 21 testes aprovados, 90% das linhas) e os seis cenários manuais de login no Expo Web registrados em §7.6, ambos sobre dados simulados. **[PREENCHER por Antonio: o que foi de fato validado na #3699, em qual ambiente e com qual evidência (captura, log ou link). Se a validação foi feita contra o fluxo simulado, registrar assim; não apresentar como login mobile integrado.]**
 
-**Pendências ligadas ao Antonio:**
+**Relatórios e evidências de QA/DevOps:**
 
-- [ ] Consolidar e publicar relatórios acessíveis de testes e cobertura da versão escolhida, com data, ambiente, comandos e commit.
-- [ ] Vincular a execução do GitHub Actions ao código entregue e disponibilizar os relatórios como artefatos/anexos (o upload do artefato `jacoco-report` está configurado; falta registrar o link da execução).
-- [ ] Preencher o esclarecimento da Task #3699 acima.
-- [ ] Preencher a coluna "Evidência no Git" com links de PRs e commits de QA/DevOps.
-- [ ] Remover do `ci.yml` os comentários obsoletos sobre a inexistência de `backend/pom.xml`.
-- [ ] Acompanhar #3602, #3640 e #3705 no PBI #3930 e repetir os testes no commit da tag `release1`.
+| Item | Registro | Evidência |
+|---|---|---|
+| Relatórios de testes e cobertura | Backend: relatórios por classe, log do Maven, Surefire e JaCoCo em HTML/XML. Web: 270 testes, lint e build executados por Raiff (§5). Mobile: 21 testes e 90% das linhas (§5) | [relatório de 10/11](evidencias/testes-leonardo/README.md); [relatório de 11/11](evidencias/testes-leonardo-20261111/README.md); [log do Maven](evidencias/testes-leonardo-20261111/maven-verify.log) |
+| Data, ambiente, comandos e commit | 11/11/2026, 15:56 (UTC−03); Windows, Java 21; `mvn.cmd -B -ntp -f backend/pom.xml "-DforkCount=1" clean verify`; 250 testes, 0 falhas; commit `9aa91f5` mais um teste local preservado em snapshot com hashes SHA-256 | [execução](evidencias/testes-leonardo-20261111/execucao.md) |
+| Cobertura de 80% das linhas de negócio do backend | Recorte de serviços (exclui controllers, DTOs, entidades, repositories, segurança e configurações): 315/337 linhas (93,47%) nos dez serviços. Isoladamente, `PlannedVisitService` tem 73,81%, abaixo de 80%; `EligibilityEvaluationService` tem 81,03%. O agregado do POM (96,63%) não substitui esse recorte | Tabela de cobertura acima |
+| GitHub Actions e artefatos | Workflow `.github/workflows/ci.yml` com jobs `web` e `backend`; o artefato `jacoco-report` é publicado a cada execução do backend. Execução vinculada ao commit entregue: **[PREENCHER: URL da execução e hash do commit]** | [ci.yml](../../.github/workflows/ci.yml) |
+| Task #3699 | Esclarecimento acima | **[PREENCHER: evidência da validação]** |
+| Links de contribuições de QA/DevOps | Commits e PRs de testes, JaCoCo, CI, lint e documentação: **[PREENCHER: links]** | Coluna "Evidência no Git" da tabela da Sprint 1 |
+
+Os comentários antigos do `ci.yml` sobre a ausência do `pom.xml` não afetam a execução: o job de backend roda normalmente porque o `pom.xml` existe. As Tasks #3602, #3640 e #3705 seguem com Leonardo no PBI #3930 (tabela acima), e os testes devem ser repetidos no commit da tag `release1` quando ela for criada.
 
 ---
 
