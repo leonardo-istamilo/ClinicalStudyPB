@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.exception;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+<span class="fc" id="L24">public class GlobalExceptionHandler {</span>
+
+<span class="fc" id="L26">    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);</span>
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; notFound(ResourceNotFoundException ex, HttpServletRequest req) {
+<span class="fc" id="L30">        return build(HttpStatus.NOT_FOUND, ex.getMessage(), req, null);</span>
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity&lt;ApiError&gt; conflict(ConflictException ex, HttpServletRequest req) {
+<span class="fc" id="L35">        return build(HttpStatus.CONFLICT, ex.getMessage(), req, null);</span>
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity&lt;ApiError&gt; integrity(DataIntegrityViolationException ex, HttpServletRequest req) {
+<span class="fc" id="L40">        return build(HttpStatus.CONFLICT, &quot;Violação de integridade dos dados&quot;, req, null);</span>
+    }
+
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity&lt;ApiError&gt; business(BusinessException ex, HttpServletRequest req) {
+<span class="fc" id="L45">        return build(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(), req, null);</span>
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ApiError&gt; validation(MethodArgumentNotValidException ex, HttpServletRequest req) {
+<span class="fc" id="L50">        Map&lt;String, String&gt; details = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L51">        ex.getBindingResult().getFieldErrors()</span>
+<span class="fc" id="L52">                .forEach(fe -&gt; details.putIfAbsent(fe.getField(), fe.getDefaultMessage()));</span>
+<span class="fc" id="L53">        return build(HttpStatus.BAD_REQUEST, &quot;Dados inválidos&quot;, req, details);</span>
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity&lt;ApiError&gt; badRequest(Exception ex, HttpServletRequest req) {
+<span class="fc" id="L58">        return build(HttpStatus.BAD_REQUEST, &quot;Requisição malformada ou parâmetro inválido&quot;, req, null);</span>
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity&lt;ApiError&gt; badCredentials(BadCredentialsException ex, HttpServletRequest req) {
+<span class="fc" id="L63">        return build(HttpStatus.UNAUTHORIZED, &quot;Credenciais inválidas&quot;, req, null);</span>
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity&lt;ApiError&gt; denied(AccessDeniedException ex, HttpServletRequest req) {
+<span class="fc" id="L68">        return build(HttpStatus.FORBIDDEN, &quot;Acesso negado para o seu perfil&quot;, req, null);</span>
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; noResource(NoResourceFoundException ex, HttpServletRequest req) {
+<span class="fc" id="L73">        return build(HttpStatus.NOT_FOUND, &quot;Recurso não encontrado&quot;, req, null);</span>
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity&lt;ApiError&gt; methodNotAllowed(HttpRequestMethodNotSupportedException ex, HttpServletRequest req) {
+<span class="fc" id="L78">        return build(HttpStatus.METHOD_NOT_ALLOWED, &quot;Método HTTP não suportado&quot;, req, null);</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ApiError&gt; unexpected(Exception ex, HttpServletRequest req) {
+<span class="fc" id="L83">        log.error(&quot;Erro inesperado em {}&quot;, req.getRequestURI(), ex);</span>
+<span class="fc" id="L84">        return build(HttpStatus.INTERNAL_SERVER_ERROR, &quot;Erro interno do servidor&quot;, req, null);</span>
+    }
+
+    private ResponseEntity&lt;ApiError&gt; build(HttpStatus status, String message,
+                                           HttpServletRequest req, Map&lt;String, String&gt; details) {
+<span class="fc" id="L89">        ApiError body = new ApiError(Instant.now(), status.value(), status.getReasonPhrase(),</span>
+<span class="fc" id="L90">                message, req.getRequestURI(), details);</span>
+<span class="fc" id="L91">        return ResponseEntity.status(status).body(body);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

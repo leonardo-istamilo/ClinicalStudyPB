@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataSeeder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.config</a> &gt; <span class="el_source">DataSeeder.java</span></div><h1>DataSeeder.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.config;
+
+import br.edu.uepb.clinicalstudypb.user.Role;
+import br.edu.uepb.clinicalstudypb.user.User;
+import br.edu.uepb.clinicalstudypb.user.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+/** Cria um usuário fictício por perfil (somente se o e-mail ainda não existir). Desligar com SEED_ENABLED=false. */
+@Component
+@ConditionalOnProperty(name = &quot;app.seed.enabled&quot;, havingValue = &quot;true&quot;, matchIfMissing = true)
+public class DataSeeder implements ApplicationRunner {
+
+<span class="fc" id="L22">    private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);</span>
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final String password;
+
+    public DataSeeder(UserRepository userRepository, PasswordEncoder passwordEncoder,
+<span class="fc" id="L29">                      @Value(&quot;${app.seed.password}&quot;) String password) {</span>
+<span class="fc" id="L30">        this.userRepository = userRepository;</span>
+<span class="fc" id="L31">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L32">        this.password = password;</span>
+<span class="fc" id="L33">    }</span>
+
+    @Override
+    public void run(ApplicationArguments args) {
+<span class="fc" id="L37">        Map&lt;String, Role&gt; demo = Map.of(</span>
+                &quot;admin@clinicalstudypb.local&quot;, Role.ADMIN,
+                &quot;pesquisador@clinicalstudypb.local&quot;, Role.PESQUISADOR,
+                &quot;coordenador@clinicalstudypb.local&quot;, Role.COORDENADOR,
+                &quot;participante@clinicalstudypb.local&quot;, Role.PARTICIPANTE);
+
+<span class="fc" id="L43">        demo.forEach((email, role) -&gt; {</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">            if (!userRepository.existsByEmail(email)) {</span>
+<span class="fc" id="L45">                User u = new User();</span>
+<span class="fc" id="L46">                u.setName(&quot;Demo &quot; + role.name());</span>
+<span class="fc" id="L47">                u.setEmail(email);</span>
+<span class="fc" id="L48">                u.setPasswordHash(passwordEncoder.encode(password));</span>
+<span class="fc" id="L49">                u.setRole(role);</span>
+<span class="fc" id="L50">                u.setActive(true);</span>
+<span class="fc" id="L51">                userRepository.save(u);</span>
+<span class="fc" id="L52">                log.info(&quot;Usuário de demonstração criado: {} ({})&quot;, email, role);</span>
+            }
+<span class="fc" id="L54">        });</span>
+<span class="fc" id="L55">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

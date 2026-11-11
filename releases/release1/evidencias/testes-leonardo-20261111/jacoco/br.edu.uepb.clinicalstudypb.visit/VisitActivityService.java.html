@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VisitActivityService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.visit</a> &gt; <span class="el_source">VisitActivityService.java</span></div><h1>VisitActivityService.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.visit;
+
+import br.edu.uepb.clinicalstudypb.exception.ConflictException;
+import br.edu.uepb.clinicalstudypb.exception.ResourceNotFoundException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class VisitActivityService {
+
+    private final PlannedVisitRepository plannedVisitRepository;
+    private final VisitActivityRepository visitActivityRepository;
+
+    public VisitActivityService(
+            PlannedVisitRepository plannedVisitRepository,
+<span class="fc" id="L19">            VisitActivityRepository visitActivityRepository) {</span>
+<span class="fc" id="L20">        this.plannedVisitRepository = plannedVisitRepository;</span>
+<span class="fc" id="L21">        this.visitActivityRepository = visitActivityRepository;</span>
+<span class="fc" id="L22">    }</span>
+
+    @Transactional
+    public VisitActivityResponse create(UUID studyId, UUID visitId, VisitActivityRequest request) {
+<span class="fc" id="L26">        PlannedVisit visit = requireVisit(studyId, visitId);</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        int order = request.order() == null</span>
+<span class="fc" id="L28">                ? visitActivityRepository.findMaxOrderByVisitId(visitId) + 1</span>
+<span class="fc" id="L29">                : request.order();</span>
+<span class="fc" id="L30">        requireAvailableOrder(visitId, order, null);</span>
+
+<span class="fc" id="L32">        VisitActivity activity = new VisitActivity();</span>
+<span class="fc" id="L33">        activity.setStudy(visit.getStudy());</span>
+<span class="fc" id="L34">        activity.setPlannedVisit(visit);</span>
+<span class="fc" id="L35">        apply(activity, request, order);</span>
+<span class="fc" id="L36">        return VisitActivityResponse.from(visitActivityRepository.save(activity));</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;VisitActivityResponse&gt; list(UUID studyId, UUID visitId) {
+<span class="fc" id="L41">        requireVisit(studyId, visitId);</span>
+<span class="fc" id="L42">        return visitActivityRepository.findByPlannedVisitIdOrderByActivityOrderAscIdAsc(visitId).stream()</span>
+<span class="fc" id="L43">                .map(VisitActivityResponse::from)</span>
+<span class="fc" id="L44">                .toList();</span>
+    }
+
+    @Transactional
+    public VisitActivityResponse update(
+            UUID studyId, UUID visitId, UUID activityId, VisitActivityRequest request) {
+<span class="fc" id="L50">        requireVisit(studyId, visitId);</span>
+<span class="fc" id="L51">        VisitActivity activity = visitActivityRepository</span>
+<span class="fc" id="L52">                .findByIdAndStudyIdAndPlannedVisitId(activityId, studyId, visitId)</span>
+<span class="fc" id="L53">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Atividade prevista não encontrada&quot;));</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        int order = request.order() == null ? activity.getActivityOrder() : request.order();</span>
+<span class="fc" id="L55">        requireAvailableOrder(visitId, order, activityId);</span>
+<span class="fc" id="L56">        apply(activity, request, order);</span>
+<span class="fc" id="L57">        return VisitActivityResponse.from(visitActivityRepository.save(activity));</span>
+    }
+
+    private PlannedVisit requireVisit(UUID studyId, UUID visitId) {
+<span class="fc" id="L61">        return plannedVisitRepository.findByIdAndStudyId(visitId, studyId)</span>
+<span class="fc" id="L62">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Visita prevista não encontrada&quot;));</span>
+    }
+
+    private void apply(VisitActivity activity, VisitActivityRequest request, int order) {
+<span class="fc" id="L66">        activity.setName(request.name().trim());</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        activity.setDescription(request.description() == null ? null : request.description().trim());</span>
+<span class="fc" id="L68">        activity.setActivityOrder(order);</span>
+<span class="fc" id="L69">    }</span>
+
+    private void requireAvailableOrder(UUID visitId, int order, UUID excludedActivityId) {
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        boolean duplicated = excludedActivityId == null</span>
+<span class="fc" id="L73">                ? visitActivityRepository.existsByPlannedVisitIdAndActivityOrder(visitId, order)</span>
+<span class="fc" id="L74">                : visitActivityRepository.existsByPlannedVisitIdAndActivityOrderAndIdNot(</span>
+<span class="fc" id="L75">                        visitId, order, excludedActivityId);</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (duplicated) {</span>
+<span class="fc" id="L77">            throw new ConflictException(&quot;Já existe uma atividade prevista com a ordem &quot; + order + &quot; nesta visita&quot;);</span>
+        }
+<span class="fc" id="L79">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
