@@ -698,9 +698,67 @@ As telas usam dados fictícios locais. Não marcar RF17/RF18 como requisitos com
 
 ![Burndown da Sprint 2 (27/10/2026 a 09/11/2026)](imagens/Burndown_sprint2.png)
 
-**Leitura do gráfico:** o trabalho restante cai de aproximadamente 490 para 120 em 28/10 e depois diminui gradualmente até perto de zero em 09/11. O painel mostra `0%` concluído, `0` restante e variação de escopo `-490`; os indicadores precisam ser reconciliados com os dados do Azure. **[PENDENTE DE EVIDÊNCIA — confirmar o relatório e registrar a análise formal de planejado versus realizado com a equipe.]**
+**Leitura do gráfico:** o trabalho restante parte de aproximadamente 490 em 27/10, cai para cerca de 120 em 28/10 e diminui gradualmente até perto de zero em 09/11. O painel do Azure mostra `0%` concluído, `0` restante e variação de escopo `-490`.
 
-**Revisão da Sprint 2:** o estado atualmente verificado inclui a integração da UI web autenticada de RF06 à API, incorporada posteriormente pelo PR #56; o modo demonstrativo continua usando mocks, assim como o mobile. **[PENDENTE DE EVIDÊNCIA — review/aceite da sprint, impedimentos encontrados e ações de melhoria definidas para a sprint seguinte não constam no material fornecido; validar com a equipe.]**
+**Planejado versus realizado (dados do relatório exportado do Azure, 63 Tasks e 10 PBIs):**
+
+| Indicador | Planejado | Realizado no fechamento | Observação |
+|---|---:|---:|---|
+| Tasks | 63 | 56 `Done` (88,9%) | 7 Tasks (11,1%) migradas para a Sprint 3 |
+| PBIs | 10 | 6 `Done` (60%) e 4 `Doing` | `Doing`: PBI 12 (RF06), PBI 17 (RF11), PBI 18 (RF02 mobile) e PBI 19 (RF17/RF18) |
+| Estimativa dos PBIs com horas | 103h (8 PBIs) | 72,5h em PBIs `Done` (70,4%) | PBI 12 (13,5h) e PBI 17 (17h) ficaram abertos por uma Task cada (#3602 e #3640); PBIs 18 e 19 não têm estimativa |
+| Estimativa por Task | não registrada | não registrada | O relatório não traz horas por Task nem horas consumidas |
+
+**Indicadores inconsistentes e como interpretá-los:**
+
+| Indicador | Por que é inconsistente | Hipótese a confirmar no Azure |
+|---|---|---|
+| Valor inicial ≈ 490 | A soma das estimativas dos PBIs é 103h; o 490 não corresponde a essa soma. O relatório exportado não traz `Remaining Work` por Task, então a unidade e a composição do 490 não podem ser reconciliadas só com o material disponível. | O gráfico pode estar somando `Remaining Work` das Tasks (campo não exportado) ou outra unidade, como pontos ou contagem ponderada. |
+| Queda de ≈490 para ≈120 em 28/10 | Queda de cerca de 75% em um dia, sem relação com a conclusão real das Tasks (a maior parte foi fechada ao longo da sprint). | Atualização em lote do campo de horas (por exemplo, zerar `Remaining Work` ou ajustar estimativas em massa) no início da sprint. |
+| `0%` concluído e `0` restante | Os dois valores só são compatíveis se o trabalho tiver saído do escopo, não se tiver sido "queimado" como concluído. | O percentual é calculado sobre `Completed Work`, que não foi preenchido; as Tasks foram fechadas mudando só o estado. |
+| Variação de escopo `-490` | Igual ao valor inicial inteiro, ou seja, todo o escopo aparece como removido. | Zerar o `Remaining Work` de Tasks fechadas, ou mover Tasks para outra iteração (as 7 migradas para a Sprint 3), é contabilizado como redução de escopo. |
+
+**Conclusão da leitura:** o gráfico mostra que a equipe encerrou a sprint com o restante perto de zero, mas ele **não** serve como evidência de esforço realizado. As Tasks não têm horas planejadas nem consumidas, e o `Completed Work` não foi preenchido. A evidência confiável do realizado é a contagem de Tasks e PBIs por estado (tabela acima). Para a próxima sprint, o encaminhamento é registrar `Original Estimate`, `Remaining Work` e `Completed Work` em cada Task e atualizá-los diariamente.
+
+**[PENDENTE DE VALIDAÇÃO — conferir as hipóteses acima no Azure (Sprints > Burndown e histórico dos work items) antes de afirmar a causa de cada indicador.]**
+
+### Revisão da Sprint 2
+
+**Entregas aceitas conforme o relatório do Azure e o código verificado:**
+
+| Entrega | Situação |
+|---|---|
+| RF04 — integração de estudos web/API (PBI 10) | Concluída (5/5 Tasks); `responsibleId` UUID e limite de participantes confirmados no código |
+| RF05 — critérios de inclusão/exclusão (PBI 11) | Concluída (7/7) |
+| RF07 — estados dos estudos (PBI 13) | Concluída (5/5) |
+| RF08 — candidatos (PBI 14) | Concluída (7/7) |
+| RF09 — elegibilidade (PBI 15) | Concluída (7/7) |
+| RF10 — consentimento simulado (PBI 16) | Concluída (7/7); web registra apenas o aceite padrão |
+| RF06 — visitas previstas (PBI 12) | 6/7; integração web/API autenticada incorporada em 10/11 (PR #56), após o encerramento da sprint |
+| RF11 — inclusão de participantes (PBI 17) | 6/7; teste de concorrência real pendente (Task #3640) |
+| RF02 mobile (PBI 18) e RF17/RF18 (PBI 19) | Parciais; telas e login com dados simulados, sem integração à API |
+
+**Impedimentos e dificuldades identificados nos registros:**
+
+- Sete Tasks não foram concluídas no prazo e migraram para a Sprint 3 (detalhadas no resumo final abaixo).
+- As Tasks de QA #3602, #3640 e #3705 estavam sob responsabilidade de Antonio e acabaram reatribuídas a Leonardo, o que concentrou a validação no fim do ciclo.
+- No mobile, o contrato de login, o cliente HTTP, o armazenamento seguro do token e os testes de login real (#3694, #3695, #3697 e #3698) não foram concluídos.
+- O registro de horas no Azure ficou incompleto (sem horas por Task), o que impede analisar o burndown.
+
+**Ações de melhoria acordadas e aplicadas durante a sprint:** as já listadas em §7.1 ("Melhorias efetivamente aplicadas na Sprint 2": CI em todas as branches, `PBI-XX_Task #XXX` no modelo de PR, integração de estudos concluída e ampliação dos testes de recrutamento).
+
+**Encaminhamentos para a Sprint 3:** acompanhar as sete Tasks migradas nos PBIs #3930 e #3835, executar o teste de concorrência real de RF11 e o E2E de RF06, preencher horas por Task e atualizar o Azure diariamente.
+
+**[PENDENTE DE EVIDÊNCIA — data da Sprint Review, participantes e decisões efetivamente aprovadas não constam no material; preencher com os dados reais:]**
+
+| Campo | Informação |
+|---|---|
+| Data da Sprint Review | [PREENCHER] |
+| Participantes | [PREENCHER] |
+| Entregas demonstradas e aceitas | [PREENCHER] |
+| Decisões e ações definidas na retrospectiva | [PREENCHER] |
+
+---
 
 
 ### 7.3 Contribuição web de Raiff e rastreabilidade das Tasks
@@ -909,6 +967,66 @@ O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de
 
 **Para fechar esta seção:** registrar a data real da Sprint Review, responsáveis presentes, entregas aceitas, impedimentos relatados e decisões efetivamente aprovadas. Se uma informação não estiver disponível, manter “não confirmado”, em vez de preencher como se tivesse ocorrido.
 
+### 7.8 Contribuição de Alissom e rastreabilidade das Tasks
+
+Alissom atuou no **backend na Sprint 1** e como **gerente/líder técnico na Sprint 2**. Este resumo identifica suas entregas e as Tasks sob sua responsabilidade. Os estados de Task seguem o relatório do Azure descrito em §7.2 e o planejamento descrito em §7.1; `Done` registra o trabalho no Azure, mas não substitui os resultados de teste da seção 5. A coluna de evidência no Git deve receber os links reais de PRs e commits antes da publicação.
+
+**Sprint 1 — base backend, autenticação, persistência e estudos (32h planejadas):**
+
+| PBI / RF | Tarefa planejada (§7.1) | Estimativa | Evidência no Git |
+|---|---|---:|---|
+| PBI 01 — arquitetura | Configurar PostgreSQL e Docker Compose | 2h | [PENDENTE: PR/commit] |
+| PBI 02 — estrutura | Criar projeto Spring Boot | 2h | [PENDENTE: PR/commit] |
+| PBI 02 — estrutura | Configurar JPA/PostgreSQL | 2h | [PENDENTE: PR/commit] |
+| PBI 02 — estrutura | Configurar Swagger/OpenAPI | 1h | [PENDENTE: PR/commit] |
+| PBI 03 — RF01 | Modelar User e Role | 2h | [PENDENTE: PR/commit] |
+| PBI 03 — RF01 | Criar migration | 1h | [PENDENTE: PR/commit] |
+| PBI 03 — RF01 | Criar UserRepository | 1h | [PENDENTE: PR/commit] |
+| PBI 03 — RF01 | Criar UserService | 2h | [PENDENTE: PR/commit] |
+| PBI 03 — RF01 | Criar endpoints de usuários | 3h | [PENDENTE: PR/commit] |
+| PBI 04 — RF02 | Criar serviço de autenticação | 3h | [PENDENTE: PR/commit] |
+| PBI 04 — RF02 | Criar endpoint de login | 1,5h | [PENDENTE: PR/commit] |
+| PBI 04 — RF02 | Configurar hash de senha | 1h | [PENDENTE: PR/commit] |
+| PBI 05 — RF03 | Implementar autorização por perfil | 2,5h | [PENDENTE: PR/commit] |
+| PBI 06 — RF04 | Modelar entidade Study | 2h | [PENDENTE: PR/commit] |
+| PBI 06 — RF04 | Criar migration e repository | 1,5h | [PENDENTE: PR/commit] |
+| PBI 06 — RF04 | Criar StudyService | 2h | [PENDENTE: PR/commit] |
+| PBI 06 — RF04 | Criar endpoints REST | 2,5h | [PENDENTE: PR/commit] |
+| **Total** | | **32h** | |
+
+O total confere com a estimativa por pessoa do planejamento da Sprint 1 (Alissom 32h). A base backend de usuários, autenticação e estudos foi incorporada pelo PR #18 (`5643e89`, 26/10), conforme §7.1; o histórico não permite, por si só, separar a autoria de cada Task dentro desse PR.
+
+**Sprint 2 — líder técnico e regras de negócio do recrutamento (13 Tasks, todas `Done`):**
+
+| RF / PBI | Task Azure | Entrega registrada | Critério de pronto da Task | Evidência no Git |
+|---|---:|---|---|---|
+| RF04 / PBI 10 | #3582 | Revisão do PR de integração de estudos, sem perder telas, `StudyValidation` e testes web | Merge na `main` sem perda de trabalho e CI verde | [PENDENTE: PR/commit] |
+| RF05 / PBI 11 | #3588 | Modelo dos critérios: tipo (`INCLUSAO`/`EXCLUSAO`), texto, ordem, vínculo N:1 com `Study` e permissões (Pesquisador C/L/A, Coordenador L) | Modelo e permissões aprovados antes de codar | [PENDENTE: PR/commit] |
+| RF05 / PBI 11 | #3590 | DTOs, validações, service e endpoints REST em `/api/studies/{studyId}/criteria` com `@PreAuthorize` e Swagger | Criar, listar e alterar funcionando, com erros 400/403/404 corretos | [PENDENTE: PR/commit] |
+| RF06 / PBI 12 | #3596 | Modelo de visita prevista (nome, ordem ou dia relativo, janela) e de atividades, ligado a `Study`; cronograma do protocolo, não agendamento (RF12) | Modelo aprovado e fora de conflito com RF12 | [PENDENTE: PR/commit] |
+| RF06 / PBI 12 | #3597 | Entidades, migrations Flyway e repositories de visita prevista e atividade, com chaves estrangeiras | Backend sobe com `ddl-auto=validate` | [PENDENTE: PR/commit] |
+| RF07 / PBI 13 | #3604 | Matriz de transições entre `PLANEJAMENTO`, `RECRUTAMENTO`, `EXECUCAO` e `ENCERRADO`, com perfis autorizados | Matriz documentada e aprovada | [PENDENTE: PR/commit] |
+| RF07 / PBI 13 | #3605 | Endpoint de mudança de estado e método no `StudyService` com o enum `StudyStatus`; transição inválida gera erro de negócio/conflito | Transições válidas funcionam; inválidas retornam erro claro | [PENDENTE: PR/commit] |
+| RF08 / PBI 14 | #3610 | Modelo `Candidate`: identificador e nome fictícios, vínculo N:1 com `Study`, status inicial, permissões (Coordenador C/L/A, Pesquisador L) e unicidade por estudo | Modelo aprovado antes da implementação | [PENDENTE: PR/commit] |
+| RF08 / PBI 14 | #3612 | DTOs, validações, service e endpoints em `/api/studies/{studyId}/candidates`; estudo inexistente retorna 404 e duplicidade retorna conflito | Cadastro e consulta funcionando no Swagger, com erros corretos | [PENDENTE: PR/commit] |
+| RF09 / PBI 15 | #3618 | Semântica da avaliação: cada critério recebe `SATISFEITO`, `NAO_SATISFEITO` ou `PENDENTE`; resultado `ELEGIVEL`, `INELEGIVEL` ou `PENDENTE` | Regra escrita no PBI e aprovada pelo time | [PENDENTE: PR/commit] |
+| RF10 / PBI 16 | #3626 | Registro mínimo do consentimento simulado: candidato, decisão, data e hora, usuário que registrou e observação fictícia; permissões definidas | Registro mínimo aprovado | [PENDENTE: PR/commit] |
+| RF10 / PBI 16 | #3627 | Entidade e migration de consentimento, com chave estrangeira para o candidato e unicidade por candidato | Backend sobe com `ddl-auto=validate` | [PENDENTE: PR/commit] |
+| RF11 / PBI 17 | #3634 | Regra de vaga e duplicidade (incluídos versus `participantLimit`; unicidade `study_id` + `candidate_id`) e estratégia contra concorrência | Estratégia aprovada e registrada no PBI | [PENDENTE: PR/commit] |
+
+**Consistência com o código verificado.** As decisões de modelagem e de regras acima aparecem implementadas no estado examinado do repositório: avanço sequencial entre os estados do estudo com validação de transições (RF07), resultado `PENDENTE` além de `ELEGIVEL` e `INELEGIVEL` (RF09), aceite único por candidato (RF10) e inclusão transacional com bloqueio pessimista do estudo (`StudyRepository.findByIdForUpdate`, RF11). Essa consistência indica que as definições foram seguidas na implementação; não comprova, por si só, a autoria dos commits, que depende dos links da coluna de evidência.
+
+**Papel de líder técnico na Sprint 2:** além das Tasks acima, Alissom coordenou a definição dos modelos e regras que serviram de base para a implementação de Leonardo (backend), Raiff e João Gabriel (web) e para a validação de Antonio (QA): matrizes de transição e permissões, semântica de elegibilidade, registro mínimo de consentimento e estratégia de concorrência. As Tasks de definição (#3588, #3596, #3604, #3610, #3618, #3626 e #3634) têm como critério de pronto a aprovação do modelo antes da implementação.
+
+**Pendências ligadas ao Alissom:**
+
+- Preencher a coluna "Evidência no Git" das duas tabelas com links de PRs e commits.
+- Consolidar com a equipe a data, os participantes e as decisões da Sprint Review da Sprint 2 (tabela do Bloco 1).
+- Validar com o responsável pelo Azure as hipóteses sobre os indicadores do burndown (Bloco 1).
+- Coordenar com a equipe a escolha do commit de entrega, a criação da tag `release1` e a publicação da GitHub Release (Bloco 4).
+
+---
+
 ## 8. Evidências, versão, tag e GitHub Release
 
 ### Versão verificada e identificação formal
@@ -924,7 +1042,31 @@ O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de
 | Referência principal com integração RF04 | Commit `3b4bc17` aparece no histórico local; isso não identifica a release nem comprova aprovação histórica |
 
 Não criar tag ou GitHub Release até a equipe aprovar o commit de entrega e confirmar as evidências. Após a aprovação, criar a tag anotada `release1` apontando para o commit efetivamente avaliado, publicá-la e criar a GitHub Release associada, com resumo, resultados de teste e link para este README. Registrar aqui o hash e as URLs reais após a publicação; não usar o `HEAD` atual automaticamente.
+#### Roteiro de fechamento da tag e da GitHub Release (coordenação: Alissom)
 
+1. **Escolher o commit.** A equipe define, em conjunto, qual commit representa a Release 1. Ele deve conter, no mínimo, os fluxos RF01–RF11 integrados e este README. O commit `dd659cd` (merge do PR #56, integração web/API de RF06) é o ponto a partir do qual a implementação de RF06 está na `main`; se a equipe escolher um commit posterior, registrar o motivo.
+2. **Conferir a CI.** Verificar no GitHub Actions que a execução do commit escolhido passou (lint, testes e build web; `mvn verify` no backend). Registrar o link da execução.
+3. **Criar e publicar a tag anotada:**
+
+   ```bash
+   git tag -a release1 <COMMIT_APROVADO> -m "Release 1 — Estrutura e recrutamento"
+   git push origin release1
+   ```
+
+4. **Criar a GitHub Release** associada à tag, com resumo, resultados dos testes (seção 5) e link para este README (pela interface do GitHub em Releases > Draft a new release, ou `gh release create release1 --title "Release 1 — Estrutura e recrutamento" --notes-file <arquivo>`).
+5. **Atualizar o cabeçalho deste README** com os valores reais:
+
+   | Campo | Valor a registrar |
+   |---|---|
+   | Tag `release1` | [PREENCHER: confirmada em `<data>`] |
+   | Commit da release | [PREENCHER: hash completo] |
+   | GitHub Release | [PREENCHER: URL] |
+   | Data efetiva da entrega | [PREENCHER] |
+   | Execução da CI | [PREENCHER: URL do GitHub Actions] |
+
+6. **Repetir ou conferir os testes no commit da tag**, para que os números da seção 5 passem a estar vinculados à versão entregue, e remover as ressalvas que dependem da ausência de tag.
+
+---
 ### Roteiro de apresentação
 
 1. Iniciar PostgreSQL, backend e web conforme o [README principal](../../README.md); usar somente contas e dados fictícios.
