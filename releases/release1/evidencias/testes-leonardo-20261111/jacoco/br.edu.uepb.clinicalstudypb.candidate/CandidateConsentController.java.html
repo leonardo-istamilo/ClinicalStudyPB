@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CandidateConsentController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.candidate</a> &gt; <span class="el_source">CandidateConsentController.java</span></div><h1>CandidateConsentController.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.candidate;
+
+import br.edu.uepb.clinicalstudypb.exception.ApiError;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping(&quot;/api/studies/{studyId}/candidates/{candidateId}/consent&quot;)
+@Tag(name = &quot;Consentimento&quot;, description = &quot;Registro e consulta da decisão simulada de consentimento (RF10).&quot;)
+public class CandidateConsentController {
+
+    private final CandidateConsentService consentService;
+
+<span class="fc" id="L31">    public CandidateConsentController(CandidateConsentService consentService) {</span>
+<span class="fc" id="L32">        this.consentService = consentService;</span>
+<span class="fc" id="L33">    }</span>
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize(&quot;hasRole('COORDENADOR')&quot;)
+    @Operation(
+            summary = &quot;Registrar decisão simulada de consentimento (COORDENADOR)&quot;,
+            description = &quot;O corpo pode ser omitido para compatibilidade; nesse caso, registra ACEITO. &quot;
+                    + &quot;Use somente observações fictícias, sem dados clínicos reais.&quot;)
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+            required = false,
+            description = &quot;Decisão e observação fictícias. Omitir o corpo registra ACEITO.&quot;,
+            content = @Content(schema = @Schema(implementation = CandidateConsentRequest.class)))
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Decisão de consentimento registrada&quot;,
+                    content = @Content(schema = @Schema(implementation = CandidateConsentResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Decisão ausente ou observação maior que 500 caracteres&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Autenticação obrigatória&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Apenas coordenadores podem registrar consentimento&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Candidato ou usuário autenticado não encontrado&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;Consentimento já registrado para o candidato&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;422&quot;, description = &quot;Candidato ou estudo em situação incompatível&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public CandidateConsentResponse accept(
+            @PathVariable UUID studyId,
+            @PathVariable UUID candidateId,
+            @Valid @RequestBody(required = false) CandidateConsentRequest request,
+            Authentication authentication) {
+<span class="fc" id="L67">        return consentService.accept(studyId, candidateId, request, authentication.getName());</span>
+    }
+
+    @GetMapping
+    @PreAuthorize(&quot;hasAnyRole('PESQUISADOR','COORDENADOR')&quot;)
+    @Operation(
+            summary = &quot;Consultar consentimento registrado do candidato&quot;,
+            description = &quot;Retorna 404 se o candidato não existir no estudo ou se ainda não tiver consentimento registrado.&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Decisão simulada do candidato&quot;,
+                    content = @Content(schema = @Schema(implementation = CandidateConsentResponse.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Autenticação obrigatória&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Perfil sem permissão para consultar consentimento&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Candidato ou consentimento não encontrado&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public CandidateConsentResponse get(
+            @PathVariable UUID studyId, @PathVariable UUID candidateId) {
+<span class="fc" id="L87">        return consentService.get(studyId, candidateId);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

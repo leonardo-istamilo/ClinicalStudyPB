@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VisitActivityController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.visit</a> &gt; <span class="el_source">VisitActivityController.java</span></div><h1>VisitActivityController.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.visit;
+
+import br.edu.uepb.clinicalstudypb.exception.ApiError;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping(&quot;/api/studies/{studyId}/visits/{visitId}/activities&quot;)
+@Tag(name = &quot;Atividades previstas (RF06)&quot;, description = &quot;Atividades planejadas dentro de cada visita prevista.&quot;)
+public class VisitActivityController {
+
+    private final VisitActivityService visitActivityService;
+
+<span class="fc" id="L32">    public VisitActivityController(VisitActivityService visitActivityService) {</span>
+<span class="fc" id="L33">        this.visitActivityService = visitActivityService;</span>
+<span class="fc" id="L34">    }</span>
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize(&quot;hasRole('PESQUISADOR')&quot;)
+    @Operation(summary = &quot;Criar atividade prevista (PESQUISADOR)&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Atividade prevista criada&quot;),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Nome ou dados da atividade inválidos&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Autenticação obrigatória&quot;),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Apenas pesquisadores podem criar atividades&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Visita prevista não encontrada&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;Ordem já usada nesta visita&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public VisitActivityResponse create(
+            @PathVariable UUID studyId,
+            @PathVariable UUID visitId,
+            @Valid @RequestBody VisitActivityRequest request) {
+<span class="fc" id="L55">        return visitActivityService.create(studyId, visitId, request);</span>
+    }
+
+    @GetMapping
+    @PreAuthorize(&quot;hasAnyRole('PESQUISADOR','COORDENADOR')&quot;)
+    @Operation(summary = &quot;Listar atividades previstas da visita&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Atividades previstas em ordem&quot;),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Autenticação obrigatória&quot;),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Perfil sem permissão para consultar atividades&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Visita prevista não encontrada&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public List&lt;VisitActivityResponse&gt; list(@PathVariable UUID studyId, @PathVariable UUID visitId) {
+<span class="fc" id="L69">        return visitActivityService.list(studyId, visitId);</span>
+    }
+
+    @PutMapping(&quot;/{activityId}&quot;)
+    @PreAuthorize(&quot;hasRole('PESQUISADOR')&quot;)
+    @Operation(summary = &quot;Alterar atividade prevista (PESQUISADOR)&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Atividade prevista atualizada&quot;),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Nome ou dados da atividade inválidos&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Autenticação obrigatória&quot;),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Apenas pesquisadores podem alterar atividades&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Visita ou atividade não encontrada&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;Ordem já usada nesta visita&quot;,
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public VisitActivityResponse update(
+            @PathVariable UUID studyId,
+            @PathVariable UUID visitId,
+            @PathVariable UUID activityId,
+            @Valid @RequestBody VisitActivityRequest request) {
+<span class="fc" id="L91">        return visitActivityService.update(studyId, visitId, activityId, request);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

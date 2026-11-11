@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CandidateService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.candidate</a> &gt; <span class="el_source">CandidateService.java</span></div><h1>CandidateService.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.candidate;
+
+import br.edu.uepb.clinicalstudypb.exception.ConflictException;
+import br.edu.uepb.clinicalstudypb.exception.ResourceNotFoundException;
+import br.edu.uepb.clinicalstudypb.study.Study;
+import br.edu.uepb.clinicalstudypb.study.StudyRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+
+@Service
+public class CandidateService {
+
+    private final StudyRepository studyRepository;
+    private final CandidateRepository candidateRepository;
+
+<span class="fc" id="L20">    public CandidateService(StudyRepository studyRepository, CandidateRepository candidateRepository) {</span>
+<span class="fc" id="L21">        this.studyRepository = studyRepository;</span>
+<span class="fc" id="L22">        this.candidateRepository = candidateRepository;</span>
+<span class="fc" id="L23">    }</span>
+
+    /** Cadastra o candidato com status inicial CADASTRADO. Estudo inexistente → 404; identificador repetido no estudo → 409. */
+    @Transactional
+    public CandidateResponse create(UUID studyId, CandidateRequest req) {
+<span class="fc" id="L28">        Study study = studyRepository.findById(studyId)</span>
+<span class="fc" id="L29">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Estudo não encontrado&quot;));</span>
+<span class="fc" id="L30">        String code = req.code().trim().toUpperCase(Locale.ROOT);</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (candidateRepository.existsByStudyIdAndCode(studyId, code)) {</span>
+<span class="fc" id="L32">            throw new ConflictException(&quot;Já existe um candidato com o identificador &quot; + code + &quot; neste estudo&quot;);</span>
+        }
+<span class="fc" id="L34">        Candidate candidate = new Candidate();</span>
+<span class="fc" id="L35">        candidate.setStudy(study);</span>
+<span class="fc" id="L36">        candidate.setCode(code);</span>
+<span class="fc" id="L37">        candidate.setName(req.name().trim());</span>
+<span class="fc" id="L38">        candidate.setStatus(CandidateStatus.CADASTRADO);</span>
+<span class="fc" id="L39">        return CandidateResponse.from(candidateRepository.save(candidate));</span>
+    }
+
+    /** Lista os candidatos do estudo, ordenados pelo identificador. */
+    @Transactional(readOnly = true)
+    public List&lt;CandidateResponse&gt; list(UUID studyId) {
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (!studyRepository.existsById(studyId)) {</span>
+<span class="fc" id="L46">            throw new ResourceNotFoundException(&quot;Estudo não encontrado&quot;);</span>
+        }
+<span class="fc" id="L48">        return candidateRepository.findByStudyIdOrderByCodeAsc(studyId).stream()</span>
+<span class="fc" id="L49">                .map(CandidateResponse::from)</span>
+<span class="fc" id="L50">                .toList();</span>
+    }
+
+    /** Candidato de outro estudo (ou inexistente) devolve 404. */
+    @Transactional(readOnly = true)
+    public CandidateResponse get(UUID studyId, UUID candidateId) {
+<span class="fc" id="L56">        return candidateRepository.findByIdAndStudyId(candidateId, studyId)</span>
+<span class="fc" id="L57">                .map(CandidateResponse::from)</span>
+<span class="fc" id="L58">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Candidato não encontrado&quot;));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

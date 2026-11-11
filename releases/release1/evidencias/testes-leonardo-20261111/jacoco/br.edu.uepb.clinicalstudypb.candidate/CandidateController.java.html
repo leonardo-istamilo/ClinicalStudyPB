@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CandidateController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">clinicalstudypb</a> &gt; <a href="index.source.html" class="el_package">br.edu.uepb.clinicalstudypb.candidate</a> &gt; <span class="el_source">CandidateController.java</span></div><h1>CandidateController.java</h1><pre class="source lang-java linenums">package br.edu.uepb.clinicalstudypb.candidate;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.UUID;
+
+/** RF08 — candidatos de um estudo. Cadastro: COORDENADOR. Consulta: COORDENADOR e PESQUISADOR. */
+@RestController
+@RequestMapping(&quot;/api/studies/{studyId}/candidates&quot;)
+@Tag(name = &quot;Candidatos&quot;, description = &quot;Candidatos vinculados a um estudo (RF08). Use apenas dados fictícios.&quot;)
+public class CandidateController {
+
+    private final CandidateService candidateService;
+
+<span class="fc" id="L27">    public CandidateController(CandidateService candidateService) {</span>
+<span class="fc" id="L28">        this.candidateService = candidateService;</span>
+<span class="fc" id="L29">    }</span>
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize(&quot;hasRole('COORDENADOR')&quot;)
+    @Operation(summary = &quot;Cadastrar candidato (COORDENADOR)&quot;)
+    public CandidateResponse create(@PathVariable UUID studyId, @Valid @RequestBody CandidateRequest request) {
+<span class="fc" id="L36">        return candidateService.create(studyId, request);</span>
+    }
+
+    @GetMapping
+    @PreAuthorize(&quot;hasAnyRole('PESQUISADOR','COORDENADOR')&quot;)
+    @Operation(summary = &quot;Listar candidatos do estudo&quot;)
+    public List&lt;CandidateResponse&gt; list(@PathVariable UUID studyId) {
+<span class="fc" id="L43">        return candidateService.list(studyId);</span>
+    }
+
+    @GetMapping(&quot;/{candidateId}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('PESQUISADOR','COORDENADOR')&quot;)
+    @Operation(summary = &quot;Buscar candidato por id&quot;)
+    public CandidateResponse get(@PathVariable UUID studyId, @PathVariable UUID candidateId) {
+<span class="fc" id="L50">        return candidateService.get(studyId, candidateId);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
