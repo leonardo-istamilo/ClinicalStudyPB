@@ -544,7 +544,7 @@ Essas ações são comprovadas pelo histórico como melhorias executadas durante
 |---|---|---|---|
 | #3602 — Verificar testes de API e componentes de visitas previstas | Antonio (QA), conforme esclarecimento de Leonardo | Leonardo Ferreira | PBI #3930 — Pendências de QA; Task `Doing`, PBI `To Do` |
 | #3640 — Criar teste de integração de limite e concorrência | Antonio (QA), conforme esclarecimento de Leonardo | Leonardo Ferreira | PBI #3930 — Pendências de QA; Task `Doing`, PBI `To Do` |
-| #3705 — Validar Meus Estudos e Minhas Visitas em emulador/dispositivo | Antonio (QA), conforme esclarecimento de Leonardo | Leonardo Ferreira | PBI #3930 — Pendências de QA; Task `Doing`, PBI `To Do` |
+| #3705 — Validar Meus Estudos e Minhas Visitas     em emulador/dispositivo | Antonio (QA), conforme esclarecimento de Leonardo | Leonardo Ferreira | PBI #3930 — Pendências de QA; Task `Doing`, PBI `To Do` |
 | #3694, #3695, #3697 e #3698 — contrato, cliente HTTP, sessão segura e testes de login mobile real | Joaquim Laureano | Joaquim Laureano | PBI #3835 — RF17: Consultar estudos do participante no aplicativo mobile; Tasks `Doing`, PBI `To Do` |
 
 As tabelas detalhadas abaixo preservam os estados e responsáveis exibidos no relatório exportado, para manter a rastreabilidade da fonte. Para interpretar o fechamento e a atribuição por sprint, aplicar a correção acima. A migração organiza o trabalho restante; não comprova execução dos testes de QA nem integração do mobile à API. As capturas foram fornecidas na conversa e ainda não possuem arquivos vinculados neste repositório.
@@ -820,7 +820,82 @@ Este resumo identifica as entregas sob responsabilidade de João Gabriel. **<O e
 **Comportamento e limites que precisam constar na apresentação:** o estudo é criado em `PLANEJAMENTO` e a edição não altera o estado, que é gerenciado pela transição do RF07. O backend exige que o responsável seja um PESQUISADOR ativo; o ADMIN escolhe entre os pesquisadores ativos e o PESQUISADOR é o responsável pelos estudos que cria. O ADMIN não lê nem escreve critérios e visitas, e o COORDENADOR só consulta. A API não oferece exclusão nem busca individual de critérios, visitas e atividades, por isso a edição localiza o registro na lista do estudo. As visitas previstas formam o cronograma do protocolo e não são agendamentos de participantes. As regras definitivas (ordem única por estudo e por visita, responsável válido, permissões) são validadas no backend, não somente na interface, e o backend não restringe a edição de critérios e visitas pelo estado do estudo nem pelo responsável. Os limites numéricos de ordem, dia e tolerância são regras de interface. A autenticação mobile continua demonstrativa e não deve aparecer como entrega integrada da Release 1.
 
 
-### 7.6 Revisão das sprints — fatos e decisões ainda a validar
+### 7.6 Contribuição mobile de Joaquim e rastreabilidade das Tasks
+
+Esta seção apresenta as entregas realizadas por Joaquim Laureano no desenvolvimento do módulo mobile do ClinicalStudyPB, utilizando React Native, Expo, Expo Router e TypeScript.
+
+As implementações contemplam a estrutura inicial do aplicativo, navegação, telas demonstrativas do participante, validações de login, testes automatizados e documentação. A integração com a API real permanece pendente.
+
+**Sprint 1 — Estrutura inicial e protótipo mobile:**
+
+| Área | Contribuição | Evidência no repositório |
+|---|---|---|
+| Estrutura mobile | Configuração inicial do projeto React Native com Expo e TypeScript | `mobile/package.json` |
+| Navegação | Configuração das rotas e estrutura inicial de navegação com Expo Router | `mobile/src/app/` |
+| Protótipo | Desenvolvimento da interface inicial do Portal do Participante | `mobile/src/app/index.tsx` |
+| Testes | Configuração inicial dos testes mobile utilizando Jest | `mobile/__tests__/` |
+| Documentação | Documentação inicial de instalação e execução do aplicativo | `mobile/README.md` |
+
+**Sprint 2 — Login e telas do participante:**
+
+| Task Azure | Implementação realizada | Situação |
+|---|---|---|
+| #3696 | Login com validação de e-mail e senha, tratamento de erros, carregamento e autenticação simulada | Concluída |
+| #3701 | Alinhamento visual das telas e documentação dos campos para futura integração | Concluída; contrato sujeito à validação da equipe |
+| #3702 | Tela Meus Estudos com componentes reutilizáveis e estados de carregamento, vazio e erro | Concluída com mocks |
+| #3703 | Tela Minhas Visitas com próximas visitas, histórico e tratamento de estados | Concluída com mocks |
+| #3704 | Testes automatizados dos componentes e estados das telas do participante | Concluída |
+
+**Arquivos principais desenvolvidos:**
+
+- `mobile/src/app/index.tsx` — tela de login.
+- `mobile/src/services/mockAuth.ts` — autenticação simulada.
+- `mobile/src/app/(participant)/studies.tsx` — tela Meus Estudos.
+- `mobile/src/app/(participant)/visits.tsx` — tela Minhas Visitas.
+- `mobile/src/components/` — componentes reutilizáveis de estudos, visitas e estados.
+- `mobile/src/mocks/` — dados simulados para desenvolvimento.
+- `mobile/src/theme.ts` — padronização visual.
+- `mobile/__tests__/` — testes automatizados.
+
+**Testes e validações:**
+
+Foi executado `npm run test:ci`, com os seguintes resultados:
+
+| Indicador | Resultado |
+|---|---|
+| Suítes de testes | 4 aprovadas |
+| Testes automatizados | 21 aprovados |
+| Cobertura de linhas | 90% |
+| Testes manuais do login | 6 cenários aprovados no Expo Web |
+
+Os testes manuais verificaram campos obrigatórios, formato de e-mail, credenciais incorretas, falha de rede simulada e navegação após login demonstrativo válido.
+
+Durante os testes automatizados, foram observados avisos relacionados a chamadas sobrepostas de `act()`, embora a execução final tenha aprovado todos os testes. A correção desses avisos permanece como melhoria técnica.
+
+**Integração e colaboração:**
+
+As funcionalidades foram desenvolvidas em branches específicas e submetidas à revisão da equipe por meio de Pull Requests.
+
+A PR #52 integrou contribuições da branch `feature-mobile`. Posteriormente, o README do módulo foi atualizado com as funcionalidades implementadas, instruções de execução, resultados dos testes e limitações atuais.
+
+**Pendências transferidas para a Sprint 3:**
+
+| Task Azure | Atividade pendente |
+|---|---|
+| #3694 | Definir contrato de login mobile e configurar URL da API |
+| #3695 | Criar cliente HTTP e serviço de autenticação integrado ao backend |
+| #3697 | Implementar armazenamento seguro de token, proteção de rotas e logout |
+| #3698 | Atualizar testes para autenticação real |
+
+Essas atividades foram transferidas para o PBI #3835, mantendo Joaquim como responsável.
+
+**Limitações da entrega:**
+
+O módulo mobile da Release 1 possui telas navegáveis e comportamentos demonstrativos, mas ainda não realiza autenticação real nem consulta estudos e visitas por meio da API.
+
+Portanto, RF02 mobile e RF17/RF18 não devem ser apresentados como requisitos integralmente integrados ao backend nesta release.
+
+### 7.7 Revisão das sprints — fatos e decisões ainda a validar
 
 O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de melhoria. **Não foi fornecida ata formal que comprove as decisões a seguir**; por isso, separar fatos técnicos verificados de propostas para discussão, sem fabricar uma retrospectiva.
 
