@@ -2,6 +2,8 @@
 
 O relatorio usa os testes existentes dos modulos em que Leonardo trabalhou. O texto descreve o que foi verificado, sem atribuir autoria exclusiva de arquivos compartilhados e sem apresentar validacoes pendentes como concluidas.
 
+Complemento de 11/11/2026: foram adicionados nove testes de atividades previstas. A nova suite passou com 250 testes e o mesmo recorte de oito servicos atingiu 92,44%. Consulte o [relatorio complementar](../releases/release1/evidencias/testes-leonardo-20261111/README.md) e o [registro com o log e a identificacao das fontes](../releases/release1/evidencias/testes-leonardo-20261111/execucao.md). O relatorio original de 10/11 foi preservado.
+
 ## 1. Conferir ambiente e codigo
 
 Na raiz do projeto, em PowerShell:
@@ -31,6 +33,14 @@ Confirmar codigo 0 e BUILD SUCCESS. Em caso de falha, guardar o erro e investiga
 ```
 
 O arquivo gerado e releases/release1/evidencias/testes-leonardo/README.md. O script copia os XML Surefire e o HTML/XML JaCoCo para a mesma pasta. Execute imediatamente apos os testes, sem trocar de commit ou alterar o backend. Guarde junto o log do passo 2 e as versoes Java/Maven. Se a politica do PowerShell bloquear o script, informe a mensagem antes de alterar configuracoes do Windows.
+
+Para preservar uma execucao anterior, escolha outra pasta. Quando ha alteracoes locais ainda sem commit, o modo abaixo identifica o commit-base e copia as fontes/POM com hashes; nao apresenta o HEAD como se contivesse essas alteracoes:
+
+```powershell
+& .\scripts\gerar-relatorio-testes-leonardo.ps1 -PastaSaida 'releases/release1/evidencias/testes-leonardo-20261111' -IncluirSnapshotLocal
+```
+
+Use uma pasta nova por execucao para nao misturar evidencias. Confirme o resultado do Maven antes de consolidar: o gerador le os XML, mas nao executa os testes nem atesta sozinho o sucesso do verify.
 
 ## 4. Conferir os cenarios
 

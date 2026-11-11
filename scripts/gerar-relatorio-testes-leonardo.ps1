@@ -1,5 +1,9 @@
 ﻿# Executar depois de: mvn.cmd -f backend/pom.xml "-DforkCount=1" clean verify
 # Consolida os XML existentes; nao executa testes nem modifica o codigo Java.
+param(
+    [string]$PastaSaida = 'releases/release1/evidencias/testes-leonardo',
+    [switch]$IncluirSnapshotLocal
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $git = (Get-Command git -ErrorAction SilentlyContinue).Source
@@ -7,13 +11,14 @@ if (-not $git) { $git = 'C:\Program Files\Git\cmd\git.exe' }
 $commit = & $git -C $root rev-parse HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel identificar o commit.' }
 $changes = @(& $git -C $root status --porcelain -- backend)
-if ($changes.Count) { throw 'Ha alteracoes em backend. Registre o codigo antes de associar os resultados ao HEAD.' }
+if ($changes.Count -and -not $IncluirSnapshotLocal) { throw 'Ha alteracoes em backend. Registre o codigo ou use -IncluirSnapshotLocal para preservar o codigo testado sem atribui-lo apenas ao HEAD.' }
 $reports = Join-Path $root 'backend/target/surefire-reports'
 $coverage = Join-Path $root 'backend/target/site/jacoco/jacoco.xml'
 if (-not (Test-Path $coverage)) { throw 'Execute clean verify com sucesso antes de gerar o relatorio: jacoco.xml ausente.' }
 $files = @(Get-ChildItem $reports -Filter 'TEST-*.xml')
 if (-not $files.Count) { throw 'Relatorios Surefire ausentes.' }
 $testNames = @('CriterionServiceTest','PlannedVisitServiceTest','PlannedVisitApiTest','StudyStatusServiceTest','CandidateServiceTest','CandidateEvaluationTest','EligibilityEvaluationServiceTest','EligibilityEvaluationApiTest','CandidateConsentServiceTest','CandidateConsentGetApiTest','IncludedParticipantTest','IncludedParticipantServiceTest','ParticipantInclusionApiTest')
+if (Test-Path (Join-Path $root 'backend/src/test/java/br/edu/uepb/clinicalstudypb/visit/VisitActivityServiceTest.java')) { $testNames += 'VisitActivityServiceTest' }
 $serviceNames = @('criteria/CriterionService','visit/PlannedVisitService','visit/VisitActivityService','study/StudyService','candidate/CandidateService','candidate/EligibilityEvaluationService','candidate/CandidateConsentService','candidate/IncludedParticipantService')
 $rows = @(); $total = 0; $fail = 0; $errors = 0; $skipped = 0
 foreach ($file in $files) {
@@ -39,8 +44,21 @@ foreach ($pkg in $jacoco.report.package) {
 }
 if ($classRows.Count -ne $serviceNames.Count) { throw 'Faltam classes de negocio no JaCoCo.' }
 $percent = (100.0 * $covered / ($covered + $missed)).ToString('F2')
-$out = Join-Path $root 'releases/release1/evidencias/testes-leonardo'
+$out = [IO.Path]::GetFullPath((Join-Path $root $PastaSaida))
+$allowed = [IO.Path]::GetFullPath((Join-Path $root 'releases/release1/evidencias')) + [IO.Path]::DirectorySeparatorChar
+if (-not $out.StartsWith($allowed, [StringComparison]::OrdinalIgnoreCase)) { throw 'A pasta de saida deve ficar em releases/release1/evidencias.' }
 New-Item -ItemType Directory -Force $out | Out-Null
+$state = 'Backend sem alteracoes locais.'
+if ($changes.Count) {
+    $state = 'Commit-base mais alteracoes locais; codigo preservado em snapshot-backend. Nao atribuir esta execucao apenas ao commit-base.'
+    $snapshot = Join-Path $out 'snapshot-backend'
+    New-Item -ItemType Directory -Force $snapshot | Out-Null
+    Copy-Item -LiteralPath (Join-Path $root 'backend/src') -Destination $snapshot -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $root 'backend/pom.xml'), (Join-Path $root 'backend/lombok.config') -Destination $snapshot -Force
+    Get-ChildItem $snapshot -Recurse -File | ForEach-Object {
+        [pscustomobject]@{ Path=$_.FullName.Substring($snapshot.Length + 1); SHA256=(Get-FileHash $_.FullName -Algorithm SHA256).Hash }
+    } | Export-Csv (Join-Path $out 'snapshot-sha256.csv') -NoTypeInformation -Encoding UTF8
+}
 $date = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'E. South America Standard Time').ToString('yyyy-MM-dd HH:mm:ss')
 $lastResult = ($files | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss')
 $text = @"
@@ -51,12 +69,13 @@ Este relatorio consolida testes existentes relacionados as contribuicoes de Leon
 | Registro | Valor |
 |---|---|
 | Commit presente na consolidacao | $commit |
+| Estado do codigo testado | $state |
 | Consolidacao (America/Sao_Paulo) | $date |
 | Ultimo XML Surefire (horario local) | $lastResult |
 | Comando de execucao previsto | mvn.cmd -f backend/pom.xml "-DforkCount=1" clean verify |
 | Suite completa | $total testes; $fail falhas; $errors erros; $skipped ignorados |
 
-O gerador le XML existentes e exige backend sem alteracoes locais. O responsavel deve confirmar que clean verify foi executado neste commit e anexar o resultado do comando; o hash atual sozinho nao comprova a origem dos XML.
+O gerador le XML existentes. Quando ha alteracoes locais autorizadas, preserva as fontes em snapshot-backend e seus hashes em snapshot-sha256.csv. O responsavel deve confirmar que clean verify foi executado sobre esse codigo e anexar o resultado do comando; o hash atual sozinho nao comprova a origem dos XML.
 
 ## Testes relacionados ao trabalho de Leonardo
 
