@@ -793,9 +793,34 @@ Os merges comprovam sua atuação na integração. A realização de revisão fo
 | Registro da Release 1 | Atualizou o README principal e o relatório da release, adicionou burndowns e imagens do planejamento/Tasks da Sprint 1 | Commits [`0a2b2b7`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/0a2b2b7), [`3274028`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/3274028), [`29d665a`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/29d665a) e [`be69967`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/be69967), de 10/11/2026 |
 | Integração RF06 web/API | Efetuou o merge da implementação web de João | [PR #56](https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/56), merge [`dd659cd`](https://github.com/leonardo-istamilo/ClinicalStudyPB/commit/dd659cd), em 10/11/2026 |
 
+### 7.5 Contribuição web de João Gabriel e rastreabilidade das Tasks
+
+Este resumo identifica as entregas sob responsabilidade de João Gabriel. **<O estado técnico deve ser conferido no código desta branch;>** os estados de Task seguem o recorte do relatório do Azure descrito em §7.2. A atribuição e a titulação das Tasks devem ser confrontadas com o histórico final do Azure antes de publicar os IDs como evidência formal.
+
+**Sprint 1 — estudos e estrutura da web (RF04):**
+
+| Área | Contribuição de João Gabriel | Evidência verificável no repositório |
+|---|---|---|
+| Rotas e layout base | Layout compartilhado com menu lateral e cabeçalho e estrutura de rotas (Task #3265) | `web/src/app/Routes.tsx`; `web/src/shared/components/AppLayout.tsx` |
+| Listagem de estudos | Listagem com busca, filtro por estado e resumo (Task #3307) | `web/src/features/studies/pages/StudiesPage.tsx`; `components/StudyBadges.tsx`; `studyStatus.ts` |
+| Formulário de estudos | Cadastro e edição com validação e aviso de sucesso (Task #3308) | `web/src/features/studies/pages/StudyFormPage.tsx`; `components/StudyForm.tsx`; `validation/StudyValidation.ts` |
+| Integração com o backend | Serviço de API, estados de carregamento e erro, paginação e seleção do responsável, substituindo os dados fictícios (Task #3309) | `web/src/features/studies/services/studiesApi.ts`; `context/StudiesProvider.tsx` |
+| Protótipo navegável | Protótipo de dashboard e estudos (Task #3314) | `<docs/prototipos/web-estudos/ — conferir o caminho>` |
+
+**Sprint 2 — revisão da integração de estudos, critérios e visitas (RF04–RF06):**
+
+| RF | Tasks de João Gabriel no Azure | Implementação web verificada |
+|---|---|---|
+| RF04 (revisão e integração) | #3562, #3569, #3573 e #3578 | Revisão da branch de integração de estudos, execução de cadastro, listagem e edição com a API real, verificação do contrato (UUID, `responsibleId` e autorizações) e regressão ponta a ponta. |
+| RF05 | #3591 e #3592 | Listagem de critérios agrupada por inclusão e exclusão, formulário de cadastro e edição com permissão por perfil, e integração com a API (leitura para PESQUISADOR e COORDENADOR, escrita só para PESQUISADOR) |
+| RF06 | #3599 e #3600 | Telas de visitas previstas e atividades, com formulários de visita (dia previsto, ordem e tolerâncias) e de atividade, e integração com a API, com leitura e escrita nas mesmas permissões do RF05 |
+
+**Apoio transversal:** permissões de estudos, critérios e visitas em `web/src/features/auth/access.ts` (`studiesWrite`, `criteriaRead`, `criteriaWrite`, `visitsRead` e `visitsWrite`); montagem dos providers de estudos, critérios e visitas em `web/src/app/Routes.tsx`; movimentação do `FeedbackMessage` para `web/src/shared/components/`, reaproveitado pelas telas de estudos, critérios e visitas; testes de validação em Vitest para critérios e visitas (`criterionValidation.test.ts`, `visitValidation.test.ts` e `activityValidation.test.ts`, em `web/src/features/studies/`).
+
+**Comportamento e limites que precisam constar na apresentação:** o estudo é criado em `PLANEJAMENTO` e a edição não altera o estado, que é gerenciado pela transição do RF07. O backend exige que o responsável seja um PESQUISADOR ativo; o ADMIN escolhe entre os pesquisadores ativos e o PESQUISADOR é o responsável pelos estudos que cria. O ADMIN não lê nem escreve critérios e visitas, e o COORDENADOR só consulta. A API não oferece exclusão nem busca individual de critérios, visitas e atividades, por isso a edição localiza o registro na lista do estudo. As visitas previstas formam o cronograma do protocolo e não são agendamentos de participantes. As regras definitivas (ordem única por estudo e por visita, responsável válido, permissões) são validadas no backend, não somente na interface, e o backend não restringe a edição de critérios e visitas pelo estado do estudo nem pelo responsável. Os limites numéricos de ordem, dia e tolerância são regras de interface. A autenticação mobile continua demonstrativa e não deve aparecer como entrega integrada da Release 1.
 
 
-### 7.5 Revisão das sprints — fatos e decisões ainda a validar
+### 7.6 Revisão das sprints — fatos e decisões ainda a validar
 
 O documento acadêmico solicita, por sprint, entregas, impedimentos e ações de melhoria. **Não foi fornecida ata formal que comprove as decisões a seguir**; por isso, separar fatos técnicos verificados de propostas para discussão, sem fabricar uma retrospectiva.
 
@@ -861,6 +886,35 @@ Não criar tag ou GitHub Release até a equipe aprovar o commit de entrega e con
 **Limitações a explicar:** a aplicação usa dados fictícios; o consentimento demonstrado é simulado; `CADASTRADO` indica o status do cadastro do candidato e não substitui o registro de inclusão; as regras definitivas de elegibilidade, duplicidade e limite de vagas são verificadas pelo backend. A edição de candidatos não integra o contrato RF08 verificado e a autenticação mobile continua demonstrativa nesta release.
 
 As capturas correspondentes já estão relacionadas na seção 3. As evidências automatizadas da aplicação web constam da seção 5. **A demonstração deverá ser considerada preparada apenas após conferência dos dados e execução ou ensaio dos fluxos pela equipe.**
+
+### Roteiro detalhado da demonstração web — João Gabriel (RF04–RF06)
+
+**Finalidade:** preparar uma demonstração dos fluxos web de cadastro e gerenciamento de estudos, critérios de elegibilidade e visitas previstas com suas atividades, utilizando perfis reais do ambiente de desenvolvimento e dados fictícios. Este roteiro documenta a preparação; não representa, por si só, comprovação de ensaio ou apresentação já realizada.
+
+| Ordem | Requisito | Ação a apresentar na aplicação web | Perfil |
+|---:|---|---|---|
+| 1 | RF04 | Consultar a listagem de estudos, usando a busca por título ou responsável, o filtro por estado e a paginação | PESQUISADOR |
+| 2 | RF04 | Abrir "Novo estudo", enviar o formulário vazio e com término anterior ao início para mostrar a validação; cadastrar um estudo fictício e observar o aviso de sucesso | PESQUISADOR |
+| 3 | RF04 | Recarregar a página, autenticar-se novamente e mostrar que o estudo permanece na listagem; editar o estudo e explicar que o estado não é alterado pela edição | PESQUISADOR |
+| 4 | RF04 | Abrir o formulário e mostrar que o responsável é escolhido entre os pesquisadores ativos | ADMIN |
+| 5 | RF04 / RF03 | Consultar estudos sem as ações de cadastro e edição e tentar abrir `/studies/new` pelo endereço, observando o redirecionamento para acesso negado | COORDENADOR |
+| 6 | RF05 | Abrir "Critérios" de um estudo, mostrar a listagem agrupada por inclusão e exclusão, cadastrar um critério de cada tipo (um deles sem informar a ordem) e editar um critério | PESQUISADOR |
+| 7 | RF05 | Tentar cadastrar um critério com ordem já usada no mesmo tipo e mostrar a mensagem devolvida pela API | PESQUISADOR |
+| 8 | RF05 | Consultar os critérios sem ações de edição; em seguida, mostrar que o ADMIN não vê o link "Critérios" e é redirecionado ao tentar acessar o endereço diretamente | COORDENADOR / ADMIN |
+| 9 | RF06 | Abrir "Visitas", cadastrar uma visita com dia previsto e tolerâncias, adicionar atividades (com e sem ordem) e editar uma visita e uma atividade | PESQUISADOR |
+| 10 | RF06 | Repetir a ordem de uma visita para mostrar a mensagem da API; recarregar a página, autenticar-se novamente e mostrar que visitas e atividades permanecem | PESQUISADOR |
+| 11 | RF06 | Consultar visitas e atividades sem ações de edição; mostrar o redirecionamento do ADMIN para acesso negado | COORDENADOR / ADMIN |
+
+**Preparação sugerida no ambiente de testes (verificar antes da apresentação):**
+
+- Confirmar que as integrações de critérios (Task #3592) e de visitas (Task #3600) estão na branch utilizada; sem elas, as telas usam dados em memória e não demonstram persistência.
+- Confirmar que a API e o banco PostgreSQL estão disponíveis, que `VITE_API_BASE_URL` aponta para a API e que ADMIN, PESQUISADOR e COORDENADOR conseguem autenticar-se. A demonstração deve começar pelo formulário de login, não pela sessão demonstrativa de desenvolvimento.
+- Ter pelo menos um PESQUISADOR ativo cadastrado, para o ADMIN escolher o responsável de um estudo.
+- Reservar um estudo fictício para os cenários de critérios e visitas. Evitar alterar os critérios do estudo usado na demonstração de recrutamento, pois eles compõem o formulário de avaliação de elegibilidade.
+- Preparar antes um critério e uma visita com a ordem que será repetida nos cenários 7 e 10.
+- Nomear os dados criados de forma identificável (por exemplo, "DEMO"). A API não oferece exclusão de critérios, visitas e atividades, portanto os registros permanecem no banco.
+
+**Limitações a explicar:** a aplicação usa dados fictícios; a listagem de estudos é paginada e a busca e o filtro de estado atuam apenas na página exibida; o estado de um estudo é gerenciado pela transição do RF07, e o cadastro cria o estudo em `PLANEJAMENTO`; as visitas previstas formam o cronograma do protocolo e não são agendamentos de participantes; a API não oferece exclusão nem busca individual de critérios, visitas e atividades; as regras definitivas (responsável com perfil PESQUISADOR ativo, ordem única, permissões por perfil) são verificadas pelo backend, que também não restringe a edição de critérios e visitas pelo estado do estudo; os limites numéricos de ordem, dia e tolerância são regras de interface.
 
 ### Pendências para fechar o registro histórico
 
