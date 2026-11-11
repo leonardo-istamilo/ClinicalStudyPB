@@ -1027,6 +1027,95 @@ O total confere com a estimativa por pessoa do planejamento da Sprint 1 (Alissom
 - Validar com o responsável pelo Azure as hipóteses sobre os indicadores do burndown (Bloco 1).
 - Coordenar com a equipe a escolha do commit de entrega, a criação da tag `release1` e a publicação da GitHub Release (Bloco 4).
 
+### 7.9 Contribuição de Antonio (QA/DevOps) e rastreabilidade das Tasks
+
+Antonio Lins atuou como **QA/DevOps** nas Sprints 1 e 2. Este resumo identifica as Tasks sob sua responsabilidade, a infraestrutura de qualidade que ele configurou (testes, JaCoCo, lint e GitHub Actions) e os limites do que já foi comprovado. Os estados de Task seguem o planejamento (§7.1) e o relatório do Azure (§7.2); `Done` registra trabalho no Azure, mas não substitui os resultados de execução da seção 5. A coluna de evidência no Git deve receber os links reais de PRs e commits antes da publicação.
+
+**Sprint 1 — testes, CI e documentação inicial (18 Tasks; 25h planejadas; todas concluídas conforme as capturas da Sprint 1):**
+
+| PBI / RF | Tarefa planejada (§7.1) | Estimativa | Evidência no repositório |
+|---|---|---:|---|
+| PBI 01 — arquitetura | Criar estrutura inicial do README | 1h | `README.md` (raiz) |
+| PBI 02 — estrutura | Validar execução dos projetos | 1h | [PENDENTE: PR/commit] |
+| PBI 03 — RF01 | Criar testes backend | 2h | `UserServiceTest`, `UserApiTest` |
+| PBI 03 — RF01 | Criar testes web | 1,5h | `UsersProvider.test.tsx`, `userValidation.test.mjs`, `userApiContract.test.mjs` |
+| PBI 04 — RF02 | Testar autenticação backend | 1,5h | `AuthServiceTest`, `AuthApiTest`, `JwtServiceTest` |
+| PBI 04 — RF02 | Testar login web | 1,5h | `LoginPage.test.tsx` |
+| PBI 05 — RF03 | Criar testes de autorização | 2h | `routePermissions.test.mjs`, `RestSecurityErrorHandlerTest` |
+| PBI 06 — RF04 | Criar testes backend | 2h | `StudyServiceTest`, `StudyApiTest` |
+| PBI 06 — RF04 | Criar testes web | 1,5h | `studyValidation.test.mjs` |
+| PBI 08 — qualidade | Configurar testes backend | 1h | `backend/pom.xml` (Surefire/JUnit via Spring Boot Test) |
+| PBI 08 — qualidade | Configurar JaCoCo | 1h | `backend/pom.xml` (JaCoCo 0.8.12, gate de 80% das linhas) |
+| PBI 08 — qualidade | Configurar testes web | 1h | `web/package.json` (`npm test`: Vitest + `node --test`) |
+| PBI 08 — qualidade | Configurar GitHub Actions | 2h | `.github/workflows/ci.yml` |
+| PBI 08 — qualidade | Configurar lint | 1h | `web/package.json` (`npm run lint`, ESLint) |
+| PBI 08 — qualidade | Criar smoke test inicial | 1,5h | `LoginPage.test.tsx` — teste "renderiza o formulário de login (smoke test)" |
+| PBI 09 — documentação | Documentar escopo, equipe e stack | 1,5h | `README.md` (raiz) |
+| PBI 09 — documentação | Criar `releases/release1/README.md` | 1h | Este documento |
+| PBI 09 — documentação | Registrar planejamento da Sprint 1 | 1h | §7.1 deste documento |
+| **Total** | | **25h** | |
+
+O total confere com a estimativa por pessoa do planejamento da Sprint 1 (Antonio 25h). Os arquivos de teste citados são os existentes no repositório relacionados a cada Task; o mapeamento é por tema, e a autoria de cada arquivo depende dos links de commit/PR, pois vários testes são compartilhados com a equipe. Os commits `7df1fd5`, `fd1dc65`, `12e10df` e `6afc802` (§7.1) registram a adição de testes backend/web e de CI; **[CONFIRMAR: quais deles são de Antonio]**.
+
+**Sprint 2 — validações de QA (6 Tasks `Done` no recorte do Azure):**
+
+| RF / PBI | Task Azure | Validação registrada | Estado no relatório |
+|---|---:|---|---|
+| RF05 / PBI 11 | #3594 | Validar endpoints e componentes de critérios | Done |
+| RF07 / PBI 13 | #3608 | Verificar testes de API e bloqueio por perfil | Done |
+| RF08 / PBI 14 | #3616 | Validar API, componentes e regras de acesso | Done |
+| RF09 / PBI 15 | #3624 | Validar integração e componentes de elegibilidade | Done |
+| RF10 / PBI 16 | #3632 | Validar fluxo de consentimento e erros | Done |
+| RF02 mobile / PBI 18 | #3699 | Validar login/logout mobile contra API real e registrar evidências | Done (ver esclarecimento abaixo) |
+
+**Pendências de QA transferidas para a Sprint 3 (3 Tasks):**
+
+| RF / PBI | Task Azure | Tarefa | Sprint 2 | Sprint 3 e estado exibido |
+|---|---:|---|---|---|
+| RF11 / PBI 17 | #3640 | Criar teste de integração de limite e concorrência | Antonio (QA) | Leonardo Ferreira — PBI #3930; Task `Doing`, PBI `To Do` |
+| RF06 / PBI 12 | #3602 | Verificar testes de API e componentes de visitas previstas | Antonio (QA) | Leonardo Ferreira — PBI #3930; Task `Doing`, PBI `To Do` |
+| RF17/RF18 / PBI 19 | #3705 | Validar telas Meus Estudos e Minhas Visitas no emulador ou dispositivo | Antonio (QA) | Leonardo Ferreira — PBI #3930; Task `Doing`, PBI `To Do` |
+
+A responsabilidade original de Antonio nessas Tasks foi esclarecida por Leonardo; elas não compõem as atribuições originais dele na Sprint 2. A transferência organiza o trabalho restante e **não comprova** a execução desses testes: o teste de concorrência real de RF11 (#3640), o E2E de RF06 (#3602) e a validação das telas mobile (#3705, que usam dados simulados) seguem pendentes. Considerando as 63 Tasks da Sprint 2, o fechamento informado é de 56 concluídas e 7 migradas (§7.2).
+
+**Infraestrutura de qualidade configurada:**
+
+| Item | Configuração verificada no repositório | Limite |
+|---|---|---|
+| Testes backend | `mvn -B verify` no job `backend` do CI; suíte de 250 testes sem falhas na execução de 11/11/2026 (§5) | Testes de API usam Spring MVC Test com dependências simuladas; não equivalem a E2E contra PostgreSQL |
+| Testes web | `npm test` executa Vitest e `node --test`; 270 testes aprovados no merge `dd659cd` (§5) | Sem suíte E2E web |
+| JaCoCo | JaCoCo 0.8.12 no `pom.xml`; relatório em `target/site/jacoco`; **gate de 80% das linhas** (contador `LINE`, elemento `BUNDLE`) executado em `verify`; apenas a classe de entrada `ClinicalStudyPbApplication` é excluída | O gate é agregado do bundle, não mede isoladamente o código de negócio de RF01–RF11 |
+| Lint web | `npm run lint` (ESLint) no job `web` do CI | O lint mobile (`expo lint`) falhou ao configurar o ESLint (§5, §6) |
+| GitHub Actions | `.github/workflows/ci.yml`: jobs `web` (instalação, lint, testes e build) e `backend` (`mvn -B verify`); disparo em `pull_request` e em `push` para todas as branches; cancelamento de execuções antigas da mesma branch; publicação do relatório JaCoCo como artefato `jacoco-report` | Não há job mobile; comentários antigos sobre a ausência do `pom.xml` precisam ser removidos; execução remota associada a uma tag não confirmada |
+
+O ajuste do gatilho de `push` para todas as branches foi feito por Leonardo (`5b6f1ee`, §7.1); a configuração inicial do workflow é Task de Antonio (PBI 08).
+
+**Cobertura dos serviços de negócio do backend (meta de 80% das linhas):** o recorte exclui controllers, DTOs, entidades, repositories, segurança e configurações. Os números abaixo vêm do relatório conduzido junto com Leonardo (§5):
+
+| Recorte | Linhas cobertas / total | Percentual | Execução |
+|---|---:|---:|---|
+| Oito serviços relacionados às contribuições de Leonardo | 230/291 | 79,04% | 10/11/2026, 241 testes (abaixo da meta) |
+| Os mesmos oito serviços, após a correção de `VisitActivityService` | 269/291 | 92,44% | 11/11/2026, 250 testes |
+| Dez serviços (`auth`, `user`, `study`, `criteria`, `candidate`, `visit`) | 315/337 | 93,47% | 11/11/2026, 250 testes |
+| Backend agregado (gate do POM) | 630/652 | 96,63% | 11/11/2026, 250 testes |
+
+Evidências: [relatório de 10/11](evidencias/testes-leonardo/README.md) e [relatório complementar de 11/11](evidencias/testes-leonardo-20261111/README.md), com log do Maven, Surefire e JaCoCo. O percentual do recorte de serviços supera 80%, mas não substitui um acordo de escopo para toda a lógica de negócio. A execução de 11/11 foi feita sobre o commit `9aa91f5` mais um teste local ainda sem commit, preservado em snapshot com hashes; ela ocorreu após as sprints e não conclui as Tasks de QA transferidas.
+
+**Esclarecimento sobre a Task #3699:** o registro `Done` no Azure indica que a Task foi fechada, mas não comprova, sozinho, login mobile integrado à API. No código verificado, o app mobile usa autenticação simulada (`mobile/src/services/mockAuth.ts`), e as Tasks de integração (#3694, #3695, #3697 e #3698) foram transferidas para a Sprint 3 sob o PBI #3835. O que está comprovado no repositório é a execução dos testes mobile (`npm run test:ci`: 4 suítes e 21 testes aprovados, 90% das linhas) e os seis cenários manuais de login no Expo Web registrados em §7.6, ambos sobre dados simulados. **[PREENCHER por Antonio: o que foi de fato validado na #3699, em qual ambiente e com qual evidência (captura, log ou link). Se a validação foi feita contra o fluxo simulado, registrar assim; não apresentar como login mobile integrado.]**
+
+**Relatórios e evidências de QA/DevOps:**
+
+| Item | Registro | Evidência |
+|---|---|---|
+| Relatórios de testes e cobertura | Backend: relatórios por classe, log do Maven, Surefire e JaCoCo em HTML/XML. Web: 270 testes, lint e build executados por Raiff (§5). Mobile: 21 testes e 90% das linhas (§5) | [relatório de 10/11](evidencias/testes-leonardo/README.md); [relatório de 11/11](evidencias/testes-leonardo-20261111/README.md); [log do Maven](evidencias/testes-leonardo-20261111/maven-verify.log) |
+| Data, ambiente, comandos e commit | 11/11/2026, 15:56 (UTC−03); Windows, Java 21; `mvn.cmd -B -ntp -f backend/pom.xml "-DforkCount=1" clean verify`; 250 testes, 0 falhas; commit `9aa91f5` mais um teste local preservado em snapshot com hashes SHA-256 | [execução](evidencias/testes-leonardo-20261111/execucao.md) |
+| Cobertura de 80% das linhas de negócio do backend | Recorte de serviços (exclui controllers, DTOs, entidades, repositories, segurança e configurações): 315/337 linhas (93,47%) nos dez serviços. Isoladamente, `PlannedVisitService` tem 73,81%, abaixo de 80%; `EligibilityEvaluationService` tem 81,03%. O agregado do POM (96,63%) não substitui esse recorte | Tabela de cobertura acima |
+| GitHub Actions e artefatos | Workflow `.github/workflows/ci.yml` com jobs `web` e `backend`; o artefato `jacoco-report` é publicado a cada execução do backend. Execução vinculada ao commit entregue: **[PREENCHER: URL da execução e hash do commit]** | [ci.yml](../../.github/workflows/ci.yml) |
+| Task #3699 | Esclarecimento acima | **[PREENCHER: evidência da validação]** |
+| Links de contribuições de QA/DevOps | Commits e PRs de testes, JaCoCo, CI, lint e documentação: **[PREENCHER: links]** | Coluna "Evidência no Git" da tabela da Sprint 1 |
+
+Os comentários antigos do `ci.yml` sobre a ausência do `pom.xml` não afetam a execução: o job de backend roda normalmente porque o `pom.xml` existe. As Tasks #3602, #3640 e #3705 seguem com Leonardo no PBI #3930 (tabela acima), e os testes devem ser repetidos no commit da tag `release1` quando ela for criada.
+
 ---
 
 ## 8. Evidências, versão, tag e GitHub Release
