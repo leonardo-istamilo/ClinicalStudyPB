@@ -1081,7 +1081,7 @@ Os requisitos RF12–RF22 continuam fora do fluxo integrado registrado nesta ver
 
 ### Capturas e exemplos de uso
 
-**Capturas da implementação:** não há capturas reais versionadas no repositório. Adicioná-las em `docs/evidencias/` após executar as aplicações, usando dados fictícios. Não usar protótipos ou telas mockadas como evidência de integração com o backend.
+**Capturas da implementação:** as 22 capturas web de sucesso e erro/validação de RF01–RF11 estão versionadas em [releases/release1/imagens/](releases/release1/imagens/) e apresentadas na [seção 3 da Release 1](releases/release1/README.md#3-funcionalidades-entregues-e-evidências-das-interfaces), com dados fictícios. Protótipos e telas com mocks não comprovam integração com o backend.
 
 | Fluxo | Exemplo de sucesso a capturar | Exemplo de erro/validação a capturar |
 |---|---|---|
@@ -1092,13 +1092,13 @@ Os requisitos RF12–RF22 continuam fora do fluxo integrado registrado nesta ver
 | RF05–RF11 — Recrutamento web | Critério, candidato, avaliação, consentimento e inclusão concluídos | Elegibilidade/consentimento ausente, duplicidade ou limite de vagas |
 | Mobile (protótipo) | Telas navegáveis com dados de demonstração | Validação de login ou estados vazios/erro simulados; não comprova integração à API |
 
-Quando as imagens forem adicionadas, incorporá-las com caminhos relativos, por exemplo:
+Para novas capturas, seguir o padrão de caminhos relativos já usado na Release 1, por exemplo:
 
 ```markdown
 ![descrição do cenário demonstrado](caminho/para/captura.png)
 ```
 
-**Estado das evidências:** capturas reais de sucesso e erro para web/API e mobile ainda pendentes; não há arquivos de imagem versionados em `docs/evidencias/`.
+**Estado das evidências:** as capturas web de RF01–RF11 já estão disponíveis na pasta da Release 1. Capturas do aplicativo mobile executando em dispositivo/emulador ainda precisam ser vinculadas; os protótipos existentes devem continuar identificados como demonstrativos.
 
 ## 4. Stack tecnológico
 
@@ -1165,7 +1165,7 @@ O [script](scripts/verificar-prerequisitos.ps1) verifica Java/JDK 21, Node.js 24
 
 O código de saída é `0` quando todas as verificações passam e `1` quando há pendências. Docker é necessário para o fluxo Compose abaixo; PostgreSQL 16 local é uma alternativa. `ExecutionPolicy Bypass` vale somente para esse processo PowerShell.
 
-Se faltarem ferramentas, instale JDK 21, Maven e Node.js 24 ou superior, adicione seus executáveis ao `PATH` e configure `JAVA_HOME` para a pasta do JDK. O repositório não possui Maven Wrapper. Após instalar ou alterar o `PATH`, feche e reabra o IDE/terminal e repita a verificação. Consulte o [registro de configuração local](docs/registro-configuracao-local.md#instruções-de-instalação-fornecidas) para os links e passos de instalação.
+Se faltarem ferramentas, instale JDK 21, Maven e Node.js 24 ou superior, adicione seus executáveis ao `PATH` e configure `JAVA_HOME` para a pasta do JDK. O repositório não possui Maven Wrapper. Após instalar ou alterar o `PATH`, feche e reabra o IDE/terminal e repita a verificação. Siga os pré-requisitos e os passos de instalação desta seção. O arquivo de registro local anteriormente citado não está disponível neste clone.
 
 Em outros sistemas, confira `git --version`, `java -version`, `javac -version`, `mvn -version`, `node --version`, `npm --version`, `docker version` e `docker compose version`, seguindo os mesmos requisitos.
 
@@ -1261,7 +1261,7 @@ A senha pode ser alterada com `SEED_PASSWORD` antes da primeira inicialização.
 
 ### 5.7 Verificar a execução
 
-Em 10/11/2026, a instalação local em Windows foi confirmada com JDK 21.0.13, Maven 3.10.0, Node.js 26.13.0, npm 11.20.0 e Docker Compose 5.7.0: backend iniciado, 13 migrations aplicadas e web disponível. O usuário confirmou login com e-mail/senha e simulações pela interface. Os cenários individuais das simulações não foram detalhados; esse registro não substitui testes automatizados ou validação do mobile. Evidências e passos estão no [registro local](docs/registro-configuracao-local.md).
+Conforme relato registrado em 10/11/2026, a instalação local em Windows foi confirmada com JDK 21.0.13, Maven 3.10.0, Node.js 26.13.0, npm 11.20.0 e Docker Compose 5.7.0: backend iniciado, 13 migrations aplicadas e web disponível. O usuário confirmou login com e-mail/senha e simulações pela interface. Os cenários individuais das simulações não foram detalhados; esse relato não substitui testes automatizados ou validação do mobile. O arquivo de registro local anteriormente citado não está disponível neste clone; vincular a evidência quando for disponibilizada.
 
 - Fazer login na web com as contas fictícias e verificar permissões por perfil.
 - Exercitar RF01–RF11, em especial estudo, critérios, estado, visitas previstas, candidato, avaliação, consentimento e inclusão. Em RF06, usar sessão autenticada para verificar leitura/gravação pela API; a demonstração utiliza dados locais.
@@ -1327,7 +1327,15 @@ Resultado registrado em `mobile/README.md`: 4 suítes, 21 testes aprovados; 90% 
 
 ### Cobertura mínima
 
-O enunciado exige **pelo menos 80% das linhas do código de negócio do backend**, excluindo código gerado e configurações. Na execução de 09/11/2026, foi calculado o resultado JaCoCo para os pacotes de domínio `auth`, `user`, `study`, `criteria`, `candidate` e `visit`, excluindo `config`, `security`, `exception` e a classe de entrada:
+O enunciado estabelece a referência de **pelo menos 80% das linhas do código de negócio do backend**, excluindo código gerado e configurações. Para não confundir pacotes inteiros (que incluem DTOs e controllers) com serviços de negócio, a execução complementar de 11/11/2026 apresenta os dois recortes relacionados:
+
+- **Oito serviços relacionados às contribuições de Leonardo:** 269/291 linhas (**92,44%**), no mesmo recorte que tinha 230/291 (79,04%) em 10/11. Foram acrescentados nove testes de `VisitActivityService`, sem alterar código de produção nem excluir essa classe da medição.
+- **Dez serviços dos pacotes de negócio `auth`, `user`, `study`, `criteria`, `candidate` e `visit`:** 315/337 linhas (**93,47%**). Inclui os oito serviços anteriores, `AuthService` e `UserService`; exclui controllers, DTOs, entidades, repositories, segurança e configurações. É uma medição explícita da camada de serviços; não uma declaração de cobertura de toda classe que possa conter lógica de negócio.
+- **Backend agregado:** 630/652 linhas (**96,63%**). O gate agregado do POM passou; ele continua distinto dos recortes acima.
+
+A suíte aprovou **250 testes**, sem falhas, erros ou ignorados. [Resultados, fontes testadas e XML/HTML](releases/release1/evidencias/testes-leonardo-20261111/README.md) e [registro da execução](releases/release1/evidencias/testes-leonardo-20261111/execucao.md). A execução usa o commit-base `9aa91f5` mais o novo teste local preservado em snapshot com hashes; não deve ser atribuída apenas ao commit-base nem à tag ainda não definida.
+
+**Registro histórico de 09/11/2026:** o cálculo anterior considerou todos os arquivos dos pacotes de domínio, excluindo `config`, `security`, `exception` e a classe de entrada:
 
 **454 de 524 linhas cobertas (86,6%)**, acima da meta de 80%. O gate JaCoCo de 80% também está configurado no `pom.xml` e passou no `verify`. O agregado total do backend foi 589/659 linhas (89,4%; mostrado como 89% no HTML). Os relatórios HTML e de teste são gerados em `backend/target/site/jacoco/` e `backend/target/surefire-reports/`.
 
@@ -1338,7 +1346,7 @@ O enunciado exige **pelo menos 80% das linhas do código de negócio do backend*
 | Testes backend | 241 / 241 / 0 / 0 |
 | Cobertura dos pacotes de domínio indicados acima | 454 / 524 linhas; 86,6% |
 | Cobertura agregada do backend | 589 / 659 linhas; 89,4% |
-| Meta de linhas de negócio ≥80% | Atingida pela métrica de pacotes de domínio descrita acima |
+| Comparação histórica com 80% | Acima de 80% no recorte de pacotes; não equivale à medição isolada dos serviços descrita acima |
 | Relatórios | `backend/target/surefire-reports/` e `backend/target/site/jacoco/` |
 | CI vinculado ao commit | Não registrado |
 

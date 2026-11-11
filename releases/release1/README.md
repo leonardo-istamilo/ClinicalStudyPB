@@ -236,6 +236,8 @@ Para mais detalhes, consultar o [README principal](../../README.md) e o document
 
 **Relatório das contribuições backend de Leonardo:** [resultados por classe e cobertura dos serviços](evidencias/testes-leonardo/README.md), com [registro da execução](evidencias/testes-leonardo/execucao.md) no commit `ea5bb2d6d67468a671f82c5edd1a81485b424f62`. A nova execução aprovou 241 testes; o recorte dos oito serviços relacionados apresentou 230/291 linhas cobertas (79,04%), abaixo de 80%, embora o gate agregado do POM tenha passado. O relatório não atribui autoria exclusiva de testes compartilhados. [Passo a passo para reproduzir](../../docs/roteiro-testes-leonardo.md).
 
+**Correção de cobertura em 11/11/2026:** nove testes adicionais de `VisitActivityService` cobrem criação, ordem automática, vínculo com visita/estudo, listagem, atualização e rejeições por ausência/duplicidade. A suíte passou com **250 testes, zero falhas, erros ou ignorados**. Nos mesmos oito serviços, a cobertura subiu para **269/291 linhas (92,44%)**; `VisitActivityService` passou de 0/39 para 39/39. Os dez serviços de `auth`, `user`, `study`, `criteria`, `candidate` e `visit` somam **315/337 (93,47%)**. O agregado foi **630/652 (96,63%)**, com gate aprovado. [Relatório complementar](evidencias/testes-leonardo-20261111/README.md) e [registro/log da execução](evidencias/testes-leonardo-20261111/execucao.md). O código testado é `9aa91f5` mais o teste local preservado em snapshot com hashes. Esta complementação ocorreu após as Sprints 1 e 2; não conclui as Tasks de QA transferidas nem substitui a identificação formal da versão entregue. O relatório anterior foi mantido como histórico.
+
 Não há tag `release1` para vincular estes resultados à entrega histórica. As verificações do backend e mobile abaixo foram executadas em 10/11/2026 neste clone; a validação web da implementação RF06 foi executada no commit `dd659cd` (Windows). Portanto, descrevem estados de código consultados, não uma validação da versão formal da release.
 
 | Indicador | Resultado |
@@ -863,7 +865,7 @@ Este resumo identifica as entregas sob responsabilidade de João Gabriel. **<O e
 | Listagem de estudos | Listagem com busca, filtro por estado e resumo (Task #3307) | `web/src/features/studies/pages/StudiesPage.tsx`; `components/StudyBadges.tsx`; `studyStatus.ts` |
 | Formulário de estudos | Cadastro e edição com validação e aviso de sucesso (Task #3308) | `web/src/features/studies/pages/StudyFormPage.tsx`; `components/StudyForm.tsx`; `validation/StudyValidation.ts` |
 | Integração com o backend | Serviço de API, estados de carregamento e erro, paginação e seleção do responsável, substituindo os dados fictícios (Task #3309) | `web/src/features/studies/services/studiesApi.ts`; `context/StudiesProvider.tsx` |
-| Protótipo navegável | Protótipo de dashboard e estudos (Task #3314) | `<docs/prototipos/web-estudos/ — conferir o caminho>` |
+| Protótipo navegável | Protótipo de dashboard e estudos (Task #3314) | [Dashboard e estudos](../../docs/prototipos/web-dashboard/README.md) |
 
 **Sprint 2 — revisão da integração de estudos, critérios e visitas (RF04–RF06):**
 
