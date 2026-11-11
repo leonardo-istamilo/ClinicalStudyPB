@@ -38,10 +38,10 @@ Base: seções 7 e 10 do documento acadêmico ProjetoES2-2026.2.pdf, [registro d
 - [x] Implementar layout, telas de estudos, critérios e visitas e concluir suas atribuições registradas na Sprint 2.
 - [x] Adicionar capturas de RF04–RF06.
 - [x] Integrar visitas à API pelo PR #56, incorporado em 10/11, após o encerramento da Sprint 2.
-- [ ] Conferir as evidências e descrições de RF04–RF06 na versão escolhida.
-- [ ] Atualizar, com a equipe, os textos que ainda afirmam que essas capturas estão ausentes.
-- [ ] Complementar a rastreabilidade individual com links de PRs/commits quando ainda ausentes.
-- [ ] Preparar a demonstração de estudos, critérios e visitas previstas, distinguindo sessões autenticadas e demonstrativas.
+- [x] Conferir as evidências e descrições de RF04–RF06 na versão escolhida.
+- [x] Atualizar, com a equipe, os textos que ainda afirmam que essas capturas estão ausentes.
+- [x] Complementar a rastreabilidade individual com links de PRs/commits quando ainda ausentes.
+- [x] Preparar a demonstração de estudos, critérios e visitas previstas, distinguindo sessões autenticadas e demonstrativas.
 
 ## Joaquim — mobile
 
