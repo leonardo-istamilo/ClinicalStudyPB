@@ -154,6 +154,48 @@ class PlannedVisitApiTest extends AbstractApiTest {
         verify(visitActivityService, never()).create(any(), any(), any());
     }
 
+    @ParameterizedTest
+    @EnumSource(Role.class)
+    void updatePermissionsAreCheckedForEveryRole(Role role) throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID visitId = UUID.randomUUID();
+        UUID activityId = UUID.randomUUID();
+        boolean canWrite = role == Role.PESQUISADOR;
+        if (canWrite) {
+            when(plannedVisitService.update(eq(studyId), eq(visitId), any())).thenReturn(visit(studyId));
+            when(visitActivityService.update(eq(studyId), eq(visitId), eq(activityId), any()))
+                    .thenReturn(activity(studyId, visitId));
+        }
+        mvc.perform(put(VISITS_URL + "/{visitId}", studyId, visitId)
+                        .header("Authorization", bearer(role)).contentType(MediaType.APPLICATION_JSON)
+                        .content(json(visitRequest())))
+                .andExpect(status().is(canWrite ? 200 : 403));
+        mvc.perform(put(ACTIVITIES_URL + "/{activityId}", studyId, visitId, activityId)
+                        .header("Authorization", bearer(role)).contentType(MediaType.APPLICATION_JSON)
+                        .content(json(activityRequest())))
+                .andExpect(status().is(canWrite ? 200 : 403));
+        if (!canWrite) verifyNoInteractions(plannedVisitService, visitActivityService);
+    }
+
+    @Test
+    void anonymousCannotReadCreateOrUpdateVisitsAndActivities() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID visitId = UUID.randomUUID();
+        UUID activityId = UUID.randomUUID();
+        mvc.perform(get(VISITS_URL, studyId)).andExpect(status().isUnauthorized());
+        mvc.perform(get(ACTIVITIES_URL, studyId, visitId)).andExpect(status().isUnauthorized());
+        mvc.perform(post(VISITS_URL, studyId).contentType(MediaType.APPLICATION_JSON)
+                .content(json(visitRequest()))).andExpect(status().isUnauthorized());
+        mvc.perform(post(ACTIVITIES_URL, studyId, visitId).contentType(MediaType.APPLICATION_JSON)
+                .content(json(activityRequest()))).andExpect(status().isUnauthorized());
+        mvc.perform(put(VISITS_URL + "/{visitId}", studyId, visitId).contentType(MediaType.APPLICATION_JSON)
+                .content(json(visitRequest()))).andExpect(status().isUnauthorized());
+        mvc.perform(put(ACTIVITIES_URL + "/{activityId}", studyId, visitId, activityId)
+                .contentType(MediaType.APPLICATION_JSON).content(json(activityRequest())))
+                .andExpect(status().isUnauthorized());
+        verifyNoInteractions(plannedVisitService, visitActivityService);
+    }
+
     @Test
     void duplicateVisitOrderReturnsConflict() throws Exception {
         UUID studyId = UUID.randomUUID();
