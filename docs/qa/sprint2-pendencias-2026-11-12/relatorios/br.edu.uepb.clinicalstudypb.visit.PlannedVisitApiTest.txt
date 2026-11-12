@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.159 s -- in br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest

@@ -1,0 +1,142 @@
+{
+  "started_at_utc": "2026-11-12T14:05:44.850610+00:00",
+  "serial": "emulator-5554",
+  "android_release": "15",
+  "android_api": "35",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 440",
+  "cases": [
+    {
+      "case": "01-login",
+      "result": "PASS",
+      "visible": [
+        "login-email",
+        "login-password",
+        "login-button"
+      ],
+      "absent": [],
+      "screenshot": "capturas/01-login.png"
+    },
+    {
+      "case": "02-estudos-lista",
+      "result": "PASS",
+      "visible": [
+        "studies-list",
+        "Estudo Clínico de Diabetes",
+        "Estudo Clínico de Hipertensão"
+      ],
+      "absent": [],
+      "screenshot": "capturas/02-estudos-lista.png"
+    },
+    {
+      "case": "03-estudos-carregando",
+      "result": "PASS",
+      "visible": [
+        "Carregando estudos..."
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "screenshot": "capturas/03-estudos-carregando.png"
+    },
+    {
+      "case": "04-estudos-vazio",
+      "result": "PASS",
+      "visible": [
+        "Nenhum estudo encontrado"
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "screenshot": "capturas/04-estudos-vazio.png"
+    },
+    {
+      "case": "05-estudos-erro",
+      "result": "PASS",
+      "visible": [
+        "Erro ao carregar estudos",
+        "retry-button"
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "screenshot": "capturas/05-estudos-erro.png"
+    },
+    {
+      "case": "estudos-retry",
+      "result": "PASS"
+    },
+    {
+      "case": "06-visitas-lista",
+      "result": "PASS",
+      "visible": [
+        "upcoming-visits",
+        "visits-history",
+        "Consulta de acompanhamento",
+        "Consulta inicial"
+      ],
+      "absent": [],
+      "screenshot": "capturas/06-visitas-lista.png"
+    },
+    {
+      "case": "07-visitas-carregando",
+      "result": "PASS",
+      "visible": [
+        "Carregando visitas..."
+      ],
+      "absent": [
+        "upcoming-visits",
+        "visits-history"
+      ],
+      "screenshot": "capturas/07-visitas-carregando.png"
+    },
+    {
+      "case": "08-visitas-vazio",
+      "result": "PASS",
+      "visible": [
+        "Nenhuma visita encontrada"
+      ],
+      "absent": [
+        "upcoming-visits",
+        "visits-history"
+      ],
+      "screenshot": "capturas/08-visitas-vazio.png"
+    },
+    {
+      "case": "09-visitas-erro",
+      "result": "PASS",
+      "visible": [
+        "Erro ao carregar visitas",
+        "retry-button"
+      ],
+      "absent": [
+        "upcoming-visits",
+        "visits-history"
+      ],
+      "screenshot": "capturas/09-visitas-erro.png"
+    },
+    {
+      "case": "visitas-retry",
+      "result": "PASS"
+    },
+    {
+      "case": "abas-ida-e-volta",
+      "result": "PASS"
+    },
+    {
+      "case": "10-sair",
+      "result": "PASS",
+      "visible": [
+        "login-email",
+        "login-password",
+        "login-button"
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "screenshot": "capturas/10-sair.png"
+    }
+  ],
+  "result": "PASS",
+  "finished_at_utc": "2026-11-12T14:06:50.360067+00:00"
+}

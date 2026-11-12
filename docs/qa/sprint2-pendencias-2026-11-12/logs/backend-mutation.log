@@ -1,0 +1,14 @@
+Prova de regressão: remoção temporária de @Lock; falha esperada; original restaurado.
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.465 s -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 5.436 s <<< FAILURE! -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT
+Expected size: 1 but was: 2 in:
+Expected size: 1 but was: 8 in:
+Expected size: 1 but was: 16 in:
+Expected size: 1 but was: 2 in:
+Expected size: 1 but was: 8 in:
+Expected size: 1 but was: 16 in:
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Total time:  14.168 s
+[INFO] Finished at: 2026-11-12T10:50:26-03:00
