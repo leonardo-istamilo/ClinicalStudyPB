@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest

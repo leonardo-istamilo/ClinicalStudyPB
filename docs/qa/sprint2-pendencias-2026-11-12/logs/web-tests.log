@@ -1,0 +1,77 @@
+> web@0.0.0 test
+> vitest run && node --test tests/*.test.mjs
+ RUN  v5.0.5 C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web
+ Test Files  40 passed (40)
+      Tests  223 passed (223)
+   Start at  10:48:00
+   Duration  5.47s (environment 71%, setup 15%, tests 11%, import 1%, transform 1%, worker 1%)
+Environment  jsdom was created 40 times · 59.05s total, 71% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+✔ 401 classificado como unauthorized (0.4474ms)
+✔ 403 classificado como forbidden (0.0622ms)
+✔ 500 classificado como server (0.0449ms)
+✔ 400 e 422 classificados como validacao (0.0485ms)
+✔ 401 retorna mensagem segura e nao expõe payload interno (13.0634ms)
+✔ 403 retorna acesso negado sem mensagem crua do servidor (0.7636ms)
+✔ 500 oculta mensagem interna (0.1988ms)
+✔ 422 admite mensagem de validacao do backend (0.1913ms)
+✔ corpo HTML nao quebra o parser (0.2695ms)
+✔ corpo vazio nao quebra o parser (0.2144ms)
+✔ assertApiResponse aceita status de sucesso (0.1724ms)
+✔ assertApiResponse lanca ApiHttpError para 403 (0.4282ms)
+✔ 401 no login devolve credenciais invalidas (0.0563ms)
+✔ erro de rede tem mensagem orientativa (0.0899ms)
+✔ acesso a usuarios para ADMIN (0.4787ms)
+✔ acesso a estudos para ADMIN (0.0607ms)
+✔ acesso a usuarios para COORDENADOR (0.0416ms)
+✔ acesso a estudos para COORDENADOR (0.0437ms)
+✔ acesso a usuarios para PESQUISADOR (0.0516ms)
+✔ acesso a estudos para PESQUISADOR (0.0413ms)
+✔ acesso a usuarios para PARTICIPANTE (0.5149ms)
+✔ acesso a estudos para PARTICIPANTE (0.0453ms)
+✔ nenhum perfil permite acesso restrito (0.0714ms)
+✔ ADMIN visualiza Usuarios e Estudos, sem candidatos RF08 (0.3957ms)
+✔ COORDENADOR visualiza Candidatos e Estudos (0.0703ms)
+✔ PESQUISADOR visualiza Candidatos e Estudos (0.0591ms)
+✔ PARTICIPANTE nao visualiza menus administrativos (0.0298ms)
+✔ sessao ausente nao visualiza menus administrativos (0.0258ms)
+✔ todos os itens de menu usam as mesmas permissoes das rotas (0.0727ms)
+✔ RF07 permite mudar estado apenas a PESQUISADOR e COORDENADOR (0.0417ms)
+✔ RF08 alinha listagem e cadastro de candidatos ao backend (0.0496ms)
+✔ aceita estudo valido com data de termino (0.6567ms)
+✔ frontend aceita formulario sem data de termino (0.0804ms)
+✔ mensagens especificas para campos obrigatorios (0.0755ms)
+✔ rejeita titulo com menos de 3 e mais de 200 caracteres (0.0816ms)
+✔ rejeita objetivo com menos de 10 e mais de 2000 caracteres (0.0742ms)
+✔ studyToFormValues transforma estudo da API em valores do formulario (0.1085ms)
+✔ rejeita termino anterior ao inicio (0.0475ms)
+✔ aceita termino no mesmo dia do inicio (0.0418ms)
+✔ rejeita limite de participantes invalido (7.9301ms)
+✔ aceita limites nas bordas permitidas (0.1367ms)
+✔ toStudyPayload limpa textos e converte limite (0.1021ms)
+✔ listagem usa GET e paginação sem sort JSON (0.4312ms)
+✔ cadastro envia exatamente os campos aceitos no backend (0.1357ms)
+✔ edição envia UUID e não tenta enviar e-mail (0.0755ms)
+✔ login envia email e senha para o endpoint correto (0.2591ms)
+✔ confirma token consultando /api/auth/me (0.0737ms)
+✔ aceita cadastro válido e normaliza nome e e-mail (0.7801ms)
+✔ mensagens específicas para campos obrigatórios (0.0776ms)
+✔ rejeita nomes de 2 e mais de 150 caracteres (0.094ms)
+✔ rejeita e-mail inválido e maior do que 180 caracteres (0.0587ms)
+✔ rejeita e-mail duplicado sem diferenciar maiúsculas ou espaços (0.0615ms)
+✔ permite manter o próprio e-mail na edição (0.0573ms)
+✔ e-mail não é atualizado na edição pelo backend (0.0477ms)
+✔ rejeita perfil desconhecido mesmo vindo de valor adulterado (0.0504ms)
+✔ exige 8 a 72 caracteres na senha do cadastro (0.0629ms)
+✔ na edição a troca de senha é opcional (0.1086ms)
+✔ status inativo é permitido (0.0542ms)
+✔ rejeita alteração de senha curta na edição (0.0353ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.7951

@@ -86,7 +86,7 @@ A tela separa **Próximas visitas** e **Histórico de visitas**. O campo `estudo
 | Sucesso | Próximas visitas e histórico fictício | Mock local |
 | Vazio | Mensagem de nenhuma visita encontrada | Simulado |
 | Erro | Mensagem de falha e tentativa novamente | Simulado |
-| Carregando | A definir para a integração futura | Ainda não exigido na #3703 |
+| Carregando | Indicador e mensagem; listas ocultas | Simulado; acrescentado na validação #3705 |
 
 **Fora do escopo atual:** confirmar presença ou reagendar (RF19). Na tela de estudos, a retirada voluntária (RF20) permanece somente como área reservada, sem execução da funcionalidade.
 
@@ -98,7 +98,7 @@ A tela separa **Próximas visitas** e **Histórico de visitas**. O campo `estudo
 - [ ] Confirmar os valores permitidos de status e situação.
 - [ ] Definir data vs. data/hora e regras de formatação.
 - [ ] Definir a regra para separar próximas visitas e histórico.
-- [ ] Confirmar a necessidade de estado de carregamento em visitas na integração futura.
+- [x] Disponibilizar carregamento em visitas para o QA #3705; ligar ao ciclo da API na integração futura.
 - [ ] Registrar ou referenciar este documento no PBI do Azure DevOps.
 - [ ] Registrar a aprovação da lista de campos e estados pela equipe responsável.
 

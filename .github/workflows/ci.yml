@@ -83,5 +83,39 @@ jobs:
           path: backend/target/site/jacoco/
           if-no-files-found: ignore
 
-  # Mobile: adicionar um job parecido com o do web quando o lint e os testes
-  # do mobile estiverem configurados (npm ci, npm run lint, npm test).
+  postgres-integration:
+    name: PostgreSQL (limite e concorrência RF11)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: clinicalstudypb_qa
+          POSTGRES_USER: qa
+          POSTGRES_PASSWORD: qa
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U qa -d clinicalstudypb_qa"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: API real e inclusões simultâneas
+        run: mvn -B -Ppostgres-it verify
+      - name: Publicar resultados de integração
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: postgres-integration-report
+          path: backend/target/failsafe-reports/
+          if-no-files-found: error
