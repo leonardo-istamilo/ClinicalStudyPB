@@ -338,3 +338,11 @@ PostgreSQL disponível e confirmando as mensagens do Flyway e do Hibernate.
 - Os testes MVC não cobrem integração ponta a ponta com PostgreSQL. O Swagger e as
   respostas documentadas descrevem a API, mas não substituem testes de implantação e
   evidências de uso.
+
+## QA de concorrência (task 3640)
+
+O perfil `postgres-it` executa testes de integração HTTP com PostgreSQL real. Na raiz, inicie `docker compose -f docker-compose.qa.yml up -d --wait`; em `backend`, execute `mvn -B -Ppostgres-it verify`. Ao terminar, na raiz execute `docker compose -f docker-compose.qa.yml down`.
+
+O banco dedicado usa porta 55432, banco `clinicalstudypb_qa` e credenciais fictícias `qa`/`qa`. Para outro banco exclusivo de teste, configure `QA_DB_URL`, `QA_DB_USER` e `QA_DB_PASSWORD`. O perfil falha se o banco estiver indisponível. O comando `mvn verify` sem esse perfil não executa as classes `*IT`.
+
+Resultados, cenários de disputa pela última vaga e prova de regressão estão no [registro QA](../docs/qa/sprint2-pendencias-2026-11-12/README.md).
