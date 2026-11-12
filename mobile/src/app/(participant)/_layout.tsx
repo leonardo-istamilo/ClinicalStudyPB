@@ -1,4 +1,5 @@
 
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { theme } from '../../theme';
 
@@ -26,6 +27,9 @@ export default function ParticipantLayout() {
         name="studies"
         options={{
           title: 'Meus Estudos',
+          tabBarIcon: ({ focused, size }) => (
+            <Ionicons name="flask-outline" color={focused ? theme.teal : theme.muted} size={size} />
+          ),
         }}
       />
 
@@ -33,6 +37,9 @@ export default function ParticipantLayout() {
         name="visits"
         options={{
           title: 'Minhas Visitas',
+          tabBarIcon: ({ focused, size }) => (
+            <Ionicons name="calendar-outline" color={focused ? theme.teal : theme.muted} size={size} />
+          ),
         }}
       />
     </Tabs>

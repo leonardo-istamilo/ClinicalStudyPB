@@ -435,7 +435,7 @@ As principais pendências são:
 - Validar definitivamente o contrato de dados com a equipe de backend.
 - Ampliar os testes dos serviços e das integrações.
 - Investigar os avisos de `act()` apresentados na suíte de testes.
-- Validar o aplicativo em dispositivos móveis e ambientes compatíveis.
+- Ampliar a validação para dispositivos físicos e outras versões de Android/iOS; as duas telas foram verificadas no Android 15 emulado no QA #3705.
 
 As tasks **#3694, #3695, #3697 e #3698** foram identificadas para continuidade das funcionalidades dependentes do backend, conforme o planejamento da equipe.
 
@@ -448,3 +448,9 @@ O módulo mobile do ClinicalStudyPB possui uma base funcional para o **Portal do
 A separação entre interface, serviços, tipos e dados simulados permite que as próximas etapas avancem para a integração real com o backend sem exigir a reconstrução das telas já desenvolvidas.
 
 O objetivo das próximas entregas é transformar os fluxos demonstrativos em funcionalidades integradas, mantendo a organização do código, a qualidade dos testes e a consistência visual do aplicativo.
+
+## QA nativo — task 3705
+
+As telas foram exercitadas em Android 15/API 35 (Pixel 5 virtual), incluindo listas fictícias, carregamento, vazio, erro/retry, navegação entre abas e saída. O estado de carregamento de visitas e os ícones das abas foram corrigidos; os defeitos estão nas Issues #65 e #66. [Registro, capturas e instruções para repetir](../docs/qa/sprint2-pendencias-2026-11-12/README.md).
+
+O roteiro `scripts/qa-participant-android.py` usa Python padrão e ADB para testar o app aberto no Expo Go. Execute da raiz: `python mobile/scripts/qa-participant-android.py --output docs/qa/nova-execucao`, com o login visível no emulador. Ele grava capturas nativas e `android-results.json`.

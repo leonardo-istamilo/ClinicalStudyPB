@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import {
+  ActivityIndicator,
   ScrollView,
   StyleSheet,
   Text,
@@ -16,7 +17,7 @@ import {
 } from '../../mocks/visits';
 import { theme } from '../../theme';
 
-type ViewState = 'success' | 'empty' | 'error';
+type ViewState = 'success' | 'loading' | 'empty' | 'error';
 
 export default function VisitsScreen() {
   const [state, setState] = useState<ViewState>('success');
@@ -30,6 +31,13 @@ export default function VisitsScreen() {
         Acompanhe suas próximas visitas e o
         histórico de comparecimento.
       </Text>
+
+      {state === 'loading' && (
+        <View style={styles.loading}>
+          <ActivityIndicator size="large" color={theme.teal} />
+          <Text style={styles.loadingText}>Carregando visitas...</Text>
+        </View>
+      )}
 
       {/* Listas de visitas fictícias */}
       {state === 'success' && (
@@ -79,7 +87,7 @@ export default function VisitsScreen() {
           </Text>
 
           <View style={styles.demoButtons}>
-            {(['success', 'empty', 'error'] as const).map(
+            {(['success', 'loading', 'empty', 'error'] as const).map(
               item => (
                 <TouchableOpacity
                   key={item}
@@ -125,6 +133,17 @@ const styles = StyleSheet.create({
     color: theme.navy,
     marginBottom: 14,
     marginTop: 8,
+  },
+
+  loading: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 40,
+  },
+
+  loadingText: {
+    color: theme.muted,
+    marginTop: 12,
   },
 
   demoArea: {

@@ -15,6 +15,25 @@ import {
 } from '../src/mocks/visits';
 
 describe('Componentes de Visitas', () => {
+  it('exibe carregamento sem manter as listas e permite voltar ao sucesso', async () => {
+    const screen = await render(<VisitsScreen />);
+    await fireEvent.press(screen.getByTestId('visits-state-loading'));
+    expect(screen.getByText('Carregando visitas...')).toBeTruthy();
+    expect(screen.queryByTestId('upcoming-visits')).toBeNull();
+    expect(screen.queryByTestId('visits-history')).toBeNull();
+    await fireEvent.press(screen.getByTestId('visits-state-success'));
+    expect(screen.getByTestId('upcoming-visits')).toBeTruthy();
+    expect(screen.getByTestId('visits-history')).toBeTruthy();
+  });
+
+  it('exibe estado vazio sem as listas', async () => {
+    const screen = await render(<VisitsScreen />);
+    await fireEvent.press(screen.getByTestId('visits-state-empty'));
+    expect(screen.getByText('Nenhuma visita encontrada')).toBeTruthy();
+    expect(screen.queryByTestId('upcoming-visits')).toBeNull();
+    expect(screen.queryByTestId('visits-history')).toBeNull();
+  });
+
   it('deve renderizar os dados do VisitCard', async () => {
     const { getByText } = await render(
       <VisitCard visit={mockUpcomingVisits[0]} />
