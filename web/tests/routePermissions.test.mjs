@@ -92,3 +92,14 @@ test("RF08 alinha listagem e cadastro de candidatos ao backend", () => {
     assert.equal(canAccessRole(role, routePermissions.candidatesWrite), role === "COORDENADOR");
   }
 });
+
+// RF12 / Task #3840: coordenador agenda; pesquisador apenas consulta.
+for (const role of ["ADMIN", "COORDENADOR", "PESQUISADOR", "PARTICIPANTE"]) {
+  test(`agendamento de visitas (RF12) para ${role}`, () => {
+    assert.equal(
+      canAccessRole(role, routePermissions.schedulingRead),
+      role === "COORDENADOR" || role === "PESQUISADOR",
+    );
+    assert.equal(canAccessRole(role, routePermissions.schedulingWrite), role === "COORDENADOR");
+  });
+}

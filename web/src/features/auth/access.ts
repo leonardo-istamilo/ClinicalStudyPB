@@ -27,7 +27,10 @@ export const routePermissions = {
   inclusionRead: ["COORDENADOR", "PESQUISADOR"],
   inclusionWrite: ["COORDENADOR"],
   // RF11 / #3638: a prévia LOCAL continua separada no modo DEV.
-  inclusionPreviewWrite: ["COORDENADOR"]
+  inclusionPreviewWrite: ["COORDENADOR"],
+  // RF12 (matriz do README): COORDENADOR cria/consulta; PESQUISADOR apenas consulta.
+  schedulingRead: ["COORDENADOR", "PESQUISADOR"],
+  schedulingWrite: ["COORDENADOR"]
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export function canAccessRole(
