@@ -25,6 +25,11 @@ import { StudyVisitsPage } from "../features/studies/visits/pages/StudyVisitsPag
 import { VisitFormPage } from "../features/studies/visits/pages/VisitFormPage";
 import { ActivityFormPage } from "../features/studies/visits/pages/ActivityFormPage";
 
+// RF12: agendamento de visitas
+import { SchedulingProvider } from "../features/studies/visits/scheduling/context/SchedulingProvider";
+import { StudySchedulingPage } from "../features/studies/visits/scheduling/pages/StudySchedulingPage";
+import { SchedulingFormPage } from "../features/studies/visits/scheduling/pages/SchedulingFormPage";
+
 // Layout compartilhado
 import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
 import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
@@ -52,7 +57,9 @@ export const router = createBrowserRouter([
             <CandidatesProvider>
               <CriteriaProvider>
                 <VisitsProvider>
-                  <AppLayout />
+                  <SchedulingProvider>
+                    <AppLayout />
+                  </SchedulingProvider>
                 </VisitsProvider>
               </CriteriaProvider>
             </CandidatesProvider>
@@ -164,6 +171,23 @@ export const router = createBrowserRouter([
           <ProtectedRoute allowedRoles={routePermissions.visitsWrite}>
             <ActivityFormPage mode="edit" />
           </ProtectedRoute>) 
+      },
+      // RF12 / Task #3840: agendamento individual de visitas.
+      {
+        path: "/studies/:studyId/scheduling",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.schedulingRead}>
+            <StudySchedulingPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/studies/:studyId/scheduling/new",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.schedulingWrite}>
+            <SchedulingFormPage />
+          </ProtectedRoute>
+        ),
       },
 
       // Gerenciamento de usuários
