@@ -11,5 +11,9 @@ public interface IncludedParticipantRepository extends JpaRepository<IncludedPar
 
     long countByStudyId(UUID studyId);
 
+    java.util.Optional<IncludedParticipant> findByIdAndStudyId(UUID id, UUID studyId);
+
+    boolean existsByIdAndStudyId(UUID id, UUID studyId);
+
     List<IncludedParticipant> findByStudyIdOrderByIncludedAtAscIdAsc(UUID studyId);
 }

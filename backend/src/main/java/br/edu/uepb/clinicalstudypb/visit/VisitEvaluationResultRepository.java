@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Consultas de persistencia para o futuro service REST de resultados (RF14). */
+/** Consultas de persistência para os endpoints REST de resultados (RF14). */
 public interface VisitEvaluationResultRepository extends JpaRepository<VisitEvaluationResult, UUID> {
 
     List<VisitEvaluationResult> findByScheduledVisitIdOrderByRecordedAtDescIdDesc(UUID scheduledVisitId);

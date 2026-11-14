@@ -52,7 +52,7 @@ public class VisitEvaluationResult {
 
     /**
      * Visita prevista compartilhada pelo agendamento e pela atividade.
-     * O futuro service deve usar scheduledVisit.getPlannedVisit() e verificar
+     * O service usa scheduledVisit.getPlannedVisit() e verificar
      * que visitActivity.getPlannedVisit() aponta para a mesma visita.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

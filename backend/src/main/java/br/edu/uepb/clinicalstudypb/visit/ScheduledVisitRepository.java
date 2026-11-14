@@ -16,4 +16,12 @@ public interface ScheduledVisitRepository extends JpaRepository<ScheduledVisit, 
     List<ScheduledVisit> findByIncludedParticipantIdOrderByScheduledAtAscIdAsc(UUID includedParticipantId);
 
     boolean existsByIncludedParticipantIdAndPlannedVisitId(UUID includedParticipantId, UUID plannedVisitId);
+
+    boolean existsByIdAndStudyId(UUID id, UUID studyId);
+
+    boolean existsByIncludedParticipantIdAndPlannedVisitIdAndIdNot(
+            UUID includedParticipantId, UUID plannedVisitId, UUID id);
+
+    List<ScheduledVisit> findByIncludedParticipantIdAndStudyIdOrderByScheduledAtAscIdAsc(
+            UUID includedParticipantId, UUID studyId);
 }
