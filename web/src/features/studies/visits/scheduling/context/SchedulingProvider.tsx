@@ -1,6 +1,12 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { useAuth } from "../../../../auth/context/AuthContext";
-import type { ScheduleVisitInput, ScheduledVisit } from "../types";
+import {
+  getAllowedStatusTargets,
+  statusLabels,
+  type ScheduleVisitInput,
+  type ScheduledVisit,
+  type ScheduledVisitStatus,
+} from "../types";
 import { SchedulingContext } from "./SchedulingContext";
 
 const NO_VISITS: ScheduledVisit[] = [];
@@ -44,8 +50,33 @@ function SchedulingStore({ children }: { children: ReactNode }) {
     [],
   );
 
+  const updateVisitStatus = useCallback(
+    async (
+      studyId: string,
+      scheduledVisitId: string,
+      status: ScheduledVisitStatus,
+    ): Promise<ScheduledVisit> => {
+      const current = (byStudy[studyId] ?? []).find((item) => item.id === scheduledVisitId);
+      if (!current) throw new Error("Agendamento não encontrado.");
+      if (!getAllowedStatusTargets(current.status).includes(status)) {
+        throw new Error(
+          `Uma visita ${statusLabels[current.status].toLowerCase()} não pode passar para ${statusLabels[status].toLowerCase()}.`,
+        );
+      }
+      const updated: ScheduledVisit = { ...current, status };
+      setByStudy((all) => ({
+        ...all,
+        [studyId]: (all[studyId] ?? []).map((item) =>
+          item.id === scheduledVisitId ? updated : item,
+        ),
+      }));
+      return updated;
+    },
+    [byStudy],
+  );
+
   return (
-    <SchedulingContext.Provider value={{ getScheduledVisits, scheduleVisit }}>
+    <SchedulingContext.Provider value={{ getScheduledVisits, scheduleVisit, updateVisitStatus }}>
       {children}
     </SchedulingContext.Provider>
   );

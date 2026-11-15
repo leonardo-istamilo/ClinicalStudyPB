@@ -9,16 +9,24 @@ import type { Study } from "../../../types";
 import { useVisits } from "../../context/VisitsContext";
 import { StudySelect } from "../components/StudySelect";
 import { ScheduledVisitStatusBadge } from "../components/ScheduledVisitStatusBadge";
+import { rowAccent } from "../components/statusStyles";
+import { VisitStatusDialog, type VisitStatusTarget } from "../components/VisitStatusDialog";
 import { useScheduling } from "../context/SchedulingContext";
 import { useSchedulableParticipants } from "../hooks/useSchedulableParticipants";
-import { formatDateTime } from "../types";
+import {
+  formatDateTime,
+  getAllowedStatusTargets,
+  statusActionLabels,
+  statusLabels,
+  type ScheduledVisit,
+} from "../types";
 
 export function StudySchedulingPage() {
   const { studyId = "" } = useParams();
   const { user, isDemo } = useAuth();
   const { studies, findStudyById } = useStudies();
   const { getVisits, getState, loadVisits } = useVisits();
-  const { getScheduledVisits } = useScheduling();
+  const { getScheduledVisits, updateVisitStatus } = useScheduling();
   const { participants } = useSchedulableParticipants(studyId);
   const handleApiError = useApiErrorHandler();
   const navigate = useNavigate();
@@ -29,6 +37,12 @@ export function StudySchedulingPage() {
   const knownStudy = studies.find((study) => study.id === studyId);
   const isKnown = Boolean(knownStudy);
   const [fetchedStudy, setFetchedStudy] = useState<Study | undefined>();
+  // RF13 / #3863: ação em confirmação e mensagem de sucesso da última alteração.
+  const [pendingAction, setPendingAction] = useState<{
+    visit: ScheduledVisit;
+    target: VisitStatusTarget;
+  } | null>(null);
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (!studyId || isKnown) return;
@@ -60,6 +74,15 @@ export function StudySchedulingPage() {
 
   const noticeValue = (location.state as { notice?: unknown } | null)?.notice;
   const notice = typeof noticeValue === "string" ? noticeValue : undefined;
+
+  function describeVisit(item: ScheduledVisit) {
+    const participant = participants.find((p) => p.id === item.includedParticipantId);
+    const visit = plannedVisits.find((v) => v.id === item.plannedVisitId);
+    return {
+      participantName: participant?.name ?? "Participante",
+      visitName: visit?.name ?? "Visita",
+    };
+  }
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 lg:py-10">
@@ -98,7 +121,14 @@ export function StudySchedulingPage() {
         />
       </div>
 
-      {notice && (
+      {statusNotice && (
+        <div className="mt-6">
+          <FeedbackMessage tone="success" onDismiss={() => setStatusNotice(null)}>
+            {statusNotice}
+          </FeedbackMessage>
+        </div>
+      )}
+      {!statusNotice && notice && (
         <div className="mt-6">
           <FeedbackMessage
             tone="success"
@@ -142,34 +172,68 @@ export function StudySchedulingPage() {
 
       {!loading && !error && scheduled.length > 0 && (
         <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <table className="w-full min-w-[40rem] text-left text-sm">
+          <table className="w-full min-w-[48rem] text-left text-sm">
             <thead className="border-b border-slate-100 text-xs font-semibold uppercase tracking-wide text-slate-400">
               <tr>
                 <th scope="col" className="px-5 py-3">Participante</th>
                 <th scope="col" className="px-5 py-3">Visita</th>
                 <th scope="col" className="px-5 py-3">Data e horário</th>
                 <th scope="col" className="px-5 py-3">Situação</th>
+                {canWrite && (
+                  <th scope="col" className="px-5 py-3">Ações</th>
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {scheduled.map((item) => {
+                const { participantName, visitName } = describeVisit(item);
                 const participant = participants.find((p) => p.id === item.includedParticipantId);
-                const visit = plannedVisits.find((v) => v.id === item.plannedVisitId);
+                const targets = getAllowedStatusTargets(item.status);
                 return (
-                  <tr key={item.id}>
-                    <td className="px-5 py-4 font-medium text-slate-800">
-                      {participant?.name ?? "Participante"}
+                  <tr key={item.id} className={rowAccent[item.status]}>
+                    <td className="px-5 py-4 font-medium">
+                      {participantName}
                       {participant?.code && (
                         <span className="ml-2 text-xs font-normal text-slate-400">
                           {participant.code}
                         </span>
                       )}
                     </td>
-                    <td className="px-5 py-4 text-slate-700">{visit?.name ?? "Visita"}</td>
-                    <td className="px-5 py-4 text-slate-700">{formatDateTime(item.scheduledAt)}</td>
+                    <td className="px-5 py-4">{visitName}</td>
+                    <td className="px-5 py-4">{formatDateTime(item.scheduledAt)}</td>
                     <td className="px-5 py-4">
                       <ScheduledVisitStatusBadge status={item.status} />
                     </td>
+                    {canWrite && (
+                      <td className="px-5 py-4">
+                        {targets.length > 0 ? (
+                          <div className="flex flex-wrap gap-2">
+                            {targets.map((target) => (
+                              <button
+                                key={target}
+                                type="button"
+                                onClick={() =>
+                                  setPendingAction({
+                                    visit: item,
+                                    target: target as VisitStatusTarget,
+                                  })
+                                }
+                                aria-label={`${statusActionLabels[target as VisitStatusTarget]}: ${visitName} de ${participantName}`}
+                                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-300 ${
+                                  target === "CANCELADA"
+                                    ? "border-red-200 text-red-700 hover:bg-red-50"
+                                    : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                                }`}
+                              >
+                                {statusActionLabels[target as VisitStatusTarget]}
+                              </button>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="text-xs text-slate-400">Situação final</span>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 );
               })}
@@ -195,9 +259,29 @@ export function StudySchedulingPage() {
 
       <p className="mt-6 text-xs leading-relaxed text-slate-500">
         {isDemo ? "Sessão demonstrativa: " : "Nesta versão da interface "}
-        os agendamentos ficam somente em memória e somem ao atualizar a página. A gravação na API
+        os agendamentos e as alterações de situação ficam somente em memória e somem ao atualizar a página. A gravação na API
         será integrada na task #3841.
       </p>
+
+      {pendingAction && (
+        <VisitStatusDialog
+          {...describeVisit(pendingAction.visit)}
+          scheduledAt={pendingAction.visit.scheduledAt}
+          target={pendingAction.target}
+          demo={isDemo}
+          onConfirm={async () => {
+            await updateVisitStatus(studyId, pendingAction.visit.id, pendingAction.target);
+          }}
+          onSuccess={() => {
+            const { participantName, visitName } = describeVisit(pendingAction.visit);
+            setStatusNotice(
+              `${visitName} de ${participantName} registrada como ${statusLabels[pendingAction.target].toLowerCase()}.`,
+            );
+            setPendingAction(null);
+          }}
+          onClose={() => setPendingAction(null)}
+        />
+      )}
     </main>
   );
 }

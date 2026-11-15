@@ -35,6 +35,25 @@ export const statusLabels: Record<ScheduledVisitStatus, string> = {
   CANCELADA: "Cancelada",
 };
 
+// RF13 / Task #3863: a partir de AGENDADA o coordenador registra a situação final.
+// REALIZADA, AUSENTE e CANCELADA são finais nesta interface (a API valida de novo na #3867).
+export const statusTransitions: Record<ScheduledVisitStatus, ScheduledVisitStatus[]> = {
+  AGENDADA: ["REALIZADA", "AUSENTE", "CANCELADA"],
+  REALIZADA: [],
+  AUSENTE: [],
+  CANCELADA: [],
+};
+
+export function getAllowedStatusTargets(status: ScheduledVisitStatus): ScheduledVisitStatus[] {
+  return statusTransitions[status];
+}
+
+export const statusActionLabels: Record<Exclude<ScheduledVisitStatus, "AGENDADA">, string> = {
+  REALIZADA: "Registrar realização",
+  AUSENTE: "Registrar ausência",
+  CANCELADA: "Cancelar visita",
+};
+
 export function formatDateTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
