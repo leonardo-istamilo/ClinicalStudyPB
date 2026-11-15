@@ -30,6 +30,10 @@ import { SchedulingProvider } from "../features/studies/visits/scheduling/contex
 import { StudySchedulingPage } from "../features/studies/visits/scheduling/pages/StudySchedulingPage";
 import { SchedulingFormPage } from "../features/studies/visits/scheduling/pages/SchedulingFormPage";
 
+// RF16: retirada de participante
+import { WithdrawalProvider } from "../features/studies/withdrawal/context/WithdrawalProvider";
+import { StudyParticipantsPage } from "../features/studies/withdrawal/pages/StudyParticipantsPage";
+
 // Layout compartilhado
 import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
 import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
@@ -58,7 +62,9 @@ export const router = createBrowserRouter([
               <CriteriaProvider>
                 <VisitsProvider>
                   <SchedulingProvider>
-                    <AppLayout />
+                    <WithdrawalProvider>
+                      <AppLayout />
+                    </WithdrawalProvider>
                   </SchedulingProvider>
                 </VisitsProvider>
               </CriteriaProvider>
@@ -186,6 +192,16 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.schedulingWrite}>
             <SchedulingFormPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // RF16 / Task #3853: participantes do estudo e registro de retirada.
+      {
+        path: "/studies/:studyId/participants",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.withdrawalRead}>
+            <StudyParticipantsPage />
           </ProtectedRoute>
         ),
       },

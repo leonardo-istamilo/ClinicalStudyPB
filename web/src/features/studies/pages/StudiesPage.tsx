@@ -64,6 +64,7 @@ function StudyActions({
   canViewCriteria,
   canViewVisits,
   canViewScheduling,
+  canViewParticipants,
   onOpenStatus,
 }: {
   study: Study;
@@ -72,9 +73,10 @@ function StudyActions({
   canViewCriteria: boolean;
   canViewVisits: boolean;
   canViewScheduling: boolean;
+  canViewParticipants: boolean;
   onOpenStatus: (id: string) => void;
 }) {
-  if (!canEdit && !canChangeStatus && !canViewCriteria && !canViewVisits && !canViewScheduling) return null;
+  if (!canEdit && !canChangeStatus && !canViewCriteria && !canViewVisits && !canViewScheduling && !canViewParticipants) return null;
   return (
     <div className="flex flex-wrap gap-2">
       {canViewCriteria && (
@@ -104,6 +106,16 @@ function StudyActions({
           className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           Agendamentos
+        </Link>
+      )}
+
+      {canViewParticipants && (
+        <Link
+          to={`/studies/${study.id}/participants`}
+          aria-label={`Participantes de ${study.title}`}
+          className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          Participantes
         </Link>
       )}
 
@@ -157,6 +169,10 @@ export function StudiesPage() {
   const canViewVisits = canAccessRole(
     user?.role, 
     routePermissions.visitsRead
+  );
+  const canViewParticipants = canAccessRole(
+    user?.role,
+    routePermissions.withdrawalRead,
   );
   const canViewScheduling = canAccessRole(
     user?.role,
@@ -394,6 +410,7 @@ export function StudiesPage() {
                           canViewCriteria={canViewCriteria}
                           canViewVisits={canViewVisits}
                           canViewScheduling={canViewScheduling}
+                          canViewParticipants={canViewParticipants}
                           onOpenStatus={setEditingStatusId}
                         />
                       </td>
@@ -430,6 +447,7 @@ export function StudiesPage() {
                     canViewCriteria={canViewCriteria}
                     canViewVisits={canViewVisits}
                     canViewScheduling={canViewScheduling}
+                          canViewParticipants={canViewParticipants}
                     onOpenStatus={setEditingStatusId}
                   />
                 </article>

@@ -103,3 +103,14 @@ for (const role of ["ADMIN", "COORDENADOR", "PESQUISADOR", "PARTICIPANTE"]) {
     assert.equal(canAccessRole(role, routePermissions.schedulingWrite), role === "COORDENADOR");
   });
 }
+
+// RF16 / Task #3853: coordenador registra a retirada; pesquisador apenas consulta.
+for (const role of ["ADMIN", "COORDENADOR", "PESQUISADOR", "PARTICIPANTE"]) {
+  test(`registro de retirada (RF16) para ${role}`, () => {
+    assert.equal(
+      canAccessRole(role, routePermissions.withdrawalRead),
+      role === "COORDENADOR" || role === "PESQUISADOR",
+    );
+    assert.equal(canAccessRole(role, routePermissions.withdrawalWrite), role === "COORDENADOR");
+  });
+}

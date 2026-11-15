@@ -30,7 +30,10 @@ export const routePermissions = {
   inclusionPreviewWrite: ["COORDENADOR"],
   // RF12 (matriz do README): COORDENADOR cria/consulta; PESQUISADOR apenas consulta.
   schedulingRead: ["COORDENADOR", "PESQUISADOR"],
-  schedulingWrite: ["COORDENADOR"]
+  schedulingWrite: ["COORDENADOR"],
+  // RF16 (matriz do README): COORDENADOR registra a retirada; PESQUISADOR apenas consulta.
+  withdrawalRead: ["COORDENADOR", "PESQUISADOR"],
+  withdrawalWrite: ["COORDENADOR"]
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export function canAccessRole(
