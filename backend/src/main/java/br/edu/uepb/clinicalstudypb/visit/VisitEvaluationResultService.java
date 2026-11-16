@@ -39,7 +39,7 @@ public class VisitEvaluationResultService {
         result.setVisitActivity(activity);
         result.setPlannedVisit(scheduledVisit.getPlannedVisit());
         result.setResultValue(request.resultValue().trim());
-        result.setNotes(request.notes() == null ? null : request.notes().trim());
+        result.setNotes(request.notes() == null || request.notes().isBlank() ? null : request.notes().trim());
         return VisitEvaluationResultResponse.from(resultRepository.save(result));
     }
 

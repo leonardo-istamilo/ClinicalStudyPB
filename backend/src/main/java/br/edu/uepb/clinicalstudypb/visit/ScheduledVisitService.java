@@ -9,8 +9,6 @@ import br.edu.uepb.clinicalstudypb.study.Study;
 import br.edu.uepb.clinicalstudypb.study.StudyRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 
@@ -38,7 +36,6 @@ public class ScheduledVisitService {
                 .orElseThrow(() -> new ResourceNotFoundException("Participante não incluído neste estudo"));
         PlannedVisit plannedVisit = plannedVisitRepository.findByIdAndStudyId(request.plannedVisitId(), studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Visita prevista não encontrada neste estudo"));
-        validateDate(study, plannedVisit, request.scheduledAt());
         if (scheduledVisitRepository.existsByIncludedParticipantIdAndPlannedVisitId(participant.getId(), plannedVisit.getId())) {
             throw new ConflictException("Já existe agendamento para este participante e visita prevista");
         }
@@ -60,7 +57,7 @@ public class ScheduledVisitService {
 
     @Transactional
     public ScheduledVisitResponse update(UUID studyId, UUID scheduledVisitId, ScheduledVisitRequest request) {
-        ScheduledVisit visit = scheduledVisitRepository.findByIdAndStudyId(scheduledVisitId, studyId)
+        ScheduledVisit visit = scheduledVisitRepository.findByIdAndStudyIdForUpdate(scheduledVisitId, studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Agendamento não encontrado"));
         if (visit.getStatus() != ScheduledVisitStatus.AGENDADA) {
             throw new BusinessException("Somente visitas AGENDADA podem ser alteradas");
@@ -69,7 +66,6 @@ public class ScheduledVisitService {
                 .orElseThrow(() -> new ResourceNotFoundException("Participante não incluído neste estudo"));
         PlannedVisit plannedVisit = plannedVisitRepository.findByIdAndStudyId(request.plannedVisitId(), studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Visita prevista não encontrada neste estudo"));
-        validateDate(visit.getStudy(), plannedVisit, request.scheduledAt());
         boolean duplicate = scheduledVisitRepository.existsByIncludedParticipantIdAndPlannedVisitIdAndIdNot(
                 participant.getId(), plannedVisit.getId(), scheduledVisitId);
         if (duplicate) throw new ConflictException("Já existe agendamento para este participante e visita prevista");
@@ -77,18 +73,5 @@ public class ScheduledVisitService {
         visit.setPlannedVisit(plannedVisit);
         visit.setScheduledAt(request.scheduledAt());
         return ScheduledVisitResponse.from(scheduledVisitRepository.save(visit));
-    }
-
-    private void validateDate(Study study, PlannedVisit visit, java.time.Instant scheduledAt) {
-        LocalDate date = scheduledAt.atZone(ZoneOffset.UTC).toLocalDate();
-        LocalDate expected = study.getStartDate().plusDays(visit.getRelativeDay());
-        LocalDate earliest = expected.minusDays(visit.getWindowBeforeDays());
-        LocalDate latest = expected.plusDays(visit.getWindowAfterDays());
-        if (date.isBefore(earliest) || date.isAfter(latest)) {
-            throw new BusinessException("Data do agendamento fora da janela prevista (" + earliest + " a " + latest + ")");
-        }
-        if (date.isBefore(study.getStartDate()) || date.isAfter(study.getEndDate())) {
-            throw new BusinessException("Data do agendamento fora do período do estudo");
-        }
     }
 }
