@@ -1,6 +1,5 @@
 // RF12 / Task #3840: agendamento individual de visitas.
-// Formato provisório, alinhado à entidade ScheduledVisit do backend.
-// O endpoint ainda não existe: o contrato HTTP será fechado na task #3841.
+// Formato alinhado ao ScheduledVisitResponse do backend (task #3841).
 export type ScheduledVisitStatus = "AGENDADA" | "REALIZADA" | "AUSENTE" | "CANCELADA";
 
 export type ScheduledVisit = {
@@ -8,6 +7,7 @@ export type ScheduledVisit = {
   studyId: string;
   includedParticipantId: string;
   plannedVisitId: string;
+  plannedVisitName?: string; // devolvido pela API; ajuda quando a visita prevista não está carregada
   scheduledAt: string; // ISO 8601 em UTC
   status: ScheduledVisitStatus;
   createdAt?: string;

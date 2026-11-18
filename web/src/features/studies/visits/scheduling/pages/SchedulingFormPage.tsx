@@ -16,8 +16,13 @@ export function SchedulingFormPage() {
   const navigate = useNavigate();
   const { isDemo } = useAuth();
   const { studies } = useStudies();
-  const { getVisits, getState, loadVisits } = useVisits();
-  const { getScheduledVisits, scheduleVisit } = useScheduling();
+  const { getVisits, getState: getVisitsState, loadVisits } = useVisits();
+  const {
+    getScheduledVisits,
+    getState: getSchedulingState,
+    loadScheduledVisits,
+    scheduleVisit,
+  } = useScheduling();
   const { participants, loading: loadingParticipants, error: participantsError, reload } =
     useSchedulableParticipants(studyId);
   const handleApiError = useApiErrorHandler();
@@ -34,10 +39,18 @@ export function SchedulingFormPage() {
     return () => controller.abort();
   }, [studyId, loadVisits]);
 
+  // A verificação de duplicidade precisa da lista de agendamentos já carregada.
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadScheduledVisits(studyId, controller.signal);
+    return () => controller.abort();
+  }, [studyId, loadScheduledVisits]);
+
   const plannedVisits = getVisits(studyId);
-  const { loading: loadingVisits, error: visitsError } = getState(studyId);
-  const loading = loadingParticipants || loadingVisits;
-  const loadError = participantsError ?? visitsError;
+  const { loading: loadingVisits, error: visitsError } = getVisitsState(studyId);
+  const { loading: loadingScheduled, error: scheduledError } = getSchedulingState(studyId);
+  const loading = loadingParticipants || loadingVisits || loadingScheduled;
+  const loadError = participantsError ?? visitsError ?? scheduledError;
 
   function changeStudy(nextStudyId: string) {
     if (nextStudyId && nextStudyId !== studyId)
@@ -85,6 +98,7 @@ export function SchedulingFormPage() {
               onClick={() => {
                 reload();
                 void loadVisits(studyId);
+                void loadScheduledVisits(studyId);
               }}
               className="ml-2 font-semibold underline"
             >
@@ -95,7 +109,7 @@ export function SchedulingFormPage() {
 
         {loading && !loadError && (
           <p role="status" className="text-sm text-teal-700">
-            Carregando participantes e visitas...
+            Carregando participantes, visitas e agendamentos...
           </p>
         )}
 

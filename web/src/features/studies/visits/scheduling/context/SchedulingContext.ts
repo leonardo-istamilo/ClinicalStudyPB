@@ -1,10 +1,15 @@
 import { createContext, useContext } from "react";
 import type { ScheduleVisitInput, ScheduledVisit, ScheduledVisitStatus } from "../types";
 
+export type SchedulingState = { loading: boolean; error: string | null };
+
 export type SchedulingStore = {
   getScheduledVisits: (studyId: string) => ScheduledVisit[];
+  getState: (studyId: string) => SchedulingState;
+  /** Sessão real: busca os agendamentos do estudo na API. Na demo não faz nada. */
+  loadScheduledVisits: (studyId: string, signal?: AbortSignal) => Promise<void>;
   scheduleVisit: (studyId: string, input: ScheduleVisitInput) => Promise<ScheduledVisit>;
-  /** RF13 / #3863: registra realização, ausência ou cancelamento de uma visita agendada. */
+  /** RF13 / #3863: registra realização, ausência ou cancelamento (só em memória, na demo). */
   updateVisitStatus: (
     studyId: string,
     scheduledVisitId: string,
