@@ -25,8 +25,13 @@ export function StudySchedulingPage() {
   const { studyId = "" } = useParams();
   const { user, isDemo } = useAuth();
   const { studies, findStudyById } = useStudies();
-  const { getVisits, getState, loadVisits } = useVisits();
-  const { getScheduledVisits, updateVisitStatus } = useScheduling();
+  const { getVisits, getState: getVisitsState, loadVisits } = useVisits();
+  const {
+    getScheduledVisits,
+    getState: getSchedulingState,
+    loadScheduledVisits,
+    updateVisitStatus,
+  } = useScheduling();
   const { participants } = useSchedulableParticipants(studyId);
   const handleApiError = useApiErrorHandler();
   const navigate = useNavigate();
@@ -34,6 +39,8 @@ export function StudySchedulingPage() {
 
   // COORDENADOR agenda; PESQUISADOR apenas consulta.
   const canWrite = canAccessRole(user?.role, routePermissions.schedulingWrite);
+  // A situação da visita só é gravada na API na task #3867; até lá, as ações valem só na demo.
+  const canChangeStatus = canWrite && isDemo;
   const knownStudy = studies.find((study) => study.id === studyId);
   const isKnown = Boolean(knownStudy);
   const [fetchedStudy, setFetchedStudy] = useState<Study | undefined>();
@@ -65,9 +72,18 @@ export function StudySchedulingPage() {
     return () => controller.abort();
   }, [studyId, loadVisits]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadScheduledVisits(studyId, controller.signal);
+    return () => controller.abort();
+  }, [studyId, loadScheduledVisits]);
+
   const studyTitle = knownStudy?.title ?? fetchedStudy?.title ?? "Estudo";
   const plannedVisits = getVisits(studyId);
-  const { loading, error } = getState(studyId);
+  const visitsState = getVisitsState(studyId);
+  const schedulingState = getSchedulingState(studyId);
+  const loading = visitsState.loading || schedulingState.loading;
+  const error = visitsState.error ?? schedulingState.error;
   const scheduled = [...getScheduledVisits(studyId)].sort(
     (a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime(),
   );
@@ -80,7 +96,7 @@ export function StudySchedulingPage() {
     const visit = plannedVisits.find((v) => v.id === item.plannedVisitId);
     return {
       participantName: participant?.name ?? "Participante",
-      visitName: visit?.name ?? "Visita",
+      visitName: visit?.name ?? item.plannedVisitName ?? "Visita",
     };
   }
 
@@ -156,7 +172,10 @@ export function StudySchedulingPage() {
             <span>{error}</span>{" "}
             <button
               type="button"
-              onClick={() => void loadVisits(studyId)}
+              onClick={() => {
+                void loadVisits(studyId);
+                void loadScheduledVisits(studyId);
+              }}
               className="ml-2 font-semibold underline"
             >
               Tentar novamente
@@ -179,7 +198,7 @@ export function StudySchedulingPage() {
                 <th scope="col" className="px-5 py-3">Visita</th>
                 <th scope="col" className="px-5 py-3">Data e horário</th>
                 <th scope="col" className="px-5 py-3">Situação</th>
-                {canWrite && (
+                {canChangeStatus && (
                   <th scope="col" className="px-5 py-3">Ações</th>
                 )}
               </tr>
@@ -204,7 +223,7 @@ export function StudySchedulingPage() {
                     <td className="px-5 py-4">
                       <ScheduledVisitStatusBadge status={item.status} />
                     </td>
-                    {canWrite && (
+                    {canChangeStatus && (
                       <td className="px-5 py-4">
                         {targets.length > 0 ? (
                           <div className="flex flex-wrap gap-2">
@@ -258,9 +277,9 @@ export function StudySchedulingPage() {
       )}
 
       <p className="mt-6 text-xs leading-relaxed text-slate-500">
-        {isDemo ? "Sessão demonstrativa: " : "Nesta versão da interface "}
-        os agendamentos e as alterações de situação ficam somente em memória e somem ao atualizar a página. A gravação na API
-        será integrada na task #3841.
+        {isDemo
+          ? "Sessão demonstrativa: os agendamentos e as alterações de situação ficam somente em memória e somem ao atualizar a página."
+          : "Os agendamentos são gravados na API. O registro de realização, ausência e cancelamento será integrado na task #3867."}
       </p>
 
       {pendingAction && (
