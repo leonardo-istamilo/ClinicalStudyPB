@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ScheduledVisit } from "../types";
-import { listScheduledVisits, postScheduledVisit } from "./scheduledVisitsApi";
+import { listScheduledVisits, patchScheduledVisitStatus, postScheduledVisit } from "./scheduledVisitsApi";
 
 const scheduled: ScheduledVisit = {
   id: "sv-1",
@@ -74,5 +74,42 @@ describe("Task #3841 — contrato HTTP do RF12", () => {
         scheduledAt: "2099-01-10T12:30:00.000Z",
       }),
     ).rejects.toMatchObject({ status: 409, message: "Participante já agendado para esta visita." });
+  });
+
+  it("PATCH registra a situação enviando apenas o novo status", async () => {
+    const realized = { ...scheduled, status: "REALIZADA" };
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(realized), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await patchScheduledVisitStatus("jwt", "study-1", "sv-1", "REALIZADA")).toEqual(realized);
+    const [url, config] = fetchMock.mock.calls[0];
+    expect(url).toContain("/api/studies/study-1/scheduled-visits/sv-1/status");
+    expect(config.method).toBe("PATCH");
+    expect(config.headers.Authorization).toBe("Bearer jwt");
+    expect(JSON.parse(config.body)).toEqual({ status: "REALIZADA" });
+  });
+
+  it("PATCH codifica os ids na URL", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(scheduled), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await patchScheduledVisitStatus("jwt", "a/b", "c/d", "AUSENTE");
+    expect(fetchMock.mock.calls[0][0]).toContain("/api/studies/a%2Fb/scheduled-visits/c%2Fd/status");
+  });
+
+  it("PATCH 409 (transição não permitida) preserva a mensagem do backend", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ message: "Transição de situação não permitida." }), { status: 409 }),
+      ),
+    );
+    await expect(patchScheduledVisitStatus("jwt", "study-1", "sv-1", "CANCELADA")).rejects.toMatchObject({
+      status: 409,
+      message: "Transição de situação não permitida.",
+    });
+  });
+
+  it.each([400, 401, 403, 404, 500])("PATCH HTTP %i vira erro", async (status) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status })));
+    await expect(patchScheduledVisitStatus("jwt", "study-1", "sv-1", "REALIZADA")).rejects.toMatchObject({ status });
   });
 });

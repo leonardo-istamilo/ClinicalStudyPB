@@ -9,7 +9,7 @@ export type SchedulingStore = {
   /** Sessão real: busca os agendamentos do estudo na API. Na demo não faz nada. */
   loadScheduledVisits: (studyId: string, signal?: AbortSignal) => Promise<void>;
   scheduleVisit: (studyId: string, input: ScheduleVisitInput) => Promise<ScheduledVisit>;
-  /** RF13 / #3863: registra realização, ausência ou cancelamento (só em memória, na demo). */
+  /** RF13: registra realização, ausência ou cancelamento. Sessão real: PATCH na API; demo: memória. */
   updateVisitStatus: (
     studyId: string,
     scheduledVisitId: string,

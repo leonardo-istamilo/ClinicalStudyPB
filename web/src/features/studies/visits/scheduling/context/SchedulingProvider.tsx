@@ -1,7 +1,11 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { useAuth } from "../../../../auth/context/AuthContext";
 import { useApiErrorHandler } from "../../../../auth/hooks/useApiErrorHandler";
-import { listScheduledVisits, postScheduledVisit } from "../services/scheduledVisitsApi";
+import {
+  listScheduledVisits,
+  patchScheduledVisitStatus,
+  postScheduledVisit,
+} from "../services/scheduledVisitsApi";
 import {
   getAllowedStatusTargets,
   statusLabels,
@@ -17,7 +21,7 @@ const NO_VISITS: ScheduledVisit[] = [];
 
 // Sessão autenticada: os agendamentos vêm e vão para a API (RF12 / #3841).
 // Sessão DEV demonstrativa: ficam somente em memória, por estudo.
-// A situação da visita (RF13) ainda não é gravada na API: task #3867.
+// A situação da visita (RF13 / #3867) também é gravada na API (PATCH .../status).
 export function SchedulingProvider({ children }: { children: ReactNode }) {
   const { user, isDemo } = useAuth();
   // Troca de usuário/modo descarta os agendamentos locais e os carregados.
@@ -130,8 +134,24 @@ function SchedulingStore({ children }: { children: ReactNode }) {
       scheduledVisitId: string,
       status: ScheduledVisitStatus,
     ): Promise<ScheduledVisit> => {
-      // Na sessão real a tela não oferece a ação até a task #3867 ligar o PATCH.
-      if (!isDemo) throw new Error("A alteração de situação ainda não está integrada à API.");
+      if (!isDemo) {
+        if (!token) throw new Error("Sessão ausente.");
+        // O backend valida a transição (409 se já houver situação final) e registra o histórico.
+        // Só atualiza a tela depois da resposta 200; erros HTTP sobem para o diálogo.
+        const updated = await patchScheduledVisitStatus(token, studyId, scheduledVisitId, status);
+        setEntries((all) => {
+          const entry = all[studyId];
+          if (!entry) return all;
+          return {
+            ...all,
+            [studyId]: {
+              ...entry,
+              visits: entry.visits.map((item) => (item.id === scheduledVisitId ? updated : item)),
+            },
+          };
+        });
+        return updated;
+      }
       const current = (demoByStudy[studyId] ?? []).find((item) => item.id === scheduledVisitId);
       if (!current) throw new Error("Agendamento não encontrado.");
       if (!getAllowedStatusTargets(current.status).includes(status)) {
@@ -148,7 +168,7 @@ function SchedulingStore({ children }: { children: ReactNode }) {
       }));
       return updated;
     },
-    [isDemo, demoByStudy],
+    [isDemo, token, demoByStudy],
   );
 
   return (
