@@ -30,6 +30,10 @@ import { SchedulingProvider } from "../features/studies/visits/scheduling/contex
 import { StudySchedulingPage } from "../features/studies/visits/scheduling/pages/StudySchedulingPage";
 import { SchedulingFormPage } from "../features/studies/visits/scheduling/pages/SchedulingFormPage";
 
+// RF14: resultados de avaliações previstas
+import { ResultsProvider } from "../features/studies/visits/results/context/ResultsProvider";
+import { ResultFormPage } from "../features/studies/visits/results/pages/ResultFormPage";
+
 // RF16: retirada de participante
 import { WithdrawalProvider } from "../features/studies/withdrawal/context/WithdrawalProvider";
 import { StudyParticipantsPage } from "../features/studies/withdrawal/pages/StudyParticipantsPage";
@@ -62,9 +66,11 @@ export const router = createBrowserRouter([
               <CriteriaProvider>
                 <VisitsProvider>
                   <SchedulingProvider>
-                    <WithdrawalProvider>
-                      <AppLayout />
-                    </WithdrawalProvider>
+                    <ResultsProvider>
+                      <WithdrawalProvider>
+                        <AppLayout />
+                      </WithdrawalProvider>
+                    </ResultsProvider>
                   </SchedulingProvider>
                 </VisitsProvider>
               </CriteriaProvider>
@@ -192,6 +198,16 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.schedulingWrite}>
             <SchedulingFormPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // RF14 / Task #3845: registro de resultado de avaliação.
+      {
+        path: "/studies/:studyId/results/new",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.resultsWrite}>
+            <ResultFormPage />
           </ProtectedRoute>
         ),
       },

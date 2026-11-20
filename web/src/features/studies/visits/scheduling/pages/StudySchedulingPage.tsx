@@ -39,6 +39,7 @@ export function StudySchedulingPage() {
 
   // COORDENADOR agenda; PESQUISADOR apenas consulta.
   const canWrite = canAccessRole(user?.role, routePermissions.schedulingWrite);
+  const canWriteResults = canAccessRole(user?.role, routePermissions.resultsWrite);
   // A situação da visita só é gravada na API na task #3867; até lá, as ações valem só na demo.
   const canChangeStatus = canWrite && isDemo;
   const knownStudy = studies.find((study) => study.id === studyId);
@@ -201,6 +202,9 @@ export function StudySchedulingPage() {
                 {canChangeStatus && (
                   <th scope="col" className="px-5 py-3">Ações</th>
                 )}
+                {canWriteResults && (
+                  <th scope="col" className="px-5 py-3">Resultados</th>
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -250,6 +254,22 @@ export function StudySchedulingPage() {
                           </div>
                         ) : (
                           <span className="text-xs text-slate-400">Situação final</span>
+                        )}
+                      </td>
+                    )}
+                    
+                    {canWriteResults && (
+                      <td className="px-5 py-4">
+                        {item.status === "REALIZADA" ? (
+                          <Link
+                            to={`/studies/${studyId}/results/new?scheduledVisitId=${item.id}`}
+                            aria-label={`Registrar resultado: ${visitName} de ${participantName}`}
+                            className="rounded-lg border border-teal-200 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+                          >
+                            Registrar resultado
+                          </Link>
+                        ) : (
+                          <span className="text-xs text-slate-400">—</span>
                         )}
                       </td>
                     )}
