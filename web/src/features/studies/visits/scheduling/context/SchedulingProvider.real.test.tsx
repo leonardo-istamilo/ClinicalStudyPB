@@ -100,12 +100,58 @@ describe("SchedulingProvider — sessão real (RF12 / #3841)", () => {
     expect(result.current.getScheduledVisits("s1")).toEqual([existing]);
   });
 
-  it("alterar situação ainda não é aceito na sessão real (task #3867)", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify([existing]), { status: 200 })));
+  it("registra a situação pela API (PATCH) e atualiza o item com a resposta", async () => {
+    const realized: ScheduledVisit = { ...existing, status: "REALIZADA" };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify([existing]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(realized), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
     const { result } = renderHook(() => useScheduling(), { wrapper: wrapperFor(false) });
     await act(() => result.current.loadScheduledVisits("s1"));
-    await expect(result.current.updateVisitStatus("s1", "sv-1", "REALIZADA")).rejects.toThrow();
+
+    await act(async () => {
+      await result.current.updateVisitStatus("s1", "sv-1", "REALIZADA");
+    });
+
+    const [url, config] = fetchMock.mock.calls[1];
+    expect(url).toContain("/api/studies/s1/scheduled-visits/sv-1/status");
+    expect(config.method).toBe("PATCH");
+    expect(JSON.parse(config.body)).toEqual({ status: "REALIZADA" });
+    expect(result.current.getScheduledVisits("s1")).toEqual([realized]);
+  });
+
+  it("transição recusada (409) lança o erro e não altera a situação na tela", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify([existing]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ message: "Transição não permitida." }), { status: 409 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { result } = renderHook(() => useScheduling(), { wrapper: wrapperFor(false) });
+    await act(() => result.current.loadScheduledVisits("s1"));
+
+    await expect(result.current.updateVisitStatus("s1", "sv-1", "CANCELADA")).rejects.toMatchObject({
+      status: 409,
+    });
     expect(result.current.getScheduledVisits("s1")[0].status).toBe("AGENDADA");
+  });
+
+  it("só atualiza o item pedido, sem mexer nos demais", async () => {
+    const other: ScheduledVisit = { ...existing, id: "sv-9", includedParticipantId: "inc-9" };
+    const absent: ScheduledVisit = { ...existing, status: "AUSENTE" };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(new Response(JSON.stringify([existing, other]), { status: 200 }))
+        .mockResolvedValueOnce(new Response(JSON.stringify(absent), { status: 200 })),
+    );
+    const { result } = renderHook(() => useScheduling(), { wrapper: wrapperFor(false) });
+    await act(() => result.current.loadScheduledVisits("s1"));
+    await act(async () => {
+      await result.current.updateVisitStatus("s1", "sv-1", "AUSENTE");
+    });
+    expect(result.current.getScheduledVisits("s1")).toEqual([absent, other]);
   });
 });
 

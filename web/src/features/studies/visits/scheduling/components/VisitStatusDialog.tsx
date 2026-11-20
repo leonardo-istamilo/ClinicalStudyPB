@@ -116,7 +116,7 @@ export function VisitStatusDialog({
         <p className="mt-4 text-xs text-slate-500" role="note">
           {demo
             ? "Simulação: a alteração fica apenas em memória. "
-            : "Nesta versão da interface a alteração ainda não é enviada à API. "}
+            : "A alteração é gravada no sistema e fica registrada no histórico da visita. "}
           Depois de registrada como {statusLabels[target].toLowerCase()}, a visita não pode
           mais ser alterada.
         </p>

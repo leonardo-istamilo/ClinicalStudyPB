@@ -39,8 +39,8 @@ export function StudySchedulingPage() {
 
   // COORDENADOR agenda; PESQUISADOR apenas consulta.
   const canWrite = canAccessRole(user?.role, routePermissions.schedulingWrite);
-  // A situação da visita só é gravada na API na task #3867; até lá, as ações valem só na demo.
-  const canChangeStatus = canWrite && isDemo;
+  // RF13: só o COORDENADOR registra a situação (o backend também exige o perfil).
+  const canChangeStatus = canWrite;
   const knownStudy = studies.find((study) => study.id === studyId);
   const isKnown = Boolean(knownStudy);
   const [fetchedStudy, setFetchedStudy] = useState<Study | undefined>();
@@ -279,7 +279,7 @@ export function StudySchedulingPage() {
       <p className="mt-6 text-xs leading-relaxed text-slate-500">
         {isDemo
           ? "Sessão demonstrativa: os agendamentos e as alterações de situação ficam somente em memória e somem ao atualizar a página."
-          : "Os agendamentos são gravados na API. O registro de realização, ausência e cancelamento será integrado na task #3867."}
+          : "Os agendamentos e as situações das visitas são gravados na API e permanecem após atualizar a página."}
       </p>
 
       {pendingAction && (
@@ -289,7 +289,13 @@ export function StudySchedulingPage() {
           target={pendingAction.target}
           demo={isDemo}
           onConfirm={async () => {
-            await updateVisitStatus(studyId, pendingAction.visit.id, pendingAction.target);
+            try {
+              await updateVisitStatus(studyId, pendingAction.visit.id, pendingAction.target);
+            } catch (err) {
+              // Ex.: 409 porque outro usuário já registrou a situação. Atualiza a lista com o que está salvo.
+              if (!isDemo) void loadScheduledVisits(studyId);
+              throw err;
+            }
           }}
           onSuccess={() => {
             const { participantName, visitName } = describeVisit(pendingAction.visit);
