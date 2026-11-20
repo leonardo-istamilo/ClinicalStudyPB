@@ -33,6 +33,7 @@ import { SchedulingFormPage } from "../features/studies/visits/scheduling/pages/
 // RF14: resultados de avaliações previstas
 import { ResultsProvider } from "../features/studies/visits/results/context/ResultsProvider";
 import { ResultFormPage } from "../features/studies/visits/results/pages/ResultFormPage";
+import { StudyResultsPage } from "../features/studies/visits/results/pages/StudyResultsPage";
 
 // RF16: retirada de participante
 import { WithdrawalProvider } from "../features/studies/withdrawal/context/WithdrawalProvider";
@@ -208,6 +209,15 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.resultsWrite}>
             <ResultFormPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      {
+        path: "/studies/:studyId/results",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.resultsRead}>
+            <StudyResultsPage />
           </ProtectedRoute>
         ),
       },
