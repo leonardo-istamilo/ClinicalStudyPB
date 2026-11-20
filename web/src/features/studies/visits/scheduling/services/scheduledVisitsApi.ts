@@ -1,7 +1,8 @@
 import { apiRequest } from "../../../../../shared/api/apiClient";
-import type { ScheduleVisitInput, ScheduledVisit } from "../types";
+import type { ScheduleVisitInput, ScheduledVisit, ScheduledVisitStatus } from "../types";
 
-// RF12 / Task #3841. Escrita (POST): somente COORDENADOR. Leitura (GET): COORDENADOR e PESQUISADOR.
+// RF12 / Task #3841 e RF13 / Task #3867. Escrita (POST e PATCH): somente COORDENADOR.
+// Leitura (GET): COORDENADOR e PESQUISADOR.
 // O backend valida de novo: data futura, visita do mesmo estudo, participante incluído e
 // agendamento duplicado (HTTP 409).
 function scheduledVisitsPath(studyId: string) {
@@ -19,4 +20,18 @@ export function postScheduledVisit(token: string, studyId: string, body: Schedul
     token,
     body,
   });
+}
+
+// RF13 / #3867: AGENDADA -> REALIZADA, AUSENTE ou CANCELADA, uma única vez (situações finais não
+// retornam; outra transição devolve 409). Devolve o agendamento já atualizado.
+export function patchScheduledVisitStatus(
+  token: string,
+  studyId: string,
+  scheduledVisitId: string,
+  status: ScheduledVisitStatus,
+) {
+  return apiRequest<ScheduledVisit>(
+    `${scheduledVisitsPath(studyId)}/${encodeURIComponent(scheduledVisitId)}/status`,
+    { method: "PATCH", token, body: { status } },
+  );
 }
