@@ -38,7 +38,9 @@ export function StudySchedulingPage() {
   const location = useLocation();
 
   // COORDENADOR agenda; PESQUISADOR apenas consulta.
-  const canWrite = canAccessRole(user?.role, routePermissions.schedulingWrite);
+  const canWrite = canAccessRole(user?.role, routePermissions.schedulingWrite); 
+  const canReadResults = canAccessRole(user?.role, routePermissions.resultsRead);
+  const canWriteResults = canAccessRole(user?.role, routePermissions.resultsWrite);
   // RF13: só o COORDENADOR registra a situação (o backend também exige o perfil).
   const canChangeStatus = canWrite;
   const knownStudy = studies.find((study) => study.id === studyId);
@@ -201,6 +203,10 @@ export function StudySchedulingPage() {
                 {canChangeStatus && (
                   <th scope="col" className="px-5 py-3">Ações</th>
                 )}
+                
+                {canReadResults && (
+                  <th scope="col" className="px-5 py-3">Resultados</th>
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -250,6 +256,33 @@ export function StudySchedulingPage() {
                           </div>
                         ) : (
                           <span className="text-xs text-slate-400">Situação final</span>
+                        )}
+                      </td>
+                    )}                    
+
+                    {canReadResults && (
+                      <td className="px-5 py-4">
+                        {item.status === "REALIZADA" ? (
+                          <div className="flex flex-wrap gap-2">
+                            <Link
+                              to={`/studies/${studyId}/results?scheduledVisitId=${item.id}`}
+                              aria-label={`Ver resultados: ${visitName} de ${participantName}`}
+                              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            >
+                              Ver resultados
+                            </Link>
+                            {canWriteResults && (
+                              <Link
+                                to={`/studies/${studyId}/results/new?scheduledVisitId=${item.id}`}
+                                aria-label={`Registrar resultado: ${visitName} de ${participantName}`}
+                                className="rounded-lg border border-teal-200 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+                              >
+                                Registrar resultado
+                              </Link>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-xs text-slate-400">—</span>
                         )}
                       </td>
                     )}

@@ -31,6 +31,9 @@ export const routePermissions = {
   // RF12 (matriz do README): COORDENADOR cria/consulta; PESQUISADOR apenas consulta.
   schedulingRead: ["COORDENADOR", "PESQUISADOR"],
   schedulingWrite: ["COORDENADOR"],
+  // RF14: leitura para PESQUISADOR e COORDENADOR; registro só para PESQUISADOR.
+  resultsRead: ["PESQUISADOR", "COORDENADOR"],
+  resultsWrite: ["PESQUISADOR"],
   // RF16 (matriz do README): COORDENADOR registra a retirada; PESQUISADOR apenas consulta.
   withdrawalRead: ["COORDENADOR", "PESQUISADOR"],
   withdrawalWrite: ["COORDENADOR"]
