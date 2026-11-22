@@ -65,12 +65,14 @@ describe("StudyParticipantsPage — retirada (RF16 / #3853)", () => {
     expect(within(row).getByText("Ativo")).toBeInTheDocument();
   });
 
-  it("PESQUISADOR só consulta: sem coluna nem botão de retirada", async () => {
-    setup("PESQUISADOR");
-    await screen.findByText("Maria Fictícia");
-    expect(screen.queryByRole("columnheader", { name: "Ações" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Registrar retirada/ })).not.toBeInTheDocument();
-  });
+  it("PESQUISADOR só consulta: sem botão de retirada, mas com acesso ao histórico", async () => {
+  setup("PESQUISADOR");
+  await screen.findByText("Maria Fictícia");
+  expect(screen.queryByRole("button", { name: /Registrar retirada/ })).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /Ver histórico de Maria Fictícia/ }),
+  ).toBeInTheDocument();
+});
 
   it("exige confirmação explícita, registra a retirada e mostra o feedback", async () => {
     const user = setup("COORDENADOR");

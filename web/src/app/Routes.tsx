@@ -35,6 +35,9 @@ import { ResultsProvider } from "../features/studies/visits/results/context/Resu
 import { ResultFormPage } from "../features/studies/visits/results/pages/ResultFormPage";
 import { StudyResultsPage } from "../features/studies/visits/results/pages/StudyResultsPage";
 
+//RF15: histórico de participante
+import { ParticipantHistoryPage } from "../features/studies/history/pages/ParticipantHistoryPage";
+
 // RF16: retirada de participante
 import { WithdrawalProvider } from "../features/studies/withdrawal/context/WithdrawalProvider";
 import { StudyParticipantsPage } from "../features/studies/withdrawal/pages/StudyParticipantsPage";
@@ -218,6 +221,16 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.resultsRead}>
             <StudyResultsPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // RF15 / Task #3849: histórico de acompanhamento do participante.
+      {
+        path: "/studies/:studyId/participants/:participantId/history",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.historyRead}>
+            <ParticipantHistoryPage />
           </ProtectedRoute>
         ),
       },

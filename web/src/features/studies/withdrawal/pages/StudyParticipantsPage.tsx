@@ -23,6 +23,7 @@ export function StudyParticipantsPage() {
 
   // COORDENADOR registra a retirada; PESQUISADOR apenas consulta.
   const canWrite = canAccessRole(user?.role, routePermissions.withdrawalWrite);
+  const canReadHistory = canAccessRole(user?.role, routePermissions.historyRead);
   const knownStudy = studies.find((study) => study.id === studyId);
   const isKnown = Boolean(knownStudy);
   const [fetchedStudy, setFetchedStudy] = useState<Study | undefined>();
@@ -100,7 +101,9 @@ export function StudyParticipantsPage() {
                 <th scope="col" className="px-5 py-3">Participante</th>
                 <th scope="col" className="px-5 py-3">Incluído em</th>
                 <th scope="col" className="px-5 py-3">Situação</th>
-                {canWrite && <th scope="col" className="px-5 py-3">Ações</th>}
+                {(canWrite || canReadHistory) && (
+                  <th scope="col" className="px-5 py-3">Ações</th>
+                )}              
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -132,20 +135,32 @@ export function StudyParticipantsPage() {
                         </span>
                       )}
                     </td>
-                    {canWrite && (
+                    {(canWrite || canReadHistory) && (
                       <td className="px-5 py-4">
-                        {withdrawal ? (
-                          <span className="text-xs text-slate-400">Retirada registrada</span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setTarget(participant)}
-                            aria-label={`Registrar retirada de ${participant.name}`}
-                            className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200"
-                          >
-                            Registrar retirada
-                          </button>
-                        )}
+                        <div className="flex flex-wrap items-center gap-2">
+                          {canReadHistory && (
+                            <Link
+                              to={`/studies/${studyId}/participants/${participant.id}/history`}
+                              aria-label={`Ver histórico de ${participant.name}`}
+                              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            >
+                              Ver histórico
+                            </Link>
+                          )}
+                          {canWrite &&
+                            (withdrawal ? (
+                              <span className="text-xs text-slate-400">Retirada registrada</span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setTarget(participant)}
+                                aria-label={`Registrar retirada de ${participant.name}`}
+                                className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200"
+                              >
+                                Registrar retirada
+                              </button>
+                            ))}
+                        </div>
                       </td>
                     )}
                   </tr>

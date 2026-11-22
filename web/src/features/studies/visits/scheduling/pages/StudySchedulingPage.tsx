@@ -41,6 +41,7 @@ export function StudySchedulingPage() {
   const canWrite = canAccessRole(user?.role, routePermissions.schedulingWrite); 
   const canReadResults = canAccessRole(user?.role, routePermissions.resultsRead);
   const canWriteResults = canAccessRole(user?.role, routePermissions.resultsWrite);
+  const canReadHistory = canAccessRole(user?.role, routePermissions.historyRead);
   // RF13: só o COORDENADOR registra a situação (o backend também exige o perfil).
   const canChangeStatus = canWrite;
   const knownStudy = studies.find((study) => study.id === studyId);
@@ -217,11 +218,18 @@ export function StudySchedulingPage() {
                 return (
                   <tr key={item.id} className={rowAccent[item.status]}>
                     <td className="px-5 py-4 font-medium">
-                      {participantName}
+                      {canReadHistory ? (
+                        <Link
+                          to={`/studies/${studyId}/participants/${item.includedParticipantId}/history`}
+                          className="text-teal-700 hover:underline"
+                        >
+                          {participantName}
+                        </Link>
+                      ) : (
+                        participantName
+                      )}
                       {participant?.code && (
-                        <span className="ml-2 text-xs font-normal text-slate-400">
-                          {participant.code}
-                        </span>
+                        <span className="ml-2 text-xs font-normal text-slate-400">{participant.code}</span>
                       )}
                     </td>
                     <td className="px-5 py-4">{visitName}</td>

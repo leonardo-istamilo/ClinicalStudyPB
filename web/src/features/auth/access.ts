@@ -34,6 +34,8 @@ export const routePermissions = {
   // RF14: leitura para PESQUISADOR e COORDENADOR; registro só para PESQUISADOR.
   resultsRead: ["PESQUISADOR", "COORDENADOR"],
   resultsWrite: ["PESQUISADOR"],
+  // RF15: consulta do histórico para PESQUISADOR e COORDENADOR.
+  historyRead: ["PESQUISADOR", "COORDENADOR"],
   // RF16 (matriz do README): COORDENADOR registra a retirada; PESQUISADOR apenas consulta.
   withdrawalRead: ["COORDENADOR", "PESQUISADOR"],
   withdrawalWrite: ["COORDENADOR"]
