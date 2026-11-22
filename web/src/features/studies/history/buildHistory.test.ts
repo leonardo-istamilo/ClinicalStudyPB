@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildHistory } from "./buildHistory";
+import { buildHistory, historyFromApi, summarizeHistory } from "./buildHistory";
 import type { VisitEvaluationResult } from "../visits/results/types";
 import type { ScheduledVisit } from "../visits/scheduling/types";
+import type { ParticipantHistoryResponse } from "./types";
 
 const visit = (over: Partial<ScheduledVisit> & Pick<ScheduledVisit, "id">): ScheduledVisit => ({
   studyId: "s1",
@@ -28,7 +29,7 @@ const planned = [
   { id: "pv2", name: "Semana 2" },
 ];
 
-describe("buildHistory", () => {
+describe("buildHistory (sessão demonstrativa)", () => {
   it("considera só as visitas do participante e as ordena do mais antigo para o mais recente", () => {
     const { entries } = buildHistory({
       participantId: "p1",
@@ -75,22 +76,6 @@ describe("buildHistory", () => {
     expect(summary.results).toBe(2);
   });
 
-  it("conta as visitas por situação de comparecimento", () => {
-    const { summary } = buildHistory({
-      participantId: "p1",
-      scheduledVisits: [
-        visit({ id: "v1", status: "REALIZADA" }),
-        visit({ id: "v2", status: "AUSENTE" }),
-        visit({ id: "v3", status: "CANCELADA" }),
-        visit({ id: "v4", status: "AGENDADA" }),
-        visit({ id: "v5", status: "REALIZADA" }),
-      ],
-      plannedVisits: planned,
-      getResults: () => [],
-    });
-    expect(summary).toEqual({ total: 5, scheduled: 1, performed: 2, absent: 1, cancelled: 1, results: 0 });
-  });
-
   it("devolve histórico vazio para participante sem visitas agendadas", () => {
     const { entries, summary } = buildHistory({
       participantId: "p1",
@@ -100,5 +85,72 @@ describe("buildHistory", () => {
     });
     expect(entries.length).toBe(0);
     expect(summary.total).toBe(0);
+  });
+});
+
+describe("historyFromApi (sessão autenticada)", () => {
+  const response: ParticipantHistoryResponse = {
+    participantId: "p1",
+    studyId: "s1",
+    visits: [
+      {
+        scheduledVisitId: "v2",
+        plannedVisitId: "pv2",
+        plannedVisitName: "Semana 2",
+        scheduledAt: "2026-11-24T12:00:00Z",
+        status: "AGENDADA",
+        results: [],
+      },
+      {
+        scheduledVisitId: "v1",
+        plannedVisitId: "pv1",
+        plannedVisitName: "Triagem",
+        scheduledAt: "2026-11-10T12:00:00Z",
+        status: "REALIZADA",
+        // a API devolve os resultados do mais recente para o mais antigo
+        results: [
+          result({ id: "r2", recordedAt: "2026-11-10T15:00:00Z" }),
+          result({ id: "r1", recordedAt: "2026-11-10T13:00:00Z" }),
+        ],
+      },
+    ],
+  };
+
+  it("ordena as visitas e os resultados em ordem cronológica", () => {
+    const entries = historyFromApi(response);
+    expect(entries.map((entry) => entry.scheduledVisitId)).toEqual(["v1", "v2"]);
+    expect(entries[0].results.map((item) => item.id)).toEqual(["r1", "r2"]);
+    expect(entries[0].visitName).toBe("Triagem");
+  });
+
+  it("aceita um histórico sem visitas", () => {
+    expect(historyFromApi({ participantId: "p1", studyId: "s1", visits: [] })).toEqual([]);
+  });
+});
+
+describe("summarizeHistory", () => {
+  it("conta as visitas por situação de comparecimento e os resultados", () => {
+    const entries = historyFromApi({
+      participantId: "p1",
+      studyId: "s1",
+      visits: (["REALIZADA", "AUSENTE", "CANCELADA", "AGENDADA", "REALIZADA"] as const).map(
+        (status, index) => ({
+          scheduledVisitId: `v${index}`,
+          plannedVisitId: "pv1",
+          plannedVisitName: "Visita",
+          scheduledAt: `2026-11-${10 + index}T12:00:00Z`,
+          status,
+          results: status === "REALIZADA" ? [result({ id: `r${index}` })] : [],
+        }),
+      ),
+    });
+    expect(summarizeHistory(entries)).toEqual({
+      total: 5,
+      scheduled: 1,
+      performed: 2,
+      absent: 1,
+      cancelled: 1,
+      results: 2,
+    });
   });
 });

@@ -1,4 +1,3 @@
-import { FeedbackMessage } from "../../../../shared/components/FeedbackMessage";
 import { ScheduledVisitStatusBadge } from "../../visits/scheduling/components/ScheduledVisitStatusBadge";
 import { formatDateTime } from "../../visits/scheduling/types";
 import type { ScheduledVisitStatus } from "../../visits/scheduling/types";
@@ -6,8 +5,6 @@ import type { HistoryEntry } from "../types";
 
 type HistoryTimelineProps = {
   entries: HistoryEntry[];
-  getResultsState: (scheduledVisitId: string) => { loading: boolean; error: string | null };
-  onRetryResults: (scheduledVisitId: string) => void;
 };
 
 const dotClass: Record<ScheduledVisitStatus, string> = {
@@ -24,11 +21,10 @@ const statusNote: Partial<Record<ScheduledVisitStatus, string>> = {
 };
 
 // Linha do tempo: da visita mais antiga para a mais recente.
-export function HistoryTimeline({ entries, getResultsState, onRetryResults }: HistoryTimelineProps) {
+export function HistoryTimeline({ entries }: HistoryTimelineProps) {
   return (
     <ol className="relative mt-8 space-y-6 border-l-2 border-slate-200 pl-6 sm:pl-8">
       {entries.map((entry) => {
-        const state = getResultsState(entry.scheduledVisitId);
         const performed = entry.status === "REALIZADA";
         return (
           <li key={entry.scheduledVisitId} className="relative">
@@ -59,31 +55,12 @@ export function HistoryTimeline({ entries, getResultsState, onRetryResults }: Hi
                     Avaliações registradas
                   </h4>
 
-                  {state.error && (
-                    <div className="mt-3">
-                      <FeedbackMessage tone="error">
-                        <span>{state.error}</span>{" "}
-                        <button
-                          type="button"
-                          onClick={() => onRetryResults(entry.scheduledVisitId)}
-                          className="ml-2 font-semibold underline"
-                        >
-                          Tentar novamente
-                        </button>
-                      </FeedbackMessage>
-                    </div>
-                  )}
-                  {state.loading && (
-                    <p role="status" className="mt-3 text-sm text-teal-700">
-                      Carregando avaliações...
-                    </p>
-                  )}
-                  {!state.loading && !state.error && entry.results.length === 0 && (
+                  {entry.results.length === 0 && (
                     <p className="mt-3 text-sm text-slate-500">
                       Nenhum resultado registrado nesta visita.
                     </p>
                   )}
-                  {!state.loading && !state.error && entry.results.length > 0 && (
+                  {entry.results.length > 0 && (
                     <ul className="mt-3 space-y-3">
                       {entry.results.map((result) => (
                         <li
