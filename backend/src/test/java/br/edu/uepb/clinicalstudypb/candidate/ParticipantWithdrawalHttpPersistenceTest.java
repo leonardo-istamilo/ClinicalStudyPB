@@ -53,6 +53,7 @@ class ParticipantWithdrawalHttpPersistenceTest extends VisitQaDatabaseSupport {
         var researcher = user(Role.PESQUISADOR);
         var coordinator = user(Role.COORDENADOR);
         var study = study(researcher);
+        grant(study, coordinator);
         var participant = participant(study);
         var otherParticipant = participant(study);
         var performed = visit(study, participant, 1, ScheduledVisitStatus.REALIZADA, "2026-11-01T10:00:00Z");
@@ -120,6 +121,7 @@ class ParticipantWithdrawalHttpPersistenceTest extends VisitQaDatabaseSupport {
     void duplicateReturns409WithoutOverwritingWithdrawalOrCreatingAnotherCancellation() throws Exception {
         var coordinator = user(Role.COORDENADOR);
         var study = study(user(Role.PESQUISADOR));
+        grant(study, coordinator);
         var participant = participant(study);
         var pending = visit(study, participant, 1, ScheduledVisitStatus.AGENDADA, "2030-01-01T10:00:00Z");
         withdraw(study.getId(), participant.getId(), coordinator, "Primeiro motivo fictício");
@@ -137,6 +139,7 @@ class ParticipantWithdrawalHttpPersistenceTest extends VisitQaDatabaseSupport {
     void refusesNewSchedulesAndReassignmentToWithdrawnParticipantWithoutChangingStoredVisits() throws Exception {
         var coordinator = user(Role.COORDENADOR);
         var study = study(user(Role.PESQUISADOR));
+        grant(study, coordinator);
         var withdrawn = participant(study);
         var active = participant(study);
         var pending = visit(study, active, 1, ScheduledVisitStatus.AGENDADA, "2030-01-01T10:00:00Z");
@@ -159,6 +162,7 @@ class ParticipantWithdrawalHttpPersistenceTest extends VisitQaDatabaseSupport {
     void withdrawalWithoutVisitsAcceptsMissingBodyOrBlankReason(boolean missingBody) throws Exception {
         var coordinator = user(Role.COORDENADOR);
         var study = study(user(Role.PESQUISADOR));
+        grant(study, coordinator);
         var participant = participant(study);
         var request = post(URL, study.getId(), participant.getId()).header("Authorization", bearer(coordinator));
         if (!missingBody) request.contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"   \"}");
@@ -186,6 +190,8 @@ class ParticipantWithdrawalHttpPersistenceTest extends VisitQaDatabaseSupport {
         var coordinator = user(Role.COORDENADOR);
         var study = study(user(Role.PESQUISADOR));
         var otherStudy = study(user(Role.PESQUISADOR));
+        grant(study, coordinator);
+        grant(otherStudy, coordinator);
         var participant = participant(study);
         mvc.perform(get(URL, study.getId(), participant.getId()).header("Authorization", bearer(coordinator))).andExpect(status().isNotFound());
         mvc.perform(post(URL, otherStudy.getId(), participant.getId()).header("Authorization", bearer(coordinator))).andExpect(status().isNotFound());

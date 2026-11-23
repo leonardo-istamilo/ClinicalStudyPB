@@ -38,7 +38,7 @@ class VisitEvaluationResultHttpPersistenceTest extends VisitQaDatabaseSupport {
         assertThat(jdbc.queryForObject("select result_value from visit_evaluation_results where id = ?",
                 String.class, resultId)).isEqualTo("120/80 fictício");
 
-        mvc.perform(get(URL, study.getId(), visit.getId()).header("Authorization", bearer(user(Role.COORDENADOR))))
+        mvc.perform(get(URL, study.getId(), visit.getId()).header("Authorization", bearer(member(study, Role.COORDENADOR))))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].id").value(resultId.toString()))
                 .andExpect(jsonPath("$[0].activityName").value(activity.getName()));
