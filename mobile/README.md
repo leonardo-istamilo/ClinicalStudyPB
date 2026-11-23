@@ -4,7 +4,7 @@ Aplicativo mobile do sistema **ClinicalStudyPB**, desenvolvido para permitir que
 
 O módulo utiliza **React Native, Expo, Expo Router e TypeScript**.
 
-Atualmente, o aplicativo possui telas de autenticação, listagem de estudos e acompanhamento de visitas. A implementação utiliza dados e autenticação simulados enquanto a integração com a API do backend não é concluída.
+Atualmente, o aplicativo possui telas de autenticação, listagem de estudos e acompanhamento de visitas. **Estado verificado em 23/11/2026:** a implementação ainda utiliza dados e autenticação simulados, apesar de o backend já possuir `GET /api/me/studies` e `GET /api/me/visits`. As Tasks de autenticação/integração mobile e QA foram transferidas da Sprint 3 para a Sprint 4. Ver [Release 2](../releases/release2/README.md).
 
 ## Sumário
 
@@ -447,7 +447,7 @@ O módulo mobile do ClinicalStudyPB possui uma base funcional para o **Portal do
 
 A separação entre interface, serviços, tipos e dados simulados permite que as próximas etapas avancem para a integração real com o backend sem exigir a reconstrução das telas já desenvolvidas.
 
-O objetivo das próximas entregas é transformar os fluxos demonstrativos em funcionalidades integradas, mantendo a organização do código, a qualidade dos testes e a consistência visual do aplicativo.
+O objetivo da Sprint 4 é transformar os fluxos demonstrativos em funcionalidades integradas: cliente HTTP, login/token real, `Meus Estudos` e `Minhas Visitas` consumindo os endpoints existentes, com validação em emulador/dispositivo e testes de isolamento. O backend disponível não significa que a integração mobile já esteja concluída.
 
 ## QA nativo — task 3705
 

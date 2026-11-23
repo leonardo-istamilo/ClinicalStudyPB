@@ -45,13 +45,13 @@ isolamento entre estudos e controle de acesso por perfil.
 |---|---|---|
 | CT01 | Agendamento bem-sucedido | Aprovado |
 | CT02 | Persistência após atualização | Aprovado |
-| CT03 | Bloqueio de agendamento duplicado | PAprovado |
+| CT03 | Bloqueio de agendamento duplicado | Aprovado |
 | CT04 | Bloqueio de data passada | Aprovado |
 | CT05 | Validação de campos obrigatórios | Aprovado |
 | CT06 | Somente participantes incluídos | Aprovado |
 | CT07 | Agendamentos distintos permitidos | Aprovado |
 | CT08 | Isolamento entre estudos | Aprovado |
-| CT09 | Consulta pelo pesquisador | PAprovado |
+| CT09 | Consulta pelo pesquisador | Aprovado |
 | CT10 | Bloqueio de acesso não autorizado | Aprovado |
 | CT11 | Validações HTTP na API real | Aprovado |
 

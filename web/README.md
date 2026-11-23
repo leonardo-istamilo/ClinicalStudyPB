@@ -2,9 +2,11 @@
 
 Interface web do **ClinicalStudyPB**, projeto acadêmico de **Engenharia de Software II da UEPB**, construída com React e TypeScript para gestão de estudos clínicos e recrutamento de candidatos fictícios.
 
-> **Atualização da Sprint 2 — 09/11/2026:** autenticação, usuários, estudos, critérios, transições de estado, candidatos, avaliações de elegibilidade, consentimento simulado e inclusão estão integrados à API. **Visitas e atividades previstas continuam em memória no frontend**, inclusive após login real, embora seus endpoints já existam no backend. Use somente dados fictícios nas demonstrações.
+> **Estado atual — 23/11/2026:** o fluxo web autenticado já integra visitas/atividades previstas (RF06), agendamento RF12, situação/auditoria RF13, resultados fictícios RF14, histórico RF15 e retirada RF16 ao backend real. O modo DEV pode manter dados locais. Após a migration V19, pesquisadores/coordenadores precisam ser responsáveis ou vinculados à equipe do estudo; a autorização é verificada também no backend. A descrição histórica da Sprint 2 abaixo foi preservada como contexto, mas **não deve ser usada para inferir o estado atual**. Use apenas dados fictícios. Veja [Release 2 — Sprint 3](../releases/release2/README.md).
 
 ## 1. Escopo e entregas da Sprint 2
+
+Esta seção guarda o histórico da Sprint 2. **O estado consolidado mais recente** está no [README da Release 2](../releases/release2/README.md) e nos testes E2E e de permissão descritos abaixo. Em 23/11, os requisitos web RF06 e RF12–RF16 estão integrados no modo autenticado.
 
 O monorepo reúne `web/` (React), `backend/` (Spring Boot/PostgreSQL) e `mobile/` (React Native/Expo). A persistência da aplicação web ocorre pela API REST; o navegador não acessa o banco diretamente. O mobile mantém seu próprio fluxo demonstrativo, descrito no [README mobile](../mobile/README.md).
 
@@ -17,7 +19,7 @@ Em relação à Sprint 1, o frontend passou a consumir os endpoints de estudos, 
 | **RF03 — Controle de acesso** | Rotas protegidas, menus e ações por perfil; tratamento de 401/403 nos fluxos que usam o handler de autenticação | Frontend e autorização no backend |
 | **RF04 — Estudos** | Listagem paginada, consulta, cadastro e edição com responsável, datas e limite de participantes | **Integrado à API nesta evolução**; dados locais em sessão DEV demonstrativa |
 | **RF05 — Critérios** | Listagem por estudo, agrupamento em inclusão/exclusão, cadastro, edição e ordenação | API real; dados locais em sessão DEV demonstrativa |
-| **RF06 — Visitas e atividades previstas** | Listagem, cadastro e edição de visitas do protocolo e de suas atividades | **Somente memória no web**, para qualquer sessão |
+| **RF06 — Visitas e atividades previstas** | Listagem, cadastro e edição de visitas do protocolo e de suas atividades | **API real em sessão autenticada**; modo DEV continua local. Integração incorporada após o registro inicial da Sprint 2 |
 | **RF07 — Estado do estudo** | Ação com confirmação, indicação das transições permitidas e atualização após resposta do servidor | API real; simulação em sessão DEV demonstrativa |
 | **RF08 — Candidatos** | Cadastro, listagem agregada por estudo, filtros e consulta individual | API real; edição disponível somente na demonstração local |
 | **RF09 — Elegibilidade** | Formulário por critério, envio de avaliação, resultado, histórico e consulta de detalhes | API real; avaliação local separada no modo DEV |
@@ -335,7 +337,7 @@ A massa é fictícia, criada por teste e removida ao final. O destino é exclusi
 
 Relatórios: `playwright-report/` (HTML) e `test-results/e2e-junit.xml`. Screenshots das situações são anexadas; falhas preservam screenshot, vídeo e trace. Para abrir o relatório: `npx playwright show-report`. O job `web-e2e` publica os artefatos no GitHub Actions.
 
-Veja o [roteiro, resultados e evidências da task 3870](../docs/qa/pbi27-task3870-e2e/README.md). Esta suíte cobre o acompanhamento de visitas; a falha de autorização RF15-QA-01 documentada no PBI 23 continua pendente.
+Veja o [roteiro, resultados e evidências da task 3870](../docs/qa/pbi27-task3870-e2e/README.md). Essa suíte cobre o acompanhamento de visitas; a falha de autorização RF15-QA-01 inicialmente encontrada no PBI 23 foi **corrigida e revalidada na Task #3871**, com [evidências de regressão](../docs/qa/pbi27-task3871-regressao/README.md).
 
 ### Retirada e preservação do histórico — RF16 / task 3855
 
@@ -368,18 +370,18 @@ O E2E de concessão/revogação e bloqueio por perfil roda com `npm run test:e2e
 7. Em estudo em recrutamento, registre aceite simulado e consulte o registro após novo login. Teste duplicidade e falha de consulta.
 8. Com última avaliação elegível e aceite registrado, confirme inclusão. Consulte o vínculo persistido e teste bloqueios de duplicidade, falta de consentimento e limite de vagas.
 9. Confira menus, ações e acesso direto a rotas com cada perfil; teste logout e falhas de autenticação/autorização.
-10. Demonstre visitas e atividades e recarregue a aplicação para verificar que essas alterações **não foram persistidas**. Confira o layout em telas menores e o modo DEV separado.
+10. **Procedimento histórico anterior à integração RF06:** as visitas/atividades eram locais. No código atual, verificar **persistência pela API em sessão real** e somente **memória no modo DEV**; confira o layout em telas menores.
 
 ## 9. Limitações e próximos passos
 
-- **RF06 web:** conectar `VisitsProvider` aos endpoints existentes, alinhando DTOs, IDs, ordenação, dia relativo e janelas de visita. O provider atual contém um comentário anterior à entrega da API; a pendência agora é a integração do frontend.
+- **RF06 web:** **integração já concluída** após a Sprint 2; manter os testes de regressão e a distinção entre sessão autenticada e modo DEV.
 - **Consentimento:** expor recusa e observação, se fizerem parte do escopo da interface, e atualizar os textos que ainda descrevem a API anterior.
 - **Candidatos:** não há edição persistente sem evolução do backend; a agregação atual pode ficar incompleta por limite de estudos ou falhas parciais informadas na tela.
 - **Sessão:** JWT em memória, sem renovação automática ou revogação remota. Uniformizar o tratamento de 401/403 nos painéis que hoje apenas exibem erros locais.
 - **Buscas e seleções:** filtros de usuários/estudos limitados à página carregada e seleção administrativa de responsável limitada aos primeiros 200 usuários.
 - **Confirmação de cadastro:** usuários e estudos ainda podem confundir uma gravação bem-sucedida com falha na consulta posterior da lista; o fluxo de candidatos já utiliza a resposta do POST como confirmação.
-- **Escopo futuro:** agendamento individual, visitas realizadas, resultados, retirada, área funcional de participante, indicadores e relatórios não são entregues por estas telas. O fluxo mobile é independente e demonstrativo.
-- **Qualidade:** ampliar validação integrada com API/PostgreSQL e registrar evidências reais da Sprint 2. Não inferir conclusão funcional apenas pela existência de protótipos, endpoints ou testes com mocks.
+- **Escopo futuro:** a web já implementa agendamentos, situações, resultados fictícios, histórico e retirada (RF12–RF16). A integração mobile para RF17/RF18 permanece pendente, assim como RF19–RF22; indicadores e relatórios não foram entregues neste recorte.
+- **Qualidade:** a Sprint 3 acrescentou testes E2E reais com Chromium/API/PostgreSQL e regressão de permissões. Continuar vinculando evidências ao commit de release; testes com mocks não comprovam integração mobile.
 
 ## 10. Colaboração e documentação relacionada
 
@@ -393,4 +395,4 @@ Antes de abrir um PR, execute testes, lint e build e revise se a documentação 
 - [Organização e padrões de desenvolvimento](../docs/organizacao-e-padroes.md)
 - [Documento da Release 1](../releases/release1/README.md)
 
-Os documentos gerais de planejamento e release podem conter seções ainda pendentes de atualização; este README descreve o estado do código web analisado para a Sprint 2.
+Este README preserva parte da documentação histórica da Sprint 2, com correções do estado atual. Para o fechamento da Sprint 3, referências e indicadores, usar o [README da Release 2](../releases/release2/README.md).

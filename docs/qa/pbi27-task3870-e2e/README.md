@@ -110,3 +110,8 @@ Durante a construção do teste, as asserções foram ajustadas para comparar in
 Esta entrega cobre um fluxo de acompanhamento com três situações finais em Chromium desktop. Não representa homologação completa de RF14/RF15, de mobile ou de todos os navegadores. **O defeito de autorização RF15-QA-01 do PBI 23 permanece aberto**: o pesquisador deste E2E é o responsável pelo estudo, e esta suíte não substitui os testes de acesso sem vínculo já reprovados. Nenhum teste existente foi desabilitado e nenhuma regra de produção foi alterada para obter aprovação.
 
 Referências de implementação: [servidores gerenciados pelo Playwright](https://playwright.dev/docs/test-webserver) e [fixtures com preparação/teardown](https://playwright.dev/docs/test-fixtures).
+
+
+## Atualização de estado — 23/11/2026
+
+O trecho acima preserva a situação **no momento da execução original da Task #3870**. Após esse registro, a Task **#3871** corrigiu o defeito de autorização **RF15-QA-01** com vínculo explícito à equipe do estudo e revalidou os testes de isolamento. Consulte o [relatório de regressão final](../pbi27-task3871-regressao/README.md) e a [Release 2](../../../releases/release2/README.md). A falha original continua documentada como evidência histórica, mas **não deve ser apresentada como aberta na versão revalidada**.
