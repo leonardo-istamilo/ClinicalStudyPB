@@ -31,7 +31,7 @@ import java.util.UUID;
         "app.seed.enabled=false"
 })
 @AutoConfigureMockMvc(print = MockMvcPrint.NONE)
-abstract class VisitQaDatabaseSupport {
+public abstract class VisitQaDatabaseSupport {
     @Autowired protected MockMvc mvc;
     @Autowired protected ObjectMapper json;
     @Autowired protected EntityManager em;
