@@ -36,7 +36,10 @@ funcionalidades planejadas ou de outros clientes estejam concluídas.
 | RF09 — Avaliar elegibilidade | Implementado: registrar e consultar avaliações e histórico |
 | RF10 — Registrar consentimento simulado | Implementado: registrar e consultar decisão fictícia |
 | RF11 — Incluir candidato elegível | Implementado: inclusão transacional, limite de vagas e consulta dos incluídos |
-| RF12 em diante | Não confirmado/fora do backend descrito nesta Release 1; ver [limites conhecidos](#limites-conhecidos-da-entrega) |
+| RF12–RF15 | Implementado: agendamento, situação das visitas, resultados e histórico do participante (ver `README_RF12_RF15.md`) |
+| RF16 — Retirada de participante | Implementado: retirada única, cancelamento das visitas pendentes e restrições posteriores |
+| RF17 — Vínculo e Meus Estudos | Implementado: vínculo usuário PARTICIPANTE ↔ participante incluído e consulta `GET /api/me/studies` |
+| RF18 — Próximas visitas e histórico | Implementado: `GET /api/me/visits` para o participante autenticado |
 
 O cronograma do RF06 representa visitas previstas no protocolo; não representa datas
 ou agendamentos individuais de participantes.
@@ -138,7 +141,7 @@ aos dados dos estudos: cada rota declara explicitamente os perfis autorizados.
 | `ADMIN` | Gerenciamento de usuários; criação, consulta e alteração de estudos |
 | `PESQUISADOR` | Consultar estudos; criar/alterar estudos; gerenciar critérios e visitas previstas; consultar candidatos, avaliações, consentimentos e inclusões; alterar status do estudo |
 | `COORDENADOR` | Consultar estudos; alterar status; consultar critérios; cadastrar e consultar candidatos; registrar avaliações e consentimentos; incluir candidatos; consultar inclusões e visitas previstas |
-| `PARTICIPANTE` | Existe no domínio e no seed demonstrativo, mas não possui acesso funcional às rotas de participante descritas nesta entrega |
+| `PARTICIPANTE` | Acessa apenas `GET /api/me/studies` e `GET /api/me/visits`, sempre restritos ao próprio usuário (identificado pelo JWT) |
 
 ## Referência da API
 
@@ -218,6 +221,36 @@ recente `ELEGIVEL`, consentimento `ACEITO`, ausência de inclusão prévia e vag
 disponível. O bloqueio pessimista do estudo serializa inclusões concorrentes do mesmo
 estudo; uma constraint única no banco também protege contra duplicidade.
 
+### Retirada, vínculo de usuário e área do participante (RF16–RF18)
+
+| Método e rota | Perfis | Resultado |
+|---|---|---|
+| `POST /api/studies/{studyId}/included-participants/{participantId}/withdrawal` | `COORDENADOR` | Registra a retirada (`201`); corpo opcional `{"reason": "..."}` (até 500 caracteres) |
+| `GET /api/studies/{studyId}/included-participants/{participantId}/withdrawal` | `PESQUISADOR`, `COORDENADOR` | Consulta a retirada (`404` se o participante não foi retirado) |
+| `PUT /api/studies/{studyId}/included-participants/{participantId}/user` | `COORDENADOR` | Vincula um usuário `PARTICIPANTE` ao participante incluído; corpo `{"userId": "..."}` |
+| `GET /api/me/studies` | `PARTICIPANTE` | Estudos do usuário autenticado (lista vazia se não houver vínculo) |
+| `GET /api/me/visits?studyId=` | `PARTICIPANTE` | `{ upcoming, history }` do usuário autenticado; `studyId` é opcional |
+
+**Retirada (RF16).** A data/hora é definida pelo servidor e o coordenador autenticado fica
+registrado como responsável. A retirada é única (`409` na repetição) e definitiva. Ao registrá-la,
+as visitas ainda `AGENDADA` do participante passam a `CANCELADA`, com registro em
+`visit_status_history`. Depois disso: não é possível agendar nem reagendar visitas para o
+participante (`422`) nem vinculá-lo a um usuário (`422`). Visitas já realizadas/ausentes/canceladas
+e seus resultados permanecem como histórico. O participante é bloqueado (lock pessimista) durante
+retirada, vínculo e agendamento, evitando agendar uma visita enquanto a retirada é gravada.
+
+**Vínculo (RF17).** Só aceita usuário existente (`404`), ativo e com perfil `PARTICIPANTE` (`422`).
+Um participante tem no máximo um usuário e um usuário só pode estar vinculado uma vez por estudo
+(`409`); a unicidade também é garantida no banco. Repetir o mesmo vínculo é idempotente. O mesmo
+usuário pode participar de estudos diferentes.
+
+**Meus Estudos e visitas (RF17/RF18).** Os endpoints não recebem identificador de usuário: o
+participante é sempre o do token JWT, o que impede ler dados de terceiros (um `userId` enviado como
+parâmetro é ignorado). `upcoming` traz as visitas `AGENDADA` com data/hora ainda por vir, da mais
+próxima para a mais distante. `history` traz as demais (`REALIZADA`, `AUSENTE`, `CANCELADA` e
+agendamentos vencidos ainda sem situação registrada), da mais recente para a mais antiga. Estudos dos
+quais o participante foi retirado continuam listados com `withdrawn=true`.
+
 ### Visitas previstas e atividades
 
 Visitas e atividades são o cronograma do protocolo, não agendamentos individuais.
@@ -265,7 +298,7 @@ Saltos, retornos, repetição do estado ou mudança após `ENCERRADO` retornam `
 ## Persistência e migrations
 
 Flyway mantém o schema PostgreSQL versionado em `src/main/resources/db/migration`.
-As migrations atuais são V1–V13:
+As migrations atuais são V1–V18 (as tabelas de agendamento, resultados e histórico de situação vêm de V14–V16, descritas em `README_RF12_RF15.md`):
 
 | Versão | Conteúdo |
 |---|---|
@@ -282,6 +315,8 @@ As migrations atuais são V1–V13:
 | V11 | Consentimentos |
 | V12 | Decisão, usuário registrador e observação do consentimento |
 | V13 | Descrição da visita prevista |
+| V17 | `included_participants.user_id`: vínculo opcional com o usuário PARTICIPANTE (único por estudo) |
+| V18 | Retirada em `included_participants`: `withdrawn_at`, `withdrawal_reason`, `withdrawn_by_id` |
 
 O schema utiliza constraints para relações, faixas e unicidade, incluindo identificador
 de candidato por estudo, ordem de visita por estudo, ordem de atividade por visita e
@@ -324,15 +359,14 @@ PostgreSQL disponível e confirmando as mensagens do Flyway e do Hibernate.
 
 ## Limites conhecidos da entrega
 
-- RF12 em diante — agendamento de participante, registro de visitas realizadas,
-  resultados, retirada, visão do participante, indicadores e relatórios — não possuem
-  endpoints confirmados nesta versão do backend.
+- Indicadores e relatórios não possuem endpoints nesta versão do backend.
 - Visitas/atividades do RF06 são exclusivamente planejamento de protocolo; não criam
   agendamentos de participantes.
+- O participante não pode se retirar sozinho: a retirada é registrada pelo coordenador.
+- O vínculo de usuário é feito pelo coordenador após a inclusão; participantes já incluídos antes
+  da migration V17 ficam sem usuário até serem vinculados.
 - Não há endpoints de atualização de candidato, exclusão de critérios, visitas ou
   atividades, nem endpoint de logout.
-- O perfil `PARTICIPANTE` é criado no seed, mas não possui fluxo de API de participante
-  entregue aqui.
 - Autorização é por perfil; a validação de vínculo individual do usuário com cada
   estudo não está implementada de forma geral nas rotas descritas.
 - Os testes MVC não cobrem integração ponta a ponta com PostgreSQL. O Swagger e as
