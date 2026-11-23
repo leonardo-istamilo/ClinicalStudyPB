@@ -2,13 +2,14 @@
 
 API REST do ClinicalStudyPB, construída com Java 21, Spring Boot 3.3.5 e PostgreSQL 16.
 O backend implementa autenticação, autorização por perfil e operações de gestão de
-estudos, critérios, candidatos, elegibilidade, consentimento simulado, inclusão e
-cronograma previsto de visitas. O projeto é acadêmico/demonstrativo: use somente dados
+estudos, critérios, candidatos, elegibilidade, consentimento simulado, inclusão,
+agendamento e acompanhamento de visitas (RF12–RF16), retirada e consultas do
+participante (API RF17/RF18). O projeto é acadêmico/demonstrativo: use somente dados
 fictícios; não armazene dados clínicos ou pessoais reais.
 
 ## Sumário
 
-- [Escopo da Release 1](#escopo-da-release-1)
+- [Escopo atual — Release 1 e Sprint 3](#escopo-atual--release-1-e-sprint-3)
 - [Arquitetura e tecnologias](#arquitetura-e-tecnologias)
 - [Configuração e execução local](#configuração-e-execução-local)
 - [Autenticação e perfis](#autenticação-e-perfis)
@@ -18,10 +19,14 @@ fictícios; não armazene dados clínicos ou pessoais reais.
 - [Testes e cobertura](#testes-e-cobertura)
 - [Limites conhecidos da entrega](#limites-conhecidos-da-entrega)
 
-## Escopo da Release 1
+## Escopo atual — Release 1 e Sprint 3
 
-Esta documentação descreve o backend existente no repositório, e não presume que
-funcionalidades planejadas ou de outros clientes estejam concluídas.
+**Atualização documental de 23/11/2026:** este README descreve os componentes backend
+presentes após a Sprint 3. **Os endpoints de RF17 e RF18 estão prontos, mas o app
+mobile permanece com autenticação/dados simulados**, com integração pendente na Sprint 4.
+A autorização profissional depende do vínculo com a equipe do estudo (migration V19).
+O estado do backend não comprova, sozinho, conclusão do cliente mobile nem publicação
+da tag da Release 2.
 
 | Requisito | Situação no backend |
 |---|---|
@@ -298,7 +303,7 @@ Saltos, retornos, repetição do estado ou mudança após `ENCERRADO` retornam `
 ## Persistência e migrations
 
 Flyway mantém o schema PostgreSQL versionado em `src/main/resources/db/migration`.
-As migrations atuais são V1–V18 (as tabelas de agendamento, resultados e histórico de situação vêm de V14–V16, descritas em `README_RF12_RF15.md`):
+As migrations atuais são **V1–V19**. As tabelas de agendamento, resultados e histórico de situação vêm de V14–V16 (também descritas em `README_RF12_RF15.md`):
 
 | Versão | Conteúdo |
 |---|---|
@@ -315,14 +320,24 @@ As migrations atuais são V1–V18 (as tabelas de agendamento, resultados e hist
 | V11 | Consentimentos |
 | V12 | Decisão, usuário registrador e observação do consentimento |
 | V13 | Descrição da visita prevista |
+| V14 | `scheduled_visits`: agendamento individual RF12 |
+| V15 | `visit_evaluation_results`: resultados fictícios RF14 |
+| V16 | `visit_status_history`: auditoria de transições RF13 |
 | V17 | `included_participants.user_id`: vínculo opcional com o usuário PARTICIPANTE (único por estudo) |
 | V18 | Retirada em `included_participants`: `withdrawn_at`, `withdrawal_reason`, `withdrawn_by_id` |
+| **V19** | `study_team`: vínculo profissional/estudo e reforço do isolamento de dados |
 
 O schema utiliza constraints para relações, faixas e unicidade, incluindo identificador
 de candidato por estudo, ordem de visita por estudo, ordem de atividade por visita e
 vínculo único (estudo, candidato) de participante incluído.
 
 ## Testes e cobertura
+
+Na rodada final documentada da Sprint 3, [QA #3871](../docs/qa/pbi27-task3871-regressao/README.md)
+registrou **500 testes backend aprovados e sem ignorados**, mais **5 integrações
+Failsafe** com PostgreSQL, e gate JaCoCo aprovado. Os comandos históricos abaixo
+continuam válidos como exemplos, mas o QA completo de RF12–RF16 deve habilitar as
+variáveis opt-in e usar o banco dedicado `docker-compose.qa.yml` (ver relatório).
 
 Execute da raiz do repositório:
 
