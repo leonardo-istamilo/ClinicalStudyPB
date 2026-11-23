@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { getErrorMessage } from "../../../../../shared/api/apiErrors";
 import { useAuth } from "../../../../auth/context/AuthContext";
 import { useCandidates } from "../../../../candidates/context/CandidatesContext";
 import { listIncludedParticipants } from "../../../../candidates/inclusion/services/IncludedParticipantsApi";
 import type { IncludedParticipantResponse } from "../../../../candidates/inclusion/services/IncludedParticipantsApi";
+import { WithdrawalContext } from "../../../withdrawal/context/WithdrawalContext";
 import type { SchedulableParticipant } from "../types";
 
 type Load = { key: string; participants: IncludedParticipantResponse[]; error: string | null };
@@ -13,6 +14,8 @@ type Load = { key: string; participants: IncludedParticipantResponse[]; error: s
 export function useSchedulableParticipants(studyId: string) {
   const { token, isDemo } = useAuth();
   const { candidates, getInclusionPreview } = useCandidates();
+  // Retiradas confirmadas nesta sessão (demo ou API); o contexto é opcional para quem não o monta.
+  const localWithdrawals = useContext(WithdrawalContext)?.getWithdrawals(studyId);
   const [reloadCounter, setReloadCounter] = useState(0);
   const [load, setLoad] = useState<Load | null>(null);
   const real = Boolean(token) && !isDemo && Boolean(studyId);
@@ -44,6 +47,7 @@ export function useSchedulableParticipants(studyId: string) {
               name: candidate.name,
               code: candidate.code,
               includedAt: preview.recordedAt,
+              withdrawnAt: localWithdrawals?.find((w) => w.includedParticipantId === candidate.id)?.withdrawnAt ?? null,
             }]
           : [];
       });
@@ -57,9 +61,12 @@ export function useSchedulableParticipants(studyId: string) {
         name: candidate?.name ?? `Candidato ${item.candidateId.slice(0, 8)}`,
         code: candidate?.code ?? "",
         includedAt: item.includedAt,
+        // O que o servidor devolve vale após o F5; o registro local cobre o instante da retirada.
+        withdrawnAt:
+          item.withdrawnAt ?? localWithdrawals?.find((w) => w.includedParticipantId === item.id)?.withdrawnAt ?? null,
       };
     });
-  }, [real, load, key, candidates, studyId, getInclusionPreview]);
+  }, [real, load, key, candidates, studyId, getInclusionPreview, localWithdrawals]);
 
   const ready = !real || load?.key === key;
   return {

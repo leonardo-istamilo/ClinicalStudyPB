@@ -51,6 +51,8 @@ export function SchedulingFormPage() {
   const { loading: loadingScheduled, error: scheduledError } = getSchedulingState(studyId);
   const loading = loadingParticipants || loadingVisits || loadingScheduled;
   const loadError = participantsError ?? visitsError ?? scheduledError;
+  // RF16: participante retirado não recebe novos agendamentos (o backend também recusa).
+  const activeParticipants = participants.filter((item) => !item.withdrawnAt);
 
   function changeStudy(nextStudyId: string) {
     if (nextStudyId && nextStudyId !== studyId)
@@ -114,7 +116,7 @@ export function SchedulingFormPage() {
         )}
 
         {/* Estudo sempre visível, inclusive quando não há participantes ou visitas. */}
-        {!loading && !loadError && (participants.length === 0 || plannedVisits.length === 0) && (
+        {!loading && !loadError && (activeParticipants.length === 0 || plannedVisits.length === 0) && (
           <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <StudySelect
               studies={studyOptions}
@@ -132,7 +134,15 @@ export function SchedulingFormPage() {
             action="Ir para candidatos"
           />
         )}
-        {!loading && !loadError && participants.length > 0 && plannedVisits.length === 0 && (
+        {!loading && !loadError && participants.length > 0 && activeParticipants.length === 0 && (
+          <EmptyState
+            title="Todos os participantes deste estudo foram retirados."
+            text="Participantes retirados não recebem novos agendamentos."
+            to={`/studies/${studyId}/participants`}
+            action="Ver participantes"
+          />
+        )}
+        {!loading && !loadError && activeParticipants.length > 0 && plannedVisits.length === 0 && (
           <EmptyState
             title="Este estudo não tem visitas previstas."
             text="O pesquisador precisa cadastrar as visitas do protocolo antes de agendar."
@@ -141,13 +151,13 @@ export function SchedulingFormPage() {
           />
         )}
 
-        {!loading && !loadError && participants.length > 0 && plannedVisits.length > 0 && (
+        {!loading && !loadError && activeParticipants.length > 0 && plannedVisits.length > 0 && (
           <SchedulingForm
             key={studyId}
             studies={studyOptions}
             studyId={studyId}
             onStudyChange={changeStudy}
-            participants={participants}
+            participants={activeParticipants}
             plannedVisits={plannedVisits}
             existing={getScheduledVisits(studyId)}
             cancelTo={listPath}

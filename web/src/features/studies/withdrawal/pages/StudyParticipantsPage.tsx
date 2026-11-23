@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { ApiHttpError } from "../../../../shared/api/apiErrors";
 import { FeedbackMessage } from "../../../../shared/components/FeedbackMessage";
 import { canAccessRole, routePermissions } from "../../../auth/access";
 import { useAuth } from "../../../auth/context/AuthContext";
@@ -29,6 +30,8 @@ export function StudyParticipantsPage() {
   const [fetchedStudy, setFetchedStudy] = useState<Study | undefined>();
   const [target, setTarget] = useState<SchedulableParticipant | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // Visitas que o servidor cancelou junto com a retirada recém-registrada (para a mensagem).
+  const cancelledVisits = useRef(0);
 
   useEffect(() => {
     if (!studyId || isKnown) return;
@@ -47,8 +50,13 @@ export function StudyParticipantsPage() {
 
   const studyTitle = knownStudy?.title ?? fetchedStudy?.title ?? "Estudo";
   const withdrawals = getWithdrawals(studyId);
-  const withdrawalOf = (participantId: string) =>
-    withdrawals.find((item) => item.includedParticipantId === participantId);
+  // O que a API devolve vale após o F5; o registro local cobre o instante logo após registrar.
+  const withdrawalOf = (participant: SchedulableParticipant) => {
+    const withdrawnAt =
+      withdrawals.find((item) => item.includedParticipantId === participant.id)?.withdrawnAt ??
+      participant.withdrawnAt;
+    return withdrawnAt ? { withdrawnAt } : undefined;
+  };
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 lg:py-10">
@@ -108,7 +116,7 @@ export function StudyParticipantsPage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {participants.map((participant) => {
-                const withdrawal = withdrawalOf(participant.id);
+                const withdrawal = withdrawalOf(participant);
                 return (
                   <tr
                     key={participant.id}
@@ -186,9 +194,9 @@ export function StudyParticipantsPage() {
       )}
 
       <p className="mt-6 text-xs leading-relaxed text-slate-500">
-        {isDemo ? "Sessão demonstrativa: " : "Nesta versão da interface "}
-        as retiradas ficam somente em memória e somem ao atualizar a página. A gravação na API será
-        integrada na task #3854.
+        {isDemo
+          ? "Sessão demonstrativa: as retiradas ficam somente em memória e somem ao atualizar a página."
+          : "As retiradas são gravadas na API e permanecem após atualizar a página. As visitas já realizadas continuam no histórico do participante."}
       </p>
 
       {target && (
@@ -197,10 +205,24 @@ export function StudyParticipantsPage() {
           studyTitle={studyTitle}
           demo={isDemo}
           onConfirm={async () => {
-            await registerWithdrawal(studyId, target.id);
+            try {
+              const record = await registerWithdrawal(studyId, target.id);
+              cancelledVisits.current = record.cancelledVisits ?? 0;
+            } catch (err) {
+              // 409: outro usuário já retirou o participante, então a lista está desatualizada.
+              // Em outras falhas (ex.: rede) a lista segue como está.
+              if (err instanceof ApiHttpError && err.status === 409) reload();
+              throw err;
+            }
           }}
           onSuccess={() => {
-            setNotice(`Retirada de ${target.name} registrada com sucesso.`);
+            const cancelled = cancelledVisits.current;
+            setNotice(
+              `Retirada de ${target.name} registrada com sucesso.` +
+                (cancelled > 0
+                  ? ` ${cancelled} ${cancelled === 1 ? "visita agendada foi cancelada" : "visitas agendadas foram canceladas"}.`
+                  : ""),
+            );
             setTarget(null);
           }}
           onClose={() => setTarget(null)}
