@@ -337,6 +337,18 @@ Relatórios: `playwright-report/` (HTML) e `test-results/e2e-junit.xml`. Screens
 
 Veja o [roteiro, resultados e evidências da task 3870](../docs/qa/pbi27-task3870-e2e/README.md). Esta suíte cobre o acompanhamento de visitas; a falha de autorização RF15-QA-01 documentada no PBI 23 continua pendente.
 
+### Retirada e preservação do histórico — RF16 / task 3855
+
+A suíte E2E também cobre retirada pela interface, confirmação desatualizada com HTTP 409, persistência após novo login, bloqueio de agendamentos e consulta da avaliação anterior pelo pesquisador. As fixtures são identificadas por task e removidas por IDs. Para executar somente RF16 após preparar banco, dependências e Chromium como acima:
+
+```powershell
+npm run test:e2e -- retirada.spec.ts
+# Repetibilidade com novas massas fictícias:
+npm run test:e2e -- retirada.spec.ts --repeat-each=2
+```
+
+Os testes HTTP com PostgreSQL do backend são habilitados por `RUN_RF16_DB_TESTS=true`, inclusive no job de integração do CI. Veja o [relatório e evidências da task 3855](../docs/qa/pbi24-task3855-rf16/README.md).
+
 ### Verificação manual da Sprint 2
 
 1. Inicie banco, backend e web; autentique com as contas fictícias de cada perfil.

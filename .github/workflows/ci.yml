@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   web-e2e:
-    name: Web E2E (acompanhamento Sprint 3 / task 3870)
+    name: Web E2E (acompanhamento e retirada Sprint 3)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -134,7 +134,7 @@ jobs:
           if-no-files-found: ignore
 
   postgres-integration:
-    name: PostgreSQL (limite e concorrência RF11)
+    name: PostgreSQL (concorrência RF11 e retirada RF16)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -160,12 +160,16 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: API real e inclusões simultâneas
+      - name: API real, retirada e inclusões simultâneas
+        env:
+          RUN_RF16_DB_TESTS: "true"
         run: mvn -B -Ppostgres-it verify
       - name: Publicar resultados de integração
         if: always()
         uses: actions/upload-artifact@v5
         with:
           name: postgres-integration-report
-          path: backend/target/failsafe-reports/
+          path: |
+            backend/target/failsafe-reports/
+            backend/target/surefire-reports/*ParticipantWithdrawal*
           if-no-files-found: error
