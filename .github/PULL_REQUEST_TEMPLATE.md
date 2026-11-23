@@ -52,6 +52,7 @@
 - [ ] Pipeline de CI sem falhas
 - [ ] Critérios de aceite da US atendidos
 - [ ] Documentação e README atualizados, se necessário
+- [ ] Histórico de testes por sprint atualizado em `docs/qa/README.md`, com resultados e evidências de cada rodada de QA, quando aplicável
 - [ ] Sem segredos, senhas ou dados sensíveis no código
 
 ---

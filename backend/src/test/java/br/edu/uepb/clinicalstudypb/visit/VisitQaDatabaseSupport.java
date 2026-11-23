@@ -118,6 +118,18 @@ public abstract class VisitQaDatabaseSupport {
 
     protected String bearer(User user) { return "Bearer " + jwt.generate(user).token(); }
 
+    /** Associação explícita de massa positiva; não altera a identidade usada nos testes negativos. */
+    protected void grant(Study study, User professional) {
+        jdbc.update("insert into study_team(study_id, user_id, granted_by_id) values (?, ?, ?) on conflict do nothing",
+                study.getId(), professional.getId(), study.getResponsible().getId());
+    }
+
+    protected User member(Study study, Role role) {
+        User professional = user(role);
+        grant(study, professional);
+        return professional;
+    }
+
     @AfterEach
     void cleanOnlyCreatedFixtures() {
         tx.executeWithoutResult(status -> {

@@ -13,6 +13,7 @@ import { UsersProvider } from "../features/users/context/UsersProvider";
 
 // Estudos
 import { StudiesPage } from "../features/studies/pages/StudiesPage";
+import { StudyTeamPage } from "../features/studies/pages/StudyTeamPage";
 import { StudyFormPage } from "../features/studies/pages/StudyFormPage";
 import { StudiesProvider } from "../features/studies/context/StudiesProvider";
 
@@ -272,6 +273,10 @@ export const router = createBrowserRouter([
       },
 
       // Gerenciamento de estudos
+      {
+        path: "/studies/:studyId/team",
+        element: <ProtectedRoute allowedRoles={routePermissions.studiesWrite}><StudyTeamPage /></ProtectedRoute>,
+      },
       {
         path: "/studies",
         element: (

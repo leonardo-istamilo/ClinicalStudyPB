@@ -12,6 +12,8 @@ type Scenario = {
   coordinatorId: string;
   coordinatorEmail: string;
   researcherEmail: string;
+  outsiderEmail: string;
+  adminEmail: string;
   password: string;
   participantName: string;
   visitName: string;
@@ -24,12 +26,14 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
     expect(browserName).toBe("chromium");
     const db = new Client(database);
     await db.connect();
-    const ids = { coordinator: randomUUID(), researcher: randomUUID(), study: randomUUID(),
+    const ids = { coordinator: randomUUID(), researcher: randomUUID(), outsider: randomUUID(), admin: randomUUID(), study: randomUUID(),
       candidate: randomUUID(), participant: randomUUID(), planned: randomUUID() };
     const suffix = randomUUID().slice(0, 8);
     const password = `Ficticia${taskId}!${suffix}`;
     const coordinatorEmail = `e2e-${taskId}-coord-${suffix}@example.test`;
     const researcherEmail = `e2e-${taskId}-pesq-${suffix}@example.test`;
+    const outsiderEmail = `e2e-${taskId}-externo-${suffix}@example.test`;
+    const adminEmail = `e2e-${taskId}-admin-${suffix}@example.test`;
     const participantName = `Participante fictício E2E ${taskId} ${suffix}`;
     const visitName = `Visita fictícia E2E ${taskId} ${suffix}`;
     try {
@@ -42,11 +46,17 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
         ($4, $7, $5, $3, 'PESQUISADOR')`,
       [ids.coordinator, coordinatorEmail, passwordHash, ids.researcher, researcherEmail,
         `Coordenador fictício E2E ${taskId}`, `Pesquisador fictício E2E ${taskId}`]);
+      await db.query(`insert into users(id, name, email, password_hash, role) values
+        ($1, 'Pesquisador externo fictício', $2, $3, 'PESQUISADOR'),
+        ($4, 'Administrador fictício', $5, $3, 'ADMIN')`,
+      [ids.outsider, outsiderEmail, passwordHash, ids.admin, adminEmail]);
       await db.query(`insert into studies
         (id, title, objective, responsible_id, start_date, end_date, participant_limit, status)
         values ($1, $2, 'Massa fictícia para acompanhamento E2E', $3, current_date,
         current_date + 30, 5, 'EXECUCAO')`,
       [ids.study, `Estudo fictício E2E ${taskId} ${suffix}`, ids.researcher]);
+      await db.query("insert into study_team(study_id, user_id, granted_by_id) values ($1, $2, $3)",
+        [ids.study, ids.coordinator, ids.researcher]);
       await db.query("insert into candidates (id, study_id, code, name) values ($1, $2, $3, $4)",
         [ids.candidate, ids.study, `E2E${taskId}-${suffix}`, participantName]);
       await db.query(`insert into candidate_evaluations (id, candidate_id, eligibility_result)
@@ -60,7 +70,7 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
         values ($1, $2, $3, 1, 7)`, [ids.planned, ids.study, visitName]);
       await db.query("COMMIT");
       await provide({ db, studyId: ids.study, participantId: ids.participant, plannedVisitId: ids.planned,
-        coordinatorId: ids.coordinator, coordinatorEmail, researcherEmail, password, participantName, visitName });
+        coordinatorId: ids.coordinator, coordinatorEmail, researcherEmail, outsiderEmail, adminEmail, password, participantName, visitName });
     } finally {
       try {
         await db.query("ROLLBACK");
@@ -78,12 +88,12 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
         await db.query("delete from candidate_evaluations where candidate_id = $1", [ids.candidate]);
         await db.query("delete from candidates where id = $1", [ids.candidate]);
         await db.query("delete from studies where id = $1", [ids.study]);
-        await db.query("delete from users where id = any($1::uuid[])", [[ids.coordinator, ids.researcher]]);
+        await db.query("delete from users where id = any($1::uuid[])", [[ids.coordinator, ids.researcher, ids.outsider, ids.admin]]);
         await db.query("COMMIT");
         const remaining = await db.query<{ count: number }>(`select
           (select count(*) from studies where id = $1)::int +
           (select count(*) from users where id = any($2::uuid[]))::int as count`,
-        [ids.study, [ids.coordinator, ids.researcher]]);
+        [ids.study, [ids.coordinator, ids.researcher, ids.outsider, ids.admin]]);
         expect(remaining.rows[0].count, "massa fictícia removida após o teste").toBe(0);
       } finally {
         await db.end();

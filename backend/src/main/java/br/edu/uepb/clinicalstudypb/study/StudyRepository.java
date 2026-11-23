@@ -25,4 +25,9 @@ public interface StudyRepository extends JpaRepository<Study, UUID> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select s from Study s where s.id = :studyId")
     Optional<Study> findByIdForUpdate(@Param("studyId") UUID studyId);
+
+    @EntityGraph(attributePaths = "responsible")
+    @Query("select s from Study s where s.responsible.id = :userId or exists "
+            + "(select t from StudyTeam t where t.studyId = s.id and t.userId = :userId)")
+    Page<Study> findAccessible(@Param("userId") UUID userId, Pageable pageable);
 }

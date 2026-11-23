@@ -95,3 +95,7 @@ Os testes PostgreSQL são opt-in: sem `RUN_RF15_DB_TESTS=true`, a suíte de isol
 - [TypeScript e lint](logs/checks.log)
 
 Reexecutar RF15-QA-01 após a correção e só aprovar o PBI 23 quando ambos os perfis forem bloqueados e os demais cenários permanecerem aprovados.
+
+## Atualização — task 3871
+
+O resultado acima é o registro histórico da execução original. A task 3871 implementou autorização por vínculo explícito no estudo e reexecutou os dois cenários com a expectativa original de bloqueio. Consulte a [correção, revalidação e evidências atuais](../pbi27-task3871-regressao/README.md). As evidências originais de reprovação foram preservadas.

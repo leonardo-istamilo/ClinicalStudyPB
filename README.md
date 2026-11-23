@@ -1271,6 +1271,8 @@ Conforme relato registrado em 10/11/2026, a instalação local em Windows foi co
 
 ## 6. Testes e cobertura
 
+O [histórico de testes por sprint](docs/qa/README.md) reúne cenários, resultados de cada sprint e evidências das rodadas, incluindo as reprovações e revalidações da Sprint 3. Atualize-o a cada rodada de testes e no fechamento da sprint; resultados sem histórico permanecem em branco. Os registros datados abaixo foram preservados como referência das execuções anteriores.
+
 ### Estratégia e situação
 
 | Nível | O que verificar | Situação comprovada |

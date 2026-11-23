@@ -1,0 +1,39 @@
+
+> mobile@1.0.0 test:ci
+> jest --ci --coverage --runInBand
+
+-----------------------|---------|----------|---------|---------|-------------------
+File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-----------------------|---------|----------|---------|---------|-------------------
+All files              |   88.88 |    82.81 |    90.9 |      90 |
+ src                   |     100 |      100 |     100 |     100 |
+  theme.ts             |     100 |      100 |     100 |     100 |
+ src/app               |   93.54 |    77.27 |     100 |   96.55 |
+  index.tsx            |   93.54 |    77.27 |     100 |   96.55 | 68
+ src/app/(participant) |     100 |      100 |     100 |     100 |
+  studies.tsx          |     100 |      100 |     100 |     100 |
+  visits.tsx           |     100 |      100 |     100 |     100 |
+ src/components        |     100 |      100 |     100 |     100 |
+  ScreenState.tsx      |     100 |      100 |     100 |     100 |
+  StudyCard.tsx        |     100 |      100 |     100 |     100 |
+  StudyList.tsx        |     100 |      100 |     100 |     100 |
+  VisitCard.tsx        |     100 |      100 |     100 |     100 |
+  VisitList.tsx        |     100 |      100 |     100 |     100 |
+ src/mocks             |     100 |      100 |     100 |     100 |
+  studies.ts           |     100 |      100 |     100 |     100 |
+  visits.ts            |     100 |      100 |     100 |     100 |
+ src/services          |      25 |       25 |   33.33 |      25 |
+  mockAuth.ts          |      25 |       25 |   33.33 |      25 | 21-35
+-----------------------|---------|----------|---------|---------|-------------------
+npm.cmd :
+No linha:2 caractere:1
++ npm.cmd run test:ci -- --runInBand *> ../docs/qa/pbi27-task3871-regre ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Test Suites: 4 passed, 4 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        8.857 s
+Ran all test suites.

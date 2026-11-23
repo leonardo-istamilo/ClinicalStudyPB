@@ -108,6 +108,10 @@ Observação: O Git não registra diretórios vazios. Usar `.gitkeep` somente qu
 
 Evitar manter dois quadros independentes com os mesmos estados. Após integração e validação, atualizar a task correspondente no Azure.
 
+### Histórico de testes por sprint
+
+Quem executar uma rodada de QA deve registrar os resultados e as evidências no [histórico de testes](qa/README.md), mantendo as reprovações e suas revalidações. O QA confere o histórico no fechamento de cada sprint e acrescenta a coluna da próxima sprint sem copiar aprovações anteriores. Células sem evidência de execução permanecem vazias. O checklist de PR inclui essa atualização; consulte o README de QA para o procedimento e o modelo.
+
 ## 4. Caminhos e declarações de pacote Java
 
 O diretório de fontes é `backend/src/main/java`. O pacote começa **depois** desse diretório.

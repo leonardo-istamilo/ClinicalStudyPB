@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   web-e2e:
-    name: Web E2E (acompanhamento e retirada Sprint 3)
+    name: Web E2E (acompanhamento, retirada e permissões)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -134,7 +134,7 @@ jobs:
           if-no-files-found: ignore
 
   postgres-integration:
-    name: PostgreSQL (concorrência RF11 e retirada RF16)
+    name: PostgreSQL (regressão e permissões Sprint 3)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -162,7 +162,13 @@ jobs:
           cache: maven
       - name: API real, retirada e inclusões simultâneas
         env:
+          RUN_RF12_DB_TESTS: "true"
+          RUN_RF14_DB_TESTS: "true"
+          RUN_RF15_DB_TESTS: "true"
           RUN_RF16_DB_TESTS: "true"
+          DB_URL: jdbc:postgresql://localhost:55432/clinicalstudypb_qa
+          DB_USER: qa
+          DB_PASSWORD: qa
         run: mvn -B -Ppostgres-it verify
       - name: Publicar resultados de integração
         if: always()
@@ -171,5 +177,5 @@ jobs:
           name: postgres-integration-report
           path: |
             backend/target/failsafe-reports/
-            backend/target/surefire-reports/*ParticipantWithdrawal*
+            backend/target/surefire-reports/
           if-no-files-found: error

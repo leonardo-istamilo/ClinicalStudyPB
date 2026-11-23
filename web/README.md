@@ -349,6 +349,14 @@ npm run test:e2e -- retirada.spec.ts --repeat-each=2
 
 Os testes HTTP com PostgreSQL do backend são habilitados por `RUN_RF16_DB_TESTS=true`, inclusive no job de integração do CI. Veja o [relatório e evidências da task 3855](../docs/qa/pbi24-task3855-rf16/README.md).
 
+### Permissões e equipe do estudo — task 3871
+
+Profissionais visualizam apenas os estudos sob sua responsabilidade ou aos quais foram vinculados. O pesquisador responsável e o administrador podem abrir **Equipe** nas ações do estudo para vincular um pesquisador/coordenador ativo pelo e-mail ou remover o vínculo. O responsável tem acesso implícito e não é removido pela equipe. A revogação passa a valer na próxima consulta à API, sem depender do vencimento do JWT.
+
+A migration V19 não concede acesso global aos coordenadores existentes: os vínculos precisam ser cadastrados antes que eles operem os estudos. O perfil continua determinando quais ações são permitidas dentro de cada estudo. Administradores podem gerenciar a equipe, mas não recebem acesso às telas clínicas de acompanhamento, resultados ou retirada.
+
+O E2E de concessão/revogação e bloqueio por perfil roda com `npm run test:e2e -- permissoes.spec.ts`. Para a regressão completa de acompanhamento, retirada e permissões: `npm run test:e2e`. Veja os [resultados e a matriz de permissões](../docs/qa/pbi27-task3871-regressao/README.md).
+
 ### Verificação manual da Sprint 2
 
 1. Inicie banco, backend e web; autentique com as contas fictícias de cada perfil.
