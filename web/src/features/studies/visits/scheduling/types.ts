@@ -26,6 +26,8 @@ export type SchedulableParticipant = {
   name: string;
   code: string;
   includedAt: string;
+  /** RF16: data/hora da retirada (API ou registro local da sessão); nulo se ativo. */
+  withdrawnAt?: string | null;
 };
 
 export const statusLabels: Record<ScheduledVisitStatus, string> = {

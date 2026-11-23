@@ -101,13 +101,14 @@ export function WithdrawalDialog({
           role="note"
           className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
         >
-          A retirada encerra a participação neste estudo e não pode ser desfeita. A data do
-          registro será hoje ({new Date().toLocaleDateString("pt-BR")}).
+          A retirada encerra a participação neste estudo e não pode ser desfeita. As visitas ainda
+          agendadas serão canceladas e as demais permanecem no histórico. A data do registro será
+          hoje ({new Date().toLocaleDateString("pt-BR")}).
         </p>
         <p className="mt-2 text-xs text-slate-500">
           {demo
             ? "Simulação: o registro fica apenas em memória."
-            : "Nesta versão da interface o registro ainda não é enviado à API."}
+            : "O registro é gravado no sistema e a situação permanece após atualizar a página."}
         </p>
 
         <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm text-slate-800">

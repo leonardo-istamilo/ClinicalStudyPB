@@ -214,9 +214,13 @@ export function StudySchedulingPage() {
               {scheduled.map((item) => {
                 const { participantName, visitName } = describeVisit(item);
                 const participant = participants.find((p) => p.id === item.includedParticipantId);
-                const targets = getAllowedStatusTargets(item.status);
+                // RF16: ao retirar o participante o servidor cancela as visitas AGENDADA; a tela já
+                // mostra assim (e sem ações) mesmo antes de a lista ser recarregada.
+                const status =
+                  participant?.withdrawnAt && item.status === "AGENDADA" ? "CANCELADA" : item.status;
+                const targets = getAllowedStatusTargets(status);
                 return (
-                  <tr key={item.id} className={rowAccent[item.status]}>
+                  <tr key={item.id} className={rowAccent[status]}>
                     <td className="px-5 py-4 font-medium">
                       {canReadHistory ? (
                         <Link
@@ -235,7 +239,7 @@ export function StudySchedulingPage() {
                     <td className="px-5 py-4">{visitName}</td>
                     <td className="px-5 py-4">{formatDateTime(item.scheduledAt)}</td>
                     <td className="px-5 py-4">
-                      <ScheduledVisitStatusBadge status={item.status} />
+                      <ScheduledVisitStatusBadge status={status} />
                     </td>
                     {canChangeStatus && (
                       <td className="px-5 py-4">

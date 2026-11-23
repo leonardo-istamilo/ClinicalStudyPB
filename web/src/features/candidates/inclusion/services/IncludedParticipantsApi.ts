@@ -6,6 +6,10 @@ export type IncludedParticipantResponse = {
   studyId: string;
   candidateId: string;
   includedAt: string;
+  /** RF17: usuário PARTICIPANTE vinculado; nulo quando não há vínculo. */
+  userId?: string | null;
+  /** RF16: data/hora da retirada; nulo enquanto o participante está ativo. */
+  withdrawnAt?: string | null;
 };
 
 function studyPath(studyId: string): string {
