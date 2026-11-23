@@ -50,7 +50,7 @@ class ScheduledVisitServiceTest {
         IncludedParticipant participant = participant(study);
         PlannedVisit plannedVisit = plannedVisit(study);
         when(studyRepository.findById(study.getId())).thenReturn(Optional.of(study));
-        when(participantRepository.findByIdAndStudyId(participant.getId(), study.getId()))
+        when(participantRepository.findByIdAndStudyIdForUpdate(participant.getId(), study.getId()))
                 .thenReturn(Optional.of(participant));
         when(plannedVisitRepository.findByIdAndStudyId(plannedVisit.getId(), study.getId()))
                 .thenReturn(Optional.of(plannedVisit));
@@ -100,7 +100,7 @@ class ScheduledVisitServiceTest {
         Study study = study();
         UUID participantId = UUID.randomUUID();
         when(studyRepository.findById(study.getId())).thenReturn(Optional.of(study));
-        when(participantRepository.findByIdAndStudyId(participantId, study.getId())).thenReturn(Optional.empty());
+        when(participantRepository.findByIdAndStudyIdForUpdate(participantId, study.getId())).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.create(study.getId(),
                 new ScheduledVisitRequest(participantId, UUID.randomUUID(), FUTURE)))
@@ -117,7 +117,7 @@ class ScheduledVisitServiceTest {
         IncludedParticipant participant = participant(study);
         UUID plannedVisitId = UUID.randomUUID();
         when(studyRepository.findById(study.getId())).thenReturn(Optional.of(study));
-        when(participantRepository.findByIdAndStudyId(participant.getId(), study.getId()))
+        when(participantRepository.findByIdAndStudyIdForUpdate(participant.getId(), study.getId()))
                 .thenReturn(Optional.of(participant));
         when(plannedVisitRepository.findByIdAndStudyId(plannedVisitId, study.getId())).thenReturn(Optional.empty());
 
@@ -135,7 +135,7 @@ class ScheduledVisitServiceTest {
         IncludedParticipant participant = participant(study);
         PlannedVisit plannedVisit = plannedVisit(study);
         when(studyRepository.findById(study.getId())).thenReturn(Optional.of(study));
-        when(participantRepository.findByIdAndStudyId(participant.getId(), study.getId()))
+        when(participantRepository.findByIdAndStudyIdForUpdate(participant.getId(), study.getId()))
                 .thenReturn(Optional.of(participant));
         when(plannedVisitRepository.findByIdAndStudyId(plannedVisit.getId(), study.getId()))
                 .thenReturn(Optional.of(plannedVisit));
@@ -201,7 +201,7 @@ class ScheduledVisitServiceTest {
         ScheduledVisit item = scheduled(study, participant, plannedVisit, ScheduledVisitStatus.AGENDADA, FUTURE);
         when(scheduledVisitRepository.findByIdAndStudyIdForUpdate(item.getId(), study.getId()))
                 .thenReturn(Optional.of(item));
-        when(participantRepository.findByIdAndStudyId(participant.getId(), study.getId()))
+        when(participantRepository.findByIdAndStudyIdForUpdate(participant.getId(), study.getId()))
                 .thenReturn(Optional.of(participant));
         when(plannedVisitRepository.findByIdAndStudyId(plannedVisit.getId(), study.getId()))
                 .thenReturn(Optional.of(plannedVisit));
@@ -228,7 +228,7 @@ class ScheduledVisitServiceTest {
         ScheduledVisit item = scheduled(study, participant, original, ScheduledVisitStatus.AGENDADA, FUTURE);
         when(scheduledVisitRepository.findByIdAndStudyIdForUpdate(item.getId(), study.getId()))
                 .thenReturn(Optional.of(item));
-        when(participantRepository.findByIdAndStudyId(participant.getId(), study.getId()))
+        when(participantRepository.findByIdAndStudyIdForUpdate(participant.getId(), study.getId()))
                 .thenReturn(Optional.of(participant));
         when(plannedVisitRepository.findByIdAndStudyId(target.getId(), study.getId())).thenReturn(Optional.of(target));
         when(scheduledVisitRepository.existsByIncludedParticipantIdAndPlannedVisitIdAndIdNot(
@@ -282,7 +282,7 @@ class ScheduledVisitServiceTest {
         UUID otherParticipant = UUID.randomUUID();
         when(scheduledVisitRepository.findByIdAndStudyIdForUpdate(item.getId(), study.getId()))
                 .thenReturn(Optional.of(item));
-        when(participantRepository.findByIdAndStudyId(otherParticipant, study.getId())).thenReturn(Optional.empty());
+        when(participantRepository.findByIdAndStudyIdForUpdate(otherParticipant, study.getId())).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.update(study.getId(), item.getId(),
                 new ScheduledVisitRequest(otherParticipant, UUID.randomUUID(), ANOTHER_FUTURE)))
@@ -300,7 +300,7 @@ class ScheduledVisitServiceTest {
         UUID otherVisit = UUID.randomUUID();
         when(scheduledVisitRepository.findByIdAndStudyIdForUpdate(item.getId(), study.getId()))
                 .thenReturn(Optional.of(item));
-        when(participantRepository.findByIdAndStudyId(participant.getId(), study.getId()))
+        when(participantRepository.findByIdAndStudyIdForUpdate(participant.getId(), study.getId()))
                 .thenReturn(Optional.of(participant));
         when(plannedVisitRepository.findByIdAndStudyId(otherVisit, study.getId())).thenReturn(Optional.empty());
 
@@ -318,7 +318,7 @@ class ScheduledVisitServiceTest {
         ScheduledVisit item = scheduled(study, participant, plannedVisit, ScheduledVisitStatus.AGENDADA, FUTURE);
         when(scheduledVisitRepository.findByIdAndStudyIdForUpdate(item.getId(), study.getId()))
                 .thenReturn(Optional.of(item));
-        when(participantRepository.findByIdAndStudyId(participant.getId(), study.getId()))
+        when(participantRepository.findByIdAndStudyIdForUpdate(participant.getId(), study.getId()))
                 .thenReturn(Optional.of(participant));
         when(plannedVisitRepository.findByIdAndStudyId(plannedVisit.getId(), study.getId()))
                 .thenReturn(Optional.of(plannedVisit));

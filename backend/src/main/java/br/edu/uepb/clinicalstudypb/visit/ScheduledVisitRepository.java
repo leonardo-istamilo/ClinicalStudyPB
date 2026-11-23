@@ -22,6 +22,21 @@ public interface ScheduledVisitRepository extends JpaRepository<ScheduledVisit, 
 
     List<ScheduledVisit> findByStudyIdOrderByScheduledAtAscIdAsc(UUID studyId);
 
+    /**
+     * Visitas do participante em determinada situação, bloqueadas para alteração. Usado na retirada
+     * (RF16) para cancelar as visitas ainda AGENDADA sem disputar com mudanças de situação concorrentes.
+     */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select v from ScheduledVisit v where v.includedParticipant.id = :participantId "
+            + "and v.study.id = :studyId and v.status = :status order by v.scheduledAt asc, v.id asc")
+    List<ScheduledVisit> findByParticipantAndStatusForUpdate(@Param("participantId") UUID participantId,
+            @Param("studyId") UUID studyId, @Param("status") ScheduledVisitStatus status);
+
+    /** Todas as visitas do usuário PARTICIPANTE autenticado (RF18), com estudo e visita prevista. */
+    @Query("select v from ScheduledVisit v join fetch v.study join fetch v.plannedVisit "
+            + "where v.includedParticipant.user.id = :userId order by v.scheduledAt asc, v.id asc")
+    List<ScheduledVisit> findAllByParticipantUserId(@Param("userId") UUID userId);
+
     List<ScheduledVisit> findByIncludedParticipantIdOrderByScheduledAtAscIdAsc(UUID includedParticipantId);
 
     boolean existsByIncludedParticipantIdAndPlannedVisitId(UUID includedParticipantId, UUID plannedVisitId);

@@ -32,8 +32,10 @@ public class ScheduledVisitService {
     public ScheduledVisitResponse create(UUID studyId, ScheduledVisitRequest request) {
         Study study = studyRepository.findById(studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Estudo não encontrado"));
-        IncludedParticipant participant = participantRepository.findByIdAndStudyId(request.includedParticipantId(), studyId)
+        IncludedParticipant participant = participantRepository
+                .findByIdAndStudyIdForUpdate(request.includedParticipantId(), studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Participante não incluído neste estudo"));
+        requireNotWithdrawn(participant);
         PlannedVisit plannedVisit = plannedVisitRepository.findByIdAndStudyId(request.plannedVisitId(), studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Visita prevista não encontrada neste estudo"));
         if (scheduledVisitRepository.existsByIncludedParticipantIdAndPlannedVisitId(participant.getId(), plannedVisit.getId())) {
@@ -62,8 +64,10 @@ public class ScheduledVisitService {
         if (visit.getStatus() != ScheduledVisitStatus.AGENDADA) {
             throw new BusinessException("Somente visitas AGENDADA podem ser alteradas");
         }
-        IncludedParticipant participant = participantRepository.findByIdAndStudyId(request.includedParticipantId(), studyId)
+        IncludedParticipant participant = participantRepository
+                .findByIdAndStudyIdForUpdate(request.includedParticipantId(), studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Participante não incluído neste estudo"));
+        requireNotWithdrawn(participant);
         PlannedVisit plannedVisit = plannedVisitRepository.findByIdAndStudyId(request.plannedVisitId(), studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Visita prevista não encontrada neste estudo"));
         boolean duplicate = scheduledVisitRepository.existsByIncludedParticipantIdAndPlannedVisitIdAndIdNot(
@@ -73,5 +77,12 @@ public class ScheduledVisitService {
         visit.setPlannedVisit(plannedVisit);
         visit.setScheduledAt(request.scheduledAt());
         return ScheduledVisitResponse.from(scheduledVisitRepository.save(visit));
+    }
+
+    /** RF16: participante retirado do estudo não recebe nem mantém novos agendamentos. */
+    private void requireNotWithdrawn(IncludedParticipant participant) {
+        if (participant.isWithdrawn()) {
+            throw new BusinessException("O participante foi retirado do estudo e não pode ter visitas agendadas");
+        }
     }
 }
