@@ -1,0 +1,60 @@
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="19.537630999999998">
+<testsuite name="acompanhamento.spec.ts" timestamp="2026-11-23T22:41:18.912Z" hostname="chromium" tests="3" failures="0" skipped="0" time="4.527" errors="0">
+<testcase name="Task 3870: agendar, registrar REALIZADA e consultar persistência" classname="acompanhamento.spec.ts" time="1.743">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\attachments\situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3870: agendar, registrar AUSENTE e consultar persistência" classname="acompanhamento.spec.ts" time="1.435">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\attachments\situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3870: agendar, registrar CANCELADA e consultar persistência" classname="acompanhamento.spec.ts" time="1.349">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\attachments\situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="permissoes.spec.ts" timestamp="2026-11-23T22:41:18.912Z" hostname="chromium" tests="3" failures="0" skipped="0" time="4.334" errors="0">
+<testcase name="Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe" classname="permissoes.spec.ts" time="2.134">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\attachments\vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png]]
+
+[[ATTACHMENT|permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\attachments\acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões" classname="permissoes.spec.ts" time="1.094">
+</testcase>
+<testcase name="Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões" classname="permissoes.spec.ts" time="1.106">
+</testcase>
+</testsuite>
+<testsuite name="retirada.spec.ts" timestamp="2026-11-23T22:41:18.912Z" hostname="chromium" tests="2" failures="0" skipped="0" time="2.756" errors="0">
+<testcase name="Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações" classname="retirada.spec.ts" time="1.706">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png]]
+
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png]]
+
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso" classname="retirada.spec.ts" time="1.05">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\attachments\duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

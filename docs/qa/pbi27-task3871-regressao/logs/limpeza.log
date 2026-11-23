@@ -1,0 +1,19 @@
+       verificacao       | count
+-------------------------+-------
+ usuarios_e2e_residuais  |     0
+ usuarios_http_residuais |     0
+ vinculos_residuais      |     0
+(3 rows)
+
+docker :  Container clinicalstudypb-qa-db-1 Stopping
+No linha:2 caractere:560
++ ... EXITCODE }; docker compose -f docker-compose.qa.yml rm --stop --force ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container clin...-db-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ Container clinicalstudypb-qa-db-1 Stopped
+ Container clinicalstudypb-qa-db-1 Removing
+Going to remove clinicalstudypb-qa-db-1
+ Container clinicalstudypb-qa-db-1 Removed
+Portas 18080 e 4173 livres; API e web E2E encerradas.
