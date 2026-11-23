@@ -315,6 +315,28 @@ Esses testes usam respostas simuladas e não substituem testes ponta a ponta com
 
 **Verificação desta atualização (09/11/2026):** `npm test` aprovado, com 37 arquivos e 208 testes Vitest, mais 59 testes Node (267 testes no total); `npm run build` e `npm run lint` aprovados. Não foi executada validação manual com backend/PostgreSQL nesta revisão documental.
 
+### E2E web de acompanhamento — Sprint 3 / task 3870
+
+O Playwright executa Chromium contra a build de produção, API Java e PostgreSQL reais. O fluxo cria um agendamento pela interface, registra realização/ausência/cancelamento, verifica persistência e auditoria no banco, recarrega a página e consulta a situação e o histórico como pesquisador. Não há interceptação de HTTP nem sessão demonstrativa.
+
+Pré-requisitos: Node 24, Java 21, Maven e Docker. Na raiz:
+
+```powershell
+docker compose -f docker-compose.qa.yml up -d --wait
+Set-Location web
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+Em Linux, a instalação do navegador pode exigir `npx playwright install --with-deps chromium`, como configurado no CI. O comando E2E compila o backend e a web, verifica os tipos dos testes e gerencia os dois servidores automaticamente (API em `127.0.0.1:18080`, web em `127.0.0.1:4173`). As portas devem estar livres.
+
+A massa é fictícia, criada por teste e removida ao final. O destino é exclusivamente o banco local `clinicalstudypb_qa` na porta 55432; as configurações `E2E_DB_PORT`, `E2E_DB_USER` e `E2E_DB_PASSWORD` permitem ajustar somente o acesso ao QA. Recarregar a aplicação encerra a sessão atual; o teste faz novo login para verificar os dados persistidos.
+
+Relatórios: `playwright-report/` (HTML) e `test-results/e2e-junit.xml`. Screenshots das situações são anexadas; falhas preservam screenshot, vídeo e trace. Para abrir o relatório: `npx playwright show-report`. O job `web-e2e` publica os artefatos no GitHub Actions.
+
+Veja o [roteiro, resultados e evidências da task 3870](../docs/qa/pbi27-task3870-e2e/README.md). Esta suíte cobre o acompanhamento de visitas; a falha de autorização RF15-QA-01 documentada no PBI 23 continua pendente.
+
 ### Verificação manual da Sprint 2
 
 1. Inicie banco, backend e web; autentique com as contas fictícias de cada perfil.

@@ -1,0 +1,11 @@
+
+> web@0.0.0 lint
+> eslint .
+
+lint exit=0
+
+> web@0.0.0 test:e2e:types
+> tsc --project tsconfig.e2e.json
+
+e2e types exit=0
+runner syntax exit=0
