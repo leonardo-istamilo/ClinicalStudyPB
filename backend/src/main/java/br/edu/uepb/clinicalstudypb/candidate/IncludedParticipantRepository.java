@@ -31,6 +31,14 @@ public interface IncludedParticipantRepository extends JpaRepository<IncludedPar
 
     List<IncludedParticipant> findByStudyIdOrderByIncludedAtAscIdAsc(UUID studyId);
 
+    @EntityGraph(attributePaths = {"study", "candidate", "user"})
+    Optional<IncludedParticipant> findByStudyIdAndUserId(UUID studyId, UUID userId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from IncludedParticipant p where p.study.id = :studyId and p.user.id = :userId")
+    Optional<IncludedParticipant> findByStudyIdAndUserIdForUpdate(@Param("studyId") UUID studyId,
+            @Param("userId") UUID userId);
+
     /** Um usuário só pode estar vinculado uma vez em cada estudo (RF17). */
     boolean existsByStudyIdAndUserId(UUID studyId, UUID userId);
 
