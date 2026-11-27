@@ -374,10 +374,11 @@ PostgreSQL disponível e confirmando as mensagens do Flyway e do Hibernate.
 
 ## Limites conhecidos da entrega
 
-- Indicadores e relatórios não possuem endpoints nesta versão do backend.
+- O RF22 disponibiliza `GET /api/studies/{studyId}/reports/recruitment-follow-up`, com consolidação de candidatos, resultado de elegibilidade mais recente, consentimentos aceitos, inclusões, retiradas e situação das visitas por protocolo. O código-base não possuía uma implementação identificável de indicadores do RF21; por isso, o relatório usa os dados já persistidos pelas funcionalidades existentes, sem inventar métricas adicionais.
+- O RF20 disponibiliza `POST /api/participant/studies/{studyId}/withdrawal-requests` e `GET /api/participant/studies/{studyId}/withdrawal-requests/me`, além de `GET /api/studies/{studyId}/withdrawal-requests` e `PATCH /api/studies/{studyId}/withdrawal-requests/{requestId}/process` para a equipe. Cada participante pode registrar uma única solicitação histórica por vínculo; a aprovação reaproveita a retirada RF16 e o cancelamento das visitas pendentes.
 - Visitas/atividades do RF06 são exclusivamente planejamento de protocolo; não criam
   agendamentos de participantes.
-- O participante não pode se retirar sozinho: a retirada é registrada pelo coordenador.
+- O participante pode solicitar a retirada voluntária (RF20); a efetivação continua restrita ao coordenador por meio do serviço RF16.
 - O vínculo de usuário é feito pelo coordenador após a inclusão; participantes já incluídos antes
   da migration V17 ficam sem usuário até serem vinculados.
 - Não há endpoints de atualização de candidato, exclusão de critérios, visitas ou
