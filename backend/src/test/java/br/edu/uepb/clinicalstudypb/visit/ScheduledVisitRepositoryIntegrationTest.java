@@ -33,6 +33,35 @@ class ScheduledVisitRepositoryIntegrationTest {
 
     @Autowired private TestEntityManager entityManager;
     @Autowired private ScheduledVisitRepository scheduledVisitRepository;
+    @Autowired private VisitConfirmationRepository confirmationRepository;
+
+    @Test
+    void listsConfirmationsOnlyForRequestedStudy() {
+        Study studyA = study();
+        Study studyB = study();
+        ScheduledVisit visitA = scheduledVisitRepository.saveAndFlush(schedule(studyA, includedParticipant(studyA), plannedVisit(studyA)));
+        ScheduledVisit visitB = scheduledVisitRepository.saveAndFlush(schedule(studyB, includedParticipant(studyB), plannedVisit(studyB)));
+        for (ScheduledVisit visit : java.util.List.of(visitA, visitB)) {
+            VisitConfirmation confirmation = new VisitConfirmation();
+            confirmation.setScheduledVisit(visit);
+            User user = new User();
+            user.setName("Participante RF19");
+            user.setEmail("part-rf19-" + UUID.randomUUID() + "@example.test");
+            user.setPasswordHash("hash-ficticio");
+            user.setRole(Role.PARTICIPANTE);
+            entityManager.persist(user);
+            visit.getIncludedParticipant().setUser(user);
+            confirmation.setConfirmedBy(user);
+            confirmationRepository.saveAndFlush(confirmation);
+        }
+        UUID idA = visitA.getId();
+        UUID idB = visitB.getId();
+        entityManager.clear();
+        assertThat(confirmationRepository.findAllByStudyId(studyA.getId()))
+                .extracting(c -> c.getScheduledVisit().getId()).containsExactly(idA);
+        assertThat(confirmationRepository.findAllByStudyId(studyB.getId()))
+                .extracting(c -> c.getScheduledVisit().getId()).containsExactly(idB);
+    }
 
     @Test
     void savesScheduleAndQueriesItByStudyAndParticipant() {

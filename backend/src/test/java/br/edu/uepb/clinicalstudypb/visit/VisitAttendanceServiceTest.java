@@ -86,6 +86,41 @@ class VisitAttendanceServiceTest {
     }
 
     @Test
+    void listsConfirmationsOnlyAfterStudyAuthorization() {
+        VisitConfirmation confirmation = new VisitConfirmation();
+        confirmation.setId(UUID.randomUUID());
+        confirmation.setScheduledVisit(visit);
+        confirmation.setConfirmedBy(participantUser);
+        confirmation.setConfirmedAt(NOW);
+        when(confirmationRepository.findAllByStudyId(study.getId())).thenReturn(List.of(confirmation));
+
+        assertThat(service.listStudyConfirmations(study.getId(), authentication))
+                .singleElement().satisfies(response -> {
+                    assertThat(response.scheduledVisitId()).isEqualTo(visit.getId());
+                    assertThat(response.studyId()).isEqualTo(study.getId());
+                    assertThat(response.confirmedAt()).isEqualTo(NOW);
+                });
+        var order = inOrder(studyAccessService, confirmationRepository);
+        order.verify(studyAccessService).requireAccess(study.getId(), authentication);
+        order.verify(confirmationRepository).findAllByStudyId(study.getId());
+    }
+
+    @Test
+    void deniesConfirmationListingWithoutStudyAccess() {
+        doThrow(new org.springframework.security.access.AccessDeniedException("Sem vínculo"))
+                .when(studyAccessService).requireAccess(study.getId(), authentication);
+        assertThatThrownBy(() -> service.listStudyConfirmations(study.getId(), authentication))
+                .isInstanceOf(org.springframework.security.access.AccessDeniedException.class);
+        verifyNoInteractions(confirmationRepository);
+    }
+
+    @Test
+    void listsNoConfirmationsAsEmptyList() {
+        when(confirmationRepository.findAllByStudyId(study.getId())).thenReturn(List.of());
+        assertThat(service.listStudyConfirmations(study.getId(), authentication)).isEmpty();
+    }
+
+    @Test
     void confirmsAttendanceForOwnAgendadaVisit() {
         when(userRepository.findByEmail(participantUser.getEmail())).thenReturn(Optional.of(participantUser));
         when(visitRepository.findById(visit.getId())).thenReturn(Optional.of(visit));

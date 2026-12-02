@@ -101,6 +101,23 @@ public class VisitAttendanceController {
         return service.listMyRescheduleRequests(auth.getName(), studyId);
     }
 
+    @GetMapping("/api/studies/{studyId}/visit-confirmations")
+    @PreAuthorize("hasAnyRole('PESQUISADOR','COORDENADOR','ADMIN')")
+    @Operation(summary = "Listar confirmações de presença do estudo")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Confirmações do estudo (lista vazia quando não houver registros)",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = VisitConfirmationResponse.class)))),
+            @ApiResponse(responseCode = "401", description = "Autenticação obrigatória",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "403", description = "Sem acesso ao estudo",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "404", description = "Estudo não encontrado",
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
+    })
+    public List<VisitConfirmationResponse> listConfirmations(@PathVariable UUID studyId, Authentication auth) {
+        return service.listStudyConfirmations(studyId, auth);
+    }
+
     @GetMapping("/api/studies/{studyId}/reschedule-requests")
     @PreAuthorize("hasAnyRole('PESQUISADOR','COORDENADOR','ADMIN')")
     @Operation(summary = "Listar solicitações de reagendamento do estudo")
