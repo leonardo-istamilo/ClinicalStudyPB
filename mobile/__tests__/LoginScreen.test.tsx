@@ -4,7 +4,6 @@ import {
   fireEvent,
   render,
   waitFor,
-  act,
   cleanup,
 } from '@testing-library/react-native';
 
@@ -52,9 +51,7 @@ describe('LoginScreen', () => {
   it('deve exigir e-mail e senha', async () => {
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.press(screen.getByTestId('login-button'));
 
     expect(
       screen.getByText('Preencha o e-mail e a senha.')
@@ -67,21 +64,17 @@ describe('LoginScreen', () => {
   it('deve rejeitar e-mail inválido', async () => {
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'email-invalido'
-      );
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      'email-invalido'
+    );
 
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senha123'
-      );
-    });
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'senha123'
+    );
 
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.press(screen.getByTestId('login-button'));
 
     expect(
       screen.getByText('Informe um e-mail válido.')
@@ -95,21 +88,17 @@ describe('LoginScreen', () => {
 
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'participante@exemplo.com'
-      );
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      'participante@exemplo.com'
+    );
 
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senha123'
-      );
-    });
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'senha123'
+    );
 
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.press(screen.getByTestId('login-button'));
 
     await waitFor(() => {
       expect(mockReplace).toHaveBeenCalledWith(
@@ -130,21 +119,17 @@ describe('LoginScreen', () => {
 
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'errado@exemplo.com'
-      );
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      'errado@exemplo.com'
+    );
 
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senhaerrada'
-      );
-    });
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'senhaerrada'
+    );
 
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.press(screen.getByTestId('login-button'));
 
     await waitFor(() => {
       expect(
@@ -162,21 +147,17 @@ describe('LoginScreen', () => {
 
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'rede@exemplo.com'
-      );
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      'rede@exemplo.com'
+    );
 
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senha123'
-      );
-    });
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'senha123'
+    );
 
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.press(screen.getByTestId('login-button'));
 
     await waitFor(() => {
       expect(

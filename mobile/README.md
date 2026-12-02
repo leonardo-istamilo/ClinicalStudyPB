@@ -13,13 +13,15 @@ Atualmente, o aplicativo possui telas de autenticação, listagem de estudos e a
 3. [Estrutura do Projeto](#estrutura-do-projeto)
 4. [Pré-requisitos](#pré-requisitos)
 5. [Instalação e Execução](#instalação-e-execução)
-6. [Autenticação de Demonstração](#autenticação-de-demonstração)
-7. [Testes Automatizados](#testes-automatizados)
-8. [Testes Manuais](#testes-manuais)
-9. [Padronização Visual](#padronização-visual)
-10. [Integração com o Backend](#integração-com-o-backend)
-11. [Entregas Realizadas](#entregas-realizadas)
-12. [Limitações e Próximos Passos](#limitações-e-próximos-passos)
+6. [Configuração da API](#configuração-da-api)
+7. [Contrato de autenticação](#contrato-de-autenticação)
+8. [Autenticação de Demonstração](#autenticação-de-demonstração)
+9. [Testes Automatizados](#testes-automatizados)
+10. [Testes Manuais](#testes-manuais)
+11. [Padronização Visual](#padronização-visual)
+12. [Integração com o Backend](#integração-com-o-backend)
+13. [Entregas Realizadas](#entregas-realizadas)
+14. [Limitações e Próximos Passos](#limitações-e-próximos-passos)
 
 ---
 
@@ -251,6 +253,89 @@ Para identificar erros de tipagem sem gerar arquivos:
 ```bash
 npx tsc --noEmit
 ```
+
+---
+
+## Configuração da API
+
+A URL da API é definida pela variável pública do Expo:
+
+```text
+EXPO_PUBLIC_API_URL
+```
+
+Crie `mobile/.env.local` a partir do modelo:
+
+```powershell
+cd mobile
+Copy-Item .env.example .env.local
+```
+
+Exemplo para o Expo Web ou para o emulador Android:
+
+```text
+EXPO_PUBLIC_API_URL=http://localhost:8080
+```
+
+Em um celular físico, `localhost` aponta para o próprio celular e não para a máquina que executa o backend. Use o endereço IP alcançável da máquina na rede local:
+
+```text
+EXPO_PUBLIC_API_URL=http://192.168.1.10:8080
+```
+
+Substitua `192.168.1.10` pelo IP local da máquina. Reinicie o Expo depois de alterar a variável.
+
+O backend local aceita a origem web `http://localhost:8081` em `CORS_ORIGINS`. Esse ajuste atende o Expo Web da configuração atual; aplicações nativas não dependem do CORS do navegador. Para outros ambientes, registre a origem cliente em `CORS_ORIGINS` e configure `EXPO_PUBLIC_API_URL` com a URL pública ou alcançável da API.
+
+---
+
+## Contrato de autenticação
+
+Os tipos preparados para a integração estão em `src/types/auth.ts`. O contrato real documentado no Swagger é:
+
+### Login
+
+`POST /api/auth/login`
+
+Corpo:
+
+```json
+{
+  "email": "participante@clinicalstudypb.local",
+  "password": "Senha@123"
+}
+```
+
+Resposta `200`:
+
+```json
+{
+  "token": "<jwt>",
+  "type": "Bearer",
+  "expiresAt": "2026-12-01T20:00:00Z",
+  "user": {
+    "id": "<uuid>",
+    "name": "Demo PARTICIPANTE",
+    "email": "participante@clinicalstudypb.local",
+    "role": "PARTICIPANTE",
+    "active": true,
+    "createdAt": "2026-12-01T16:00:00Z"
+  }
+}
+```
+
+Para requisições autenticadas, envie:
+
+```text
+Authorization: Bearer <jwt>
+```
+
+`GET /api/auth/me` confirma o usuário associado ao token. Os endpoints base são registrados em `src/services/apiConfig.ts`:
+
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+
+Enquanto a Task #3695 não integra o cliente HTTP, o app continua usando `mockAuth.ts`. O usuário participante acima é criado pelo `DataSeeder` quando `SEED_ENABLED=true` e `SEED_PASSWORD` corresponde à senha usada no login.
 
 ---
 

@@ -4,6 +4,57 @@
 **Referência visual:** `docs/prototipos/mobile-participantes`  
 **Status:** **Proposta — aguardando revisão e aprovação da equipe**
 
+## Contrato técnico da Task #3694
+
+**PBI:** #3835 — RF17: Consultar estudos do participante no aplicativo mobile  
+**Task:** #3694 — Definir contrato de login mobile e configurar URL da API por ambiente  
+**Situação:** contrato registrado; integração HTTP ainda pertence à Task #3695
+
+### Login mobile
+
+`POST /api/auth/login` recebe:
+
+```json
+{
+  "email": "participante@clinicalstudypb.local",
+  "password": "Senha@123"
+}
+```
+
+Validação:
+
+- `email` é obrigatório e deve ter formato válido.
+- `password` é obrigatório.
+- A resposta contém `token`, `type`, `expiresAt` e `user`.
+
+```json
+{
+  "token": "<jwt>",
+  "type": "Bearer",
+  "expiresAt": "<Instant ISO-8601>",
+  "user": {
+    "id": "<uuid>",
+    "name": "<nome>",
+    "email": "<e-mail>",
+    "role": "PARTICIPANTE",
+    "active": true,
+    "createdAt": "<Instant ISO-8601>"
+  }
+}
+```
+
+Após o login, `GET /api/auth/me` usa `Authorization: Bearer <jwt>` e confirma o usuário atual.
+
+### Configuração de ambiente
+
+O cliente Expo deve ler `EXPO_PUBLIC_API_URL`. O modelo está em `mobile/.env.example`.
+
+- Expo Web/emulador local: `http://localhost:8080`
+- Celular físico: `http://<IP-da-máquina-na-rede>:8080`
+- Não usar `localhost` no celular físico.
+
+O backend permite CORS local para `http://localhost:8081`, além das origens configuradas em `CORS_ORIGINS`. O usuário fictício participante é criado pelo `DataSeeder` com `SEED_ENABLED=true`; o valor de senha é `SEED_PASSWORD`, com `Senha@123` como padrão local.
+
 ## 1. Objetivo e escopo
 
 Este documento registra os campos que o aplicativo mobile deverá apresentar nas telas **Meus Estudos** e **Minhas Visitas**, os estados de interface e uma **proposta inicial** de dados para futura integração com a API.
