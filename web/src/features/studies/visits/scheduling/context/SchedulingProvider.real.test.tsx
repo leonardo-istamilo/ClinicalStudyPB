@@ -66,6 +66,51 @@ describe("SchedulingProvider — sessão real (RF12 / #3841)", () => {
     expect(result.current.getState("s1").loading).toBe(false);
   });
 
+  it.each([200, 500, 401])("ignora respostas atrasadas com HTTP %i após uma nova consulta do mesmo estudo", async (status) => {
+    let resolveInitial!: (response: Response) => void;
+    const initialResponse = new Promise<Response>((resolve) => { resolveInitial = resolve; });
+    const updated: ScheduledVisit = { ...existing, scheduledAt: "2099-02-20T12:30:00Z" };
+    vi.stubGlobal("fetch", vi.fn()
+      .mockReturnValueOnce(initialResponse)
+      .mockResolvedValueOnce(new Response(JSON.stringify([updated]), { status: 200 })));
+    const { result } = renderHook(() => useScheduling(), { wrapper: wrapperFor(false) });
+    let initialLoad!: Promise<void>;
+    act(() => { initialLoad = result.current.loadScheduledVisits("s1"); });
+
+    await act(() => result.current.loadScheduledVisits("s1"));
+    expect(result.current.getScheduledVisits("s1")).toEqual([updated]);
+    await act(async () => {
+      resolveInitial(new Response(status === 200 ? JSON.stringify([existing]) : null, { status }));
+      await initialLoad;
+    });
+
+    expect(result.current.getScheduledVisits("s1")).toEqual([updated]);
+    expect(result.current.getState("s1")).toEqual({ loading: false, error: null });
+  });
+
+  it("mantém consultas concorrentes de estudos diferentes independentes", async () => {
+    let resolveFirstStudy!: (response: Response) => void;
+    const firstResponse = new Promise<Response>((resolve) => { resolveFirstStudy = resolve; });
+    const otherStudy: ScheduledVisit = { ...existing, id: "sv-2", studyId: "s2" };
+    vi.stubGlobal("fetch", vi.fn()
+      .mockReturnValueOnce(firstResponse)
+      .mockResolvedValueOnce(new Response(JSON.stringify([otherStudy]), { status: 200 })));
+    const { result } = renderHook(() => useScheduling(), { wrapper: wrapperFor(false) });
+    let firstLoad!: Promise<void>;
+    act(() => { firstLoad = result.current.loadScheduledVisits("s1"); });
+
+    await act(() => result.current.loadScheduledVisits("s2"));
+    await act(async () => {
+      resolveFirstStudy(new Response(JSON.stringify([existing]), { status: 200 }));
+      await firstLoad;
+    });
+
+    expect(result.current.getScheduledVisits("s1")).toEqual([existing]);
+    expect(result.current.getScheduledVisits("s2")).toEqual([otherStudy]);
+    expect(result.current.getState("s1")).toEqual({ loading: false, error: null });
+    expect(result.current.getState("s2")).toEqual({ loading: false, error: null });
+  });
+
   it("agenda pela API e só mostra o item depois da resposta 201", async () => {
     const created: ScheduledVisit = { ...existing, id: "sv-2", includedParticipantId: "inc-2" };
     const fetchMock = vi

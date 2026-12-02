@@ -108,6 +108,14 @@ public class VisitAttendanceService {
     }
 
     @Transactional(readOnly = true)
+    public List<VisitConfirmationResponse> listStudyConfirmations(UUID studyId, Authentication actor) {
+        studyAccessService.requireAccess(studyId, actor);
+        return confirmationRepository.findAllByStudyId(studyId).stream()
+                .map(VisitConfirmationResponse::from)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public List<VisitRescheduleRequestResponse> listStudyRescheduleRequests(UUID studyId, Authentication actor) {
         studyAccessService.requireAccess(studyId, actor);
         return rescheduleRepository.findAllByStudyId(studyId).stream()

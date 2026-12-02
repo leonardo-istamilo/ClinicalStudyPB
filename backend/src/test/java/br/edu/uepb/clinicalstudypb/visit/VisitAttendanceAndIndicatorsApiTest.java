@@ -45,6 +45,37 @@ class VisitAttendanceAndIndicatorsApiTest extends AbstractApiTest {
     @MockBean StudyIndicatorsService indicatorsService;
 
     @Test
+    void staffCanListStudyConfirmationsButParticipantCannot() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        UUID visitId = UUID.randomUUID();
+        when(attendanceService.listStudyConfirmations(eq(studyId), any()))
+                .thenReturn(List.of(new VisitConfirmationResponse(UUID.randomUUID(), visitId, studyId,
+                        UUID.randomUUID(), null, Instant.now(), UUID.randomUUID())));
+        for (Role role : List.of(Role.COORDENADOR, Role.PESQUISADOR, Role.ADMIN)) {
+            mvc.perform(get("/api/studies/{studyId}/visit-confirmations", studyId)
+                            .header("Authorization", bearer(role)))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$[0].scheduledVisitId").value(visitId.toString()))
+                    .andExpect(jsonPath("$[0].studyId").value(studyId.toString()));
+        }
+        mvc.perform(get("/api/studies/{studyId}/visit-confirmations", studyId)
+                        .header("Authorization", bearer(Role.PARTICIPANTE)))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/studies/{studyId}/visit-confirmations", studyId))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void confirmationListingReturnsForbiddenForUnlinkedStaff() throws Exception {
+        UUID studyId = UUID.randomUUID();
+        when(attendanceService.listStudyConfirmations(eq(studyId), any()))
+                .thenThrow(new org.springframework.security.access.AccessDeniedException("Sem vínculo"));
+        mvc.perform(get("/api/studies/{studyId}/visit-confirmations", studyId)
+                        .header("Authorization", bearer(Role.COORDENADOR)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void participantCanConfirmVisitAndCoordinatorCannot() throws Exception {
         UUID visitId = UUID.randomUUID();
         String email = TestData.email(Role.PARTICIPANTE);
