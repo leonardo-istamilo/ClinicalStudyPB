@@ -26,8 +26,11 @@ import java.util.UUID;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(controllers = {VisitAttendanceController.class, StudyIndicatorsController.class})
 @Import({SecurityConfig.class, JwtAuthenticationFilter.class, RestSecurityErrorHandler.class, JwtService.class})
@@ -52,7 +55,7 @@ class VisitAttendanceAndIndicatorsApiTest extends AbstractApiTest {
         mvc.perform(post("/api/me/visits/{id}/confirmation", visitId)
                         .header("Authorization", bearer(Role.PARTICIPANTE))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{"note":"Ok"}"))
+                        .content(json(Map.of("note", "Ok"))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.scheduledVisitId").value(visitId.toString()));
 
@@ -85,7 +88,7 @@ class VisitAttendanceAndIndicatorsApiTest extends AbstractApiTest {
         mvc.perform(post("/api/me/visits/{id}/reschedule-requests", visitId)
                         .header("Authorization", bearer(Role.PARTICIPANTE))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{"proposedAt":"" + future + "","reason":"Motivo"}"))
+                        .content(json(Map.of("proposedAt", future.toString(), "reason", "Motivo"))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("PENDENTE"));
 
@@ -97,7 +100,7 @@ class VisitAttendanceAndIndicatorsApiTest extends AbstractApiTest {
         mvc.perform(patch("/api/studies/{studyId}/reschedule-requests/{requestId}/process", studyId, requestId)
                         .header("Authorization", bearer(Role.COORDENADOR))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{"decision":"APROVAR","decisionNote":"Aprovado"}"))
+                        .content(json(Map.of("decision", "APROVAR", "decisionNote", "Aprovado"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("APROVADA"));
     }
