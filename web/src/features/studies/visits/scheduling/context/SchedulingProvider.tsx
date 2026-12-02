@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "../../../../auth/context/AuthContext";
 import { useApiErrorHandler } from "../../../../auth/hooks/useApiErrorHandler";
 import {
@@ -37,6 +37,7 @@ function SchedulingStore({ children }: { children: ReactNode }) {
   const handleError = useApiErrorHandler();
   const [demoByStudy, setDemoByStudy] = useState<Record<string, ScheduledVisit[]>>({});
   const [entries, setEntries] = useState<Record<string, Entry>>({});
+  const latestLoads = useRef(new Map<string, symbol>());
 
   const getScheduledVisits = useCallback(
     (studyId: string) =>
@@ -57,7 +58,10 @@ function SchedulingStore({ children }: { children: ReactNode }) {
 
   const loadScheduledVisits = useCallback(
     async (studyId: string, signal?: AbortSignal) => {
-      if (isDemo || !studyId) return;
+      if (isDemo || !studyId || signal?.aborted) return;
+      // A consulta mais recente de cada estudo prevalece, mesmo com controllers distintos.
+      const request = Symbol();
+      latestLoads.current.set(studyId, request);
       if (!token) {
         setEntries((current) => ({
           ...current,
@@ -75,13 +79,13 @@ function SchedulingStore({ children }: { children: ReactNode }) {
       }));
       try {
         const visits = await listScheduledVisits(token, studyId, signal);
-        if (signal?.aborted) return;
+        if (signal?.aborted || latestLoads.current.get(studyId) !== request) return;
         setEntries((current) => ({
           ...current,
           [studyId]: { visits, loaded: true, error: null },
         }));
       } catch (err) {
-        if (signal?.aborted) return;
+        if (signal?.aborted || latestLoads.current.get(studyId) !== request) return;
         const message = handleError(err);
         setEntries((current) => ({
           ...current,

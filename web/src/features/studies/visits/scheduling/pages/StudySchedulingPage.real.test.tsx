@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -353,6 +353,39 @@ function attendanceFetch(
 }
 
 describe("StudySchedulingPage — RF19 (#4182)", () => {
+  it("preserva a atualização manual quando a consulta inicial atrasada termina depois", async () => {
+    let resolveInitial!: (response: Response) => void;
+    const initialResponse = new Promise<Response>((resolve) => { resolveInitial = resolve; });
+    const updatedDate = "2099-02-20T12:30:00Z";
+    let initialFetch: Promise<Response> | undefined;
+    const fetchMock = vi.fn<typeof fetch>((input) => {
+      if (isAttendancePath(input)) return Promise.resolve(new Response("[]", { status: 200 }));
+      if (!initialFetch) {
+        initialFetch = initialResponse;
+        return initialResponse;
+      }
+      return Promise.resolve(new Response(JSON.stringify([{ ...scheduled, scheduledAt: updatedDate }]), { status: 200 }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    setup("COORDENADOR");
+    const refresh = screen.getByRole("button", { name: "Atualizar agendamentos e solicitações" });
+    await waitFor(() => expect(refresh).toBeEnabled());
+    await user.click(refresh);
+    const updatedLabel = new Date(updatedDate).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    expect(await screen.findByText(updatedLabel)).toBeInTheDocument();
+
+    await act(async () => {
+      resolveInitial(new Response(JSON.stringify([scheduled]), { status: 200 }));
+      await initialResponse;
+    });
+
+    expect(screen.getByText(updatedLabel)).toBeInTheDocument();
+    const oldLabel = new Date(scheduled.scheduledAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    expect(screen.queryByText(oldLabel)).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("exibe confirmações e pedidos reais na visita correspondente", async () => {
     const fetchMock = attendanceFetch();
     vi.stubGlobal("fetch", fetchMock);

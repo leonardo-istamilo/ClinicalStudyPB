@@ -1,0 +1,8 @@
+
+ RUN  v5.0.5 C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web
+
+
+ Test Files  2 passed (2)
+      Tests  5 passed | 24 skipped (29)
+   Start at  17:50:51
+   Duration  1.19s (environment 70%, setup 14%, tests 8%, import 5%, transform 3%, worker 1%)
