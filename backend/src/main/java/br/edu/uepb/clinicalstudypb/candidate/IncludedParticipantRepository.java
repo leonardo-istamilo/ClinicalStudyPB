@@ -17,12 +17,14 @@ public interface IncludedParticipantRepository extends JpaRepository<IncludedPar
 
     long countByStudyId(UUID studyId);
 
+    @Query("select count(p) from IncludedParticipant p where p.study.id = :studyId and p.withdrawnAt is null")
+    long countActiveByStudyId(@Param("studyId") UUID studyId);
+
+    @Query("select count(p) from IncludedParticipant p where p.study.id = :studyId and p.withdrawnAt is not null")
+    long countWithdrawnByStudyId(@Param("studyId") UUID studyId);
+
     Optional<IncludedParticipant> findByIdAndStudyId(UUID id, UUID studyId);
 
-    /**
-     * Bloqueio pessimista do participante: serializa vínculo de usuário, retirada e agendamentos
-     * concorrentes do mesmo participante (RF16/RF17).
-     */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from IncludedParticipant p where p.id = :id and p.study.id = :studyId")
     Optional<IncludedParticipant> findByIdAndStudyIdForUpdate(@Param("id") UUID id, @Param("studyId") UUID studyId);
@@ -39,10 +41,8 @@ public interface IncludedParticipantRepository extends JpaRepository<IncludedPar
     Optional<IncludedParticipant> findByStudyIdAndUserIdForUpdate(@Param("studyId") UUID studyId,
             @Param("userId") UUID userId);
 
-    /** Um usuário só pode estar vinculado uma vez em cada estudo (RF17). */
     boolean existsByStudyIdAndUserId(UUID studyId, UUID userId);
 
-    /** Inclusões do usuário autenticado, da mais recente para a mais antiga; o estudo vem na mesma consulta. */
     @EntityGraph(attributePaths = "study")
     List<IncludedParticipant> findByUserIdOrderByIncludedAtDescIdDesc(UUID userId);
 }
