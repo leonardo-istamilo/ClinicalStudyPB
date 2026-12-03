@@ -1,0 +1,709 @@
+Starting project at C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\mobile
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+
+Waiting on http://localhost:18082
+
+Logs for your project will appear below.
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:47132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+λ Bundled 2006ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (941 modules)
+Web Bundled 1368ms node_modules\expo-router\entry.js (822 modules)
+λ Bundled 89ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 1203ms node_modules\expo-router\entry.js (816 modules)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 221ms src\app\_layout.tsx (699 modules)
+Web Bundled 261ms src\app\(participant)\_layout.tsx (818 modules)
+Web Bundled 106ms src\app\index.tsx (1 module)
+Web Bundled 325ms src\app\(participant)\studies.tsx (809 modules)
+λ Bundled 18ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 19ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 3ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 12ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 12ms src\app\_layout.tsx (1 module)
+Web Bundled 12ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 12ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 287ms src\app\(participant)\visits.tsx (129 modules)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+λ Bundled 18ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 13ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 2ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 8ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 10ms src\app\_layout.tsx (1 module)
+Web Bundled 11ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 10ms src\app\index.tsx (1 module)
+Web Bundled 11ms src\app\(participant)\studies.tsx (1 module)
+λ Bundled 16ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 14ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 2ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 11ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 11ms src\app\_layout.tsx (1 module)
+Web Bundled 8ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 8ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 3ms src\app\(participant)\visits.tsx (1 module)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+λ Bundled 16ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 11ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 20ms src\app\(participant)\visits.tsx (1 module)
+Web Bundled 8ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 8ms src\app\_layout.tsx (1 module)
+Web Bundled 8ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 2ms src\app\(participant)\visits.tsx (1 module)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web  ERROR  Unexpected text node: . A text node cannot be a child of a <View>. 
+
+Code: fetchThenEvalJs.js
+  18 |         if (status === 200) {
+  19 |             // eslint-disable-next-line no-eval
+> 20 |             return eval(body);
+     |                    ^
+  21 |         } else {
+  22 |             // Format Metro errors if possible.
+  23 |             if (process.env.NODE_ENV === 'development') {
+Call Stack
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+  fetchAsync.then$argument_0 (node_modules\expo\build\async-require\fetchThenEvalJs.js:20:20)
+Web Bundled 9ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 8ms src\app\index.tsx (1 module)
+λ Bundled 15ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 15ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 2ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 11ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 8ms src\app\_layout.tsx (1 module)
+Web Bundled 8ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 8ms src\app\index.tsx (1 module)

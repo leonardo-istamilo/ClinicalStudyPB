@@ -1,0 +1,10 @@
+
+C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\mobile\__tests__\AuthApi.test.ts
+  2:3  warning  'ApiHttpError' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\mobile\__tests__\AuthStorageWeb.test.ts
+  17:1  warning  Import in body of module; reorder to top  import/first
+
+✖ 2 problems (0 errors, 2 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

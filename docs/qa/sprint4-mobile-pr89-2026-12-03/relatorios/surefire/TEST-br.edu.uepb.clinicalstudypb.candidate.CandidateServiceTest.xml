@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.088" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="onCreateSetsTimestamp" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.062" />
+  <testcase name="getReturnsCandidate" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.002" />
+  <testcase name="createNormalizesAndSetsInitialStatus" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.005" />
+  <testcase name="createDuplicatedCode" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.002" />
+  <testcase name="getNotFound" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.001" />
+  <testcase name="listReturnsCandidatesOfStudy" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.013" />
+  <testcase name="createStudyNotFound" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.002" />
+  <testcase name="listStudyNotFound" classname="br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest" time="0.001" />
+</testsuite>

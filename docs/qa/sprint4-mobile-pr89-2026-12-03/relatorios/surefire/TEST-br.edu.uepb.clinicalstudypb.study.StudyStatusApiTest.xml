@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.043" tests="9" errors="0" skipped="0" failures="0">
+  <testcase name="unknownStatusIs400" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.005">
+    </testcase>
+  <testcase name="invalidTransitionIs409" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.007">
+    </testcase>
+  <testcase name="missingStatusIs400" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.006">
+    </testcase>
+  <testcase name="researcherAndCoordinatorCanChangeStatus(Role)[1]" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.003">
+    </testcase>
+  <testcase name="researcherAndCoordinatorCanChangeStatus(Role)[2]" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.003">
+    </testcase>
+  <testcase name="otherRolesGet403(Role)[1]" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.003">
+    </testcase>
+  <testcase name="otherRolesGet403(Role)[2]" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.004">
+    </testcase>
+  <testcase name="studyNotFoundIs404" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.004">
+    </testcase>
+  <testcase name="withoutTokenIs401" classname="br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest" time="0.001" />
+</testsuite>

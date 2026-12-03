@@ -1,0 +1,69 @@
+.\node_modules\.bin\jest.cmd : FAIL __tests__/Review89.regression.test.tsx
+No linha:2 caractere:1
++ .\node_modules\.bin\jest.cmd --ci --runInBand --runTestsByPath __test ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL __tests__/...ession.test.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ● 401 durante uso deve encerrar a sessão e remover a área protegida
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "anonymous"
+    Received: "authenticated"
+
+      79 |   const screen = await render(<App />);
+      80 |   await screen.findByText('A requisição não foi autenticada. Entre novamente.');
+    > 81 |   expect(screen.getByTestId('review-session').props.children).toBe('anonymous');
+         |                                                               ^
+      82 |   expect(mockReplace).toHaveBeenCalledWith('/');
+      83 | });
+      84 |
+
+      at Object.toBe (__tests__/Review89.regression.test.tsx:81:63)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● retornar à aba deve consultar a decisão atualizada do reagendamento
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 1
+    Received array:  [["http://localhost:8080/api/me/visits", {"headers": {"Accept": "application/json", 
+"Authorization": "Bearer review89-token"}, "method": "GET", "signal": undefined}]]
+
+      88 |   mockApproved = true;
+      89 |   await act(async () => { mockFocusCallbacks.forEach(focus => focus()); });
+    > 90 |   expect(mockFetch.mock.calls.filter(([url]) => String(url).endsWith('/api/me/visits'))).toHaveLength(2);
+         |                                                                                          ^
+      91 |   expect(screen.getByText('Reagendamento: Aprovada.')).toBeTruthy();
+      92 | });
+      93 |
+
+      at Object.toHaveLength (__tests__/Review89.regression.test.tsx:90:90)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● solicitação pendente deve continuar visível após o horário original vencer
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+       96 |   const screen = await render(<App />);
+       97 |   await screen.findByText(mockUpcomingVisits[0].plannedVisitName);
+    >  98 |   expect(screen.queryByText('Reagendamento: Pendente.')).not.toBeNull();
+          |                                                              ^
+       99 | });
+      100 |
+
+      at Object.toBeNull (__tests__/Review89.regression.test.tsx:98:62)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        3.81 s
+Ran all test suites within paths "__tests__/Review89.regression.test.tsx".

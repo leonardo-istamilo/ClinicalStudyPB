@@ -1,0 +1,151 @@
+{
+  "rodada": "R17",
+  "arquivos": [
+    {
+      "arquivo": "logs/mobile-tests.log",
+      "bytes": 4286,
+      "sha256": "4621f3a9f478fb9b282d3886e7c64d6d44d4791aea8e3299a5e50bd040fbdef6",
+      "origem": "backend/target/review89-r17-mobile-tests.log",
+      "sha256_origem": "036055f577074bebd16ca68bc2d6476ac0cb7f56de5399474b4c54d962a58e56",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "logs/mobile-lint.log",
+      "bytes": 63,
+      "sha256": "676dfcd5f5815fe22bafeaa5aa801db377bd5b54e4ff1dddb2072658d0404df0",
+      "origem": "backend/target/review89-r17-mobile-lint.log",
+      "sha256_origem": "a732f7e5d5a9126ecf6603c053a6378f0b0619098f3070325d6b02b6c9136709",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "logs/mobile-types.log",
+      "bytes": 19,
+      "sha256": "a6a9d59d0a1fe47de44a1be41825fa4a76b41cbc4bf115a3d879156b52acfdc0",
+      "origem": "backend/target/review89-r17-types.log",
+      "sha256_origem": "e58ec063a4fdcc9a2433bb192e9edd7a95ab5591a00fa2d7c6df558ddf5b069d",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "logs/mobile-export.log",
+      "bytes": 4757,
+      "sha256": "6c060a43dc3e8e5982f0ded5c290da782c5abacdb081c139fe36f55f7fd81062",
+      "origem": "backend/target/review89-r17-export.log",
+      "sha256_origem": "4a044e413671ddb56146ab6c362605683636318e3d7173fff6aa4fb360de7c6c",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "logs/mobile-api-real.log",
+      "bytes": 1368,
+      "sha256": "40db1d84f5e35a6a89edf7c6dd97a0e35ff12df7046d46c91ad7af8493336040",
+      "origem": "backend/target/review89-r17-api-real.log",
+      "sha256_origem": "a500a7a9e15864186d20b7d153906bec37012af0fa174475c74663f37e7ffd20",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "logs/api-servidor.log",
+      "bytes": 264126,
+      "sha256": "20a5a1ebdafeef411e9462f6177cd527b299c1b6cba4298c6a888fbe5508d8a1",
+      "origem": "backend/target/review89-r17-api.log",
+      "sha256_origem": "d207a8e653450ed32e51de5b92bc4218dfc3cdd786699425a1c14df09acd3a10",
+      "transformacao": "UTF-8 sem ANSI; 4 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "logs/expo.log",
+      "bytes": 5688,
+      "sha256": "4081ddbcb3f4726cae69579c4bb417fe68e4c40090341d0da134bbdf26cca1d6",
+      "origem": "backend/target/review89-r17-expo.log",
+      "sha256_origem": "67fb9479aaa386beae5118c729db3440e72c69e107a009bca284cba4adf3299a",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "logs/intermediario-teste-401.log",
+      "bytes": 1731,
+      "sha256": "bdceb59e56303a4c8570d0a8be4fcab0bc4dd16ddc6c9d8b7914f6914a47e733",
+      "origem": "backend/target/review89-r17-focused.log",
+      "sha256_origem": "8bb0c4cf6b8a351208a440fa6f5fec4cab3ec92574fc6ee0d9639066d1c9dcaf",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos"
+    },
+    {
+      "arquivo": "relatorios/mobile-api-real.json",
+      "bytes": 1604,
+      "sha256": "1d24e6c7ad63476efaeea699a8a79abc9137dda326e9566255327d9740c8772a",
+      "origem": "backend/target/review89-r17/mobile-api-real.json",
+      "sha256_origem": "1d24e6c7ad63476efaeea699a8a79abc9137dda326e9566255327d9740c8772a",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/mobile-clover.xml",
+      "bytes": 33590,
+      "sha256": "2d793e4eeaa3916e241b17a0ea91c1598195fa37a8a1e4477e1e2d81d5f8604d",
+      "origem": "mobile/coverage/clover.xml",
+      "sha256_origem": "2d793e4eeaa3916e241b17a0ea91c1598195fa37a8a1e4477e1e2d81d5f8604d",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/mobile-lcov.info",
+      "bytes": 17218,
+      "sha256": "0ab977a446a33aca19e8faea2a74692bcf4750a3c835c6504a796b9ce9b97e0d",
+      "origem": "mobile/coverage/lcov.info",
+      "sha256_origem": "0ab977a446a33aca19e8faea2a74692bcf4750a3c835c6504a796b9ce9b97e0d",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "scripts/AuthenticatedVisits.regression.test.tsx",
+      "bytes": 9159,
+      "sha256": "b71b2d2c827c9dbd0d7ab286d11963c42b08d24f471882cb85d451f7440ef008",
+      "origem": "mobile/__tests__/AuthenticatedVisits.regression.test.tsx",
+      "sha256_origem": "b71b2d2c827c9dbd0d7ab286d11963c42b08d24f471882cb85d451f7440ef008",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "scripts/qa-participant-web.cjs",
+      "bytes": 13344,
+      "sha256": "4a0315e1259ee3d11d75ec561acae0a21f4b9982d582d3e71806195b8d22898f",
+      "origem": "mobile/scripts/qa-participant-web.cjs",
+      "sha256_origem": "4a0315e1259ee3d11d75ec561acae0a21f4b9982d582d3e71806195b8d22898f",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "capturas/historico-reagendamento-pendente.png",
+      "bytes": 35148,
+      "sha256": "5dee21dfc4180aa2cace606b05b291b3674734910bed4feb1e762bb6203385fc",
+      "origem": "backend/target/review89-r17/historico-reagendamento-pendente.png",
+      "sha256_origem": "5dee21dfc4180aa2cace606b05b291b3674734910bed4feb1e762bb6203385fc",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "capturas/sessao-invalidada-401.png",
+      "bytes": 13705,
+      "sha256": "0473c8befe442a58a184379890c3686be19ea94cde32a726ae70016f46ecfb83",
+      "origem": "backend/target/review89-r17/sessao-invalidada-401.png",
+      "sha256_origem": "0473c8befe442a58a184379890c3686be19ea94cde32a726ae70016f46ecfb83",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "capturas/visitas-atualizadas.png",
+      "bytes": 33649,
+      "sha256": "8ef7372586289bbdc1c2b93668aa98eef36cb68fcd684e4a9cc3817c1726bf6c",
+      "origem": "backend/target/review89-r17/visitas-atualizadas.png",
+      "sha256_origem": "8ef7372586289bbdc1c2b93668aa98eef36cb68fcd684e4a9cc3817c1726bf6c",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/correcao-mobile.patch",
+      "bytes": 50724,
+      "sha256": "8adc5b5e074e1dcff8c7a39ae7eca2e1d610e699b5f01902606c30aa01e7aded"
+    },
+    {
+      "arquivo": "relatorios/resumo-execucao.json",
+      "bytes": 3790,
+      "sha256": "ac1bd4bae21a62a86882bcc04c2c25efcef4a030c16f02b3b03183978cee5e4f"
+    },
+    {
+      "arquivo": "logs/ambiente-final.log",
+      "bytes": 128,
+      "sha256": "44570490c40b052702c3a680a0ec8fac094bc2218f0e7c09fbe47d686401c2f0",
+      "origem": "backend/target/review89-r17-environment-final.log",
+      "sha256_origem": "c44764d023d3e2604fb5367edd478393dcc77375314461b673a58ea1d3d46878",
+      "transformacao": "normalização para UTF-8"
+    }
+  ]
+}

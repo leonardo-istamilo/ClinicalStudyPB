@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Swagger: contrato LoginRequest/LoginResponse e /auth/me conferidos",
+    "result": "PASS"
+  },
+  {
+    "name": "API real: DataSeeder autentica; login 400/401 e /auth/me 200",
+    "result": "PASS"
+  },
+  {
+    "name": "CORS: preflight permite origem do Expo configurada e Authorization",
+    "result": "PASS"
+  },
+  {
+    "name": "Expo Web: rota sem sessão, campos vazios, credencial inválida, login real e lista vazia",
+    "result": "PASS"
+  },
+  {
+    "name": "Expo Web: restaura sessão em /auth/me e consulta estudos reais",
+    "result": "PASS"
+  },
+  {
+    "name": "Expo Web: próximas visitas, histórico e confirmação de presença persistida",
+    "result": "PASS"
+  },
+  {
+    "name": "Expo Web: solicitação real de reagendamento com feedback e situação pendente",
+    "result": "PASS"
+  },
+  {
+    "name": "MOB89-QA-02 corrigido: retornar à aba consulta aprovação e data atualizadas",
+    "result": "PASS"
+  },
+  {
+    "name": "MOB89-QA-03 corrigido: visita vencida mantém solicitação pendente no histórico, sem ações",
+    "result": "PASS"
+  },
+  {
+    "name": "Expo Web: retirada voluntária, confirmação, processamento pela equipe e estudo atualizado",
+    "result": "PASS"
+  },
+  {
+    "name": "MOB89-QA-01 corrigido: 401 limpa token e redireciona ao login",
+    "result": "PASS"
+  },
+  {
+    "name": "Expo Web: logout limpa token; voltar e acesso direto não reabrem a área protegida",
+    "result": "PASS"
+  },
+  {
+    "name": "Interface sem erros JavaScript ou aviso Unexpected text node; nenhuma intervenção no toast",
+    "result": "PASS"
+  }
+]

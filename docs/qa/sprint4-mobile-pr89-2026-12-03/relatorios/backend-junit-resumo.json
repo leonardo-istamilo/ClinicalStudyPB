@@ -1,0 +1,452 @@
+{
+  "surefire": [
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.auth.AuthApiTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.auth.AuthServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.CandidateApiTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.CandidateConsentGetApiTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.CandidateConsentServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.CandidateConsentTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.CandidateEvaluationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationApiTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkApiTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkServiceTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantListApiTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantServiceTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalApiTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalRequestServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.config.DataSeederTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.criteria.CriterionApiTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.criteria.CriterionServiceTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.participant.ParticipantPortalApiTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.report.StudyIndicatorsServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.report.StudyRecruitmentReportServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.security.JwtServiceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandlerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.study.StudyApiTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.study.StudyPermissionsHttpTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.study.StudyServiceTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.study.StudyStatusServiceTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.study.StudyStatusTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.user.UserApiTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.user.UserServiceTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryApiTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryHttpIsolationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryServiceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.PlannedVisitServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.PlannedVisitTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitServiceTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusApiTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusServiceTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.ScheduledVisitWithdrawnParticipantTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitActivityServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitActivityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitAttendanceAndIndicatorsApiTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultApiTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultHttpPersistenceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultRepositoryIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultServiceTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.visit.VisitStatusHistoryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "failsafe": [
+    {
+      "suite": "br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "surefire_totais": {
+    "tests": 525,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failsafe_totais": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

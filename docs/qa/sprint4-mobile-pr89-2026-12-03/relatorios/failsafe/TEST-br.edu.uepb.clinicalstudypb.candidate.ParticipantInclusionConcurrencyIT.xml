@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-failsafe-plugin/xsd/failsafe-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT" time="7.858" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="simultaneousRequestsForSameCandidateCreateOnlyOneInclusion" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT" time="0.994">
+    </testcase>
+  <testcase name="onlyOneCandidateGetsTheLastPlace(int)[1]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT" time="0.081">
+    </testcase>
+  <testcase name="onlyOneCandidateGetsTheLastPlace(int)[2]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT" time="0.123">
+    </testcase>
+  <testcase name="onlyOneCandidateGetsTheLastPlace(int)[3]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT" time="0.213">
+    </testcase>
+  <testcase name="fullStudyRejectsEveryConcurrentRequest" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT" time="0.095">
+    </testcase>
+</testsuite>

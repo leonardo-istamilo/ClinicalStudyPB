@@ -1,0 +1,868 @@
+{
+  "rodada": "R16",
+  "commit": "9afa688732cd83f18dd41eb3f7431143bb1d886d",
+  "descricao": "Hashes das evidências arquivadas e das fontes locais; arquivos de texto normalizados para UTF-8. Não houve nova execução de testes para registrar a rodada.",
+  "arquivos": [
+    {
+      "arquivo": "logs/mobile-tests.log",
+      "bytes": 4176,
+      "sha256": "4e515d1a506125e53c1cf6c89d6016f5b6f2d8afc32818d0ef2c1ec61c70013e",
+      "origem": "backend/target/coverage-review89.log",
+      "sha256_origem": "8cc24f37ce15f563bcccccfcac530bdd5d583cb8e8fdcb0536675d96d50a6c95",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/mobile-eslint-src-tests.log",
+      "bytes": 445,
+      "sha256": "c6fae9615f732335ed5c009ed8bb609ede6e597bdbc3756fe49c766ce3d9dab1",
+      "origem": "backend/target/review89-lint.log",
+      "sha256_origem": "417fbdeb9ace83f7a4287213347be462100fdcf188afdac566906e51bde0e5be",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/mobile-export-web.log",
+      "bytes": 4936,
+      "sha256": "fdfdf376d0aaaede70c14e2af1d44aa3c5c6103917b3f987ecc3ad78e300cbb0",
+      "origem": "backend/target/export-review89.log",
+      "sha256_origem": "b46dea87e23e665d2aafe29cb6240c1c89da864454c04236aa593674bd6c2c09",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/mobile-export-todas-plataformas.log",
+      "bytes": 4255,
+      "sha256": "66f84ba6d3bfc1ae65bdb3024d8a93cfa0387653e2be1ff94c906c2e88d646ad",
+      "origem": "backend/target/review89-all-platforms.log",
+      "sha256_origem": "56861ac5970d77d02f7b9a307de255786215666f81d189ddfc67e15b7ccb2153",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/backend-verify.log",
+      "bytes": 707491,
+      "sha256": "845824c2bdaa360b4a2ae1589f0d30ffce879dfd816e7bf5991bab05a55dee36",
+      "origem": "backend/target/review89-maven.log",
+      "sha256_origem": "0409c14a24e2e0b4e0a744a3572c701f66449e1935e25f10607cdc7d711c7c85",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/backend-postgres.log",
+      "bytes": 1724353,
+      "sha256": "d32be8f48202594885817b262333d3912baa037d27b486983544705b005200f8",
+      "origem": "backend/target/review89-postgres.log",
+      "sha256_origem": "2c90043492eb23a128585bb34d2cab29588b7e88084467840ab0bf08c9d0a89b",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/web-tests.log",
+      "bytes": 4678,
+      "sha256": "3c1521831df540b753d310641cb90ee67e57184bd22d2a481de315dab72a960b",
+      "origem": "backend/target/review89-fulltests.log",
+      "sha256_origem": "cd620a0731c26495b808e7f779df97d8cf9706e962ef3589957e9ce132eda4b8",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/web-build.log",
+      "bytes": 1094,
+      "sha256": "a60f59849b96e5706794eb9781de9e6d86a69014be8878ca5dcd8c04e86265ec",
+      "origem": "backend/target/review89-build.log",
+      "sha256_origem": "861b6e064cb4419331708649a5c882a090109cf31bda14f62f4fef3c02c3622a",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/web-e2e.log",
+      "bytes": 5824,
+      "sha256": "136b7f4c4c6f106c05cae02991ea561d5d4ed358e17a842e9105fb3dc1d214ef",
+      "origem": "backend/target/review89-e2e.log",
+      "sha256_origem": "4811138e11fec4868f794145aa222bbe0a0a2c3d5f5472788da288def88980de",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/mobile-regressoes.log",
+      "bytes": 3168,
+      "sha256": "9962e7961db708501a80e40f28a219eaaf7e90d0cd7a912bcfb5ed44ea050dd4",
+      "origem": "backend/target/review89-regressions.log",
+      "sha256_origem": "314b3926a225a9c754daed5309a5417a8f4a323583288356361abcaf06f2bd29",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/mobile-api-real.log",
+      "bytes": 978,
+      "sha256": "15a06b6b1a00f7ea2feedd4294a573169dee6a3c09ee3facb365e741c9fd8874",
+      "origem": "backend/target/review89-smoke.log",
+      "sha256_origem": "ce1a2c2fac4e96ead26b1c4c3e6de763dee18876e22bb561adc1e61356166350",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/mobile-api-servidor.log",
+      "bytes": 311985,
+      "sha256": "2c6bcc7114788a781e3e8b91735dc8191bc45c92ae2b0f52addf876e5bb30de6",
+      "origem": "backend/target/review89-api.log",
+      "sha256_origem": "f0cb367e856c2672cfa66ff69114ca014183bb369838f41dfd99890841f58e8b",
+      "transformacao": "UTF-8 sem ANSI; 7 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/mobile-expo.log",
+      "bytes": 43810,
+      "sha256": "50032546734dbec098fdcc36c988a79d17edff31e6d3551f8d3e6be0133d67ff",
+      "origem": "backend/target/review89-expo.log",
+      "sha256_origem": "53be6f997fc97a19d75be6a8df1af5137af2c60b2dbd1b29368e96d15d297f2b",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "logs/web-tentativa-sandbox.log",
+      "bytes": 3826,
+      "sha256": "13489f97223c42e73a3f20184ec20fa5edc33b24bba5729bd2f864baf95ba6e2",
+      "origem": "backend/target/review89-tests.log",
+      "sha256_origem": "ba1e79fae291bfc156d02d7198f8f3c815e993143998b61d257da300509c1dd4",
+      "transformacao": "UTF-8 sem ANSI; 0 trechos JWT de QA removidos; resultados preservados"
+    },
+    {
+      "arquivo": "relatorios/mobile-api-real.json",
+      "bytes": 1112,
+      "sha256": "9d29bf02ed72ee5cbd861937702911aa5633e63939dc2dd3a021d64cc4e92136",
+      "origem": "backend/target/review89-smoke-results.json",
+      "sha256_origem": "9d29bf02ed72ee5cbd861937702911aa5633e63939dc2dd3a021d64cc4e92136",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/mobile-lcov.info",
+      "bytes": 16208,
+      "sha256": "5e9329390087a3db72bcbfe027f274d784e983e492dd4cf16104278600bb6484",
+      "origem": "mobile/coverage/lcov.info",
+      "sha256_origem": "5e9329390087a3db72bcbfe027f274d784e983e492dd4cf16104278600bb6484",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/mobile-clover.xml",
+      "bytes": 31939,
+      "sha256": "098959bb7f4a0df6f86f2c3d76c05dd1e5fda4762c412cede17644dffccbf7d3",
+      "origem": "mobile/coverage/clover.xml",
+      "sha256_origem": "098959bb7f4a0df6f86f2c3d76c05dd1e5fda4762c412cede17644dffccbf7d3",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/backend-jacoco.xml",
+      "bytes": 311330,
+      "sha256": "65a10adef3775394153a644fc441bd3c46bf67005eb5a6c772a3b927faae2278",
+      "origem": "backend/target/site/jacoco/jacoco.xml",
+      "sha256_origem": "65a10adef3775394153a644fc441bd3c46bf67005eb5a6c772a3b927faae2278",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/backend-jacoco.csv",
+      "bytes": 13913,
+      "sha256": "2d3ca4abb0829c9c1d597251fd20884a768c8aef5b1437cf58ed6f40800360f7",
+      "origem": "backend/target/site/jacoco/jacoco.csv",
+      "sha256_origem": "2d3ca4abb0829c9c1d597251fd20884a768c8aef5b1437cf58ed6f40800360f7",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "capturas/mobile-estudos-aviso-expo.png",
+      "bytes": 19327,
+      "sha256": "089b5770efc03537214adb8feb7b0c6af3c0cf92dd4995b6b32ce06e98fbf29d",
+      "origem": "backend/target/review89-stale-visits.png",
+      "sha256_origem": "089b5770efc03537214adb8feb7b0c6af3c0cf92dd4995b6b32ce06e98fbf29d",
+      "transformacao": "PNG sem alteração; nome ajustado ao conteúdo: Meus Estudos com aviso Expo, sem comprovação visual de reagendamento"
+    },
+    {
+      "arquivo": "scripts/Review89.regression.test.tsx",
+      "bytes": 4284,
+      "sha256": "6e0716874f51d92384d96c81a379df3958ff2b45b43e8710a4a1ad6e95fed751",
+      "origem": "backend/target/Review89.regression.test.tsx",
+      "sha256_origem": "6e0716874f51d92384d96c81a379df3958ff2b45b43e8710a4a1ad6e95fed751",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "scripts/originais/review89-smoke.cjs.txt",
+      "bytes": 11079,
+      "sha256": "6cb9548945c6219aa6b313ce8940c5b125bb9de0fa87edeb1cb5dc4b9488e3e8",
+      "origem": "backend/target/review89-smoke.cjs",
+      "sha256_origem": "6cb9548945c6219aa6b313ce8940c5b125bb9de0fa87edeb1cb5dc4b9488e3e8",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.auth.AuthApiTest.xml",
+      "bytes": 1413,
+      "sha256": "8ff8e86032a133fda109dbfd531334d39c94c909cdd1b7f18fd512b43dceae26",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.auth.AuthApiTest.xml",
+      "sha256_origem": "2f2493014c059ab5cea510a4364050155cea8a9a56961cfb7e4536a789eb9648",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.auth.AuthServiceTest.xml",
+      "bytes": 1034,
+      "sha256": "8dce5cb9c06c0584d05d7172c7379baba3f96546135e31e36ef0c74b48e7f238",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.auth.AuthServiceTest.xml",
+      "sha256_origem": "2b466dc120ae5a966d69898ae02c7b85890c7f9718afaf2f7ece4351eae79225",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateApiTest.xml",
+      "bytes": 1750,
+      "sha256": "3704e2bcd8794571dfcd2763df4adff562dc8e161a367687cd4dd7bd20183ee7",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateApiTest.xml",
+      "sha256_origem": "83e8b3eb2c088eb359ab01f2b5b1bb1fd910db1086464cb54122f3fb9064101a",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateConsentGetApiTest.xml",
+      "bytes": 1842,
+      "sha256": "ecacab7480fe2876faa300e74999e6fffa8996622cdeb3c467dbfe178fb51e27",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateConsentGetApiTest.xml",
+      "sha256_origem": "3870cc415d896fa56d4b1622243564112dae284ed1e35050b0b04d028000f019",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateConsentServiceTest.xml",
+      "bytes": 1697,
+      "sha256": "4054e482fa9b291bf18bc93eee06a57dacc236ebcd1ce11dcf9382c960de4905",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateConsentServiceTest.xml",
+      "sha256_origem": "3a592aa3aa6f14f6277eb0016577dce5fc3fe1606ec2d37923da7094b1eb75cc",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateConsentTest.xml",
+      "bytes": 652,
+      "sha256": "2178757041dba95f0f5676060aa1cf8edacf0e2e699a6db7d0185720dfa1c76e",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateConsentTest.xml",
+      "sha256_origem": "ad7a5b5b06a2606b11c3486ed70f17ecca24e4f524ff19a31dd393bd2101dc24",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateEvaluationTest.xml",
+      "bytes": 526,
+      "sha256": "c27471072438a0cdd7d5ebf00562c915d4c9587119bf865e0cd07f16d0859e64",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateEvaluationTest.xml",
+      "sha256_origem": "04d4e58df73a832447fabcc38d5a5eb101388a6791d4d21e8440cef0def98aa8",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest.xml",
+      "bytes": 1404,
+      "sha256": "210065b4f57f458dfcb6ec94cbad81b000f145a1752aecb7a492687608bcd0ec",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest.xml",
+      "sha256_origem": "a070451a8d7720d68738e31bf1c049175e4c22c7c996fc72d9e43873e6bc9b15",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationApiTest.xml",
+      "bytes": 1703,
+      "sha256": "ac078e9e59eeb42a709f69364ef01235489614ca40fdf20894cc029c4d65545d",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationApiTest.xml",
+      "sha256_origem": "bd419fbfc28830bdce25cc9885e247229d3f77637a8238b81b6b67deae86c3bb",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationServiceTest.xml",
+      "bytes": 2032,
+      "sha256": "e486256b46d22b120c7ceb829aa709102d0c3ec1e94e659fbac205a438a179e1",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationServiceTest.xml",
+      "sha256_origem": "9b6059905726eb87dff9447d8cf88abe337facdd554c07f941f865bfd48c4a9e",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkApiTest.xml",
+      "bytes": 1479,
+      "sha256": "f8cd81250e1d691421c4c8f3cacad1dcc96e076ef6f936df178142a55f4fd5d7",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkApiTest.xml",
+      "sha256_origem": "730fdea0b7e3b22ed974926d4983e6cdaf251afe77e2048f88e049e6309a8607",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkServiceTest.xml",
+      "bytes": 2127,
+      "sha256": "1cc98c6d850f3eef5f3e052307be2ac5fe09165ae46f64d54fc610e614f220f3",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkServiceTest.xml",
+      "sha256_origem": "7574a45c12575b61742fd4ff8778c099a744a4708b5648c2eb806e670235bbe5",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantListApiTest.xml",
+      "bytes": 1610,
+      "sha256": "11a66e38c3aa957ae417402f6a99c29b2a581090d70a603b17b8782f0f1a4094",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantListApiTest.xml",
+      "sha256_origem": "ab8263031d2adc223670958a3f38cec19bee2c73a488c3df716fcf63ec8f3e5f",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantServiceTest.xml",
+      "bytes": 2068,
+      "sha256": "0d62bda434fb1ec7cd5d33ec805abcae04b14ef5920af196d812e6c587543640",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantServiceTest.xml",
+      "sha256_origem": "1f22ec430a32c4f0252d0a02054b374538c9657933c873cf3dc0b52fa32b5ccb",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantTest.xml",
+      "bytes": 525,
+      "sha256": "64a89dd6919da2c22a7decdb775faec7d1e0f3de77e13b29406a0c561d3d4dda",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantTest.xml",
+      "sha256_origem": "b71df43b6a4d1e8727465d228e4cd42ca262215b6fcbccd6950c29479aa2f6fd",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest.xml",
+      "bytes": 1938,
+      "sha256": "8c4d46ca16ba77dc64daa0fee5cea958d436955311dd6cf814a2cc029258153f",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest.xml",
+      "sha256_origem": "a991666d5e9576f8ae7a14019f80498efd5ef26c8dda1d5cbe3062d3af3e1176",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalApiTest.xml",
+      "bytes": 2879,
+      "sha256": "f211bfba9abdaf41790e785acf6c8fb7d83a72057e87e0e138c81d7a1a054631",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalApiTest.xml",
+      "sha256_origem": "24bcf3cc0bac8f19d0b37f43451f330a7e6d272c93969720687fc16bcee02db7",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest.xml",
+      "bytes": 2215,
+      "sha256": "04647b500ee92502c9b38c74e739be9a076aee2892c0efef0fceb3cba107eeeb",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest.xml",
+      "sha256_origem": "d9c7c6a61dd1acede3840fa81a5e0315b92524cedfd1c5ca19ee6e1268864366",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalRequestServiceTest.xml",
+      "bytes": 751,
+      "sha256": "f3f2bb630c061f84bcb892f84903cb6d2f2267d73db11f3dcb9556b57400f7e9",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalRequestServiceTest.xml",
+      "sha256_origem": "2972dfa0ec9e1c7f9cc86290bb76330ffe310c44fc99b1c0c8a46ea3f01416a9",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalServiceTest.xml",
+      "bytes": 1900,
+      "sha256": "ff9eb5c3ee10b9fede21c788cf163528ad0ba0041ee323f610503d8c02df6349",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalServiceTest.xml",
+      "sha256_origem": "224b0d997f29318630981e44e642c8a7a28fe279ca62a9434cb25d6c2d9ccbe2",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.config.DataSeederTest.xml",
+      "bytes": 762,
+      "sha256": "b16b7862f79d04a4b989ed72fda7a0c59b7a4913b31420eebca31c40426d27d6",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.config.DataSeederTest.xml",
+      "sha256_origem": "dadba4672ceefdc5ae99943688cbdd3f66a5f3ca368c317c4e022199ba536049",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.criteria.CriterionApiTest.xml",
+      "bytes": 1599,
+      "sha256": "0671b063c74a4d460e24f4e14c2acf3839eb896fce08be960a1a1ee15f3d22fd",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.criteria.CriterionApiTest.xml",
+      "sha256_origem": "4474ab58877eb552c2b2a008e2cfa20a949b29643562a2a0363f3f9601f2bd56",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.criteria.CriterionServiceTest.xml",
+      "bytes": 1887,
+      "sha256": "9d4c0a3c2f05760d493e3fa2e4d952e8eed2d760054706810baff8f8457fb885",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.criteria.CriterionServiceTest.xml",
+      "sha256_origem": "c5389839e04c015c3f66e5bf6192c79e32608cac4f4bf9f1ff75a0c65cd2e7cc",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.participant.ParticipantPortalApiTest.xml",
+      "bytes": 2192,
+      "sha256": "beaef6f62c0b42d52e044d560e1d6056635523d7fddc99462b8ee8ebeb9c7977",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.participant.ParticipantPortalApiTest.xml",
+      "sha256_origem": "c448c3897d6983be3fde00ecd27ad42734206bb4e043457eb46106129ebba53c",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest.xml",
+      "bytes": 1950,
+      "sha256": "6c5adf62b23218828a1ee745fb5765940f7a7724f604a4914c4224d360b963ec",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest.xml",
+      "sha256_origem": "5e2364af31b1c62ddb53d096a1c2e908997931971305537a8ba8f8e4e2d4da3e",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.report.StudyIndicatorsServiceTest.xml",
+      "bytes": 965,
+      "sha256": "4bf7f7a348e42beaa65517fe89fa90f5a6fdbc5120128debd81e4f4419c7e3ad",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.report.StudyIndicatorsServiceTest.xml",
+      "sha256_origem": "27f433ee532e434cbf0090d0851b2d8445707c3debce546723c864fb000297d5",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.report.StudyRecruitmentReportServiceTest.xml",
+      "bytes": 570,
+      "sha256": "fed86de0359645dd55dd135606a9eb48c8bed54958e56a089d077fb7af8f2202",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.report.StudyRecruitmentReportServiceTest.xml",
+      "sha256_origem": "fc5bb25f919a6263f583e287ee857ff1963626b5e98c6765a7e28db0a6b7d41b",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.security.JwtServiceTest.xml",
+      "bytes": 969,
+      "sha256": "eb0aaf413bdd22516caad8bb21ed196fc1bca0cd92bb8f4a1ae840e2da30e888",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.security.JwtServiceTest.xml",
+      "sha256_origem": "0b11696682992ed11901072d72447f02062bc5425e069f1c605305c7cd306829",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandlerTest.xml",
+      "bytes": 654,
+      "sha256": "802d56f3d954c84a39819e12838ba9b91779ad78bee6f9d8392f8a225e4fe8c6",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandlerTest.xml",
+      "sha256_origem": "083a697885fdeda00c4d49df577f5f3ef773c27caec3207dbec2bc3f7f8762df",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.study.StudyApiTest.xml",
+      "bytes": 1989,
+      "sha256": "31f45f4ca7df0b5e8d4a3b795a05f895e8a3bfe59bbbc85dfb2368dba754a7aa",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.study.StudyApiTest.xml",
+      "sha256_origem": "2d645f9010d67bb1c727764ff13b66bbf327a3a2bb21e8d71630081081ba2b79",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.study.StudyPermissionsHttpTest.xml",
+      "bytes": 2528,
+      "sha256": "0dfd42f46c55d0752a1bc6f6e0a46ceb5c51e1513241f291d66042aaee84a661",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.study.StudyPermissionsHttpTest.xml",
+      "sha256_origem": "6451caf2be30272d28320b190d2d9f00df44a03f663d8820e4b05bb6263d220e",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.study.StudyServiceTest.xml",
+      "bytes": 1647,
+      "sha256": "000d9cddf496961a8d5213de173aafbdcc66eb8bbbe028575af0dfeed09062e9",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.study.StudyServiceTest.xml",
+      "sha256_origem": "d93585d2462ead81de6c306e25a654071c7fce7a64ed826c16fc19667fbdd8df",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest.xml",
+      "bytes": 1631,
+      "sha256": "329ba2cf90d5baf60bb18ad2b535994edcf2638174c178f8240bbdd61e61e034",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest.xml",
+      "sha256_origem": "eac3451842d841907adeeffc22a3e7feb8f6c9b70a34cf95bbe7f908b5bb2c75",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.study.StudyStatusServiceTest.xml",
+      "bytes": 2887,
+      "sha256": "b25850371ecff7ddb985a4a5a675e199f6e540f1f39c68b6535ab82b38112042",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.study.StudyStatusServiceTest.xml",
+      "sha256_origem": "758683226518623259d629eb61121f84ee183149431026e649f56de041659c3d",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.study.StudyStatusTest.xml",
+      "bytes": 2791,
+      "sha256": "218a50544aa933b117edfdf432c3668e5166d634b9989f02ea26218fb40f1fd6",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.study.StudyStatusTest.xml",
+      "sha256_origem": "c5aa8b15985c784a293bcde8d245947d027fa31b2a72d0e87ab325e33ebc1f72",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.user.UserApiTest.xml",
+      "bytes": 2736,
+      "sha256": "3dd484cb1192fb18008d469b09b9899886a721dee683bc2f119459b044aec826",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.user.UserApiTest.xml",
+      "sha256_origem": "4ef563fa4285f6a0f2d73975849f8a46983fcd65a364ce0125632bde685a1388",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.user.UserServiceTest.xml",
+      "bytes": 1607,
+      "sha256": "e45e0f2cd3249ca681788af120996431bebb22a767fd7f82908d74add8a5fb14",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.user.UserServiceTest.xml",
+      "sha256_origem": "5d4aa5b8c4b8aa39ae39aed077c7fef71e06428d29ba1d4b666f2ffd9f75b71c",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryApiTest.xml",
+      "bytes": 1709,
+      "sha256": "842ce5c68497fca7f62e13192eddd8149712a071bd2509571a638e112ec35b49",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryApiTest.xml",
+      "sha256_origem": "f25d053d219679d8398b4e938a271739ddc3f649ead891fe895cc185a4af2ac6",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryHttpIsolationTest.xml",
+      "bytes": 1698,
+      "sha256": "461c4ba9d9e92a1c2ef99d0f91047155dacc9ea326519e29bbfc375af0407d78",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryHttpIsolationTest.xml",
+      "sha256_origem": "ad001d5415154612c42aeecfff8cac6ea171aa53a5552cc2488da1b8beaa1a96",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryServiceTest.xml",
+      "bytes": 841,
+      "sha256": "019ec2b736c2fe9004e221ef1e2c53d09f1be1184aa568c9a76f625cf468114c",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryServiceTest.xml",
+      "sha256_origem": "ed7fa116b79b75971e092e89bd50e0a8340fe0df8633eb7dbb3e5fec62ccb681",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest.xml",
+      "bytes": 2266,
+      "sha256": "9623d64bed7d505211fd63df65b93feb073b5199b82ac0ff314a6ebc4c60c699",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest.xml",
+      "sha256_origem": "70caae0e8b27a6d81d9931f583e6705341370cec22bbfb2f607a6ec69a65458a",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.PlannedVisitServiceTest.xml",
+      "bytes": 928,
+      "sha256": "709dd6a3bf68d637d63ab191c06270bc7200a8d179c940f6540a72f1f526dad4",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.PlannedVisitServiceTest.xml",
+      "sha256_origem": "8c2e2c3ed746e043006bede194290bcdca3b55f0bd34f57f6908c59e7aadf48e",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.PlannedVisitTest.xml",
+      "bytes": 617,
+      "sha256": "6fe49e46936c3faa6b4dc52b4baeeeb37e86c9e8b62debc2d27d5dff21e679be",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.PlannedVisitTest.xml",
+      "sha256_origem": "0b616894ef962caf2087a8b672e835bc286d5d48394552eddffb1af6e7424434",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest.xml",
+      "bytes": 4332,
+      "sha256": "2d13e1f8f85b793ced4408ab30222fb493b58d5c3586338656214c8672311987",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest.xml",
+      "sha256_origem": "9cb3cf92edaea2fb605d1f044f80d3155dd8e2212b41a37011444f9e410ff719",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest.xml",
+      "bytes": 1123,
+      "sha256": "75a388e073c5cad5f072641bb3f2429c3299e4d6743507f6895c2bb0c1f3f5bc",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest.xml",
+      "sha256_origem": "a1c0b68e1374c2169b75ad7ca51cdd4e76f146cb4fe14afed0f68e2d799ff498",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitServiceTest.xml",
+      "bytes": 2980,
+      "sha256": "ad7522bfdb4393d8ab7580550c0bc9dfc145cc31e610a1db1f08cdbfbbe22054",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitServiceTest.xml",
+      "sha256_origem": "1c95ef3a36d521a16ef87dbb070faf1d14f952ac18ae4f60e00ef402f88dea11",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusApiTest.xml",
+      "bytes": 3050,
+      "sha256": "9c5458bd7c132944a7c815611bef7c680a2549e428fe2a9c62ee622e315d6ca5",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusApiTest.xml",
+      "sha256_origem": "a80d20c2e0fe029f53a2fb604ee7e54848272d00654ec56fc73a160dc54a9de7",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusServiceTest.xml",
+      "bytes": 4880,
+      "sha256": "4c5825ee17d40adf31f9a8e17d6d3a148bdca90c24b7f3240293e0e0be8f1d91",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusServiceTest.xml",
+      "sha256_origem": "4af589db7a376e739b3bc604a1f26669846dc25eb9d51e43ff10ae3cfca027b7",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusTest.xml",
+      "bytes": 1631,
+      "sha256": "ec5c220f9cb3530918cba1b119eb719db9c5ec8c957ef80554fb64dcc75d7504",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusTest.xml",
+      "sha256_origem": "58e3f637e28ae5a9afc84ee411d60af7067eaecb6a76958688c98b34e8b3b302",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitTest.xml",
+      "bytes": 784,
+      "sha256": "e91d967d3c325b494ff29f709ad602b6823122d0a228d107bad96b2e3a63e32b",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitTest.xml",
+      "sha256_origem": "29e545cded63e5fc78cf05629685dfcd364ee552a28fa3b830bacc23328ab5f9",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitWithdrawnParticipantTest.xml",
+      "bytes": 716,
+      "sha256": "ebb0746d082e005707b6f1461566cdeb8aaa06ea3c71fc4eed71241790f6bfd5",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.ScheduledVisitWithdrawnParticipantTest.xml",
+      "sha256_origem": "eb491ac97e339105cbd5547549006f0e2b22b5a54cea9625e40652fda2a22220",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitActivityServiceTest.xml",
+      "bytes": 1665,
+      "sha256": "2d782067a14033ea1fb5740c21c4948d9dd4efdab8b4ffbec4a520c7e4960214",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitActivityServiceTest.xml",
+      "sha256_origem": "8d2a60b27f477dc4c6da0e8deed4e32477bf49c2e8c560f5cc73a1dc3c2393ea",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitActivityTest.xml",
+      "bytes": 502,
+      "sha256": "78d60b015e7cdacb86d1a59ed326a37a1d4b4e503631bdaa27461c3d21a0e67e",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitActivityTest.xml",
+      "sha256_origem": "d0c10e5960a44ad2e441c29a36880e0c8a56da6d1c113dae602297587730382a",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitAttendanceAndIndicatorsApiTest.xml",
+      "bytes": 1331,
+      "sha256": "8d0e6fb6985c84c198fd95c3a861a52e1d4ce3e596f622c0cd13c103678f9ab5",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitAttendanceAndIndicatorsApiTest.xml",
+      "sha256_origem": "ff72e4caabeedd23288f4572cf70cde998ff9843920cd11b19908686d02835a4",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest.xml",
+      "bytes": 2198,
+      "sha256": "103871e7e56a2f9cd2fe8b10002bbe26b7f32b601e59863ca5d12827aef7e7b2",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest.xml",
+      "sha256_origem": "5e9a483793979156d5fd7ec37207e73d9d6ac55d724fa987f273aa9d8af5e751",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultApiTest.xml",
+      "bytes": 3384,
+      "sha256": "8782ac34410cc000a50c70f84448f3b12c18543f795e0a9174f02a29f7b611df",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultApiTest.xml",
+      "sha256_origem": "96d39c3e77b4e92f636c881caaf179af0f048314ce07e04e3ac272ea7f6b5d1a",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultHttpPersistenceTest.xml",
+      "bytes": 1384,
+      "sha256": "fa38a12cb467aafdaba60cd01a90734d95bc20f546f31cd8e61dbcff17bfde1a",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultHttpPersistenceTest.xml",
+      "sha256_origem": "4460f0386928c917283fb8f1ccc9457cf5132ef67345fb4f9ed506243e29be41",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultRepositoryIntegrationTest.xml",
+      "bytes": 1150,
+      "sha256": "7589a5416971404964b4fb74ccf53be37860d9c7958e3fafc19560d7eb88526d",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultRepositoryIntegrationTest.xml",
+      "sha256_origem": "c35cff4c9c24ae798c6f512297b2fe10556acdf4ad913ed76bedac833a464f21",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultServiceTest.xml",
+      "bytes": 2337,
+      "sha256": "957c40c5cd12d4db6df53f021621a59d6d2a1c8c9b53044a0ef87fcf964f7f58",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultServiceTest.xml",
+      "sha256_origem": "b439526561bfb3ce7c11b61fc52cc1294d32e104a58b5bf6f7bf300a81c9e49c",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultTest.xml",
+      "bytes": 677,
+      "sha256": "90fc65c72f8ebb2f3adbdc30dfa84aba06c4bf77d70c03f0bb7139f787271df0",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultTest.xml",
+      "sha256_origem": "aee49d8f02a5b222958468b85c2187a877652d88dbaf5e3a1603360b30a5f44c",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/surefire/TEST-br.edu.uepb.clinicalstudypb.visit.VisitStatusHistoryTest.xml",
+      "bytes": 641,
+      "sha256": "411b4d5a33ac60524b6f17d0d7d9682543cbb47a034af582a5609c01a650e34e",
+      "origem": "backend/target/surefire-reports/TEST-br.edu.uepb.clinicalstudypb.visit.VisitStatusHistoryTest.xml",
+      "sha256_origem": "423ab3a897d703e582bfa7399768ebbe2f6b70a4c1d9440e2c9ef32e3d751c96",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/failsafe/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT.xml",
+      "bytes": 1276,
+      "sha256": "f45eee7139e31567ee40e24096652fefb89ae5762bbf582febd85030a2287c05",
+      "origem": "backend/target/failsafe-reports/TEST-br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT.xml",
+      "sha256_origem": "39f9f82705d0d697a015bdf05b06f0f66e559bcbd68e12fc44ec185bafb33432",
+      "transformacao": "JUnit sem properties/system-out/system-err; contagens e casos preservados"
+    },
+    {
+      "arquivo": "relatorios/backend-junit-resumo.json",
+      "bytes": 10793,
+      "sha256": "a05c6b22c7588173648afb578809e07289107291760436fc265e8264bdf108bd"
+    },
+    {
+      "arquivo": "relatorios/failsafe/failsafe-summary.xml",
+      "bytes": 469,
+      "sha256": "5445546d40eba92717d5d22829797685dce7a773f4cfda2dae32ac5754848aeb",
+      "origem": "backend/target/failsafe-reports/failsafe-summary.xml",
+      "sha256_origem": "5445546d40eba92717d5d22829797685dce7a773f4cfda2dae32ac5754848aeb",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/.last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "origem": "web/test-results/.last-run.json",
+      "sha256_origem": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/attachments/situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png",
+      "bytes": 70678,
+      "sha256": "2299d703bb99f0dc7b5c24d8bcab48eb028be89ffeafa474a426f17993dc4f9a",
+      "origem": "web/test-results/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/attachments/situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png",
+      "sha256_origem": "2299d703bb99f0dc7b5c24d8bcab48eb028be89ffeafa474a426f17993dc4f9a",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/situacao-CANCELADA.png",
+      "bytes": 70678,
+      "sha256": "2299d703bb99f0dc7b5c24d8bcab48eb028be89ffeafa474a426f17993dc4f9a",
+      "origem": "web/test-results/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/situacao-CANCELADA.png",
+      "sha256_origem": "2299d703bb99f0dc7b5c24d8bcab48eb028be89ffeafa474a426f17993dc4f9a",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/attachments/situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png",
+      "bytes": 73033,
+      "sha256": "60a8afee900eb97f50e068adce47583502d48b2e217bc655f00713e7479952e8",
+      "origem": "web/test-results/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/attachments/situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png",
+      "sha256_origem": "60a8afee900eb97f50e068adce47583502d48b2e217bc655f00713e7479952e8",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/situacao-REALIZADA.png",
+      "bytes": 73033,
+      "sha256": "60a8afee900eb97f50e068adce47583502d48b2e217bc655f00713e7479952e8",
+      "origem": "web/test-results/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/situacao-REALIZADA.png",
+      "sha256_origem": "60a8afee900eb97f50e068adce47583502d48b2e217bc655f00713e7479952e8",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/attachments/situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png",
+      "bytes": 70487,
+      "sha256": "eb727ac6f07dfd1e1fc8d138af3639ebef3bf2876ef7a11c8489e40f1aa227d7",
+      "origem": "web/test-results/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/attachments/situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png",
+      "sha256_origem": "eb727ac6f07dfd1e1fc8d138af3639ebef3bf2876ef7a11c8489e40f1aa227d7",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/situacao-AUSENTE.png",
+      "bytes": 70487,
+      "sha256": "eb727ac6f07dfd1e1fc8d138af3639ebef3bf2876ef7a11c8489e40f1aa227d7",
+      "origem": "web/test-results/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/situacao-AUSENTE.png",
+      "sha256_origem": "eb727ac6f07dfd1e1fc8d138af3639ebef3bf2876ef7a11c8489e40f1aa227d7",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/e2e-junit.xml",
+      "bytes": 3535,
+      "sha256": "0f9b8eab051b5e53ddf0abf1a12f7e699269d852fdfcc1eef8464ff109047e87",
+      "origem": "web/test-results/e2e-junit.xml",
+      "sha256_origem": "0f9b8eab051b5e53ddf0abf1a12f7e699269d852fdfcc1eef8464ff109047e87",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/acesso-revogado.png",
+      "bytes": 27944,
+      "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea",
+      "origem": "web/test-results/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/acesso-revogado.png",
+      "sha256_origem": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png",
+      "bytes": 27944,
+      "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea",
+      "origem": "web/test-results/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png",
+      "sha256_origem": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png",
+      "bytes": 58518,
+      "sha256": "7f6e0673ac2360c725e93cafbda072da92339f5cbc1e8327f7c1ac4d47253e15",
+      "origem": "web/test-results/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png",
+      "sha256_origem": "7f6e0673ac2360c725e93cafbda072da92339f5cbc1e8327f7c1ac4d47253e15",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/vinculo-concedido.png",
+      "bytes": 58518,
+      "sha256": "7f6e0673ac2360c725e93cafbda072da92339f5cbc1e8327f7c1ac4d47253e15",
+      "origem": "web/test-results/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/vinculo-concedido.png",
+      "sha256_origem": "7f6e0673ac2360c725e93cafbda072da92339f5cbc1e8327f7c1ac4d47253e15",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/agendamento-bloqueado.png",
+      "bytes": 51394,
+      "sha256": "8c9a37030857a117556c61181556d61cce90b1f01487935f96b16f0106c258f0",
+      "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/agendamento-bloqueado.png",
+      "sha256_origem": "8c9a37030857a117556c61181556d61cce90b1f01487935f96b16f0106c258f0",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png",
+      "bytes": 51394,
+      "sha256": "8c9a37030857a117556c61181556d61cce90b1f01487935f96b16f0106c258f0",
+      "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png",
+      "sha256_origem": "8c9a37030857a117556c61181556d61cce90b1f01487935f96b16f0106c258f0",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png",
+      "bytes": 104257,
+      "sha256": "bb19d03569a1a75595cc6385c07afb9e01b0df3b01f737ad2b166464e1da120f",
+      "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png",
+      "sha256_origem": "bb19d03569a1a75595cc6385c07afb9e01b0df3b01f737ad2b166464e1da120f",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png",
+      "bytes": 58515,
+      "sha256": "cec4e136f76899a0cbab1d815ddb94f1a50c724fa3b411dd67fc066a865389c3",
+      "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png",
+      "sha256_origem": "cec4e136f76899a0cbab1d815ddb94f1a50c724fa3b411dd67fc066a865389c3",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/historico-preservado.png",
+      "bytes": 104257,
+      "sha256": "bb19d03569a1a75595cc6385c07afb9e01b0df3b01f737ad2b166464e1da120f",
+      "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/historico-preservado.png",
+      "sha256_origem": "bb19d03569a1a75595cc6385c07afb9e01b0df3b01f737ad2b166464e1da120f",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/retirada-persistida.png",
+      "bytes": 58515,
+      "sha256": "cec4e136f76899a0cbab1d815ddb94f1a50c724fa3b411dd67fc066a865389c3",
+      "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/retirada-persistida.png",
+      "sha256_origem": "cec4e136f76899a0cbab1d815ddb94f1a50c724fa3b411dd67fc066a865389c3",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/attachments/duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png",
+      "bytes": 90714,
+      "sha256": "cf87389e7bb3bc586ed44f50a2fc84097a7fb76ddad809f12ff87d0d99126688",
+      "origem": "web/test-results/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/attachments/duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png",
+      "sha256_origem": "cf87389e7bb3bc586ed44f50a2fc84097a7fb76ddad809f12ff87d0d99126688",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/e2e/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/duplicidade-409.png",
+      "bytes": 90714,
+      "sha256": "cf87389e7bb3bc586ed44f50a2fc84097a7fb76ddad809f12ff87d0d99126688",
+      "origem": "web/test-results/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/duplicidade-409.png",
+      "sha256_origem": "cf87389e7bb3bc586ed44f50a2fc84097a7fb76ddad809f12ff87d0d99126688",
+      "transformacao": "cópia sem alteração"
+    },
+    {
+      "arquivo": "relatorios/resumo-execucao.json",
+      "bytes": 2849,
+      "sha256": "0bbfaaa7175fd23ba6b198f563859f1c7f179a42fa76f89c7857fac5897fb0ce",
+      "origem": "backend/target/review89-summary.json",
+      "sha256_origem": "492223ff27b8b21934c5c24db33a3e11323195a21a11f783b748d00c8dec38ed",
+      "transformacao": "Resumo acrescido de rodada/sprint e caminhos relativos do arquivo de QA"
+    },
+    {
+      "arquivo": "scripts/review89-smoke.cjs",
+      "bytes": 11237,
+      "sha256": "35a4fde04b7647ef18d06e917d59bb6426ebc25572ae73000cb24b1f6f6cbb0f",
+      "origem": "backend/target/review89-smoke.cjs",
+      "sha256_origem": "6cb9548945c6219aa6b313ce8940c5b125bb9de0fa87edeb1cb5dc4b9488e3e8",
+      "transformacao": "Somente imports e destino de saída adaptados para docs/qa; asserções originais preservadas"
+    }
+  ]
+}

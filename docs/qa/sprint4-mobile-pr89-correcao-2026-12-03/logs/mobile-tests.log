@@ -1,0 +1,50 @@
+
+> mobile@1.0.0 test:ci
+> jest --ci --coverage --runInBand
+
+----------------------------|---------|----------|---------|---------|----------------------------------------
+File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                      
+----------------------------|---------|----------|---------|---------|----------------------------------------
+All files                   |   88.97 |    85.92 |    93.8 |   90.66 |                                        
+ src                        |     100 |      100 |     100 |     100 |                                        
+  theme.ts                  |     100 |      100 |     100 |     100 |                                        
+ src/app                    |   94.59 |       90 |     100 |   97.14 |                                        
+  index.tsx                 |   94.59 |       90 |     100 |   97.14 | 76                                     
+ src/app/(participant)      |      93 |    81.94 |   94.11 |   94.89 |                                        
+  studies.tsx               |   92.95 |       75 |   94.11 |   94.28 | 84-85,144,162                          
+  visits.tsx                |   93.05 |     87.5 |   94.11 |   95.52 | 77,127,135                             
+ src/auth                   |    84.9 |    73.77 |   94.73 |   87.62 |                                        
+  AuthContext.tsx           |   83.33 |       68 |   94.11 |    86.2 | 53,58,107-111,122-123,147,159,162,203  
+  ParticipantRouteGuard.tsx |     100 |      100 |     100 |     100 |                                        
+ src/components             |   91.75 |    96.99 |    87.5 |   92.63 |                                        
+  ScreenState.tsx           |     100 |      100 |     100 |     100 |                                        
+  StudyCard.tsx             |     100 |      100 |     100 |     100 |                                        
+  StudyList.tsx             |     100 |      100 |     100 |     100 |                                        
+  StudyWithdrawalAction.tsx |   85.71 |    95.83 |   71.42 |   85.71 | 117-160                                
+  VisitActions.tsx          |      90 |    94.73 |    87.5 |   91.83 | 101-102,123,218                        
+  VisitCard.tsx             |     100 |      100 |     100 |     100 |                                        
+  VisitList.tsx             |     100 |      100 |     100 |     100 |                                        
+  VisitRescheduleStatus.tsx |     100 |      100 |     100 |     100 |                                        
+ src/mocks                  |     100 |      100 |     100 |     100 |                                        
+  studies.ts                |     100 |      100 |     100 |     100 |                                        
+  visits.ts                 |     100 |      100 |     100 |     100 |                                        
+ src/services               |   83.84 |    80.39 |   96.87 |    84.8 |                                        
+  apiClient.ts              |   95.45 |    89.47 |     100 |   95.23 | 68                                     
+  apiConfig.ts              |     100 |      100 |     100 |     100 |                                        
+  apiErrors.ts              |   85.71 |    82.35 |   85.71 |   91.66 | 40,53                                  
+  authApi.ts                |     100 |      100 |     100 |     100 |                                        
+  authStorage.ts            |   69.38 |    67.74 |     100 |   69.38 | 21,36,42,54-58,65,77-78,97-101,114-118 
+  participantApi.ts         |      95 |    83.33 |     100 |      95 | 30                                     
+----------------------------|---------|----------|---------|---------|----------------------------------------
+node.exe : 
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Test Suites: 14 passed, 14 total
+Tests:       97 passed, 97 total
+Snapshots:   0 total
+Time:        4.212 s, estimated 7 s
+Ran all test suites.
