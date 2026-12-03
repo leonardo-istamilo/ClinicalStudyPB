@@ -374,7 +374,7 @@ O módulo utiliza **Jest** e **React Native Testing Library** para verificar com
 
 | Arquivo | Objetivo |
 |---|---|
-| `LoginScreen.test.tsx` | Validar campos, mensagens de erro e navegação após login |
+| `LoginScreen.test.tsx` | Validar campos vazios, login e erro via API mockada, persistência de sessão e logout |
 | `AuthApi.test.ts` | Validar chamadas reais do serviço de autenticação usando `fetch` mockado |
 | `ApiConfig.test.ts` | Validar URL base e rotas da API |
 | `AuthStorage.test.ts` | Validar persistência e remoção pelo SecureStore |
@@ -395,7 +395,7 @@ npm test
 Para executar os testes com cobertura, no modo de integração contínua:
 
 ```bash
-npm run test:ci -- --runInBand
+npm run test:ci
 ```
 
 Para executar apenas os testes de cliente HTTP/autenticação:
@@ -407,7 +407,7 @@ npx jest AuthApi.test.ts ApiConfig.test.ts AuthStorage.test.ts AuthStorageWeb.te
 Para executar apenas os testes da tela de login:
 
 ```bash
-npx jest LoginScreen.test.tsx --runInBand
+npx jest LoginScreen.test.tsx --runInBand --ci
 ```
 
 ### Resultado da execução local mais recente
@@ -415,15 +415,15 @@ npx jest LoginScreen.test.tsx --runInBand
 | Indicador | Resultado |
 |---|---|
 | Suítes de teste | 10 aprovadas |
-| Testes automatizados | 48 aprovados |
-| Cobertura de linhas | 84,94% |
-| Cobertura de instruções | 82,72% |
-| Cobertura de ramificações | 73,68% |
-| Cobertura de funções | 94,54% |
+| Testes automatizados | 49 aprovados |
+| Cobertura de linhas | 85,71% |
+| Cobertura de instruções | 83,45% |
+| Cobertura de ramificações | 75,11% |
+| Cobertura de funções | 96,36% |
 
-Comando: `npm run test:ci -- --runInBand`. Os testes de autenticação usam `fetch` mockado e não dependem de a API ou o banco estarem ativos. Os resultados podem mudar após novas alterações.
+Comando: `npm run test:ci`. Os testes de autenticação usam `fetch` mockado e não dependem de a API ou o banco estarem ativos. Os resultados podem mudar após novas alterações.
 
-O teste do serviço HTTP substitui `fetch` por respostas controladas; ele verifica o contrato e o tratamento de erros sem depender de backend ou rede. Isso não substitui a validação manual contra a API em execução.
+O teste da tela de login percorre o `AuthProvider` e o serviço de autenticação com `fetch` controlado, cobrindo login bem-sucedido, credenciais inválidas, campos vazios, falha de rede e logout. Isso não substitui a validação manual contra a API em execução.
 
 ---
 
