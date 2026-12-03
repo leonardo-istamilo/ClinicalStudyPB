@@ -1,6 +1,10 @@
 import {
+  confirmMyVisit,
+  getMyVisitConfirmation,
+  getMyVisitRescheduleRequests,
   getMyStudies,
   getMyVisits,
+  requestMyVisitReschedule,
 } from '../src/services/participantApi';
 import { mockStudies } from '../src/mocks/studies';
 import {
@@ -107,5 +111,110 @@ describe('participantApi', () => {
       status: 401,
       kind: 'unauthorized',
     });
+  });
+
+  it('trata 404 na consulta de confirmação como ausência de confirmação', async () => {
+    fetchMock.mockResolvedValueOnce(
+      mockResponse(404, { message: 'Confirmação não encontrada' })
+    );
+
+    await expect(
+      getMyVisitConfirmation('test-token', 'visit/one')
+    ).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:8080/api/me/visits/visit%2Fone/confirmation',
+      expect.objectContaining({
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'Bearer test-token',
+        },
+      })
+    );
+  });
+
+  it('propaga outros erros ao consultar a confirmação', async () => {
+    fetchMock.mockResolvedValueOnce(
+      mockResponse(503, { message: 'Indisponível' })
+    );
+
+    await expect(
+      getMyVisitConfirmation('test-token', 'visit-1')
+    ).rejects.toMatchObject({ status: 503, kind: 'server' });
+  });
+
+  it('confirma presença pelo endpoint autenticado da visita', async () => {
+    const confirmation = {
+      id: 'confirmation-1',
+      scheduledVisitId: 'visit-1',
+      confirmedAt: '2027-01-01T10:00:00Z',
+    };
+    fetchMock.mockResolvedValueOnce(mockResponse(201, confirmation));
+
+    await expect(
+      confirmMyVisit('test-token', 'visit-1')
+    ).resolves.toEqual(confirmation);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:8080/api/me/visits/visit-1/confirmation',
+      expect.objectContaining({
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'Bearer test-token',
+        },
+      })
+    );
+  });
+
+  it('envia data proposta e motivo ao solicitar reagendamento', async () => {
+    const request = {
+      id: 'request-1',
+      scheduledVisitId: 'visit-1',
+      proposedAt: '2027-01-20T13:30:00Z',
+      status: 'PENDENTE',
+    };
+    fetchMock.mockResolvedValueOnce(mockResponse(201, request));
+
+    await expect(
+      requestMyVisitReschedule(
+        'test-token',
+        'visit-1',
+        request.proposedAt,
+        '  Conflito de agenda  '
+      )
+    ).resolves.toEqual(request);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:8080/api/me/visits/visit-1/reschedule-requests',
+      expect.objectContaining({
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer test-token',
+        },
+        body: JSON.stringify({
+          proposedAt: request.proposedAt,
+          reason: 'Conflito de agenda',
+        }),
+      })
+    );
+  });
+
+  it('consulta as solicitações de reagendamento do participante', async () => {
+    fetchMock.mockResolvedValueOnce(mockResponse(200, []));
+
+    await expect(
+      getMyVisitRescheduleRequests('test-token')
+    ).resolves.toEqual([]);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:8080/api/me/reschedule-requests',
+      expect.objectContaining({
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'Bearer test-token',
+        },
+      })
+    );
   });
 });

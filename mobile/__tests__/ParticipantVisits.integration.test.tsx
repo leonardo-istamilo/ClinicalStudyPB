@@ -7,6 +7,10 @@ import {
 } from '@testing-library/react-native';
 
 import VisitsScreen from '../src/app/(participant)/visits';
+import type {
+  VisitConfirmationResponse,
+  VisitRescheduleRequestResponse,
+} from '../src/types/visit';
 import {
   mockUpcomingVisits,
   mockVisitHistory,
@@ -33,6 +37,90 @@ function mockResponse(status: number, body: unknown): Response {
   } as unknown as Response;
 }
 
+function configureApi() {
+  const confirmations = new Map<string, VisitConfirmationResponse>();
+  const requests: VisitRescheduleRequestResponse[] = [];
+
+  mockFetch.mockImplementation(async (input, init) => {
+    const path = new URL(String(input)).pathname;
+    const method = init?.method ?? 'GET';
+
+    if (path === '/api/me/visits' && method === 'GET') {
+      return mockResponse(200, {
+        upcoming: mockUpcomingVisits,
+        history: mockVisitHistory,
+      });
+    }
+
+    if (path === '/api/me/reschedule-requests' && method === 'GET') {
+      return mockResponse(200, requests);
+    }
+
+    const confirmationMatch =
+      /^\/api\/me\/visits\/([^/]+)\/confirmation$/.exec(path);
+    if (confirmationMatch) {
+      const scheduledVisitId = decodeURIComponent(confirmationMatch[1]);
+      if (method === 'GET') {
+        const confirmation = confirmations.get(scheduledVisitId);
+        return confirmation
+          ? mockResponse(200, confirmation)
+          : mockResponse(404, { message: 'Confirmação não encontrada' });
+      }
+
+      const confirmation: VisitConfirmationResponse = {
+        id: `confirmation-${scheduledVisitId}`,
+        scheduledVisitId,
+        studyId: mockUpcomingVisits[0].studyId,
+        participantId: 'participant-1',
+        note: null,
+        confirmedAt: new Date().toISOString(),
+        confirmedById: 'participant-1',
+      };
+      confirmations.set(scheduledVisitId, confirmation);
+      return mockResponse(201, confirmation);
+    }
+
+    const rescheduleMatch =
+      /^\/api\/me\/visits\/([^/]+)\/reschedule-requests$/.exec(path);
+    if (rescheduleMatch && method === 'POST') {
+      const payload = JSON.parse(String(init?.body)) as {
+        proposedAt: string;
+        reason: string | null;
+      };
+      const scheduledVisitId = decodeURIComponent(rescheduleMatch[1]);
+      const request: VisitRescheduleRequestResponse = {
+        id: `request-${scheduledVisitId}`,
+        scheduledVisitId,
+        studyId: mockUpcomingVisits[0].studyId,
+        participantId: 'participant-1',
+        participantCode: 'P-001',
+        plannedVisitName: mockUpcomingVisits[0].plannedVisitName,
+        currentScheduledAt: mockUpcomingVisits[0].scheduledAt,
+        proposedAt: payload.proposedAt,
+        reason: payload.reason,
+        status: 'PENDENTE',
+        requestedAt: new Date().toISOString(),
+        requestedById: 'participant-1',
+        processedAt: null,
+        processedById: null,
+        decisionNote: null,
+      };
+      requests.unshift(request);
+      return mockResponse(201, request);
+    }
+
+    return mockResponse(404, { message: 'Rota não encontrada' });
+  });
+
+  return { confirmations, requests };
+}
+
+function formatLocalDate(date: Date): string {
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${day}/${month}/${date.getFullYear()}`;
+}
+
 describe('Integração de Minhas Visitas com a API', () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -53,12 +141,7 @@ describe('Integração de Minhas Visitas com a API', () => {
   });
 
   it('consulta a API autenticada e separa próximas visitas do histórico', async () => {
-    mockFetch.mockResolvedValueOnce(
-      mockResponse(200, {
-        upcoming: mockUpcomingVisits,
-        history: mockVisitHistory,
-      })
-    );
+    configureApi();
 
     const screen = await render(<VisitsScreen />);
 
@@ -78,9 +161,20 @@ describe('Integração de Minhas Visitas com a API', () => {
         },
       })
     );
+    expect(mockFetch).toHaveBeenCalledWith(
+      'http://localhost:8080/api/me/reschedule-requests',
+      expect.objectContaining({
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${mockToken}`,
+        },
+      })
+    );
   });
 
   it('apresenta todos os status retornados pelo backend', async () => {
+    configureApi();
     const absentVisit = {
       ...mockVisitHistory[0],
       scheduledVisitId: 'absent-visit',
@@ -88,12 +182,18 @@ describe('Integração de Minhas Visitas com a API', () => {
       status: 'AUSENTE' as const,
     };
     const cancelledVisit = mockVisitHistory[1];
-    mockFetch.mockResolvedValueOnce(
-      mockResponse(200, {
-        upcoming: mockUpcomingVisits,
-        history: [mockVisitHistory[0], absentVisit, cancelledVisit],
-      })
-    );
+    mockFetch.mockImplementation(async input => {
+      if (new URL(String(input)).pathname === '/api/me/visits') {
+        return mockResponse(200, {
+          upcoming: mockUpcomingVisits,
+          history: [mockVisitHistory[0], absentVisit, cancelledVisit],
+        });
+      }
+      const path = new URL(String(input)).pathname;
+      return path === '/api/me/reschedule-requests'
+        ? mockResponse(200, [])
+        : mockResponse(404, { message: 'Confirmação não encontrada' });
+    });
 
     const screen = await render(<VisitsScreen />);
 
@@ -104,9 +204,11 @@ describe('Integração de Minhas Visitas com a API', () => {
   });
 
   it('mostra o estado vazio quando o backend não retorna visitas', async () => {
-    mockFetch.mockResolvedValueOnce(
-      mockResponse(200, { upcoming: [], history: [] })
-    );
+    mockFetch.mockImplementation(async input => {
+      return new URL(String(input)).pathname === '/api/me/visits'
+        ? mockResponse(200, { upcoming: [], history: [] })
+        : mockResponse(200, []);
+    });
 
     const screen = await render(<VisitsScreen />);
 
@@ -128,7 +230,7 @@ describe('Integração de Minhas Visitas com a API', () => {
 
     await cleanup();
     mockAuthState = { session: { token: mockToken } };
-    mockFetch.mockResolvedValueOnce(
+    mockFetch.mockResolvedValue(
       mockResponse(401, { message: 'Token inválido' })
     );
 
@@ -139,18 +241,26 @@ describe('Integração de Minhas Visitas com a API', () => {
         'A requisição não foi autenticada. Entre novamente.'
       )
     ).toBeTruthy();
-    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(mockFetch).toHaveBeenCalled();
   });
 
   it('mostra falha da API e permite repetir a consulta', async () => {
-    mockFetch
-      .mockResolvedValueOnce(mockResponse(503, { message: 'Indisponível' }))
-      .mockResolvedValueOnce(
-        mockResponse(200, {
-          upcoming: mockUpcomingVisits,
-          history: mockVisitHistory,
-        })
-      );
+    let visitRequests = 0;
+    mockFetch.mockImplementation(async input => {
+      const path = new URL(String(input)).pathname;
+      if (path === '/api/me/visits') {
+        visitRequests += 1;
+        return visitRequests === 1
+          ? mockResponse(503, { message: 'Indisponível' })
+          : mockResponse(200, {
+              upcoming: mockUpcomingVisits,
+              history: mockVisitHistory,
+            });
+      }
+      return path === '/api/me/reschedule-requests'
+        ? mockResponse(200, [])
+        : mockResponse(404, { message: 'Confirmação não encontrada' });
+    });
 
     const screen = await render(<VisitsScreen />);
 
@@ -169,6 +279,121 @@ describe('Integração de Minhas Visitas com a API', () => {
         )
       ).toBeTruthy();
     });
-    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(visitRequests).toBe(2);
+  });
+
+  it('confirma presença e atualiza o estado exibido após o sucesso', async () => {
+    configureApi();
+    const screen = await render(<VisitsScreen />);
+    const visit = mockUpcomingVisits[0];
+
+    await screen.findByTestId(`confirm-visit-${visit.scheduledVisitId}`);
+    await fireEvent.press(
+      screen.getByTestId(`confirm-visit-${visit.scheduledVisitId}`)
+    );
+
+    expect(
+      await screen.findByText('Presença confirmada com sucesso.')
+    ).toBeTruthy();
+    expect(
+      await screen.findByText(/^Presença confirmada em/)
+    ).toBeTruthy();
+    expect(mockFetch).toHaveBeenCalledWith(
+      `http://localhost:8080/api/me/visits/${visit.scheduledVisitId}/confirmation`,
+      expect.objectContaining({
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${mockToken}`,
+        },
+      })
+    );
+    expect(
+      screen.queryByTestId(`confirm-visit-${visit.scheduledVisitId}`)
+    ).toBeNull();
+  });
+
+  it('exibe erro da API quando a confirmação é rejeitada', async () => {
+    mockFetch.mockImplementation(async (input, init) => {
+      const path = new URL(String(input)).pathname;
+      if (path === '/api/me/visits') {
+        return mockResponse(200, {
+          upcoming: mockUpcomingVisits,
+          history: mockVisitHistory,
+        });
+      }
+      if (path === '/api/me/reschedule-requests') {
+        return mockResponse(200, []);
+      }
+      if (path.endsWith('/confirmation') && init?.method === 'POST') {
+        return mockResponse(409, {
+          message: 'A visita possui uma solicitação pendente.',
+        });
+      }
+      return mockResponse(404, { message: 'Confirmação não encontrada' });
+    });
+
+    const screen = await render(<VisitsScreen />);
+    const visit = mockUpcomingVisits[0];
+
+    await screen.findByTestId(`confirm-visit-${visit.scheduledVisitId}`);
+    await fireEvent.press(
+      screen.getByTestId(`confirm-visit-${visit.scheduledVisitId}`)
+    );
+
+    expect(
+      await screen.findByText('A visita possui uma solicitação pendente.')
+    ).toBeTruthy();
+    expect(
+      screen.queryByText('Presença confirmada com sucesso.')
+    ).toBeNull();
+  });
+
+  it('envia solicitação de reagendamento e exibe o status pendente', async () => {
+    configureApi();
+    const screen = await render(<VisitsScreen />);
+    const visit = mockUpcomingVisits[0];
+    const proposedDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+    proposedDate.setHours(14, 30, 0, 0);
+
+    await screen.findByTestId(`open-reschedule-${visit.scheduledVisitId}`);
+    await fireEvent.press(
+      screen.getByTestId(`open-reschedule-${visit.scheduledVisitId}`)
+    );
+    await fireEvent.changeText(
+      screen.getByTestId(`reschedule-date-${visit.scheduledVisitId}`),
+      formatLocalDate(proposedDate)
+    );
+    await fireEvent.changeText(
+      screen.getByTestId(`reschedule-time-${visit.scheduledVisitId}`),
+      '14:30'
+    );
+    await fireEvent.changeText(
+      screen.getByTestId(`reschedule-reason-${visit.scheduledVisitId}`),
+      'Conflito de agenda'
+    );
+    await fireEvent.press(
+      screen.getByTestId(`submit-reschedule-${visit.scheduledVisitId}`)
+    );
+
+    expect(
+      await screen.findByText('Solicitação de reagendamento enviada.')
+    ).toBeTruthy();
+    expect(
+      await screen.findByText('Reagendamento: Pendente.')
+    ).toBeTruthy();
+    const postCall = mockFetch.mock.calls.find(
+      ([input, init]) =>
+        new URL(String(input)).pathname.endsWith('/reschedule-requests') &&
+        init?.method === 'POST'
+    );
+    expect(postCall).toBeDefined();
+    expect(JSON.parse(String(postCall?.[1]?.body))).toEqual({
+      proposedAt: proposedDate.toISOString(),
+      reason: 'Conflito de agenda',
+    });
+    expect(
+      screen.queryByTestId(`confirm-visit-${visit.scheduledVisitId}`)
+    ).toBeNull();
   });
 });

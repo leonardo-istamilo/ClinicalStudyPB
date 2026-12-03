@@ -11,11 +11,31 @@ import {
 import { useAuth } from '../../auth/AuthContext';
 import { ScreenState } from '../../components/ScreenState';
 import { VisitList } from '../../components/VisitList';
-import { getMyVisits } from '../../services/participantApi';
-import type { MyVisitsResponse } from '../../types/visit';
+import {
+  confirmMyVisit,
+  getMyVisitConfirmation,
+  getMyVisitRescheduleRequests,
+  getMyVisits,
+  requestMyVisitReschedule,
+} from '../../services/participantApi';
+import type {
+  Visit,
+  VisitRescheduleRequestResponse,
+  VisitWithAttendance,
+} from '../../types/visit';
 import { theme } from '../../theme';
 
 type ViewState = 'success' | 'loading' | 'empty' | 'error';
+
+type VisitsView = {
+  upcoming: VisitWithAttendance[];
+  history: Visit[];
+};
+
+type ActionFeedback = {
+  scheduledVisitId: string;
+  message: string;
+};
 
 function getLoadErrorMessage(error: unknown): string {
   return error instanceof Error && error.message.trim()
@@ -26,24 +46,58 @@ function getLoadErrorMessage(error: unknown): string {
 export default function VisitsScreen() {
   const { session } = useAuth();
   const token = session?.token;
-  const [visits, setVisits] = useState<MyVisitsResponse>({
+  const [visits, setVisits] = useState<VisitsView>({
     upcoming: [],
     history: [],
   });
   const [state, setState] = useState<ViewState>('loading');
   const [loadError, setLoadError] = useState('');
+  const [busyVisitId, setBusyVisitId] = useState<string | null>(null);
+  const [actionFeedback, setActionFeedback] =
+    useState<ActionFeedback | null>(null);
 
-  const requestVisits = useCallback(() => {
+  const requestVisits = useCallback(async (): Promise<VisitsView> => {
     if (!token) {
-      return Promise.reject(
-        new Error('Sua sessão expirou. Entre novamente.')
-      );
+      throw new Error('Sua sessão expirou. Entre novamente.');
     }
 
-    return getMyVisits(token);
+    const [response, requests] = await Promise.all([
+      getMyVisits(token),
+      getMyVisitRescheduleRequests(token),
+    ]);
+    const newestRequestByVisit = new Map<
+      string,
+      VisitRescheduleRequestResponse
+    >();
+
+    [...requests]
+      .sort(
+        (left, right) =>
+          new Date(right.requestedAt).getTime() -
+          new Date(left.requestedAt).getTime()
+      )
+      .forEach(request => {
+        if (!newestRequestByVisit.has(request.scheduledVisitId)) {
+          newestRequestByVisit.set(request.scheduledVisitId, request);
+        }
+      });
+
+    const upcoming = await Promise.all(
+      response.upcoming.map(async visit => ({
+        ...visit,
+        confirmation: await getMyVisitConfirmation(
+          token,
+          visit.scheduledVisitId
+        ),
+        rescheduleRequest:
+          newestRequestByVisit.get(visit.scheduledVisitId) ?? null,
+      }))
+    );
+
+    return { upcoming, history: response.history };
   }, [token]);
 
-  const showVisits = useCallback((response: MyVisitsResponse) => {
+  const showVisits = useCallback((response: VisitsView) => {
     setVisits(response);
     setState(
       response.upcoming.length === 0 && response.history.length === 0
@@ -67,6 +121,63 @@ export default function VisitsScreen() {
       showLoadError(error);
     }
   }, [requestVisits, showLoadError, showVisits]);
+
+  const refreshAfterAction = useCallback(async () => {
+    try {
+      showVisits(await requestVisits());
+    } catch (error) {
+      showLoadError(error);
+    }
+  }, [requestVisits, showLoadError, showVisits]);
+
+  const confirmPresence = useCallback(
+    async (scheduledVisitId: string) => {
+      if (!token) throw new Error('Sua sessão expirou. Entre novamente.');
+
+      setBusyVisitId(scheduledVisitId);
+      setActionFeedback(null);
+      try {
+        await confirmMyVisit(token, scheduledVisitId);
+        setActionFeedback({
+          scheduledVisitId,
+          message: 'Presença confirmada com sucesso.',
+        });
+        await refreshAfterAction();
+      } finally {
+        setBusyVisitId(null);
+      }
+    },
+    [refreshAfterAction, token]
+  );
+
+  const requestReschedule = useCallback(
+    async (
+      scheduledVisitId: string,
+      proposedAt: string,
+      reason: string
+    ) => {
+      if (!token) throw new Error('Sua sessão expirou. Entre novamente.');
+
+      setBusyVisitId(scheduledVisitId);
+      setActionFeedback(null);
+      try {
+        await requestMyVisitReschedule(
+          token,
+          scheduledVisitId,
+          proposedAt,
+          reason
+        );
+        setActionFeedback({
+          scheduledVisitId,
+          message: 'Solicitação de reagendamento enviada.',
+        });
+        await refreshAfterAction();
+      } finally {
+        setBusyVisitId(null);
+      }
+    },
+    [refreshAfterAction, token]
+  );
 
   useEffect(() => {
     let active = true;
@@ -112,7 +223,17 @@ export default function VisitsScreen() {
           </Text>
 
           {visits.upcoming.length > 0 ? (
-            <VisitList visits={visits.upcoming} testID="upcoming-visits" />
+            <VisitList
+              attendanceActions={{
+                busyVisitId,
+                feedbackVisitId: actionFeedback?.scheduledVisitId ?? null,
+                feedback: actionFeedback?.message ?? null,
+                onConfirm: confirmPresence,
+                onRequestReschedule: requestReschedule,
+              }}
+              visits={visits.upcoming}
+              testID="upcoming-visits"
+            />
           ) : (
             <Text style={styles.emptySection}>
               Nenhuma próxima visita agendada.

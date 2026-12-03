@@ -5,11 +5,23 @@ import {
   View,
 } from 'react-native';
 
-import type { Visit } from '../types/visit';
+import type { Visit, VisitWithAttendance } from '../types/visit';
 import { theme } from '../theme';
+import { VisitActions } from './VisitActions';
 
 type Props = {
-  visit: Visit;
+  visit: Visit | VisitWithAttendance;
+  attendanceActions?: {
+    busy: boolean;
+    disabled: boolean;
+    feedback: string | null;
+    onConfirm: (scheduledVisitId: string) => Promise<void>;
+    onRequestReschedule: (
+      scheduledVisitId: string,
+      proposedAt: string,
+      reason: string
+    ) => Promise<void>;
+  };
 };
 
 const statusLabels: Record<Visit['status'], string> = {
@@ -19,7 +31,7 @@ const statusLabels: Record<Visit['status'], string> = {
   CANCELADA: 'Cancelada',
 };
 
-export function VisitCard({ visit }: Props) {
+export function VisitCard({ visit, attendanceActions }: Props) {
   const isScheduled = visit.status === 'AGENDADA';
   const isCompleted = visit.status === 'REALIZADA';
   const isAbsent = visit.status === 'AUSENTE';
@@ -72,6 +84,19 @@ export function VisitCard({ visit }: Props) {
           {statusLabels[visit.status]}
         </Text>
       </View>
+
+      {attendanceActions &&
+        visit.status === 'AGENDADA' &&
+        'confirmation' in visit && (
+          <VisitActions
+            visit={visit}
+            busy={attendanceActions.busy}
+            disabled={attendanceActions.disabled}
+            feedback={attendanceActions.feedback}
+            onConfirm={attendanceActions.onConfirm}
+            onRequestReschedule={attendanceActions.onRequestReschedule}
+          />
+        )}
     </View>
   );
 }
