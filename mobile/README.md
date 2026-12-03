@@ -4,7 +4,7 @@ Aplicativo mobile do sistema **ClinicalStudyPB**, desenvolvido para permitir que
 
 O módulo utiliza **React Native, Expo, Expo Router e TypeScript**.
 
-O aplicativo possui autenticação contra a API, proteção da área do participante e telas de estudos e visitas. **Estado verificado em 03/12/2026:** no Android/iOS, a sessão usa Expo SecureStore; no Expo Web, usa `sessionStorage`, que não oferece a mesma proteção do armazenamento nativo. Meus Estudos consulta `GET /api/me/studies` com o token da sessão; Minhas Visitas ainda usa dados simulados e aguarda integração com `GET /api/me/visits`. Ver [Release 2](../releases/release2/README.md).
+O aplicativo possui autenticação contra a API, proteção da área do participante e telas de estudos e visitas. **Estado verificado em 03/12/2026:** no Android/iOS, a sessão usa Expo SecureStore; no Expo Web, usa `sessionStorage`, que não oferece a mesma proteção do armazenamento nativo. Meus Estudos e Minhas Visitas consultam as APIs do participante com o token da sessão. Ver [Release 2](../releases/release2/README.md).
 
 ## Sumário
 
@@ -98,23 +98,23 @@ Tela destinada ao acompanhamento das visitas previstas e do histórico de visita
 
 **Funcionalidades disponíveis:**
 
-- Visualização das próximas visitas.
-- Consulta ao histórico de visitas.
-- Exibição de informações como nome, data e status.
+- Consulta autenticada a `GET /api/me/visits`, que retorna `upcoming` e `history` já separados.
+- Exibição do nome da visita, data/horário local, estudo e situação.
+- Apresentação dos status `AGENDADA`, `REALIZADA`, `AUSENTE` e `CANCELADA` em português.
 - Organização visual das visitas em cartões.
-- Tratamento de lista vazia e falhas simuladas.
-- Opção de tentar novamente em situações de erro.
+- Estados de carregamento, listas sem itens, lista completamente vazia e erros HTTP/rede.
+- Opção de tentar novamente após falha.
 - Navegação por abas.
 
 **Arquivos principais:**
 
 - `src/app/(participant)/visits.tsx`
+- `src/services/participantApi.ts`
 - `src/components/VisitCard.tsx`
 - `src/components/VisitList.tsx`
 - `src/types/visit.ts`
-- `src/mocks/visits.ts`
 
-Os dados de visitas são simulados e serão substituídos por dados provenientes do backend em uma etapa posterior.
+O endpoint identifica o participante pelo token; o mobile consulta todas as visitas sem enviar identificadores de usuário ou filtros de estudo.
 
 ### 4. Estados de interface
 
@@ -376,14 +376,15 @@ O módulo utiliza **Jest** e **React Native Testing Library** para verificar com
 |---|---|
 | `LoginScreen.test.tsx` | Validar campos vazios, login e erro via API mockada, persistência de sessão e logout |
 | `AuthApi.test.ts` | Validar chamadas reais do serviço de autenticação usando `fetch` mockado |
-| `ParticipantApi.test.ts` | Validar consulta a Meus Estudos com token Bearer e lista vazia |
+| `ParticipantApi.test.ts` | Validar consultas de estudos e visitas, token Bearer, listas vazias e erro 401 |
 | `ParticipantStudies.integration.test.tsx` | Validar tela integrada ao cliente HTTP: resposta autenticada, lista vazia, 401, ausência de token, 503 e retry |
+| `ParticipantVisits.integration.test.tsx` | Validar tela integrada ao cliente HTTP: upcoming/history, status, vazio, autenticação, erro 503 e retry |
 | `ApiConfig.test.ts` | Validar URL base e rotas da API |
 | `AuthStorage.test.ts` | Validar persistência e remoção pelo SecureStore |
 | `AuthContext.test.tsx` | Validar restauração, expiração, login e logout da sessão |
 | `ParticipantRouteGuard.test.tsx` | Validar bloqueio de rotas sem sessão e após logout |
 | `StudyComponents.test.tsx` | Validar componentes e estados de carregamento, vazio, sucesso, erro e retry dos estudos |
-| `VisitComponents.test.tsx` | Testar componentes relacionados às visitas |
+| `VisitComponents.test.tsx` | Validar cards, próximos agendamentos, histórico, status, loading, vazio e retry |
 | `ScreenState.test.tsx` | Verificar estados de interface e interações |
 
 ### Executar testes
@@ -418,18 +419,24 @@ Para executar apenas os testes de Meus Estudos:
 npx jest ParticipantApi.test.ts ParticipantStudies.integration.test.tsx StudyComponents.test.tsx --runInBand --ci
 ```
 
+Para executar apenas os testes de Minhas Visitas:
+
+```bash
+npx jest ParticipantApi.test.ts ParticipantVisits.integration.test.tsx VisitComponents.test.tsx ApiConfig.test.ts --runInBand --ci
+```
+
 ### Resultado da execução local mais recente
 
 | Indicador | Resultado |
 |---|---|
-| Suítes de teste | 12 aprovadas |
-| Testes automatizados | 57 aprovados |
-| Cobertura de linhas | 87,06% |
-| Cobertura de instruções | 85,38% |
-| Cobertura de ramificações | 78,47% |
-| Cobertura de funções | 96,82% |
+| Suítes de teste | 13 aprovadas |
+| Testes automatizados | 66 aprovados |
+| Cobertura de linhas | 87,89% |
+| Cobertura de instruções | 86,40% |
+| Cobertura de ramificações | 78,60% |
+| Cobertura de funções | 97,14% |
 
-Comando: `npm run test:ci`. Os testes de integração de Meus Estudos percorrem a tela, o serviço e o cliente HTTP real do app, mas simulam as respostas de rede com `fetch`; não dependem de a API ou o banco estarem ativos e não substituem a validação contra um backend em execução.
+Comando: `npm run test:ci`. Os testes de integração de Meus Estudos e Minhas Visitas percorrem as telas, serviços e cliente HTTP do app, simulando as respostas de rede com `fetch`; não dependem da API ou do banco em execução e não substituem a validação manual contra o backend.
 
 O teste da tela de login percorre o `AuthProvider` e o serviço de autenticação com `fetch` controlado, cobrindo login bem-sucedido, credenciais inválidas, campos vazios, falha de rede e logout. Isso não substitui a validação manual contra a API em execução.
 
@@ -448,6 +455,8 @@ Para validar manualmente o fluxo real no Expo Web, inicie o banco e o backend, c
 | Login participante válido | Abrir Meus Estudos | Pendente de execução manual |
 | Meus Estudos com API disponível | Exibir os vínculos do participante, status, período e objetivo retornados pela API | Pendente de execução manual |
 | Meus Estudos sem vínculos ou com API indisponível | Exibir estado vazio ou erro com opção de tentar novamente | Pendente de execução manual |
+| Minhas Visitas com agendamentos | Exibir próximas visitas, histórico, data/horário e situações da API | Pendente de execução manual |
+| Minhas Visitas vazia ou API indisponível | Exibir estado vazio ou erro com opção de tentar novamente | Pendente de execução manual |
 | Atualizar app com sessão válida | Consultar `/api/auth/me` e restaurar a sessão | Pendente de execução manual |
 | Sair e usar voltar no navegador | Permanecer fora das rotas do participante | Pendente de execução manual |
 
@@ -481,8 +490,8 @@ A arquitetura atual foi organizada para permitir a substituição gradual dos da
 | Serviço de login | `login` chama `POST /api/auth/login` e retorna `LoginResponse`; `getCurrentUser` chama `GET /api/auth/me` | Implementado e coberto com `fetch` mockado |
 | Login e sessão | API real, SecureStore nativo e guard de rotas | Implementado; Expo Web usa `sessionStorage` |
 | Estudos do participante | `getMyStudies` consulta `GET /api/me/studies` com Bearer | Implementado; loading, vazio e erro com retry cobertos |
-| Próximas visitas | Dados mockados | Pendente |
-| Histórico de visitas | Dados mockados | Pendente |
+| Próximas visitas | `getMyVisits` consulta `GET /api/me/visits` com Bearer | Implementado; carregamento, vazio e erro com retry cobertos |
+| Histórico de visitas | Campo `history` da resposta de `GET /api/me/visits` | Implementado; status e ordenação são fornecidos pelo backend |
 | Estados da interface | Implementados | Reutilizáveis na integração |
 | Testes de componentes | Implementados | Podem ser ampliados |
 
@@ -513,6 +522,8 @@ O desenvolvimento inicial do módulo mobile contemplou as seguintes tasks:
 | #3696 | Login com validações e tratamento de erros | Login integrado; Minhas Visitas segue simulada |
 | #3858 | Integrar Meus Estudos à API | Implementada com `GET /api/me/studies` |
 | #3859 | Criar testes de integração mobile de estudos | Implementada; cobre sucesso, lista vazia, autenticação e falhas |
+| #3864 | Integrar Minhas Visitas à API | Implementada com `GET /api/me/visits` |
+| #3865 | Criar testes da tela de visitas mobile | Implementada; cobre próximas visitas, histórico, status, falhas e autenticação |
 
 As entregas foram desenvolvidas de forma incremental, com separação entre telas, componentes, tipos, serviços de API e testes.
 
@@ -524,7 +535,6 @@ O aplicativo ainda está em desenvolvimento e não deve ser tratado como uma sol
 
 As principais pendências são:
 
-- Substituir os dados simulados de visitas por informações retornadas pela API.
 - Validar manualmente a consulta de estudos e as demais operações com backend e banco em execução.
 - Ampliar os testes dos serviços e das integrações.
 - Ampliar a validação para dispositivos físicos e outras versões de Android/iOS; as duas telas foram verificadas no Android 15 emulado no QA #3705.
@@ -536,11 +546,11 @@ As tasks **#3694, #3695, #3697 e #3698** foram identificadas para continuidade d
 
 ## Considerações Finais
 
-O módulo mobile do ClinicalStudyPB possui uma base funcional para o **Portal do Participante**, incluindo autenticação real, sessão protegida, listagem de estudos integrada à API, acompanhamento demonstrativo de visitas, componentes reutilizáveis e testes automatizados.
+O módulo mobile do ClinicalStudyPB possui uma base funcional para o **Portal do Participante**, incluindo autenticação real, sessão protegida, listagem de estudos e visitas integrada à API, componentes reutilizáveis e testes automatizados.
 
-A separação entre interface, serviços, tipos e dados simulados permite integrar as próximas telas sem exigir a reconstrução da interface já desenvolvida.
+A separação entre interface, serviços, tipos e dados permite evoluir as próximas telas sem exigir a reconstrução da interface já desenvolvida.
 
-O objetivo das próximas etapas é integrar `Minhas Visitas` aos endpoints existentes e validar os fluxos em emulador/dispositivo.
+O objetivo das próximas etapas é validar manualmente os fluxos em emulador/dispositivo com o backend em execução.
 
 ## QA nativo — task 3705
 
