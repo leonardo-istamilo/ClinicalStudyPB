@@ -1,26 +1,88 @@
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native';
 
+import { useAuth } from '../../auth/AuthContext';
 import { ScreenState } from '../../components/ScreenState';
 import { VisitList } from '../../components/VisitList';
-import {
-  mockUpcomingVisits,
-  mockVisitHistory,
-} from '../../mocks/visits';
+import { getMyVisits } from '../../services/participantApi';
+import type { MyVisitsResponse } from '../../types/visit';
 import { theme } from '../../theme';
 
 type ViewState = 'success' | 'loading' | 'empty' | 'error';
 
+function getLoadErrorMessage(error: unknown): string {
+  return error instanceof Error && error.message.trim()
+    ? error.message
+    : 'Não foi possível obter suas visitas.';
+}
+
 export default function VisitsScreen() {
-  const [state, setState] = useState<ViewState>('success');
+  const { session } = useAuth();
+  const token = session?.token;
+  const [visits, setVisits] = useState<MyVisitsResponse>({
+    upcoming: [],
+    history: [],
+  });
+  const [state, setState] = useState<ViewState>('loading');
+  const [loadError, setLoadError] = useState('');
+
+  const requestVisits = useCallback(() => {
+    if (!token) {
+      return Promise.reject(
+        new Error('Sua sessão expirou. Entre novamente.')
+      );
+    }
+
+    return getMyVisits(token);
+  }, [token]);
+
+  const showVisits = useCallback((response: MyVisitsResponse) => {
+    setVisits(response);
+    setState(
+      response.upcoming.length === 0 && response.history.length === 0
+        ? 'empty'
+        : 'success'
+    );
+  }, []);
+
+  const showLoadError = useCallback((error: unknown) => {
+    setLoadError(getLoadErrorMessage(error));
+    setState('error');
+  }, []);
+
+  const loadVisits = useCallback(async () => {
+    setLoadError('');
+    setState('loading');
+
+    try {
+      showVisits(await requestVisits());
+    } catch (error) {
+      showLoadError(error);
+    }
+  }, [requestVisits, showLoadError, showVisits]);
+
+  useEffect(() => {
+    let active = true;
+
+    requestVisits()
+      .then(response => {
+        if (active) showVisits(response);
+      })
+      .catch(error => {
+        if (active) showLoadError(error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [requestVisits, showLoadError, showVisits]);
 
   return (
     <ScrollView
@@ -34,31 +96,40 @@ export default function VisitsScreen() {
 
       {state === 'loading' && (
         <View style={styles.loading}>
-          <ActivityIndicator size="large" color={theme.teal} />
+          <ActivityIndicator
+            size="large"
+            color={theme.teal}
+            testID="visits-loading"
+          />
           <Text style={styles.loadingText}>Carregando visitas...</Text>
         </View>
       )}
 
-      {/* Listas de visitas fictícias */}
       {state === 'success' && (
         <>
           <Text style={styles.sectionTitle}>
             Próximas visitas
           </Text>
 
-          <VisitList
-            visits={mockUpcomingVisits}
-            testID="upcoming-visits"
-          />
+          {visits.upcoming.length > 0 ? (
+            <VisitList visits={visits.upcoming} testID="upcoming-visits" />
+          ) : (
+            <Text style={styles.emptySection}>
+              Nenhuma próxima visita agendada.
+            </Text>
+          )}
 
           <Text style={styles.sectionTitle}>
             Histórico de visitas
           </Text>
 
-          <VisitList
-            visits={mockVisitHistory}
-            testID="visits-history"
-          />
+          {visits.history.length > 0 ? (
+            <VisitList visits={visits.history} testID="visits-history" />
+          ) : (
+            <Text style={styles.emptySection}>
+              Nenhuma visita no histórico.
+            </Text>
+          )}
         </>
       )}
 
@@ -74,36 +145,9 @@ export default function VisitsScreen() {
       {state === 'error' && (
         <ScreenState
           title="Erro ao carregar visitas"
-          description="Não foi possível obter suas visitas."
-          onRetry={() => setState('success')}
+          description={loadError}
+          onRetry={loadVisits}
         />
-      )}
-
-      {/* Controles exclusivos do desenvolvimento */}
-      {__DEV__ && (
-        <View style={styles.demoArea}>
-          <Text style={styles.demoTitle}>
-            Simulação de estados
-          </Text>
-
-          <View style={styles.demoButtons}>
-            {(['success', 'loading', 'empty', 'error'] as const).map(
-              item => (
-                <TouchableOpacity
-                  key={item}
-                  onPress={() => setState(item)}
-                  style={styles.demoButton}
-                  testID={`visits-state-${item}`}
-                  accessibilityRole="button"
-                >
-                  <Text style={styles.demoButtonText}>
-                    {item}
-                  </Text>
-                </TouchableOpacity>
-              )
-            )}
-          </View>
-        </View>
       )}
     </ScrollView>
   );
@@ -146,34 +190,9 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
 
-  demoArea: {
-    marginTop: 24,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 8,
-  },
-
-  demoTitle: {
-    fontSize: 12,
+  emptySection: {
+    fontSize: 13,
     color: theme.muted,
-    marginBottom: 10,
-  },
-
-  demoButtons: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-
-  demoButton: {
-    backgroundColor: theme.pale,
-    borderRadius: 6,
-    padding: 8,
-  },
-
-  demoButtonText: {
-    fontSize: 11,
-    color: theme.tealDark,
+    marginBottom: 18,
   },
 });

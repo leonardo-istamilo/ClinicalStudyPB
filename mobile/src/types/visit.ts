@@ -1,13 +1,21 @@
 
 export type VisitStatus =
-  | 'Agendada'
-  | 'Realizada'
-  | 'Cancelada';
+  | 'AGENDADA'
+  | 'REALIZADA'
+  | 'AUSENTE'
+  | 'CANCELADA';
 
 export interface Visit {
-  id: string;
+  scheduledVisitId: string;
   studyId: string;
-  name: string;
-  date: string;
+  studyTitle: string;
+  plannedVisitId: string;
+  plannedVisitName: string;
+  scheduledAt: string;
   status: VisitStatus;
+}
+
+export interface MyVisitsResponse {
+  upcoming: Visit[];
+  history: Visit[];
 }

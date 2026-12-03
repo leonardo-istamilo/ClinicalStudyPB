@@ -1,5 +1,12 @@
-import { getMyStudies } from '../src/services/participantApi';
+import {
+  getMyStudies,
+  getMyVisits,
+} from '../src/services/participantApi';
 import { mockStudies } from '../src/mocks/studies';
+import {
+  mockUpcomingVisits,
+  mockVisitHistory,
+} from '../src/mocks/visits';
 
 function mockResponse(status: number, body: unknown): Response {
   return {
@@ -53,5 +60,52 @@ describe('participantApi', () => {
     fetchMock.mockResolvedValueOnce(mockResponse(200, []));
 
     await expect(getMyStudies('test-participant-token')).resolves.toEqual([]);
+  });
+
+  it('consulta próximas visitas e histórico com o token Bearer', async () => {
+    const visits = {
+      upcoming: mockUpcomingVisits,
+      history: mockVisitHistory,
+    };
+    fetchMock.mockResolvedValueOnce(mockResponse(200, visits));
+
+    await expect(getMyVisits('test-participant-token')).resolves.toEqual(
+      visits
+    );
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:8080/api/me/visits',
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'Bearer test-participant-token',
+        },
+        signal: undefined,
+      }
+    );
+  });
+
+  it('retorna próximas visitas e histórico vazios quando não há agendamentos', async () => {
+    fetchMock.mockResolvedValueOnce(
+      mockResponse(200, { upcoming: [], history: [] })
+    );
+
+    await expect(getMyVisits('test-participant-token')).resolves.toEqual({
+      upcoming: [],
+      history: [],
+    });
+  });
+
+  it('propaga resposta 401 ao consultar as visitas do participante', async () => {
+    fetchMock.mockResolvedValueOnce(
+      mockResponse(401, { message: 'Token inválido' })
+    );
+
+    await expect(getMyVisits('invalid-token')).rejects.toMatchObject({
+      name: 'ApiHttpError',
+      status: 401,
+      kind: 'unauthorized',
+    });
   });
 });

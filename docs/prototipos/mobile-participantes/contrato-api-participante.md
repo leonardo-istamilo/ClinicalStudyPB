@@ -114,37 +114,54 @@ Os valores de `studyStatus` definidos pelo backend são `PLANEJAMENTO`, `RECRUTA
 
 | Campo visível | Significado | Obrigatório na interface? | Situação no mobile |
 | --- | --- | --- | --- |
-| Nome | Identificação da visita | Sim | Exibido nos cards fictícios |
-| Data | Data da visita | Sim | Exibida nos cards fictícios |
-| Situação | Estado atual da visita | Sim | Exibida nos cards fictícios |
+| Nome | Nome da visita prevista (`plannedVisitName`) | Sim | Exibido com dados da API |
+| Data e horário | Data/hora do agendamento (`scheduledAt`) | Sim | Exibidos no fuso local do dispositivo |
+| Estudo | Título do estudo (`studyTitle`) | Útil para contexto | Exibido no card |
+| Situação | Status do agendamento (`status`) | Sim | Exibido em português |
 
-A tela separa **Próximas visitas** e **Histórico de visitas**. O campo `estudoId` e o identificador da visita podem apoiar essa organização e a integração, mas não precisam aparecer nos cards.
+A tela separa **Próximas visitas** e **Histórico de visitas** conforme a classificação feita pelo backend.
 
-### Proposta de representação futura da API
+### Contrato implementado: `GET /api/me/visits`
+
+Requer `Authorization: Bearer <jwt>` de um usuário `PARTICIPANTE`. O backend identifica o participante pelo usuário autenticado. O parâmetro `studyId` é opcional na API; o mobile consulta todos os estudos do participante. `upcoming` contém agendamentos `AGENDADA` ainda por vir, em ordem crescente; `history` contém visitas realizadas, ausências, cancelamentos e agendamentos vencidos, em ordem decrescente.
 
 ```json
 {
-  "id": "1",
-  "estudoId": "1",
-  "nome": "Consulta de acompanhamento",
-  "data": "2026-11-12",
-  "situacao": "AGENDADA"
+  "upcoming": [
+    {
+      "scheduledVisitId": "<uuid>",
+      "studyId": "<uuid>",
+      "studyTitle": "Estudo Clínico de Diabetes",
+      "plannedVisitId": "<uuid>",
+      "plannedVisitName": "Consulta de acompanhamento",
+      "scheduledAt": "2027-01-12T13:30:00Z",
+      "status": "AGENDADA"
+    }
+  ],
+  "history": [
+    {
+      "scheduledVisitId": "<uuid>",
+      "studyId": "<uuid>",
+      "studyTitle": "Estudo Clínico de Diabetes",
+      "plannedVisitId": "<uuid>",
+      "plannedVisitName": "Consulta inicial",
+      "scheduledAt": "2026-10-20T13:30:00Z",
+      "status": "REALIZADA"
+    }
+  ]
 }
 ```
 
-- Valores de situação **propostos**, sujeitos a validação: `AGENDADA`, `REALIZADA`, `CANCELADA`.
-- Confirmar se existe horário, fuso horário, local e outros dados obrigatórios.
-- Confirmar se a API já separa visitas futuras e histórico ou se o mobile deverá fazer a classificação.
-- No mobile atual os mocks utilizam `name`, `date`, `status` e `studyId`; a futura integração deverá respeitar o contrato aprovado, com mapeamento quando necessário.
+Os status possíveis definidos pelo backend são `AGENDADA`, `REALIZADA`, `AUSENTE` e `CANCELADA`; o mobile apresenta os rótulos “Agendada”, “Realizada”, “Ausente” e “Cancelada”. `scheduledAt` é um instante ISO-8601 e é formatado no fuso local do dispositivo.
 
 ### Estados de interface
 
 | Estado | Comportamento esperado | Implementação atual |
 | --- | --- | --- |
-| Sucesso | Próximas visitas e histórico fictício | Mock local |
-| Vazio | Mensagem de nenhuma visita encontrada | Simulado |
-| Erro | Mensagem de falha e tentativa novamente | Simulado |
-| Carregando | Indicador e mensagem; listas ocultas | Simulado; acrescentado na validação #3705 |
+| Carregando | Indicador e mensagem; listas ocultas | Consulta à API |
+| Sucesso | Próximas visitas e histórico | Resposta de `GET /api/me/visits` |
+| Vazio | Mensagem de nenhuma visita encontrada | Resposta `{ "upcoming": [], "history": [] }` |
+| Erro | Mensagem de falha e tentativa novamente | Erros HTTP/rede da API |
 
 **Fora do escopo atual:** confirmar presença ou reagendar (RF19). Na tela de estudos, a retirada voluntária (RF20) permanece somente como área reservada, sem execução da funcionalidade.
 
@@ -155,10 +172,9 @@ A tela separa **Próximas visitas** e **Histórico de visitas**. O campo `estudo
 - [x] Confirmar nomes, tipos e formatos dos campos de `GET /api/me/studies` no backend.
 - [x] Confirmar os valores de `studyStatus` definidos pelo backend.
 - [ ] Decidir se o responsável deve ser incluído no endpoint de Meus Estudos ou removido da proposta visual.
-- [ ] Confirmar nomes, tipos, nulidade, formatos e valores da API de visitas.
-- [ ] Definir data vs. data/hora e regras de formatação.
-- [ ] Definir a regra para separar próximas visitas e histórico.
-- [x] Disponibilizar carregamento em visitas para o QA #3705; ligar ao ciclo da API na integração futura.
+- [x] Confirmar nomes, tipos, formato de data/hora e status de `GET /api/me/visits`.
+- [x] Confirmar que o backend separa próximas visitas e histórico.
+- [x] Disponibilizar carregamento em visitas para o QA #3705.
 - [ ] Registrar ou referenciar este documento no PBI do Azure DevOps.
 - [ ] Registrar a aprovação da lista de campos e estados pela equipe responsável.
 

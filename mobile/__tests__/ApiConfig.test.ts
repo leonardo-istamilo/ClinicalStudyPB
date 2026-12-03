@@ -27,9 +27,10 @@ describe('apiConfig', () => {
     expect(getApiBaseUrl()).toBe('http://192.168.1.10:8080');
   });
 
-  it('registra os endpoints de autenticação', () => {
+  it('registra os endpoints de autenticação e do participante', () => {
     expect(API_ENDPOINTS.login).toBe('/api/auth/login');
     expect(API_ENDPOINTS.me).toBe('/api/auth/me');
     expect(API_ENDPOINTS.myStudies).toBe('/api/me/studies');
+    expect(API_ENDPOINTS.myVisits).toBe('/api/me/visits');
   });
 });

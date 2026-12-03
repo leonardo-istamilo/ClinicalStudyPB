@@ -14,7 +14,7 @@ export function VisitList({ visits, testID }: Props) {
     <View testID={testID}>
       {visits.map(visit => (
         <VisitCard
-          key={visit.id}
+          key={visit.scheduledVisitId}
           visit={visit}
         />
       ))}

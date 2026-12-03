@@ -11,4 +11,5 @@ export const API_ENDPOINTS = {
   login: '/api/auth/login',
   me: '/api/auth/me',
   myStudies: '/api/me/studies',
+  myVisits: '/api/me/visits',
 } as const;
