@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   ScrollView,
@@ -8,13 +8,20 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 
 import { useAuth } from '../../auth/AuthContext';
 import { StudyList } from '../../components/StudyList';
 import { ScreenState } from '../../components/ScreenState';
-import { getMyStudies } from '../../services/participantApi';
-import type { Study } from '../../types/study';
+import {
+  getMyStudies,
+  getMyWithdrawalRequest,
+  requestMyWithdrawal,
+} from '../../services/participantApi';
+import type {
+  ParticipantWithdrawalRequestResponse,
+  StudyWithWithdrawalRequest,
+} from '../../types/study';
 import { theme } from '../../theme';
 
 type ListState = 'success' | 'loading' | 'empty' | 'error';
@@ -29,22 +36,33 @@ export default function StudiesScreen() {
   const router = useRouter();
   const { session, signOut } = useAuth();
   const token = session?.token;
-  const [studies, setStudies] = useState<Study[]>([]);
+  const [studies, setStudies] = useState<StudyWithWithdrawalRequest[]>([]);
   const [state, setState] = useState<ListState>('loading');
   const [loadError, setLoadError] = useState('');
+  const [refreshWarning, setRefreshWarning] = useState('');
   const [logoutError, setLogoutError] = useState('');
+  const [submittingStudyId, setSubmittingStudyId] = useState<string | null>(
+    null
+  );
+  const hasLoadedStudies = useRef(false);
 
-  const requestStudies = useCallback(() => {
+  const requestStudies = useCallback(async (): Promise<
+    StudyWithWithdrawalRequest[]
+  > => {
     if (!token) {
-      return Promise.reject(
-        new Error('Sua sessão expirou. Entre novamente.')
-      );
+      throw new Error('Sua sessão expirou. Entre novamente.');
     }
 
-    return getMyStudies(token);
+    const result = await getMyStudies(token);
+    return Promise.all(
+      result.map(async study => ({
+        ...study,
+        withdrawalRequest: await getMyWithdrawalRequest(token, study.studyId),
+      }))
+    );
   }, [token]);
 
-  const showStudies = useCallback((result: Study[]) => {
+  const showStudies = useCallback((result: StudyWithWithdrawalRequest[]) => {
     setStudies(result);
     setState(result.length === 0 ? 'empty' : 'success');
   }, []);
@@ -56,30 +74,84 @@ export default function StudiesScreen() {
 
   const loadStudies = useCallback(async () => {
     setLoadError('');
+    setRefreshWarning('');
     setState('loading');
 
     try {
       showStudies(await requestStudies());
+      hasLoadedStudies.current = true;
     } catch (error) {
+      hasLoadedStudies.current = true;
       showLoadError(error);
     }
   }, [requestStudies, showLoadError, showStudies]);
 
-  useEffect(() => {
-    let active = true;
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
 
-    requestStudies()
-      .then(result => {
-        if (active) showStudies(result);
-      })
-      .catch(error => {
-        if (active) showLoadError(error);
-      });
+      if (!hasLoadedStudies.current) {
+        setState('loading');
+      }
 
-    return () => {
-      active = false;
-    };
-  }, [requestStudies, showLoadError, showStudies]);
+      requestStudies()
+        .then(result => {
+          if (active) {
+            hasLoadedStudies.current = true;
+            setRefreshWarning('');
+            showStudies(result);
+          }
+        })
+        .catch(error => {
+          if (active) {
+            hasLoadedStudies.current = true;
+            showLoadError(error);
+          }
+        });
+
+      return () => {
+        active = false;
+      };
+    }, [requestStudies, showLoadError, showStudies])
+  );
+
+  const handleWithdrawalRequest = useCallback(
+    async (
+      studyId: string,
+      reason: string
+    ): Promise<ParticipantWithdrawalRequestResponse> => {
+      if (!token) throw new Error('Sua sessão expirou. Entre novamente.');
+
+      setSubmittingStudyId(studyId);
+      setRefreshWarning('');
+      try {
+        const request = await requestMyWithdrawal(token, studyId, reason);
+        setStudies(current =>
+          current.map(study =>
+            study.studyId === studyId
+              ? { ...study, withdrawalRequest: request }
+              : study
+          )
+        );
+
+        void requestStudies()
+          .then(result => {
+            hasLoadedStudies.current = true;
+            setRefreshWarning('');
+            showStudies(result);
+          })
+          .catch(error => {
+            setRefreshWarning(
+              `Solicitação enviada, mas não foi possível atualizar a situação: ${getLoadErrorMessage(error)}`
+            );
+          });
+        return request;
+      } finally {
+        setSubmittingStudyId(null);
+      }
+    },
+    [requestStudies, showStudies, token]
+  );
 
   const handleLogout = async () => {
     setLogoutError('');
@@ -100,12 +172,20 @@ export default function StudiesScreen() {
       style={styles.container}
       contentContainerStyle={styles.content}
     >
-      {/* Texto introdutório */}
       <Text style={styles.intro}>
         Acompanhe os estudos clínicos dos quais você participa.
       </Text>
 
-      {/* Estado de carregamento */}
+      {refreshWarning !== '' && (
+        <Text
+          accessibilityRole="alert"
+          style={styles.refreshWarning}
+          testID="studies-refresh-warning"
+        >
+          {refreshWarning}
+        </Text>
+      )}
+
       {state === 'loading' && (
         <View style={styles.loading}>
           <ActivityIndicator
@@ -120,12 +200,14 @@ export default function StudiesScreen() {
         </View>
       )}
 
-      {/* Estudos retornados para a sessão autenticada */}
       {state === 'success' && (
-        <StudyList studies={studies} />
+        <StudyList
+          onRequestWithdrawal={handleWithdrawalRequest}
+          studies={studies}
+          submittingStudyId={submittingStudyId}
+        />
       )}
 
-      {/* Estado de lista vazia */}
       {state === 'empty' && (
         <ScreenState
           title="Nenhum estudo encontrado"
@@ -133,7 +215,6 @@ export default function StudiesScreen() {
         />
       )}
 
-      {/* Estado de erro */}
       {state === 'error' && (
         <ScreenState
           title="Erro ao carregar estudos"
@@ -142,18 +223,6 @@ export default function StudiesScreen() {
         />
       )}
 
-      {/* Espaço reservado para a funcionalidade RF20 */}
-      <View style={styles.withdrawalArea}>
-        <Text style={styles.withdrawalTitle}>
-          Retirada voluntária (RF20)
-        </Text>
-
-        <Text style={styles.withdrawalDescription}>
-          Funcionalidade reservada para implementação futura.
-        </Text>
-      </View>
-
-      {/* Botão de saída */}
       {logoutError !== '' && (
         <Text
           style={styles.logoutError}
@@ -207,26 +276,10 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
 
-  withdrawalArea: {
-    marginTop: 24,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 10,
-    backgroundColor: theme.white,
-  },
-
-  withdrawalTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: theme.navy,
-    marginBottom: 6,
-  },
-
-  withdrawalDescription: {
-    fontSize: 12,
-    color: theme.muted,
-    lineHeight: 18,
+  refreshWarning: {
+    color: theme.danger,
+    fontSize: 13,
+    marginBottom: 12,
   },
 
   logoutButton: {

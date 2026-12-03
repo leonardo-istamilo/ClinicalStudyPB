@@ -12,7 +12,11 @@ import { StudyCard } from '../src/components/StudyCard';
 import { StudyList } from '../src/components/StudyList';
 import StudiesScreen from '../src/app/(participant)/studies';
 import { mockStudies } from '../src/mocks/studies';
-import { getMyStudies } from '../src/services/participantApi';
+import {
+  getMyStudies,
+  getMyWithdrawalRequest,
+} from '../src/services/participantApi';
+import type { ParticipantWithdrawalRequestResponse } from '../src/types/study';
 
 const mockReplace = jest.fn();
 const mockSignOut = jest.fn();
@@ -23,6 +27,10 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({
     replace: mockReplace,
   }),
+  useFocusEffect: (callback: () => void | (() => void)) => {
+    const React = jest.requireActual('react') as typeof import('react');
+    React.useEffect(callback, [callback]);
+  },
 }));
 
 jest.mock('../src/auth/AuthContext', () => ({
@@ -42,15 +50,36 @@ jest.mock('../src/auth/AuthContext', () => ({
 
 jest.mock('../src/services/participantApi', () => ({
   getMyStudies: jest.fn(),
+  getMyWithdrawalRequest: jest.fn(),
 }));
 
 const mockGetMyStudies = jest.mocked(getMyStudies);
+const mockGetMyWithdrawalRequest = jest.mocked(getMyWithdrawalRequest);
+
+function withdrawalRequest(
+  status: ParticipantWithdrawalRequestResponse['status']
+): ParticipantWithdrawalRequestResponse {
+  return {
+    id: 'withdrawal-request-1',
+    studyId: mockStudies[0].studyId,
+    participantId: mockStudies[0].participantId,
+    participantCode: 'P-001',
+    reason: 'Decisão pessoal',
+    status,
+    requestedAt: '2026-12-01T10:00:00Z',
+    requestedById: mockStudies[0].participantId,
+    processedAt: status === 'PENDENTE' ? null : '2026-12-02T10:00:00Z',
+    processedById: status === 'PENDENTE' ? null : 'coordinator-1',
+    cancelledVisits: status === 'EFETIVADA' ? 2 : null,
+  };
+}
 
 describe('Componentes de Estudos', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockSignOut.mockResolvedValue(undefined);
     mockGetMyStudies.mockResolvedValue(mockStudies);
+    mockGetMyWithdrawalRequest.mockResolvedValue(null);
   });
 
   it('deve renderizar os dados do StudyCard', async () => {
@@ -146,13 +175,47 @@ describe('Componentes de Estudos', () => {
     });
   });
 
-  it('deve manter a área reservada para RF20', async () => {
-    const { getByText } = await render(
-      <StudiesScreen />
-    );
+  it('apresenta a ação de retirada para estudo sem solicitação', async () => {
+    const screen = await render(<StudiesScreen />);
+    await screen.findByTestId('studies-list');
 
     expect(
-      getByText('Retirada voluntária (RF20)')
+      screen.getByTestId(`withdrawal-open-${mockStudies[0].studyId}`)
     ).toBeTruthy();
+  });
+
+  it('apresenta a solicitação pendente sem permitir duplicá-la', async () => {
+    mockGetMyWithdrawalRequest.mockImplementation(async (_token, studyId) =>
+      studyId === mockStudies[0].studyId
+        ? withdrawalRequest('PENDENTE')
+        : null
+    );
+
+    const screen = await render(<StudiesScreen />);
+
+    expect(
+      await screen.findByText('Solicitação de retirada pendente de análise.')
+    ).toBeTruthy();
+    expect(
+      screen.queryByTestId(`withdrawal-open-${mockStudies[0].studyId}`)
+    ).toBeNull();
+  });
+
+  it('apresenta os status efetivada e rejeitada sem permitir nova solicitação', async () => {
+    mockGetMyWithdrawalRequest.mockImplementation(async (_token, studyId) =>
+      studyId === mockStudies[0].studyId
+        ? withdrawalRequest('REJEITADA')
+        : withdrawalRequest('EFETIVADA')
+    );
+
+    const screen = await render(<StudiesScreen />);
+
+    expect(
+      await screen.findByText('Solicitação de retirada rejeitada.')
+    ).toBeTruthy();
+    expect(screen.getByText('Retirada efetivada.')).toBeTruthy();
+    expect(
+      screen.queryByTestId(`withdrawal-open-${mockStudies[0].studyId}`)
+    ).toBeNull();
   });
 });

@@ -17,6 +17,10 @@ let mockAuthState: {
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ replace: mockReplace }),
+  useFocusEffect: (callback: () => void | (() => void)) => {
+    const React = jest.requireActual('react') as typeof import('react');
+    React.useEffect(callback, [callback]);
+  },
 }));
 
 jest.mock('../src/auth/AuthContext', () => ({
