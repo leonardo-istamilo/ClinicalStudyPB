@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   ScrollView,
@@ -13,18 +13,73 @@ import { useRouter } from 'expo-router';
 import { useAuth } from '../../auth/AuthContext';
 import { StudyList } from '../../components/StudyList';
 import { ScreenState } from '../../components/ScreenState';
-import { mockStudies } from '../../mocks/studies';
+import { getMyStudies } from '../../services/participantApi';
+import type { Study } from '../../types/study';
 import { theme } from '../../theme';
 
 type ListState = 'success' | 'loading' | 'empty' | 'error';
 
+function getLoadErrorMessage(error: unknown): string {
+  return error instanceof Error && error.message.trim()
+    ? error.message
+    : 'Não foi possível obter seus estudos.';
+}
+
 export default function StudiesScreen() {
   const router = useRouter();
-  const { signOut } = useAuth();
-
-  // Controla o estado atual da tela.
-  const [state, setState] = useState<ListState>('success');
+  const { session, signOut } = useAuth();
+  const token = session?.token;
+  const [studies, setStudies] = useState<Study[]>([]);
+  const [state, setState] = useState<ListState>('loading');
+  const [loadError, setLoadError] = useState('');
   const [logoutError, setLogoutError] = useState('');
+
+  const requestStudies = useCallback(() => {
+    if (!token) {
+      return Promise.reject(
+        new Error('Sua sessão expirou. Entre novamente.')
+      );
+    }
+
+    return getMyStudies(token);
+  }, [token]);
+
+  const showStudies = useCallback((result: Study[]) => {
+    setStudies(result);
+    setState(result.length === 0 ? 'empty' : 'success');
+  }, []);
+
+  const showLoadError = useCallback((error: unknown) => {
+    setLoadError(getLoadErrorMessage(error));
+    setState('error');
+  }, []);
+
+  const loadStudies = useCallback(async () => {
+    setLoadError('');
+    setState('loading');
+
+    try {
+      showStudies(await requestStudies());
+    } catch (error) {
+      showLoadError(error);
+    }
+  }, [requestStudies, showLoadError, showStudies]);
+
+  useEffect(() => {
+    let active = true;
+
+    requestStudies()
+      .then(result => {
+        if (active) showStudies(result);
+      })
+      .catch(error => {
+        if (active) showLoadError(error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [requestStudies, showLoadError, showStudies]);
 
   const handleLogout = async () => {
     setLogoutError('');
@@ -65,9 +120,9 @@ export default function StudiesScreen() {
         </View>
       )}
 
-      {/* Estado de sucesso: lista de estudos fictícios */}
+      {/* Estudos retornados para a sessão autenticada */}
       {state === 'success' && (
-        <StudyList studies={mockStudies} />
+        <StudyList studies={studies} />
       )}
 
       {/* Estado de lista vazia */}
@@ -82,36 +137,9 @@ export default function StudiesScreen() {
       {state === 'error' && (
         <ScreenState
           title="Erro ao carregar estudos"
-          description="Não foi possível obter seus estudos."
-          onRetry={() => setState('success')}
+          description={loadError}
+          onRetry={loadStudies}
         />
-      )}
-
-      {/* Botões para simular os estados durante o desenvolvimento */}
-      {__DEV__ && (
-        <View style={styles.demoArea}>
-          <Text style={styles.demoTitle}>
-            Simulação de estados
-          </Text>
-
-          <View style={styles.demoButtons}>
-            {(['success', 'loading', 'empty', 'error'] as const).map(
-              item => (
-                <TouchableOpacity
-                  key={item}
-                  style={styles.demoButton}
-                  onPress={() => setState(item)}
-                  testID={`state-${item}`}
-                  accessibilityRole="button"
-                >
-                  <Text style={styles.demoButtonText}>
-                    {item}
-                  </Text>
-                </TouchableOpacity>
-              )
-            )}
-          </View>
-        </View>
       )}
 
       {/* Espaço reservado para a funcionalidade RF20 */}
@@ -177,37 +205,6 @@ const styles = StyleSheet.create({
   loadingText: {
     color: theme.muted,
     marginTop: 12,
-  },
-
-  demoArea: {
-    marginTop: 20,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 8,
-  },
-
-  demoTitle: {
-    fontSize: 12,
-    color: theme.muted,
-    marginBottom: 10,
-  },
-
-  demoButtons: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-
-  demoButton: {
-    backgroundColor: theme.pale,
-    padding: 8,
-    borderRadius: 6,
-  },
-
-  demoButtonText: {
-    fontSize: 11,
-    color: theme.tealDark,
   },
 
   withdrawalArea: {

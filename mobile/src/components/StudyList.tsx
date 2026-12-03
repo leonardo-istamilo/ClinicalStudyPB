@@ -13,7 +13,7 @@ export function StudyList({ studies }: Props) {
     <View testID="studies-list">
       {studies.map(study => (
         <StudyCard
-          key={study.id}
+          key={study.studyId}
           study={study}
         />
       ))}

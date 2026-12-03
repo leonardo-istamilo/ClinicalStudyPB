@@ -1,17 +1,22 @@
 
 import React from 'react';
 import {
+  act,
   fireEvent,
   render,
+  waitFor,
 } from '@testing-library/react-native';
+import { ApiNetworkError } from '../src/services/apiErrors';
 
 import { StudyCard } from '../src/components/StudyCard';
 import { StudyList } from '../src/components/StudyList';
 import StudiesScreen from '../src/app/(participant)/studies';
 import { mockStudies } from '../src/mocks/studies';
+import { getMyStudies } from '../src/services/participantApi';
 
 const mockReplace = jest.fn();
 const mockSignOut = jest.fn();
+const mockToken = 'test-participant-token';
 
 // Simula o roteador para não navegar durante os testes.
 jest.mock('expo-router', () => ({
@@ -22,7 +27,11 @@ jest.mock('expo-router', () => ({
 
 jest.mock('../src/auth/AuthContext', () => ({
   useAuth: () => ({
-    session: null,
+    session: {
+      token: mockToken,
+      type: 'Bearer',
+      expiresAt: '2027-01-01T00:00:00Z',
+    },
     isLoading: false,
     sessionError: null,
     signIn: jest.fn(),
@@ -31,10 +40,17 @@ jest.mock('../src/auth/AuthContext', () => ({
   }),
 }));
 
+jest.mock('../src/services/participantApi', () => ({
+  getMyStudies: jest.fn(),
+}));
+
+const mockGetMyStudies = jest.mocked(getMyStudies);
+
 describe('Componentes de Estudos', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockSignOut.mockResolvedValue(undefined);
+    mockGetMyStudies.mockResolvedValue(mockStudies);
   });
 
   it('deve renderizar os dados do StudyCard', async () => {
@@ -43,11 +59,9 @@ describe('Componentes de Estudos', () => {
     );
 
     expect(getByText(mockStudies[0].title)).toBeTruthy();
-    expect(getByText(mockStudies[0].status)).toBeTruthy();
-
-    expect(
-      getByText(`Código: ${mockStudies[0].code}`)
-    ).toBeTruthy();
+    expect(getByText('Em execução')).toBeTruthy();
+    expect(getByText(mockStudies[0].objective)).toBeTruthy();
+    expect(getByText('Período: 01/10/2026 a 01/10/2027')).toBeTruthy();
   });
 
   it('deve renderizar a lista de estudos', async () => {
@@ -56,71 +70,80 @@ describe('Componentes de Estudos', () => {
     );
 
     expect(getByTestId('studies-list')).toBeTruthy();
-    expect(getByTestId('study-card-1')).toBeTruthy();
-    expect(getByTestId('study-card-2')).toBeTruthy();
+    expect(getByTestId(`study-card-${mockStudies[0].studyId}`)).toBeTruthy();
+    expect(getByTestId(`study-card-${mockStudies[1].studyId}`)).toBeTruthy();
   });
 
-  it('deve renderizar o estado de carregamento', async () => {
-    const { getByTestId, getByText } = await render(
-      <StudiesScreen />
+  it('mostra carregamento enquanto consulta os estudos autenticados', async () => {
+    let resolveStudies!: (studies: typeof mockStudies) => void;
+    mockGetMyStudies.mockReturnValue(
+      new Promise(resolve => {
+        resolveStudies = resolve;
+      })
     );
 
-    await fireEvent.press(
-      getByTestId('state-loading')
-    );
+    const screen = await render(<StudiesScreen />);
 
-    expect(
-      getByText('Carregando estudos...')
-    ).toBeTruthy();
+    expect(screen.getByTestId('studies-loading')).toBeTruthy();
+    expect(mockGetMyStudies).toHaveBeenCalledWith(mockToken);
+
+    await act(async () => {
+      resolveStudies(mockStudies);
+    });
+    expect(await screen.findByTestId('studies-list')).toBeTruthy();
   });
 
-  it('deve renderizar o estado vazio', async () => {
-    const { getByTestId, getByText } = await render(
-      <StudiesScreen />
-    );
+  it('mostra o estado vazio quando a API não retorna estudos', async () => {
+    mockGetMyStudies.mockResolvedValueOnce([]);
 
-    await fireEvent.press(
-      getByTestId('state-empty')
-    );
+    const screen = await render(<StudiesScreen />);
 
-    expect(
-      getByText('Nenhum estudo encontrado')
-    ).toBeTruthy();
+    expect(await screen.findByText('Nenhum estudo encontrado')).toBeTruthy();
+    expect(screen.queryByTestId('studies-list')).toBeNull();
   });
 
-  it('deve renderizar o estado de erro e tentar novamente', async () => {
-    const { getByTestId, getByText } = await render(
-      <StudiesScreen />
-    );
+  it('apresenta erro de rede e permite tentar novamente', async () => {
+    mockGetMyStudies.mockRejectedValueOnce(new ApiNetworkError());
 
-    await fireEvent.press(
-      getByTestId('state-error')
-    );
+    const screen = await render(<StudiesScreen />);
 
     expect(
-      getByText('Erro ao carregar estudos')
+      await screen.findByText(
+        'Não foi possível conectar à API. Verifique sua conexão e tente novamente.'
+      )
     ).toBeTruthy();
 
-    await fireEvent.press(
-      getByTestId('retry-button')
+    await fireEvent.press(screen.getByTestId('retry-button'));
+
+    expect(await screen.findByTestId('studies-list')).toBeTruthy();
+    expect(mockGetMyStudies).toHaveBeenCalledTimes(2);
+  });
+
+  it('informa quando o participante encerrou sua participação no estudo', async () => {
+    const screen = await render(
+      <StudyCard
+        study={{
+          ...mockStudies[0],
+          withdrawn: true,
+          withdrawnAt: '2026-11-15T09:00:00Z',
+        }}
+      />
     );
 
-    expect(
-      getByTestId('studies-list')
-    ).toBeTruthy();
+    expect(screen.getByText('Em execução')).toBeTruthy();
+    expect(screen.getByText('Participação encerrada')).toBeTruthy();
   });
 
   it('deve permitir sair da conta', async () => {
-    const { getByTestId } = await render(
-      <StudiesScreen />
-    );
+    const screen = await render(<StudiesScreen />);
+    await screen.findByTestId('studies-list');
 
-    await fireEvent.press(
-      getByTestId('logout-button')
-    );
+    await fireEvent.press(screen.getByTestId('logout-button'));
 
-    expect(mockSignOut).toHaveBeenCalledTimes(1);
-    expect(mockReplace).toHaveBeenCalledWith('/');
+    await waitFor(() => {
+      expect(mockSignOut).toHaveBeenCalledTimes(1);
+      expect(mockReplace).toHaveBeenCalledWith('/');
+    });
   });
 
   it('deve manter a área reservada para RF20', async () => {

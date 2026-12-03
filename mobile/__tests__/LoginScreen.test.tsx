@@ -38,6 +38,10 @@ jest.mock('../src/services/authStorage', () => ({
   saveAuthSession: jest.fn(),
 }));
 
+jest.mock('../src/services/participantApi', () => ({
+  getMyStudies: jest.fn().mockResolvedValue([]),
+}));
+
 const mockedReadSession =
   readAuthSession as jest.MockedFunction<typeof readAuthSession>;
 const mockedSaveSession =
@@ -229,7 +233,7 @@ describe('LoginScreen', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByTestId('studies-list')).toBeTruthy();
+      expect(screen.getByText('Nenhum estudo encontrado')).toBeTruthy();
     });
     await fireEvent.press(screen.getByTestId('logout-button'));
 
@@ -237,7 +241,7 @@ describe('LoginScreen', () => {
       expect(mockedClearSession).toHaveBeenCalledTimes(1);
       expect(mockReplace).toHaveBeenCalledWith('/');
     });
-    expect(screen.queryByTestId('studies-list')).toBeNull();
+    expect(screen.queryByText('Nenhum estudo encontrado')).toBeNull();
   });
 
   it('rejeita e-mail com formato inválido sem chamar a API', async () => {

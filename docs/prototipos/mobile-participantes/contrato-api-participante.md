@@ -1,4 +1,4 @@
-# Portal do Participante — Campos, estados e proposta de contrato de API
+# Portal do Participante — Campos, estados e contrato de API
 
 **Task:** #3701 — Alinhamento de campos e estados das telas mobile ao protótipo  
 **Referência visual:** `docs/prototipos/mobile-participantes`  
@@ -57,9 +57,9 @@ O backend permite CORS local para `http://localhost:8081`, além das origens con
 
 ## 1. Objetivo e escopo
 
-Este documento registra os campos que o aplicativo mobile deverá apresentar nas telas **Meus Estudos** e **Minhas Visitas**, os estados de interface e uma **proposta inicial** de dados para futura integração com a API.
+Este documento registra a proposta de campos visíveis para as telas **Meus Estudos** e **Minhas Visitas**, os estados de interface e o contrato de backend efetivamente utilizado pela integração mobile de Meus Estudos.
 
-É uma definição para alinhamento entre mobile, produto e backend; **não descreve endpoints já implementados nem um contrato aprovado**. A task #3701 estará concluída quando a lista de campos e estados for revisada e aprovada, e o registro for incluído ou referenciado no PBI correspondente no Azure DevOps.
+O endpoint de Meus Estudos está implementado no backend e é protegido por JWT. A proposta visual da task #3701 ainda precisa de revisão e aprovação; em particular, o endpoint atual não retorna o responsável do estudo.
 
 ## 2. Tela Meus Estudos
 
@@ -67,39 +67,46 @@ Este documento registra os campos que o aplicativo mobile deverá apresentar nas
 
 | Campo visível | Significado | Obrigatório na interface? | Situação no mobile |
 | --- | --- | --- | --- |
-| Título | Nome do estudo clínico | Sim | Já exibido nos cards fictícios |
-| Status | Situação do estudo | Sim | Já exibido nos cards fictícios |
-| Responsável | Pessoa ou equipe responsável | Sim, conforme definição da task | **Pendente de inclusão visual** |
-| Período | Data inicial e final do estudo | Sim, conforme definição da task | **Pendente de inclusão visual** |
+| Título | Nome do estudo clínico (`title`) | Sim | Exibido com dados da API |
+| Status | Situação do estudo (`studyStatus`) | Sim | Exibido em português |
+| Objetivo | Objetivo do estudo (`objective`) | Sim | Exibido com dados da API |
+| Período | Data inicial e final (`startDate`, `endDate`) | Sim | Exibido em `DD/MM/AAAA` |
+| Participação encerrada | Indica retirada do participante (`withdrawn`) | Quando aplicável | Exibida quando `true` |
+| Responsável | Pessoa ou equipe responsável | Proposto na task #3701 | Não retornado pelo endpoint atual |
 
-Atualmente os mocks também possuem `id`, `code` e `description`. Esses campos podem permanecer como auxiliares, mas **não substituem** responsável e período.
+O mobile não inventa código nem responsável: esses valores não fazem parte da resposta atual de `GET /api/me/studies`.
 
-### Proposta de representação futura da API
+### Contrato implementado: `GET /api/me/studies`
+
+Requer `Authorization: Bearer <jwt>` de um usuário `PARTICIPANTE`. O backend identifica o participante pelo usuário autenticado, ordena os vínculos do mais recente para o mais antigo e retorna uma lista vazia quando não há estudos vinculados. Registros com participação encerrada permanecem na lista com `withdrawn=true`.
 
 ```json
-{
-  "id": "1",
-  "titulo": "Estudo Clínico de Diabetes",
-  "status": "EM_ANDAMENTO",
-  "responsavel": "Equipe de Pesquisa Clínica",
-  "dataInicio": "2026-10-01",
-  "dataFim": "2026-12-31"
-}
+[
+  {
+    "participantId": "<uuid>",
+    "studyId": "<uuid>",
+    "title": "Estudo Clínico de Diabetes",
+    "objective": "Avaliar o acompanhamento de participantes com diabetes.",
+    "studyStatus": "EXECUCAO",
+    "startDate": "2026-10-01",
+    "endDate": "2027-10-01",
+    "includedAt": "2026-11-01T10:00:00Z",
+    "withdrawn": false,
+    "withdrawnAt": null
+  }
+]
 ```
 
-- Datas sugeridas em `AAAA-MM-DD`; confirmar formato e eventual presença de horário.
-- `dataFim` poderá ser `null` **se a equipe confirmar** que há estudos sem término definido.
-- Valores de status **propostos**, sujeitos a validação: `EM_ANDAMENTO`, `CONCLUIDO`, `SUSPENSO`.
-- Os nomes acima são uma proposta de contrato. No mobile atual, a tipagem usa nomes em inglês, como `title`, `status`, `code` e `description`; será necessário mapear o retorno da API quando o contrato for aprovado.
+Os valores de `studyStatus` definidos pelo backend são `PLANEJAMENTO`, `RECRUTAMENTO`, `EXECUCAO` e `ENCERRADO`; o mobile os apresenta como “Em planejamento”, “Em recrutamento”, “Em execução” e “Encerrado”. A retirada é apresentada separadamente do status do estudo.
 
 ### Estados de interface
 
 | Estado | Comportamento esperado | Implementação atual |
 | --- | --- | --- |
-| Carregando | Indicador e mensagem de carregamento | Simulado |
-| Sucesso | Lista de cards de estudos | Mock local |
-| Vazio | Mensagem de nenhum estudo vinculado | Simulado |
-| Erro | Mensagem de falha e tentativa novamente | Simulado |
+| Carregando | Indicador e mensagem de carregamento | Consulta à API |
+| Sucesso | Lista de cards de estudos | Resposta de `GET /api/me/studies` |
+| Vazio | Mensagem de nenhum estudo vinculado | Resposta `[]` da API |
+| Erro | Mensagem de falha e tentativa novamente | Erros HTTP/rede da API |
 
 ## 3. Tela Minhas Visitas
 
@@ -145,8 +152,10 @@ A tela separa **Próximas visitas** e **Histórico de visitas**. O campo `estudo
 
 - [ ] Aprovar os campos exibidos nos cards de estudo: título, status, responsável e período.
 - [ ] Aprovar os campos exibidos nas visitas: nome, data e situação.
-- [ ] Confirmar nomes, tipos, nulidade e formatos dos campos retornados pela API.
-- [ ] Confirmar os valores permitidos de status e situação.
+- [x] Confirmar nomes, tipos e formatos dos campos de `GET /api/me/studies` no backend.
+- [x] Confirmar os valores de `studyStatus` definidos pelo backend.
+- [ ] Decidir se o responsável deve ser incluído no endpoint de Meus Estudos ou removido da proposta visual.
+- [ ] Confirmar nomes, tipos, nulidade, formatos e valores da API de visitas.
 - [ ] Definir data vs. data/hora e regras de formatação.
 - [ ] Definir a regra para separar próximas visitas e histórico.
 - [x] Disponibilizar carregamento em visitas para o QA #3705; ligar ao ciclo da API na integração futura.
