@@ -335,7 +335,7 @@ Authorization: Bearer <jwt>
 - `POST /api/auth/login`
 - `GET /api/auth/me`
 
-Enquanto a Task #3695 não integra o cliente HTTP, o app continua usando `mockAuth.ts`. O usuário participante acima é criado pelo `DataSeeder` quando `SEED_ENABLED=true` e `SEED_PASSWORD` corresponde à senha usada no login.
+O cliente HTTP e o serviço de autenticação estão implementados em `src/services/apiClient.ts` e `src/services/authApi.ts`. A tela de login ainda usa `mockAuth.ts` até a integração da interface nas próximas tasks. O usuário participante acima é criado pelo `DataSeeder` quando `SEED_ENABLED=true` e `SEED_PASSWORD` corresponde à senha usada no login.
 
 ---
 
@@ -374,6 +374,8 @@ O módulo utiliza **Jest** e **React Native Testing Library** para verificar com
 | Arquivo | Objetivo |
 |---|---|
 | `LoginScreen.test.tsx` | Validar campos, mensagens de erro e navegação após login |
+| `AuthApi.test.ts` | Validar chamadas reais do serviço de autenticação usando `fetch` mockado |
+| `ApiConfig.test.ts` | Validar URL base e rotas da API |
 | `StudyComponents.test.tsx` | Testar componentes relacionados aos estudos |
 | `VisitComponents.test.tsx` | Testar componentes relacionados às visitas |
 | `ScreenState.test.tsx` | Verificar estados de interface e interações |
@@ -389,39 +391,35 @@ npm test
 Para executar os testes com cobertura, no modo de integração contínua:
 
 ```bash
-npm run test:ci
+npm run test:ci -- --runInBand
 ```
 
-Para executar apenas os testes do login:
+Para executar apenas os testes de cliente HTTP/autenticação:
+
+```bash
+npx jest AuthApi.test.ts ApiConfig.test.ts --runInBand --ci
+```
+
+Para executar apenas os testes da tela de login demonstrativa:
 
 ```bash
 npx jest LoginScreen.test.tsx --runInBand
 ```
 
-### Resultado da última execução registrada
+### Resultado da execução local mais recente
 
 | Indicador | Resultado |
 |---|---|
-| Suítes de teste | 4 aprovadas |
-| Testes automatizados | 21 aprovados |
-| Cobertura de linhas | 90% |
-| Cobertura de instruções | 88,88% |
-| Cobertura de ramificações | 82,25% |
+| Suítes de teste | 6 aprovadas |
+| Testes automatizados | 32 aprovados |
+| Cobertura de linhas | 89,91% |
+| Cobertura de instruções | 87,2% |
+| Cobertura de ramificações | 76,47% |
 | Cobertura de funções | 90,9% |
 
-Esses resultados representam uma execução local realizada durante o desenvolvimento e podem mudar após novas alterações.
+Comando: `npm run test:ci -- --runInBand`. Os testes de autenticação usam `fetch` mockado e não dependem de a API ou o banco estarem ativos. Os resultados podem mudar após novas alterações.
 
-### Observação sobre os testes
-
-Durante a execução dos testes do login, foram registrados avisos do React relacionados a chamadas sobrepostas de `act()`.
-
-Apesar desses avisos, os 21 testes foram aprovados na execução registrada.
-
-A investigação e eliminação desses avisos permanecem como uma oportunidade de melhoria na configuração dos testes.
-
-Além disso, o arquivo `mockAuth.ts` apresenta cobertura inferior à dos componentes, pois os testes da tela de login substituem a função de autenticação por um mock do Jest.
-
-Testes diretos do serviço poderão ser adicionados para ampliar essa cobertura.
+O teste do serviço HTTP substitui `fetch` por respostas controladas; ele verifica o contrato e o tratamento de erros sem depender de backend ou rede. Isso não substitui a validação manual contra a API em execução.
 
 ---
 
@@ -470,7 +468,9 @@ A arquitetura atual foi organizada para permitir a substituição gradual dos da
 
 | Funcionalidade | Implementação atual | Integração real |
 |---|---|---|
-| Login | Serviço de autenticação simulado | Pendente |
+| Cliente HTTP | `apiRequest` com URL de ambiente, Bearer e erros tipados | Implementado; chamado pelos serviços mobile |
+| Serviço de login | `login` chama `POST /api/auth/login` e retorna `LoginResponse`; `getCurrentUser` chama `GET /api/auth/me` | Implementado e coberto com `fetch` mockado |
+| Tela de login | Serviço de autenticação simulado | Pendente de conexão com o serviço real |
 | Estudos do participante | Dados mockados | Pendente |
 | Próximas visitas | Dados mockados | Pendente |
 | Histórico de visitas | Dados mockados | Pendente |
@@ -519,8 +519,8 @@ As principais pendências são:
 - Substituir os dados simulados de visitas por informações retornadas pela API.
 - Validar definitivamente o contrato de dados com a equipe de backend.
 - Ampliar os testes dos serviços e das integrações.
-- Investigar os avisos de `act()` apresentados na suíte de testes.
 - Ampliar a validação para dispositivos físicos e outras versões de Android/iOS; as duas telas foram verificadas no Android 15 emulado no QA #3705.
+- Testar login e consulta `/api/auth/me` contra a API e banco em execução.
 
 As tasks **#3694, #3695, #3697 e #3698** foram identificadas para continuidade das funcionalidades dependentes do backend, conforme o planejamento da equipe.
 
