@@ -13,6 +13,16 @@ interface ApiRequestOptions {
   signal?: AbortSignal;
 }
 
+type UnauthorizedListener = (token: string) => void;
+const unauthorizedListeners = new Set<UnauthorizedListener>();
+
+export function subscribeToUnauthorized(listener: UnauthorizedListener): () => void {
+  unauthorizedListeners.add(listener);
+  return () => {
+    unauthorizedListeners.delete(listener);
+  };
+}
+
 export async function apiRequest<T>(
   path: string,
   options: ApiRequestOptions = {}
@@ -45,6 +55,11 @@ export async function apiRequest<T>(
     }
 
     throw new ApiNetworkError();
+  }
+
+  const rejectedToken = options.token;
+  if (response.status === 401 && rejectedToken) {
+    unauthorizedListeners.forEach(listener => listener(rejectedToken));
   }
 
   await assertApiResponse(response);

@@ -12,6 +12,7 @@ import {
   ApiHttpError,
   ApiNetworkError,
 } from '../services/apiErrors';
+import { subscribeToUnauthorized } from '../services/apiClient';
 import {
   getCurrentUser,
   login,
@@ -61,6 +62,22 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [sessionError, setSessionError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!session) return;
+    let invalidated = false;
+
+    return subscribeToUnauthorized(token => {
+      // A late response for a previous token must not terminate a new login.
+      if (token !== session.token || invalidated) return;
+      invalidated = true;
+      setSession(null);
+      setSessionError('Sua sessão expirou. Entre novamente.');
+      void clearAuthSession().catch(error => {
+        setSessionError(getSessionErrorMessage(error));
+      });
+    });
+  }, [session]);
 
   useEffect(() => {
     let active = true;
