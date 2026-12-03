@@ -8,13 +8,11 @@ import {
 } from '@testing-library/react-native';
 
 import LoginScreen from '../src/app/index';
-
-import {
-  AuthenticationError,
-  mockLogin,
-} from '../src/services/mockAuth';
+import { ApiHttpError, ApiNetworkError } from '../src/services/apiErrors';
+import type { LoginResponse } from '../src/types/auth';
 
 const mockReplace = jest.fn();
+const mockSignIn = jest.fn();
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({
@@ -22,13 +20,30 @@ jest.mock('expo-router', () => ({
   }),
 }));
 
-jest.mock('../src/services/mockAuth', () => ({
-  ...jest.requireActual('../src/services/mockAuth'),
-  mockLogin: jest.fn(),
+jest.mock('../src/auth/AuthContext', () => ({
+  useAuth: () => ({
+    session: null,
+    isLoading: false,
+    sessionError: null,
+    signIn: mockSignIn,
+    signOut: jest.fn(),
+    clearSessionError: jest.fn(),
+  }),
 }));
 
-const mockedLogin =
-  mockLogin as jest.MockedFunction<typeof mockLogin>;
+const loginResponse: LoginResponse = {
+  token: 'test-token',
+  type: 'Bearer',
+  expiresAt: '2026-12-03T12:00:00Z',
+  user: {
+    id: 'b6b52147-b42d-4c93-bceb-a932588c8f73',
+    name: 'Demo PARTICIPANTE',
+    email: 'participante@clinicalstudypb.local',
+    role: 'PARTICIPANTE',
+    active: true,
+    createdAt: '2026-12-03T08:00:00Z',
+  },
+};
 
 describe('LoginScreen', () => {
   beforeEach(() => {
@@ -57,7 +72,7 @@ describe('LoginScreen', () => {
       screen.getByText('Preencha o e-mail e a senha.')
     ).toBeTruthy();
 
-    expect(mockedLogin).not.toHaveBeenCalled();
+    expect(mockSignIn).not.toHaveBeenCalled();
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
@@ -80,22 +95,22 @@ describe('LoginScreen', () => {
       screen.getByText('Informe um e-mail válido.')
     ).toBeTruthy();
 
-    expect(mockedLogin).not.toHaveBeenCalled();
+    expect(mockSignIn).not.toHaveBeenCalled();
   });
 
   it('deve navegar com login válido', async () => {
-    mockedLogin.mockResolvedValueOnce(undefined);
+    mockSignIn.mockResolvedValueOnce(loginResponse);
 
     const screen = await render(<LoginScreen />);
 
     await fireEvent.changeText(
       screen.getByTestId('login-email'),
-      'participante@exemplo.com'
+      'participante@clinicalstudypb.local'
     );
 
     await fireEvent.changeText(
       screen.getByTestId('login-password'),
-      'senha123'
+      'Senha@123'
     );
 
     await fireEvent.press(screen.getByTestId('login-button'));
@@ -106,34 +121,36 @@ describe('LoginScreen', () => {
       );
     });
 
-    expect(mockedLogin).toHaveBeenCalledWith(
-      'participante@exemplo.com',
-      'senha123'
+    expect(mockSignIn).toHaveBeenCalledWith(
+      {
+        email: 'participante@clinicalstudypb.local',
+        password: 'Senha@123',
+      }
     );
   });
 
   it('deve permanecer no login com credenciais inválidas', async () => {
-    mockedLogin.mockRejectedValueOnce(
-      new AuthenticationError('invalid_credentials')
+    mockSignIn.mockRejectedValueOnce(
+      new ApiHttpError(401, 'E-mail ou senha inválidos.')
     );
 
     const screen = await render(<LoginScreen />);
 
     await fireEvent.changeText(
       screen.getByTestId('login-email'),
-      'errado@exemplo.com'
+      'participante@clinicalstudypb.local'
     );
 
     await fireEvent.changeText(
       screen.getByTestId('login-password'),
-      'senhaerrada'
+      'senha-incorreta'
     );
 
     await fireEvent.press(screen.getByTestId('login-button'));
 
     await waitFor(() => {
       expect(
-        screen.getByText('E-mail ou senha incorretos.')
+        screen.getByText('E-mail ou senha inválidos.')
       ).toBeTruthy();
     });
 
@@ -141,20 +158,18 @@ describe('LoginScreen', () => {
   });
 
   it('deve mostrar mensagem em caso de falha de rede', async () => {
-    mockedLogin.mockRejectedValueOnce(
-      new AuthenticationError('network')
-    );
+    mockSignIn.mockRejectedValueOnce(new ApiNetworkError());
 
     const screen = await render(<LoginScreen />);
 
     await fireEvent.changeText(
       screen.getByTestId('login-email'),
-      'rede@exemplo.com'
+      'participante@clinicalstudypb.local'
     );
 
     await fireEvent.changeText(
       screen.getByTestId('login-password'),
-      'senha123'
+      'Senha@123'
     );
 
     await fireEvent.press(screen.getByTestId('login-button'));
@@ -162,7 +177,7 @@ describe('LoginScreen', () => {
     await waitFor(() => {
       expect(
         screen.getByText(
-          'Não foi possível conectar ao servidor. Tente novamente.'
+          'Não foi possível conectar à API. Verifique sua conexão e tente novamente.'
         )
       ).toBeTruthy();
     });

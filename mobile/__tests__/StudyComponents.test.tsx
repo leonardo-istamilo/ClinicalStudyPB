@@ -11,6 +11,7 @@ import StudiesScreen from '../src/app/(participant)/studies';
 import { mockStudies } from '../src/mocks/studies';
 
 const mockReplace = jest.fn();
+const mockSignOut = jest.fn();
 
 // Simula o roteador para não navegar durante os testes.
 jest.mock('expo-router', () => ({
@@ -19,9 +20,21 @@ jest.mock('expo-router', () => ({
   }),
 }));
 
+jest.mock('../src/auth/AuthContext', () => ({
+  useAuth: () => ({
+    session: null,
+    isLoading: false,
+    sessionError: null,
+    signIn: jest.fn(),
+    signOut: mockSignOut,
+    clearSessionError: jest.fn(),
+  }),
+}));
+
 describe('Componentes de Estudos', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockSignOut.mockResolvedValue(undefined);
   });
 
   it('deve renderizar os dados do StudyCard', async () => {
@@ -106,6 +119,7 @@ describe('Componentes de Estudos', () => {
       getByTestId('logout-button')
     );
 
+    expect(mockSignOut).toHaveBeenCalledTimes(1);
     expect(mockReplace).toHaveBeenCalledWith('/');
   });
 

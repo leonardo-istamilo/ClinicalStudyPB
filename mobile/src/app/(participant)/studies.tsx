@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
+import { useAuth } from '../../auth/AuthContext';
 import { StudyList } from '../../components/StudyList';
 import { ScreenState } from '../../components/ScreenState';
 import { mockStudies } from '../../mocks/studies';
@@ -19,13 +20,24 @@ type ListState = 'success' | 'loading' | 'empty' | 'error';
 
 export default function StudiesScreen() {
   const router = useRouter();
+  const { signOut } = useAuth();
 
   // Controla o estado atual da tela.
   const [state, setState] = useState<ListState>('success');
+  const [logoutError, setLogoutError] = useState('');
 
-  // Logout provisório até a implementação da autenticação.
-  const handleLogout = () => {
-    router.replace('/');
+  const handleLogout = async () => {
+    setLogoutError('');
+    try {
+      await signOut();
+      router.replace('/');
+    } catch (error) {
+      setLogoutError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível encerrar a sessão. Tente novamente.'
+      );
+    }
   };
 
   return (
@@ -114,6 +126,16 @@ export default function StudiesScreen() {
       </View>
 
       {/* Botão de saída */}
+      {logoutError !== '' && (
+        <Text
+          style={styles.logoutError}
+          accessibilityRole="alert"
+          testID="logout-error"
+        >
+          {logoutError}
+        </Text>
+      )}
+
       <TouchableOpacity
         onPress={handleLogout}
         style={styles.logoutButton}
@@ -220,5 +242,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: theme.teal,
+  },
+
+  logoutError: {
+    marginTop: 16,
+    color: theme.danger,
+    textAlign: 'center',
   },
 });

@@ -4,7 +4,7 @@ Aplicativo mobile do sistema **ClinicalStudyPB**, desenvolvido para permitir que
 
 O módulo utiliza **React Native, Expo, Expo Router e TypeScript**.
 
-Atualmente, o aplicativo possui telas de autenticação, listagem de estudos e acompanhamento de visitas. **Estado verificado em 23/11/2026:** a implementação ainda utiliza dados e autenticação simulados, apesar de o backend já possuir `GET /api/me/studies` e `GET /api/me/visits`. As Tasks de autenticação/integração mobile e QA foram transferidas da Sprint 3 para a Sprint 4. Ver [Release 2](../releases/release2/README.md).
+O aplicativo possui autenticação contra a API, proteção da área do participante e telas de estudos e visitas. **Estado verificado em 03/12/2026:** no Android/iOS, a sessão usa Expo SecureStore; no Expo Web, usa `sessionStorage`, que não oferece a mesma proteção do armazenamento nativo. Estudos e visitas ainda usam dados simulados; a integração com `GET /api/me/studies` e `GET /api/me/visits` continua pendente. Ver [Release 2](../releases/release2/README.md).
 
 ## Sumário
 
@@ -15,7 +15,7 @@ Atualmente, o aplicativo possui telas de autenticação, listagem de estudos e a
 5. [Instalação e Execução](#instalação-e-execução)
 6. [Configuração da API](#configuração-da-api)
 7. [Contrato de autenticação](#contrato-de-autenticação)
-8. [Autenticação de Demonstração](#autenticação-de-demonstração)
+8. [Sessão e logout](#sessão-e-logout)
 9. [Testes Automatizados](#testes-automatizados)
 10. [Testes Manuais](#testes-manuais)
 11. [Padronização Visual](#padronização-visual)
@@ -35,6 +35,7 @@ O módulo mobile utiliza as seguintes tecnologias:
 | React | 19.3.0 — Construção de componentes |
 | Expo | SDK 58 — Ambiente de desenvolvimento e execução |
 | Expo Router | Navegação baseada em arquivos |
+| Expo SecureStore | Armazenamento protegido da sessão em Android/iOS |
 | TypeScript | Tipagem estática e organização do código |
 | Jest | Execução dos testes automatizados |
 | React Native Testing Library | 14.1.0 — Testes de componentes e interações |
@@ -53,17 +54,18 @@ A tela inicial disponibiliza um formulário de autenticação com campos de e-ma
 
 - Validação de preenchimento obrigatório.
 - Validação do formato do e-mail.
-- Tratamento de credenciais inválidas.
-- Simulação de falhas de conexão.
+- Autenticação por `POST /api/auth/login` e confirmação da sessão restaurada por `GET /api/auth/me`.
+- Tratamento de credenciais inválidas, erros HTTP e falhas de rede.
 - Indicador de carregamento durante a tentativa de login.
 - Bloqueio de novas tentativas enquanto a autenticação está em processamento.
-- Navegação para a tela **Meus Estudos** após autenticação simulada bem-sucedida.
+- Navegação para **Meus Estudos** após autenticação bem-sucedida.
+- Proteção das rotas do participante e logout que remove a sessão.
 
-A lógica demonstrativa está implementada no arquivo:
+Os serviços e o estado de sessão estão em:
 
-`src/services/mockAuth.ts`
-
-**Importante:** o login ainda não realiza autenticação contra o backend. O serviço atual é utilizado exclusivamente para desenvolvimento e testes.
+- `src/services/authApi.ts`
+- `src/services/authStorage.ts`
+- `src/auth/AuthContext.tsx`
 
 ### 2. Meus Estudos
 
@@ -154,6 +156,10 @@ mobile/
 │   │       ├── studies.tsx
 │   │       └── visits.tsx
 │   │
+│   ├── auth/
+│   │   ├── AuthContext.tsx
+│   │   └── ParticipantRouteGuard.tsx
+│   │
 │   ├── components/
 │   │   ├── ScreenState.tsx
 │   │   ├── StudyCard.tsx
@@ -166,6 +172,10 @@ mobile/
 │   │   └── visits.ts
 │   │
 │   ├── services/
+│   │   ├── apiClient.ts
+│   │   ├── apiErrors.ts
+│   │   ├── authApi.ts
+│   │   ├── authStorage.ts
 │   │   └── mockAuth.ts
 │   │
 │   ├── types/
@@ -335,33 +345,24 @@ Authorization: Bearer <jwt>
 - `POST /api/auth/login`
 - `GET /api/auth/me`
 
-O cliente HTTP e o serviço de autenticação estão implementados em `src/services/apiClient.ts` e `src/services/authApi.ts`. A tela de login ainda usa `mockAuth.ts` até a integração da interface nas próximas tasks. O usuário participante acima é criado pelo `DataSeeder` quando `SEED_ENABLED=true` e `SEED_PASSWORD` corresponde à senha usada no login.
+O cliente HTTP e o serviço de autenticação estão implementados em `src/services/apiClient.ts` e `src/services/authApi.ts`. O usuário participante acima é criado pelo `DataSeeder` quando `SEED_ENABLED=true` e `SEED_PASSWORD` corresponde à senha usada no login.
 
 ---
 
-## Autenticação de Demonstração
+## Sessão e logout
 
-Enquanto a autenticação real não está integrada ao backend, o aplicativo utiliza um serviço de login simulado.
+No Android e iOS, o token e sua validade são persistidos com `expo-secure-store`. Na inicialização, o app verifica a validade local e consulta `GET /api/auth/me`; token expirado ou rejeitado é removido. A expiração também é monitorada enquanto o app está aberto.
 
-### Credenciais válidas
+No Expo Web, a sessão usa `sessionStorage`, pois SecureStore não oferece armazenamento equivalente no navegador. Esse fallback é limitado à aba e **não tem a mesma proteção do armazenamento nativo**; não use tokens web em ambientes compartilhados ou de produção.
 
-| Campo | Valor |
+Todas as telas do grupo `(participant)` exigem sessão de usuário ativo com perfil `PARTICIPANTE`. **Sair da conta** remove a sessão persistida e retorna ao login; tentar voltar para uma rota protegida sem sessão redireciona novamente.
+
+Para o ambiente local, use a conta fictícia criada pelo backend:
+
+| Campo | Valor local padrão |
 |---|---|
-| E-mail | `participante@exemplo.com` |
-| Senha | `senha123` |
-
-Ao informar as credenciais corretas, o usuário é encaminhado para a tela **Meus Estudos**.
-
-### Simulação de falhas
-
-| Cenário | E-mail | Senha |
-|---|---|---|
-| Credenciais inválidas | `errado@exemplo.com` | `senhaerrada` |
-| Falha de rede | `rede@exemplo.com` | `senha123` |
-
-O e-mail `rede@exemplo.com` é utilizado para simular uma falha de comunicação.
-
-**Atenção:** essas credenciais são fictícias e não devem ser utilizadas como mecanismo de autenticação em produção. O fluxo demonstrativo não representa uma sessão autenticada real.
+| E-mail | `participante@clinicalstudypb.local` |
+| Senha | Valor de `SEED_PASSWORD` (`Senha@123` por padrão) |
 
 ---
 
@@ -376,6 +377,9 @@ O módulo utiliza **Jest** e **React Native Testing Library** para verificar com
 | `LoginScreen.test.tsx` | Validar campos, mensagens de erro e navegação após login |
 | `AuthApi.test.ts` | Validar chamadas reais do serviço de autenticação usando `fetch` mockado |
 | `ApiConfig.test.ts` | Validar URL base e rotas da API |
+| `AuthStorage.test.ts` | Validar persistência e remoção pelo SecureStore |
+| `AuthContext.test.tsx` | Validar restauração, expiração, login e logout da sessão |
+| `ParticipantRouteGuard.test.tsx` | Validar bloqueio de rotas sem sessão e após logout |
 | `StudyComponents.test.tsx` | Testar componentes relacionados aos estudos |
 | `VisitComponents.test.tsx` | Testar componentes relacionados às visitas |
 | `ScreenState.test.tsx` | Verificar estados de interface e interações |
@@ -397,10 +401,10 @@ npm run test:ci -- --runInBand
 Para executar apenas os testes de cliente HTTP/autenticação:
 
 ```bash
-npx jest AuthApi.test.ts ApiConfig.test.ts --runInBand --ci
+npx jest AuthApi.test.ts ApiConfig.test.ts AuthStorage.test.ts AuthStorageWeb.test.ts AuthContext.test.tsx ParticipantRouteGuard.test.tsx --runInBand --ci
 ```
 
-Para executar apenas os testes da tela de login demonstrativa:
+Para executar apenas os testes da tela de login:
 
 ```bash
 npx jest LoginScreen.test.tsx --runInBand
@@ -410,12 +414,12 @@ npx jest LoginScreen.test.tsx --runInBand
 
 | Indicador | Resultado |
 |---|---|
-| Suítes de teste | 6 aprovadas |
-| Testes automatizados | 32 aprovados |
-| Cobertura de linhas | 89,91% |
-| Cobertura de instruções | 87,2% |
-| Cobertura de ramificações | 76,47% |
-| Cobertura de funções | 90,9% |
+| Suítes de teste | 10 aprovadas |
+| Testes automatizados | 48 aprovados |
+| Cobertura de linhas | 84,94% |
+| Cobertura de instruções | 82,72% |
+| Cobertura de ramificações | 73,68% |
+| Cobertura de funções | 94,54% |
 
 Comando: `npm run test:ci -- --runInBand`. Os testes de autenticação usam `fetch` mockado e não dependem de a API ou o banco estarem ativos. Os resultados podem mudar após novas alterações.
 
@@ -425,22 +429,17 @@ O teste do serviço HTTP substitui `fetch` por respostas controladas; ele verifi
 
 ## Testes Manuais
 
-Além dos testes automatizados, foram realizados testes manuais no Expo Web.
+Para validar manualmente o fluxo real no Expo Web, inicie o banco e o backend, configure `EXPO_PUBLIC_API_URL=http://localhost:8080` em `mobile/.env.local`, reinicie o Expo e abra o endereço local do app. Os testes automatizados usam `fetch` mockado e não substituem esta conferência contra a API.
 
-### Cenários validados
+### Cenários a conferir
 
 | Teste | Resultado esperado | Status |
 |---|---|---|
-| Campos de login vazios | Exibir mensagem de campos obrigatórios | Aprovado |
-| E-mail com formato inválido | Exibir mensagem de e-mail inválido | Aprovado |
-| Credenciais incorretas | Impedir acesso e informar o erro | Aprovado |
-| Falha de rede simulada | Exibir mensagem de conexão | Aprovado |
-| Login com credenciais corretas | Navegar para Meus Estudos | Aprovado |
-| Senha não informada | Impedir envio e informar campo obrigatório | Aprovado |
-
-Os seis cenários foram executados com sucesso no navegador durante o desenvolvimento.
-
-Os testes manuais devem ser repetidos sempre que houver alterações no fluxo de autenticação.
+| Abrir `/studies` sem sessão | Redirecionar ao login sem exibir a área do participante | Pendente de execução manual |
+| Login com credenciais incorretas | Permanecer no login e exibir erro | Pendente de execução manual |
+| Login participante válido | Abrir Meus Estudos | Pendente de execução manual |
+| Atualizar app com sessão válida | Consultar `/api/auth/me` e restaurar a sessão | Pendente de execução manual |
+| Sair e usar voltar no navegador | Permanecer fora das rotas do participante | Pendente de execução manual |
 
 ---
 
@@ -470,7 +469,7 @@ A arquitetura atual foi organizada para permitir a substituição gradual dos da
 |---|---|---|
 | Cliente HTTP | `apiRequest` com URL de ambiente, Bearer e erros tipados | Implementado; chamado pelos serviços mobile |
 | Serviço de login | `login` chama `POST /api/auth/login` e retorna `LoginResponse`; `getCurrentUser` chama `GET /api/auth/me` | Implementado e coberto com `fetch` mockado |
-| Tela de login | Serviço de autenticação simulado | Pendente de conexão com o serviço real |
+| Login e sessão | API real, SecureStore nativo e guard de rotas | Implementado; Expo Web usa `sessionStorage` |
 | Estudos do participante | Dados mockados | Pendente |
 | Próximas visitas | Dados mockados | Pendente |
 | Histórico de visitas | Dados mockados | Pendente |
@@ -501,7 +500,7 @@ O desenvolvimento inicial do módulo mobile contemplou as seguintes tasks:
 | #3702 | Listagem dos estudos do participante | Implementada com dados simulados |
 | #3703 | Próximas visitas e histórico | Implementada com dados simulados |
 | #3704 | Testes automatizados dos componentes e estados | Implementada |
-| #3696 | Login com validações e tratamento de erros | Implementada com autenticação simulada |
+| #3696 | Login com validações e tratamento de erros | Tela integrada à API; estudos/visitas seguem simulados |
 
 As entregas foram desenvolvidas de forma incremental, com separação entre telas, componentes, tipos, dados simulados e testes.
 
@@ -513,14 +512,12 @@ O aplicativo ainda está em desenvolvimento e não deve ser tratado como uma sol
 
 As principais pendências são:
 
-- Integrar o login aos serviços reais de autenticação.
-- Implementar o gerenciamento de sessão e a proteção das rotas autenticadas.
 - Substituir os dados simulados de estudos por informações retornadas pela API.
 - Substituir os dados simulados de visitas por informações retornadas pela API.
 - Validar definitivamente o contrato de dados com a equipe de backend.
 - Ampliar os testes dos serviços e das integrações.
 - Ampliar a validação para dispositivos físicos e outras versões de Android/iOS; as duas telas foram verificadas no Android 15 emulado no QA #3705.
-- Testar login e consulta `/api/auth/me` contra a API e banco em execução.
+- Validar manualmente login, restauração e logout com backend e banco em execução, além de dispositivos nativos.
 
 As tasks **#3694, #3695, #3697 e #3698** foram identificadas para continuidade das funcionalidades dependentes do backend, conforme o planejamento da equipe.
 
@@ -528,11 +525,11 @@ As tasks **#3694, #3695, #3697 e #3698** foram identificadas para continuidade d
 
 ## Considerações Finais
 
-O módulo mobile do ClinicalStudyPB possui uma base funcional para o **Portal do Participante**, incluindo autenticação demonstrativa, listagem de estudos, acompanhamento de visitas, componentes reutilizáveis e testes automatizados.
+O módulo mobile do ClinicalStudyPB possui uma base funcional para o **Portal do Participante**, incluindo autenticação real, sessão protegida, listagem demonstrativa de estudos, acompanhamento demonstrativo de visitas, componentes reutilizáveis e testes automatizados.
 
-A separação entre interface, serviços, tipos e dados simulados permite que as próximas etapas avancem para a integração real com o backend sem exigir a reconstrução das telas já desenvolvidas.
+A separação entre interface, serviços, tipos e dados simulados permite que as próximas etapas integrem estudos e visitas reais sem exigir a reconstrução das telas já desenvolvidas.
 
-O objetivo da Sprint 4 é transformar os fluxos demonstrativos em funcionalidades integradas: cliente HTTP, login/token real, `Meus Estudos` e `Minhas Visitas` consumindo os endpoints existentes, com validação em emulador/dispositivo e testes de isolamento. O backend disponível não significa que a integração mobile já esteja concluída.
+O objetivo das próximas etapas é integrar `Meus Estudos` e `Minhas Visitas` aos endpoints existentes, com validação em emulador/dispositivo e testes de isolamento.
 
 ## QA nativo — task 3705
 

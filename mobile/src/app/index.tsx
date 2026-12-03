@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -13,20 +13,30 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
+import { useAuth } from '../auth/AuthContext';
 import { theme } from '../theme';
-import {
-  AuthenticationError,
-  mockLogin,
-} from '../services/mockAuth';
 
 export default function LoginScreen() {
   const router = useRouter();
+  const {
+    session,
+    isLoading: isSessionLoading,
+    sessionError,
+    signIn,
+    clearSessionError,
+  } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (session) {
+      router.replace('/(participant)/studies');
+    }
+  }, [router, session]);
 
   const validateFields = (): boolean => {
     const normalizedEmail = email.trim();
@@ -47,32 +57,30 @@ export default function LoginScreen() {
   };
 
   const handleLogin = async () => {
-    if (loading) return;
+    if (loading || isSessionLoading) return;
 
     setError('');
+    clearSessionError();
 
     if (!validateFields()) return;
 
     setLoading(true);
 
     try {
-      await mockLogin(email.trim(), password);
-
-      // Navegação demonstrativa.
-      // A autenticação real será integrada posteriormente.
+      await signIn({ email: email.trim(), password });
       router.replace('/(participant)/studies');
     } catch (err) {
-      if (err instanceof AuthenticationError) {
+      if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError(
-          'Ocorreu um erro inesperado. Tente novamente.'
-        );
+        setError('Ocorreu um erro inesperado. Tente novamente.');
       }
     } finally {
       setLoading(false);
     }
   };
+
+  const visibleError = error || sessionError || '';
 
   return (
     <KeyboardAvoidingView
@@ -127,14 +135,14 @@ export default function LoginScreen() {
             testID="login-password"
           />
 
-          {error !== '' && (
+          {visibleError !== '' && (
             <View
               style={styles.errorContainer}
               testID="login-error"
               accessibilityRole="alert"
             >
               <Text style={styles.errorText}>
-                {error}
+                {visibleError}
               </Text>
             </View>
           )}
@@ -142,10 +150,10 @@ export default function LoginScreen() {
           <TouchableOpacity
             style={[
               styles.button,
-              loading && styles.buttonDisabled,
+              (loading || isSessionLoading) && styles.buttonDisabled,
             ]}
             onPress={handleLogin}
-            disabled={loading}
+            disabled={loading || isSessionLoading}
             testID="login-button"
             accessibilityRole="button"
             accessibilityLabel="Entrar"
@@ -169,11 +177,6 @@ export default function LoginScreen() {
             )}
           </TouchableOpacity>
 
-          {__DEV__ && (
-            <Text style={styles.demoText}>
-              Modo de demonstração: autenticação simulada.
-            </Text>
-          )}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
