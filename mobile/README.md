@@ -377,6 +377,7 @@ O módulo utiliza **Jest** e **React Native Testing Library** para verificar com
 | `LoginScreen.test.tsx` | Validar campos vazios, login e erro via API mockada, persistência de sessão e logout |
 | `AuthApi.test.ts` | Validar chamadas reais do serviço de autenticação usando `fetch` mockado |
 | `ParticipantApi.test.ts` | Validar consulta a Meus Estudos com token Bearer e lista vazia |
+| `ParticipantStudies.integration.test.tsx` | Validar tela integrada ao cliente HTTP: resposta autenticada, lista vazia, 401, ausência de token, 503 e retry |
 | `ApiConfig.test.ts` | Validar URL base e rotas da API |
 | `AuthStorage.test.ts` | Validar persistência e remoção pelo SecureStore |
 | `AuthContext.test.tsx` | Validar restauração, expiração, login e logout da sessão |
@@ -414,21 +415,21 @@ npx jest LoginScreen.test.tsx --runInBand --ci
 Para executar apenas os testes de Meus Estudos:
 
 ```bash
-npx jest ParticipantApi.test.ts StudyComponents.test.tsx --runInBand --ci
+npx jest ParticipantApi.test.ts ParticipantStudies.integration.test.tsx StudyComponents.test.tsx --runInBand --ci
 ```
 
 ### Resultado da execução local mais recente
 
 | Indicador | Resultado |
 |---|---|
-| Suítes de teste | 11 aprovadas |
-| Testes automatizados | 52 aprovados |
-| Cobertura de linhas | 86,36% |
-| Cobertura de instruções | 84,38% |
-| Cobertura de ramificações | 74,88% |
+| Suítes de teste | 12 aprovadas |
+| Testes automatizados | 57 aprovados |
+| Cobertura de linhas | 87,06% |
+| Cobertura de instruções | 85,38% |
+| Cobertura de ramificações | 78,47% |
 | Cobertura de funções | 96,82% |
 
-Comando: `npm run test:ci`. Os testes de autenticação e de Meus Estudos usam `fetch` mockado e não dependem de a API ou o banco estarem ativos. Os resultados podem mudar após novas alterações.
+Comando: `npm run test:ci`. Os testes de integração de Meus Estudos percorrem a tela, o serviço e o cliente HTTP real do app, mas simulam as respostas de rede com `fetch`; não dependem de a API ou o banco estarem ativos e não substituem a validação contra um backend em execução.
 
 O teste da tela de login percorre o `AuthProvider` e o serviço de autenticação com `fetch` controlado, cobrindo login bem-sucedido, credenciais inválidas, campos vazios, falha de rede e logout. Isso não substitui a validação manual contra a API em execução.
 
@@ -511,6 +512,7 @@ O desenvolvimento inicial do módulo mobile contemplou as seguintes tasks:
 | #3704 | Testes automatizados dos componentes e estados | Implementada |
 | #3696 | Login com validações e tratamento de erros | Login integrado; Minhas Visitas segue simulada |
 | #3858 | Integrar Meus Estudos à API | Implementada com `GET /api/me/studies` |
+| #3859 | Criar testes de integração mobile de estudos | Implementada; cobre sucesso, lista vazia, autenticação e falhas |
 
 As entregas foram desenvolvidas de forma incremental, com separação entre telas, componentes, tipos, serviços de API e testes.
 
