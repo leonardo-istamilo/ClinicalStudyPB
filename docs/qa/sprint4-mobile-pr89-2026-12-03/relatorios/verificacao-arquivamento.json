@@ -1,0 +1,12 @@
+{
+  "resultado": "aprovado",
+  "evidencias_com_hash": 108,
+  "arquivos_no_pacote": 111,
+  "links_locais": "válidos",
+  "anexos_junit": "presentes",
+  "historico_sprints_anteriores": "preservado",
+  "totais_backend_e2e": "conferidos",
+  "logs": "UTF-8 e sem trechos JWT",
+  "ignorado_pelo_git": false,
+  "observacao": "Verificação documental e de integridade; não reexecuta suítes de produto."
+}

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.008" tests="11" errors="0" skipped="0" failures="0">
+  <testcase name="onCreateSetsTimestamp" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.001" />
+  <testcase name="updateNotFound" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.001" />
+  <testcase name="createSameDayOk" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.001" />
+  <testcase name="createResponsibleInactive" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.001" />
+  <testcase name="createResponsibleWrongRole" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.0" />
+  <testcase name="listReturnsPage" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.001" />
+  <testcase name="createResponsibleNotFound" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.0" />
+  <testcase name="getFoundAndNotFound" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.0" />
+  <testcase name="updateOk" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.001" />
+  <testcase name="createOk" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.0" />
+  <testcase name="createEndBeforeStart" classname="br.edu.uepb.clinicalstudypb.study.StudyServiceTest" time="0.001" />
+</testsuite>

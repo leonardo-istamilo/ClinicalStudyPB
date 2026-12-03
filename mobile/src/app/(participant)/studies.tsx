@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   ScrollView,
@@ -8,24 +8,163 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 
+import { useAuth } from '../../auth/AuthContext';
 import { StudyList } from '../../components/StudyList';
 import { ScreenState } from '../../components/ScreenState';
-import { mockStudies } from '../../mocks/studies';
+import {
+  getMyStudies,
+  getMyWithdrawalRequest,
+  requestMyWithdrawal,
+} from '../../services/participantApi';
+import type {
+  ParticipantWithdrawalRequestResponse,
+  StudyWithWithdrawalRequest,
+} from '../../types/study';
 import { theme } from '../../theme';
 
 type ListState = 'success' | 'loading' | 'empty' | 'error';
 
+function getLoadErrorMessage(error: unknown): string {
+  return error instanceof Error && error.message.trim()
+    ? error.message
+    : 'Não foi possível obter seus estudos.';
+}
+
 export default function StudiesScreen() {
   const router = useRouter();
+  const { session, signOut } = useAuth();
+  const token = session?.token;
+  const [studies, setStudies] = useState<StudyWithWithdrawalRequest[]>([]);
+  const [state, setState] = useState<ListState>('loading');
+  const [loadError, setLoadError] = useState('');
+  const [refreshWarning, setRefreshWarning] = useState('');
+  const [logoutError, setLogoutError] = useState('');
+  const [submittingStudyId, setSubmittingStudyId] = useState<string | null>(
+    null
+  );
+  const hasLoadedStudies = useRef(false);
 
-  // Controla o estado atual da tela.
-  const [state, setState] = useState<ListState>('success');
+  const requestStudies = useCallback(async (): Promise<
+    StudyWithWithdrawalRequest[]
+  > => {
+    if (!token) {
+      throw new Error('Sua sessão expirou. Entre novamente.');
+    }
 
-  // Logout provisório até a implementação da autenticação.
-  const handleLogout = () => {
-    router.replace('/');
+    const result = await getMyStudies(token);
+    return Promise.all(
+      result.map(async study => ({
+        ...study,
+        withdrawalRequest: await getMyWithdrawalRequest(token, study.studyId),
+      }))
+    );
+  }, [token]);
+
+  const showStudies = useCallback((result: StudyWithWithdrawalRequest[]) => {
+    setStudies(result);
+    setState(result.length === 0 ? 'empty' : 'success');
+  }, []);
+
+  const showLoadError = useCallback((error: unknown) => {
+    setLoadError(getLoadErrorMessage(error));
+    setState('error');
+  }, []);
+
+  const loadStudies = useCallback(async () => {
+    setLoadError('');
+    setRefreshWarning('');
+    setState('loading');
+
+    try {
+      showStudies(await requestStudies());
+      hasLoadedStudies.current = true;
+    } catch (error) {
+      hasLoadedStudies.current = true;
+      showLoadError(error);
+    }
+  }, [requestStudies, showLoadError, showStudies]);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+
+      if (!hasLoadedStudies.current) {
+        setState('loading');
+      }
+
+      requestStudies()
+        .then(result => {
+          if (active) {
+            hasLoadedStudies.current = true;
+            setRefreshWarning('');
+            showStudies(result);
+          }
+        })
+        .catch(error => {
+          if (active) {
+            hasLoadedStudies.current = true;
+            showLoadError(error);
+          }
+        });
+
+      return () => {
+        active = false;
+      };
+    }, [requestStudies, showLoadError, showStudies])
+  );
+
+  const handleWithdrawalRequest = useCallback(
+    async (
+      studyId: string,
+      reason: string
+    ): Promise<ParticipantWithdrawalRequestResponse> => {
+      if (!token) throw new Error('Sua sessão expirou. Entre novamente.');
+
+      setSubmittingStudyId(studyId);
+      setRefreshWarning('');
+      try {
+        const request = await requestMyWithdrawal(token, studyId, reason);
+        setStudies(current =>
+          current.map(study =>
+            study.studyId === studyId
+              ? { ...study, withdrawalRequest: request }
+              : study
+          )
+        );
+
+        void requestStudies()
+          .then(result => {
+            hasLoadedStudies.current = true;
+            setRefreshWarning('');
+            showStudies(result);
+          })
+          .catch(error => {
+            setRefreshWarning(
+              `Solicitação enviada, mas não foi possível atualizar a situação: ${getLoadErrorMessage(error)}`
+            );
+          });
+        return request;
+      } finally {
+        setSubmittingStudyId(null);
+      }
+    },
+    [requestStudies, showStudies, token]
+  );
+
+  const handleLogout = async () => {
+    setLogoutError('');
+    try {
+      await signOut();
+      router.replace('/');
+    } catch (error) {
+      setLogoutError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível encerrar a sessão. Tente novamente.'
+      );
+    }
   };
 
   return (
@@ -33,12 +172,20 @@ export default function StudiesScreen() {
       style={styles.container}
       contentContainerStyle={styles.content}
     >
-      {/* Texto introdutório */}
       <Text style={styles.intro}>
         Acompanhe os estudos clínicos dos quais você participa.
       </Text>
 
-      {/* Estado de carregamento */}
+      {refreshWarning !== '' && (
+        <Text
+          accessibilityRole="alert"
+          style={styles.refreshWarning}
+          testID="studies-refresh-warning"
+        >
+          {refreshWarning}
+        </Text>
+      )}
+
       {state === 'loading' && (
         <View style={styles.loading}>
           <ActivityIndicator
@@ -53,12 +200,14 @@ export default function StudiesScreen() {
         </View>
       )}
 
-      {/* Estado de sucesso: lista de estudos fictícios */}
       {state === 'success' && (
-        <StudyList studies={mockStudies} />
+        <StudyList
+          onRequestWithdrawal={handleWithdrawalRequest}
+          studies={studies}
+          submittingStudyId={submittingStudyId}
+        />
       )}
 
-      {/* Estado de lista vazia */}
       {state === 'empty' && (
         <ScreenState
           title="Nenhum estudo encontrado"
@@ -66,54 +215,24 @@ export default function StudiesScreen() {
         />
       )}
 
-      {/* Estado de erro */}
       {state === 'error' && (
         <ScreenState
           title="Erro ao carregar estudos"
-          description="Não foi possível obter seus estudos."
-          onRetry={() => setState('success')}
+          description={loadError}
+          onRetry={loadStudies}
         />
       )}
 
-      {/* Botões para simular os estados durante o desenvolvimento */}
-      {__DEV__ && (
-        <View style={styles.demoArea}>
-          <Text style={styles.demoTitle}>
-            Simulação de estados
-          </Text>
-
-          <View style={styles.demoButtons}>
-            {(['success', 'loading', 'empty', 'error'] as const).map(
-              item => (
-                <TouchableOpacity
-                  key={item}
-                  style={styles.demoButton}
-                  onPress={() => setState(item)}
-                  testID={`state-${item}`}
-                  accessibilityRole="button"
-                >
-                  <Text style={styles.demoButtonText}>
-                    {item}
-                  </Text>
-                </TouchableOpacity>
-              )
-            )}
-          </View>
-        </View>
+      {logoutError !== '' && (
+        <Text
+          style={styles.logoutError}
+          accessibilityRole="alert"
+          testID="logout-error"
+        >
+          {logoutError}
+        </Text>
       )}
 
-      {/* Espaço reservado para a funcionalidade RF20 */}
-      <View style={styles.withdrawalArea}>
-        <Text style={styles.withdrawalTitle}>
-          Retirada voluntária (RF20)
-        </Text>
-
-        <Text style={styles.withdrawalDescription}>
-          Funcionalidade reservada para implementação futura.
-        </Text>
-      </View>
-
-      {/* Botão de saída */}
       <TouchableOpacity
         onPress={handleLogout}
         style={styles.logoutButton}
@@ -157,57 +276,10 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
 
-  demoArea: {
-    marginTop: 20,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 8,
-  },
-
-  demoTitle: {
-    fontSize: 12,
-    color: theme.muted,
-    marginBottom: 10,
-  },
-
-  demoButtons: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-
-  demoButton: {
-    backgroundColor: theme.pale,
-    padding: 8,
-    borderRadius: 6,
-  },
-
-  demoButtonText: {
-    fontSize: 11,
-    color: theme.tealDark,
-  },
-
-  withdrawalArea: {
-    marginTop: 24,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 10,
-    backgroundColor: theme.white,
-  },
-
-  withdrawalTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: theme.navy,
-    marginBottom: 6,
-  },
-
-  withdrawalDescription: {
-    fontSize: 12,
-    color: theme.muted,
-    lineHeight: 18,
+  refreshWarning: {
+    color: theme.danger,
+    fontSize: 13,
+    marginBottom: 12,
   },
 
   logoutButton: {
@@ -220,5 +292,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: theme.teal,
+  },
+
+  logoutError: {
+    marginTop: 16,
+    color: theme.danger,
+    textAlign: 'center',
   },
 });

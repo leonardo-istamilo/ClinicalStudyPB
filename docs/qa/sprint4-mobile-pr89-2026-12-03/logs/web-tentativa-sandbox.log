@@ -1,0 +1,73 @@
+
+> web@0.0.0 test
+> vitest run && node --test tests/*.test.mjs
+
+node.exe : failed to load config from C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\web\vite.config.ts
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (failed to load ...\vite.config.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error: Build failed with 2 errors:
+
+[plugin externalize-deps]
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:486:11)
+    at spawn (node:child_process:860:9)
+    at Object.execFile (node:child_process:352:17)
+    at exec (node:child_process:239:25)
+    at optimizeSafeRealPathSync 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:2481:2)
+    at windowsSafeRealPathSync 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:2467:3)
+    at getRealPath 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:29592:36)
+    at tryResolveRealFileOrType 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:29586:9)
+    at tryCleanFsResolve 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:29335:21)
+    at tryFsResolve 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:29328:14)
+[UNLOADABLE_DEPENDENCY] Could not load 
+node_modules/@tailwindcss/oxide-win32-x64-msvc/tailwindcss-oxide.win32-x64-msvc.node
+     ╭─[ node_modules/@tailwindcss/oxide/index.js:131:33 ]
+     │
+ 131 │       
+  
+const b[3
+8;5;249minding 
+= requi[3
+8;5;249mre('@tailwindcss/oxide-win32-x64-msvc')
+     │                                 ─────────────────┬─────────────────  
+     │                                                  ╰─────────────────── stream did not contain 
+valid UTF-8
+─────╯
+
+    at aggregateBindingErrorsIntoJsError (file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/roll
+down/dist/shared/error-CBG33oNV.mjs:49:18)
+    at unwrapBindingResult (file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/rolldown/dist/shar
+ed/error-CBG33oNV.mjs:19:128)
+    at #build (file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/rolldown/dist/shared/rolldown-B
+YX6bV3R.mjs:146:34)
+    at async bundleConfigFile 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:38081:12)
+    at async bundleAndLoadConfigFile 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:37977:18)
+    at async loadConfigFromFile 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:37938:42)
+    at async resolveConfig 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vite/dist/node/chunks/node.js:37540:22)
+    at async resolveConfig 
+(file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vitest/dist/chunks/index.1TqnEahn.js:9269:25)
+    at async createVitest (file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vitest/dist/chunks/
+cli-api.De07GUeT.js:13392:17)
+    at async prepareVitest (file:///C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web/node_modules/vitest/dist/chunks
+/cli-api.De07GUeT.js:13787:14) {
+  errors: [Getter/Setter]
+}
+
+
+

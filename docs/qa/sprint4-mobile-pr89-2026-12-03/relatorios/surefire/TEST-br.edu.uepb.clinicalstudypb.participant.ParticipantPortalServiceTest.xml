@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.011" tests="10" errors="0" skipped="0" failures="0">
+  <testcase name="participantWithoutVisitsGetsEmptyLists" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.001" />
+  <testcase name="myStudiesFlagsWithdrawnParticipation" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.001" />
+  <testcase name="separatesUpcomingVisitsFromHistory" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.001" />
+  <testcase name="overdueScheduledVisitGoesToHistoryWhileVisitAtExactlyNowIsUpcoming" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.002" />
+  <testcase name="myVisitsRejectsUnknownAuthenticatedUser" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.0" />
+  <testcase name="filtersByStudyWhenRequested" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.001" />
+  <testcase name="myStudiesReturnsStudiesOfTheAuthenticatedUser" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.002" />
+  <testcase name="studyWithoutLinkReturnsNoVisits" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.0" />
+  <testcase name="myStudiesIsEmptyForParticipantWithoutStudies" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.0" />
+  <testcase name="myStudiesRejectsUnknownAuthenticatedUser" classname="br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest" time="0.0" />
+</testsuite>

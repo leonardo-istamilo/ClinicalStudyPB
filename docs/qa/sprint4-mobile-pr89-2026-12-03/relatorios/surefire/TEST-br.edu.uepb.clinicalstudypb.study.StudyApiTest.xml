@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.111" tests="12" errors="0" skipped="0" failures="0">
+  <testcase name="createInvalidIs400" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.014">
+    </testcase>
+  <testcase name="nonWritersGet403OnCreateAndUpdate(Role)[1]" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.008">
+    </testcase>
+  <testcase name="nonWritersGet403OnCreateAndUpdate(Role)[2]" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.006">
+    </testcase>
+  <testcase name="writersCanCreateAndUpdate(Role)[1]" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.015">
+    </testcase>
+  <testcase name="writersCanCreateAndUpdate(Role)[2]" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.008">
+    </testcase>
+  <testcase name="businessRuleIs422" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.004">
+    </testcase>
+  <testcase name="studyNotFoundIs404" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.004">
+    </testcase>
+  <testcase name="participantCannotRead" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.01">
+    </testcase>
+  <testcase name="withoutTokenIs401" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.002" />
+  <testcase name="readersCanListAndGet(Role)[1]" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.013">
+    </testcase>
+  <testcase name="readersCanListAndGet(Role)[2]" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.004">
+    </testcase>
+  <testcase name="readersCanListAndGet(Role)[3]" classname="br.edu.uepb.clinicalstudypb.study.StudyApiTest" time="0.004">
+    </testcase>
+</testsuite>

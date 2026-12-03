@@ -1,0 +1,11 @@
+{
+  "resultado": "aprovado",
+  "R16": "108 hashes das evidências anteriores preservados",
+  "R17": "19 hashes conferidos",
+  "codigo_testado": "hashes e patch reverso conferidos",
+  "resultados": "97 testes e 13 registros API real conferidos",
+  "historico": "R16 e sprints anteriores preservados; R17 acrescentada",
+  "links": "válidos",
+  "ambiente": "servidores e PostgreSQL parados; ADB sem dispositivo",
+  "escopo": "verificação documental e sintática; suítes não reexecutadas nesta verificação"
+}

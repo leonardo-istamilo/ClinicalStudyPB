@@ -1,0 +1,7 @@
+# Preserve the recorded bytes and intentional whitespace of archived QA evidence.
+docs/qa/sprint4-mobile-pr89-2026-12-03/logs/** -text -whitespace
+docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/** -text -whitespace
+docs/qa/sprint4-mobile-pr89-2026-12-03/scripts/** -text -whitespace
+docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/logs/** -text -whitespace
+docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/relatorios/** -text -whitespace
+docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/scripts/** -text -whitespace

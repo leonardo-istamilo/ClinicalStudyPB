@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Swagger: contrato LoginRequest/LoginResponse e /auth/me conferidos"
+  },
+  {
+    "name": "API real: DataSeeder autentica; login 400/401 e /auth/me 200"
+  },
+  {
+    "name": "CORS: preflight permite origem do Expo configurada e Authorization"
+  },
+  {
+    "name": "Expo Web: rota sem sessão, campos vazios, credencial inválida, login real e lista vazia"
+  },
+  {
+    "name": "Expo Web: restaura sessão em /auth/me e consulta estudos reais"
+  },
+  {
+    "name": "Expo Web: próximas visitas, histórico e confirmação de presença persistida"
+  },
+  {
+    "name": "Expo Web: solicitação real de reagendamento com feedback e situação pendente"
+  },
+  {
+    "name": "BUG reproduzido: equipe aprovou na API, retornar à aba ainda mostra Pendente"
+  },
+  {
+    "name": "Expo Web: retirada voluntária, confirmação, processamento pela equipe e estudo atualizado"
+  },
+  {
+    "name": "BUG reproduzido: usuário desativado recebe 401, mantém sessão persistida e rota /studies"
+  },
+  {
+    "name": "Expo Web: logout limpa token; voltar e acesso direto não reabrem a área protegida"
+  }
+]

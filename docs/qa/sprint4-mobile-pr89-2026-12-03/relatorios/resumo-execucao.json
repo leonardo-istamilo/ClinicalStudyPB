@@ -1,0 +1,71 @@
+{
+  "pr": 89,
+  "head": "9afa688732cd83f18dd41eb3f7431143bb1d886d",
+  "base": "713db144fbeb6fc4303f4889d8e3713f3984a10f",
+  "reviewed_on": "2026-12-03",
+  "production_code_changed": false,
+  "recommendation": "request_changes",
+  "checks": {
+    "mobile_jest": {
+      "suites": 13,
+      "passed": 87,
+      "failed": 0,
+      "line_coverage_percent": 89.52
+    },
+    "mobile_lint": "passed: npm run lint -- --no-cache",
+    "mobile_typecheck": "passed: tsc --noEmit",
+    "mobile_exports": "passed: expo export --platform all (Hermes Android/iOS, Web)",
+    "backend_postgres": {
+      "surefire_passed": 525,
+      "failsafe_passed": 5,
+      "skipped": 0,
+      "line_coverage_percent": 93.69
+    },
+    "web_tests": {
+      "vitest_passed": 401,
+      "node_passed": 67
+    },
+    "web_e2e": {
+      "chromium_passed": 8
+    },
+    "web_lint_build_e2e_types": "passed",
+    "mobile_real_api": "11 registros em mobile-api-real.json; 9 verificações aprovadas e 2 defeitos reproduzidos",
+    "additional_regressions": {
+      "failed": 3,
+      "source": "../scripts/Review89.regression.test.tsx",
+      "log": "../logs/mobile-regressoes.log"
+    }
+  },
+  "findings": [
+    {
+      "priority": "P2",
+      "file": "mobile/src/services/apiClient.ts",
+      "line": 50,
+      "problem": "401 during active use does not invalidate session or redirect to login",
+      "verification": "Jest regression and real browser/API with user deactivation"
+    },
+    {
+      "priority": "P2",
+      "file": "mobile/src/app/(participant)/visits.tsx",
+      "line": 182,
+      "problem": "Visits do not refresh on tab focus, preserving outdated appointment and request status after staff changes",
+      "verification": "Jest regression and real browser/API after coordinator approval"
+    },
+    {
+      "priority": "P2",
+      "file": "mobile/src/app/(participant)/visits.tsx",
+      "line": 97,
+      "problem": "Reschedule requests are discarded for visits in history, hiding pending requests after original appointment time passes",
+      "verification": "Jest regression plus backend classification and UI code inspection"
+    }
+  ],
+  "limitations": [
+    "No Android/iOS runtime test: no device attached to ADB; browser tests do not validate native SecureStore behavior.",
+    "Expo development toast reported empty-string View children in VisitActions; browser smoke kept the toast visible but disabled its pointer interception to exercise the remaining flows.",
+    "GitHub connector returned 404; PR head and main were verified using authenticated git ls-remote. No review was published."
+  ],
+  "cleanup": "Servidores API/Expo e PostgreSQL temporário encerrados na revisão. Artefatos preservados neste diretório; código de produção sem alteração.",
+  "round": "R16",
+  "sprint_of_execution": 4,
+  "branch_name": "feature/mobile-sprint3"
+}

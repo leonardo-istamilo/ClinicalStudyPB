@@ -1,0 +1,43 @@
+.\node_modules\.bin\jest.cmd : FAIL __tests__/AuthenticatedVisits.regression.test.tsx
+No linha:2 caractere:1
++ .\node_modules\.bin\jest.cmd --ci --runInBand --runTestsByPath __test ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL __tests__/...ession.test.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ● 401 durante uso deve encerrar a sessão e remover a área protegida
+
+    Unable to find an element with text: A requisição não foi autenticada. Entre novamente.
+
+    <>
+      <Text
+        testID="review-session"
+      >
+        anonymous
+      </Text>
+      <Text
+        testID="review-error"
+      >
+        Sua sessão expirou. Entre novamente.
+      </Text>
+    </>
+
+      82 |   mockRejected = true;
+      83 |   const screen = await render(<App />);
+    > 84 |   await screen.findByText('A requisição não foi autenticada. Entre novamente.');
+         |                ^
+      85 |   expect(screen.getByTestId('review-session').props.children).toBe('anonymous');
+      86 |   expect(mockReplace).toHaveBeenCalledWith('/');
+      87 | });
+
+      at Object.findByText (__tests__/AuthenticatedVisits.regression.test.tsx:84:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 28 passed, 29 total
+Snapshots:   0 total
+Time:        3.344 s
+Ran all test suites within paths "__tests__/AuthenticatedVisits.regression.test.tsx", 
+"__tests__/ParticipantVisits.integration.test.tsx", "__tests__/VisitComponents.test.tsx".

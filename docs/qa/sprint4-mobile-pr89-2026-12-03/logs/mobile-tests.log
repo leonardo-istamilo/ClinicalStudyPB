@@ -1,0 +1,49 @@
+
+> mobile@1.0.0 test:ci
+> jest --ci --coverage --runInBand
+
+----------------------------|---------|----------|---------|---------|----------------------------------------
+File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                      
+----------------------------|---------|----------|---------|---------|----------------------------------------
+All files                   |   87.67 |    84.07 |   93.33 |   89.52 |                                        
+ src                        |     100 |      100 |     100 |     100 |                                        
+  theme.ts                  |     100 |      100 |     100 |     100 |                                        
+ src/app                    |   94.59 |       90 |     100 |   97.14 |                                        
+  index.tsx                 |   94.59 |       90 |     100 |   97.14 | 76                                     
+ src/app/(participant)      |   92.75 |    78.57 |   93.93 |   94.73 |                                        
+  studies.tsx               |   92.95 |       75 |   94.11 |   94.28 | 84-85,144,162                          
+  visits.tsx                |   92.53 |    81.57 |   93.75 |   95.23 | 76,121,129                             
+ src/auth                   |   79.78 |    65.45 |   93.75 |   82.75 |                                        
+  AuthContext.tsx           |   77.38 |    56.81 |   92.85 |   80.51 | 51-57,90-94,105-106,130,142,145,186    
+  ParticipantRouteGuard.tsx |     100 |      100 |     100 |     100 |                                        
+ src/components             |    91.3 |    96.92 |   86.95 |    92.3 |                                        
+  ScreenState.tsx           |     100 |      100 |     100 |     100 |                                        
+  StudyCard.tsx             |     100 |      100 |     100 |     100 |                                        
+  StudyList.tsx             |     100 |      100 |     100 |     100 |                                        
+  StudyWithdrawalAction.tsx |   85.71 |    95.83 |   71.42 |   85.71 | 117-160                                
+  VisitActions.tsx          |   90.19 |    95.08 |    87.5 |      92 | 106-107,128,237                        
+  VisitCard.tsx             |     100 |      100 |     100 |     100 |                                        
+  VisitList.tsx             |     100 |      100 |     100 |     100 |                                        
+ src/mocks                  |     100 |      100 |     100 |     100 |                                        
+  studies.ts                |     100 |      100 |     100 |     100 |                                        
+  visits.ts                 |     100 |      100 |     100 |     100 |                                        
+ src/services               |   82.78 |    79.59 |   96.55 |   83.89 |                                        
+  apiClient.ts              |   92.85 |    86.66 |     100 |   92.85 | 53                                     
+  apiConfig.ts              |     100 |      100 |     100 |     100 |                                        
+  apiErrors.ts              |   85.71 |    82.35 |   85.71 |   91.66 | 40,53                                  
+  authApi.ts                |     100 |      100 |     100 |     100 |                                        
+  authStorage.ts            |   69.38 |    67.74 |     100 |   69.38 | 21,36,42,54-58,65,77-78,97-101,114-118 
+  participantApi.ts         |      95 |    83.33 |     100 |      95 | 30                                     
+----------------------------|---------|----------|---------|---------|----------------------------------------
+node.exe : 
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Test Suites: 13 passed, 13 total
+Tests:       87 passed, 87 total
+Snapshots:   0 total
+Time:        3.738 s, estimated 10 s
+Ran all test suites.

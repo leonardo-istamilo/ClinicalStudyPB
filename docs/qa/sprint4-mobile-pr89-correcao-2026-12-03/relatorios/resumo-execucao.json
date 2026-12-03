@@ -1,0 +1,97 @@
+{
+  "rodada": "R17",
+  "data": "2026-12-03",
+  "fuso": "America/Sao_Paulo",
+  "sprint": 4,
+  "pr": 89,
+  "commit_base": "9afa688732cd83f18dd41eb3f7431143bb1d886d",
+  "versao_testada": "commit-base com alterações locais; patch e hashes de arquivos preservados",
+  "resultado": "três defeitos corrigidos e revalidados no escopo mobile/Jest/Expo Web; validação nativa pendente",
+  "mobile": {
+    "suites": 14,
+    "aprovados": 97,
+    "falhas": 0,
+    "erros": 0,
+    "ignorados": 0,
+    "testes_novos": 10,
+    "cobertura_linhas": 90.66,
+    "cobertura_instrucoes": 88.97,
+    "cobertura_ramificacoes": 85.92,
+    "cobertura_funcoes": 93.8
+  },
+  "lint": "aprovado, exit 0",
+  "typescript": "aprovado, exit 0",
+  "exportacao": "Android e iOS/Hermes, Web: exit 0",
+  "api_real": {
+    "registros_aprovados": 13,
+    "intervencao_no_toast": false,
+    "erros_javascript_observados": 0
+  },
+  "defeitos": {
+    "MOB89-QA-01": "corrigido e revalidado em Jest e Chromium/API real",
+    "MOB89-QA-02": "corrigido e revalidado em Jest e Chromium/API real",
+    "MOB89-QA-03": "corrigido e revalidado em Jest e Chromium/API real"
+  },
+  "regressao_backend_web": "não reexecutada; código desses módulos sem alterações. Resultados da R16 preservados, sem atribuí-los à R17.",
+  "historico": "R16 integralmente preservada; nova execução e correções registradas como R17.",
+  "limites": [
+    "Sem dispositivo/emulador conectado; SecureStore nativo exercitado somente com mocks.",
+    "Banco PostgreSQL 18 temporário; CI usa PostgreSQL 16.",
+    "Validação local, sem publicação de resultado no GitHub ou Azure."
+  ],
+  "limpeza": "API, Expo e PostgreSQL de QA encerrados após a execução; cluster temporário desligado em backend/target.",
+  "arquivos_de_codigo": [
+    {
+      "arquivo": "mobile/README.md",
+      "sha256": "be715ed12867631f4f066e0f90a2622b4c5d654a70f5da86d894377f143b7d5c"
+    },
+    {
+      "arquivo": "mobile/__tests__/ParticipantVisits.integration.test.tsx",
+      "sha256": "6bf4d902c36b3ee3a0fe77e7545f99f2978b48b49190a86a6f0c7f6395bb9ebd"
+    },
+    {
+      "arquivo": "mobile/__tests__/VisitComponents.test.tsx",
+      "sha256": "0bb37d3e6fb2ed58a4066d5c7b35aa6c0c3c804f8095c351efe2b26ed25b4d4c"
+    },
+    {
+      "arquivo": "mobile/src/app/(participant)/visits.tsx",
+      "sha256": "94999bf1f5d3cd8575ae4366501e5fb844ffd2aa7c3d98f9d9dd9be2071c185c"
+    },
+    {
+      "arquivo": "mobile/src/auth/AuthContext.tsx",
+      "sha256": "bbf00fc4d5aaae02b19f273c133361b8b3963257d7b7ac017295010d163b3ccb"
+    },
+    {
+      "arquivo": "mobile/src/components/VisitActions.tsx",
+      "sha256": "c05a78dbcb59397f9ad68a3d86c4bcaeebe5b6a97348b857256d579298525a9b"
+    },
+    {
+      "arquivo": "mobile/src/components/VisitCard.tsx",
+      "sha256": "e37daae8450df4a4977759412004a60bb949ba6dec03f1adf5f034e00690e02d"
+    },
+    {
+      "arquivo": "mobile/src/components/VisitList.tsx",
+      "sha256": "325dcb83e964daf5cf42d06b0df6489e8f9b25238ffdb09cf49f2851c23e0a94"
+    },
+    {
+      "arquivo": "mobile/src/services/apiClient.ts",
+      "sha256": "67f62629ab18fa8f52466c84ff2799f68fbcb5db7a31a5993815903cddec2d34"
+    },
+    {
+      "arquivo": "mobile/src/types/visit.ts",
+      "sha256": "d9144065199d6f3cefbf4ed9fb0a3b2ccb9ba8140631c15f171b01abb3c43317"
+    },
+    {
+      "arquivo": "mobile/__tests__/AuthenticatedVisits.regression.test.tsx",
+      "sha256": "b71b2d2c827c9dbd0d7ab286d11963c42b08d24f471882cb85d451f7440ef008"
+    },
+    {
+      "arquivo": "mobile/scripts/qa-participant-web.cjs",
+      "sha256": "4a0315e1259ee3d11d75ec561acae0a21f4b9982d582d3e71806195b8d22898f"
+    },
+    {
+      "arquivo": "mobile/src/components/VisitRescheduleStatus.tsx",
+      "sha256": "d8118aa605e9eafbb6ca2e381d25147d74d45a9daa1e7a4b6cb66f50321e6ee3"
+    }
+  ]
+}

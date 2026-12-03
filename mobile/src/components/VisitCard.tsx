@@ -5,33 +5,57 @@ import {
   View,
 } from 'react-native';
 
-import type { Visit } from '../types/visit';
+import type { Visit, VisitWithAttendance, VisitWithReschedule } from '../types/visit';
 import { theme } from '../theme';
+import { VisitActions } from './VisitActions';
+import { VisitRescheduleStatus } from './VisitRescheduleStatus';
 
 type Props = {
-  visit: Visit;
+  visit: Visit | VisitWithAttendance | VisitWithReschedule;
+  attendanceActions?: {
+    busy: boolean;
+    disabled: boolean;
+    feedback: string | null;
+    onConfirm: (scheduledVisitId: string) => Promise<void>;
+    onRequestReschedule: (
+      scheduledVisitId: string,
+      proposedAt: string,
+      reason: string
+    ) => Promise<void>;
+  };
 };
 
-export function VisitCard({ visit }: Props) {
-  const isScheduled = visit.status === 'Agendada';
-  const isCompleted = visit.status === 'Realizada';
+const statusLabels: Record<Visit['status'], string> = {
+  AGENDADA: 'Agendada',
+  REALIZADA: 'Realizada',
+  AUSENTE: 'Ausente',
+  CANCELADA: 'Cancelada',
+};
 
-  const formattedDate = visit.date
-    .split('-')
-    .reverse()
-    .join('/');
+export function VisitCard({ visit, attendanceActions }: Props) {
+  const isScheduled = visit.status === 'AGENDADA';
+  const isCompleted = visit.status === 'REALIZADA';
+  const isAbsent = visit.status === 'AUSENTE';
+  const formattedDate = new Intl.DateTimeFormat('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(new Date(visit.scheduledAt));
 
   return (
     <View
       style={styles.card}
-      testID={`visit-card-${visit.id}`}
+      testID={`visit-card-${visit.scheduledVisitId}`}
     >
       <Text style={styles.title}>
-        {visit.name}
+        {visit.plannedVisitName}
       </Text>
 
       <Text style={styles.date}>
-        Data: {formattedDate}
+        Data e horário: {formattedDate}
+      </Text>
+
+      <Text style={styles.study}>
+        Estudo: {visit.studyTitle}
       </Text>
 
       <View
@@ -41,7 +65,9 @@ export function VisitCard({ visit }: Props) {
             ? styles.scheduledBadge
             : isCompleted
               ? styles.completedBadge
-              : styles.cancelledBadge,
+              : isAbsent
+                ? styles.absentBadge
+                : styles.cancelledBadge,
         ]}
       >
         <Text
@@ -51,12 +77,31 @@ export function VisitCard({ visit }: Props) {
               ? styles.scheduledText
               : isCompleted
                 ? styles.completedText
-                : styles.cancelledText,
+                : isAbsent
+                  ? styles.absentText
+                  : styles.cancelledText,
           ]}
         >
-          {visit.status}
+          {statusLabels[visit.status]}
         </Text>
       </View>
+
+      {!attendanceActions && 'rescheduleRequest' in visit && (
+        <VisitRescheduleStatus request={visit.rescheduleRequest} />
+      )}
+
+      {attendanceActions &&
+        visit.status === 'AGENDADA' &&
+        'confirmation' in visit && (
+          <VisitActions
+            visit={visit}
+            busy={attendanceActions.busy}
+            disabled={attendanceActions.disabled}
+            feedback={attendanceActions.feedback}
+            onConfirm={attendanceActions.onConfirm}
+            onRequestReschedule={attendanceActions.onRequestReschedule}
+          />
+        )}
     </View>
   );
 }
@@ -80,6 +125,12 @@ const styles = StyleSheet.create({
 
   date: {
     fontSize: 13,
+    color: theme.muted,
+    marginBottom: 10,
+  },
+
+  study: {
+    fontSize: 12,
     color: theme.muted,
     marginBottom: 10,
   },
@@ -110,6 +161,14 @@ const styles = StyleSheet.create({
 
   completedText: {
     color: '#2458A6',
+  },
+
+  absentBadge: {
+    backgroundColor: '#FEF3C7',
+  },
+
+  absentText: {
+    color: '#92400E',
   },
 
   cancelledBadge: {

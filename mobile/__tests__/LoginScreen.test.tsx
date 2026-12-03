@@ -1,47 +1,104 @@
-
 import React from 'react';
 import {
+  cleanup,
   fireEvent,
   render,
   waitFor,
-  act,
-  cleanup,
 } from '@testing-library/react-native';
 
+import { AuthProvider } from '../src/auth/AuthContext';
+import { ParticipantRouteGuard } from '../src/auth/ParticipantRouteGuard';
+import StudiesScreen from '../src/app/(participant)/studies';
 import LoginScreen from '../src/app/index';
-
 import {
-  AuthenticationError,
-  mockLogin,
-} from '../src/services/mockAuth';
+  clearAuthSession,
+  readAuthSession,
+  saveAuthSession,
+} from '../src/services/authStorage';
+import type {
+  AuthUser,
+  LoginResponse,
+} from '../src/types/auth';
 
 const mockReplace = jest.fn();
+const mockFetch = jest.fn();
+const originalFetch = globalThis.fetch;
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({
     replace: mockReplace,
   }),
+  useFocusEffect: (callback: () => void | (() => void)) => {
+    const React = jest.requireActual('react') as typeof import('react');
+    React.useEffect(callback, [callback]);
+  },
 }));
 
-jest.mock('../src/services/mockAuth', () => ({
-  ...jest.requireActual('../src/services/mockAuth'),
-  mockLogin: jest.fn(),
+jest.mock('../src/services/authStorage', () => ({
+  clearAuthSession: jest.fn(),
+  isAuthSessionExpired: (expiresAt: string) =>
+    Date.parse(expiresAt) <= Date.now(),
+  readAuthSession: jest.fn(),
+  saveAuthSession: jest.fn(),
 }));
 
-const mockedLogin =
-  mockLogin as jest.MockedFunction<typeof mockLogin>;
+jest.mock('../src/services/participantApi', () => ({
+  getMyStudies: jest.fn().mockResolvedValue([]),
+}));
+
+const mockedReadSession =
+  readAuthSession as jest.MockedFunction<typeof readAuthSession>;
+const mockedSaveSession =
+  saveAuthSession as jest.MockedFunction<typeof saveAuthSession>;
+const mockedClearSession =
+  clearAuthSession as jest.MockedFunction<typeof clearAuthSession>;
+
+const user: AuthUser = {
+  id: 'b6b52147-b42d-4c93-bceb-a932588c8f73',
+  name: 'Demo PARTICIPANTE',
+  email: 'participante@clinicalstudypb.local',
+  role: 'PARTICIPANTE',
+  active: true,
+  createdAt: '2026-12-03T08:00:00Z',
+};
+
+function createLoginResponse(): LoginResponse {
+  return {
+    token: 'test-token',
+    type: 'Bearer',
+    expiresAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    user,
+  };
+}
+
+function mockJsonResponse(status: number, body: unknown): Response {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: jest.fn().mockResolvedValue(body),
+  } as unknown as Response;
+}
 
 describe('LoginScreen', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    globalThis.fetch = mockFetch as typeof fetch;
+    mockedReadSession.mockResolvedValue(null);
+    mockedSaveSession.mockResolvedValue(undefined);
+    mockedClearSession.mockResolvedValue(undefined);
   });
 
   afterEach(async () => {
     await cleanup();
+    globalThis.fetch = originalFetch;
   });
 
-  it('deve renderizar os campos de login', async () => {
-    const screen = await render(<LoginScreen />);
+  it('renderiza os campos do formulário', async () => {
+    const screen = await render(
+      <AuthProvider>
+        <LoginScreen />
+      </AuthProvider>
+    );
 
     expect(screen.getByText('ClinicalStudyPB')).toBeTruthy();
     expect(screen.getByTestId('login-email')).toBeTruthy();
@@ -49,67 +106,40 @@ describe('LoginScreen', () => {
     expect(screen.getByTestId('login-button')).toBeTruthy();
   });
 
-  it('deve exigir e-mail e senha', async () => {
-    const screen = await render(<LoginScreen />);
+  it('não chama a API quando os campos estão vazios', async () => {
+    const screen = await render(
+      <AuthProvider>
+        <LoginScreen />
+      </AuthProvider>
+    );
 
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.press(screen.getByTestId('login-button'));
 
     expect(
       screen.getByText('Preencha o e-mail e a senha.')
     ).toBeTruthy();
-
-    expect(mockedLogin).not.toHaveBeenCalled();
-    expect(mockReplace).not.toHaveBeenCalled();
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 
-  it('deve rejeitar e-mail inválido', async () => {
-    const screen = await render(<LoginScreen />);
+  it('envia as credenciais à API e abre Meus Estudos após login válido', async () => {
+    const response = createLoginResponse();
+    mockFetch.mockResolvedValueOnce(mockJsonResponse(200, response));
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'email-invalido'
-      );
+    const screen = await render(
+      <AuthProvider>
+        <LoginScreen />
+      </AuthProvider>
+    );
 
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senha123'
-      );
-    });
-
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
-
-    expect(
-      screen.getByText('Informe um e-mail válido.')
-    ).toBeTruthy();
-
-    expect(mockedLogin).not.toHaveBeenCalled();
-  });
-
-  it('deve navegar com login válido', async () => {
-    mockedLogin.mockResolvedValueOnce(undefined);
-
-    const screen = await render(<LoginScreen />);
-
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'participante@exemplo.com'
-      );
-
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senha123'
-      );
-    });
-
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      user.email
+    );
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'Senha@123'
+    );
+    await fireEvent.press(screen.getByTestId('login-button'));
 
     await waitFor(() => {
       expect(mockReplace).toHaveBeenCalledWith(
@@ -117,75 +147,125 @@ describe('LoginScreen', () => {
       );
     });
 
-    expect(mockedLogin).toHaveBeenCalledWith(
-      'participante@exemplo.com',
-      'senha123'
+    expect(mockFetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/api\/auth\/login$/),
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({
+          email: user.email,
+          password: 'Senha@123',
+        }),
+      })
     );
+    expect(mockedSaveSession).toHaveBeenCalledWith({
+      token: response.token,
+      type: 'Bearer',
+      expiresAt: response.expiresAt,
+    });
   });
 
-  it('deve permanecer no login com credenciais inválidas', async () => {
-    mockedLogin.mockRejectedValueOnce(
-      new AuthenticationError('invalid_credentials')
+  it('exibe erro de credenciais inválidas retornado pela API', async () => {
+    mockFetch.mockResolvedValueOnce(
+      mockJsonResponse(401, { message: 'Credenciais inválidas' })
     );
 
-    const screen = await render(<LoginScreen />);
+    const screen = await render(
+      <AuthProvider>
+        <LoginScreen />
+      </AuthProvider>
+    );
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'errado@exemplo.com'
-      );
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      user.email
+    );
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'senha-incorreta'
+    );
+    await fireEvent.press(screen.getByTestId('login-button'));
 
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senhaerrada'
-      );
-    });
+    expect(
+      await screen.findByText('E-mail ou senha inválidos.')
+    ).toBeTruthy();
+    expect(mockReplace).not.toHaveBeenCalled();
+    expect(mockedSaveSession).not.toHaveBeenCalled();
+  });
 
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+  it('exibe mensagem quando não consegue conectar à API', async () => {
+    mockFetch.mockRejectedValueOnce(new Error('Network request failed'));
 
-    await waitFor(() => {
-      expect(
-        screen.getByText('E-mail ou senha incorretos.')
-      ).toBeTruthy();
-    });
+    const screen = await render(
+      <AuthProvider>
+        <LoginScreen />
+      </AuthProvider>
+    );
 
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      user.email
+    );
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'Senha@123'
+    );
+    await fireEvent.press(screen.getByTestId('login-button'));
+
+    expect(
+      await screen.findByText(
+        'Não foi possível conectar à API. Verifique sua conexão e tente novamente.'
+      )
+    ).toBeTruthy();
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
-  it('deve mostrar mensagem em caso de falha de rede', async () => {
-    mockedLogin.mockRejectedValueOnce(
-      new AuthenticationError('network')
+  it('remove a sessão e bloqueia Meus Estudos após logout', async () => {
+    const response = createLoginResponse();
+    mockedReadSession.mockResolvedValue({
+      token: response.token,
+      type: 'Bearer',
+      expiresAt: response.expiresAt,
+    });
+    mockFetch.mockResolvedValueOnce(mockJsonResponse(200, user));
+
+    const screen = await render(
+      <AuthProvider>
+        <ParticipantRouteGuard>
+          <StudiesScreen />
+        </ParticipantRouteGuard>
+      </AuthProvider>
     );
 
-    const screen = await render(<LoginScreen />);
-
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByTestId('login-email'),
-        'rede@exemplo.com'
-      );
-
-      fireEvent.changeText(
-        screen.getByTestId('login-password'),
-        'senha123'
-      );
+    await waitFor(() => {
+      expect(screen.getByText('Nenhum estudo encontrado')).toBeTruthy();
     });
-
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('login-button'));
-    });
+    await fireEvent.press(screen.getByTestId('logout-button'));
 
     await waitFor(() => {
-      expect(
-        screen.getByText(
-          'Não foi possível conectar ao servidor. Tente novamente.'
-        )
-      ).toBeTruthy();
+      expect(mockedClearSession).toHaveBeenCalledTimes(1);
+      expect(mockReplace).toHaveBeenCalledWith('/');
     });
+    expect(screen.queryByText('Nenhum estudo encontrado')).toBeNull();
+  });
 
-    expect(mockReplace).not.toHaveBeenCalled();
+  it('rejeita e-mail com formato inválido sem chamar a API', async () => {
+    const screen = await render(
+      <AuthProvider>
+        <LoginScreen />
+      </AuthProvider>
+    );
+
+    await fireEvent.changeText(
+      screen.getByTestId('login-email'),
+      'email-invalido'
+    );
+    await fireEvent.changeText(
+      screen.getByTestId('login-password'),
+      'Senha@123'
+    );
+    await fireEvent.press(screen.getByTestId('login-button'));
+
+    expect(screen.getByText('Informe um e-mail válido.')).toBeTruthy();
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 });

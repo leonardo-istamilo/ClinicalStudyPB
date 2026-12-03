@@ -1,0 +1,77 @@
+Starting project at C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\mobile
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+
+Waiting on http://localhost:18082
+
+Logs for your project will appear below.
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:40576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+λ Bundled 305ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (686 modules)
+Web Bundled 162ms node_modules\expo-router\entry.js (594 modules)
+λ Bundled 14ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 82ms node_modules\expo-router\entry.js (583 modules)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 182ms src\app\_layout.tsx (1 module)
+Web Bundled 196ms src\app\(participant)\_layout.tsx (699 modules)
+Web Bundled 77ms src\app\index.tsx (1 module)
+Web Bundled 90ms src\app\(participant)\studies.tsx (1 module)
+λ Bundled 17ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 13ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 1ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 11ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 11ms src\app\_layout.tsx (1 module)
+Web Bundled 8ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 8ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 206ms src\app\(participant)\visits.tsx (808 modules)
+λ Bundled 14ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 12ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 19ms src\app\(participant)\visits.tsx (1 module)
+Web Bundled 13ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 10ms src\app\_layout.tsx (1 module)
+Web Bundled 10ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 10ms src\app\(participant)\visits.tsx (1 module)
+Web Bundled 10ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 9ms src\app\index.tsx (1 module)
+λ Bundled 16ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 12ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 1ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 9ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 7ms src\app\_layout.tsx (1 module)
+Web Bundled 10ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 9ms src\app\index.tsx (1 module)

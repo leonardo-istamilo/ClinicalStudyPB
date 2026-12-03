@@ -1,0 +1,913 @@
+diff --git a/mobile/README.md b/mobile/README.md
+index 3ef1d88..5d1b523 100644
+--- a/mobile/README.md
++++ b/mobile/README.md
+@@ -6,6 +6,8 @@ O módulo utiliza **React Native, Expo, Expo Router e TypeScript**.
+ 
+ O aplicativo possui autenticação contra a API, proteção da área do participante e telas de estudos e visitas. **Estado verificado em 03/12/2026:** no Android/iOS, a sessão usa Expo SecureStore; no Expo Web, usa `sessionStorage`, que não oferece a mesma proteção do armazenamento nativo. Meus Estudos e Minhas Visitas consultam as APIs do participante com o token da sessão. Ver [Release 2](../releases/release2/README.md).
+ 
++Na [rodada R17](../docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/README.md), foram corrigidos o encerramento de sessão após 401, a atualização de visitas ao retornar à aba e a apresentação de solicitações no histórico. Os resultados anteriores e as três reprovações estão preservados na [R16](../docs/qa/sprint4-mobile-pr89-2026-12-03/README.md).
++
+ ## Sumário
+ 
+ 1. [Tecnologias Utilizadas](#tecnologias-utilizadas)
+@@ -76,6 +78,7 @@ Tela responsável por apresentar os estudos clínicos associados ao participante
+ - Consulta autenticada a `GET /api/me/studies`, restrita pelo backend ao participante do token.
+ - Exibição de título, objetivo, status e período retornados pelo backend.
+ - Indicação de participação encerrada quando `withdrawn=true`.
++- Solicitação de retirada voluntária com confirmação, justificativa opcional e atualização da situação após processamento pela equipe.
+ - Componente reutilizável para representação dos estudos.
+ - Tratamento de carregamento, lista vazia e erros HTTP/rede.
+ - Opção de tentar novamente em situações de erro.
+@@ -105,6 +108,9 @@ Tela destinada ao acompanhamento das visitas previstas e do histórico de visita
+ - Estados de carregamento, listas sem itens, lista completamente vazia e erros HTTP/rede.
+ - Opção de tentar novamente após falha.
+ - Navegação por abas.
++- Consulta atualizada a cada foco da aba, descartando respostas da consulta anterior após sair da tela.
++- Confirmação de presença e solicitação de reagendamento das próximas visitas elegíveis.
++- Situação do reagendamento nas próximas visitas e no histórico; o histórico não disponibiliza ações de confirmação ou novo pedido.
+ 
+ **Arquivos principais:**
+ 
+@@ -281,7 +287,7 @@ cd mobile
+ Copy-Item .env.example .env.local
+ ```
+ 
+-Exemplo para o Expo Web ou para o emulador Android:
++Exemplo para o Expo Web:
+ 
+ ```text
+ EXPO_PUBLIC_API_URL=http://localhost:8080
+@@ -353,6 +359,8 @@ O cliente HTTP e o serviço de autenticação estão implementados em `src/servi
+ 
+ No Android e iOS, o token e sua validade são persistidos com `expo-secure-store`. Na inicialização, o app verifica a validade local e consulta `GET /api/auth/me`; token expirado ou rejeitado é removido. A expiração também é monitorada enquanto o app está aberto.
+ 
++Durante o uso, uma resposta 401 a uma requisição com o token da sessão invalida o contexto, solicita a remoção da sessão persistida e faz o guard retornar ao login. Uma resposta atrasada de outro token ou uma tentativa de login sem Bearer não encerra a sessão atual. Respostas 401 simultâneas disparam uma única limpeza; se o armazenamento falhar, a área protegida continua fechada e o app informa o erro.
++
+ No Expo Web, a sessão usa `sessionStorage`, pois SecureStore não oferece armazenamento equivalente no navegador. Esse fallback é limitado à aba e **não tem a mesma proteção do armazenamento nativo**; não use tokens web em ambientes compartilhados ou de produção.
+ 
+ Todas as telas do grupo `(participant)` exigem sessão de usuário ativo com perfil `PARTICIPANTE`. **Sair da conta** remove a sessão persistida e retorna ao login; tentar voltar para uma rota protegida sem sessão redireciona novamente.
+@@ -379,6 +387,7 @@ O módulo utiliza **Jest** e **React Native Testing Library** para verificar com
+ | `ParticipantApi.test.ts` | Validar consultas de estudos e visitas, token Bearer, listas vazias e erro 401 |
+ | `ParticipantStudies.integration.test.tsx` | Validar tela integrada ao cliente HTTP: resposta autenticada, lista vazia, 401, ausência de token, 503 e retry |
+ | `ParticipantVisits.integration.test.tsx` | Validar tela integrada ao cliente HTTP: upcoming/history, status, vazio, autenticação, erro 503 e retry |
++| `AuthenticatedVisits.regression.test.tsx` | Revalidar 401 e remoção da área protegida, tokens antigos, limpeza concorrente/com falha, foco da aba e situação no histórico sem ações |
+ | `ApiConfig.test.ts` | Validar URL base e rotas da API |
+ | `AuthStorage.test.ts` | Validar persistência e remoção pelo SecureStore |
+ | `AuthContext.test.tsx` | Validar restauração, expiração, login e logout da sessão |
+@@ -425,7 +434,18 @@ Para executar apenas os testes de Minhas Visitas:
+ npx jest ParticipantApi.test.ts ParticipantVisits.integration.test.tsx VisitComponents.test.tsx ApiConfig.test.ts --runInBand --ci
+ ```
+ 
+-### Resultado da execução local mais recente
++### Histórico das execuções locais
++
++| Rodada | Versão | Resultado mobile | Cobertura de linhas | Evidência |
++|---|---|---|---|---|
++| R16 — 03/12/2026 | Commit `9afa688`, antes das correções | 87 testes existentes aprovados, 13 suítes; **3 regressões adicionais reprovadas** | 89,52% | [Relatório e falhas originais](../docs/qa/sprint4-mobile-pr89-2026-12-03/README.md) |
++| R17 — 03/12/2026 | Mesmo commit-base com correções locais identificadas no relatório | **97 aprovados, 14 suítes**, zero falhas/ignorados; inclui 10 testes novos de regressão | **90,66%** | [Relatório, logs e capturas](../docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/README.md) |
++
++Na R17, instruções ficaram em 88,97%, ramificações em 85,92% e funções em 93,80%. Comando: `npm run test:ci -- --runInBand`. Lint, TypeScript e exportação de bundles Android/iOS/Web também passaram. Foram aprovados **13 registros de verificações no Chromium com API/PostgreSQL reais**, sem intervenção no aviso de desenvolvimento do Expo. Execução em dispositivo nativo permanece pendente.
++
++#### Registro anterior preservado do README
++
++A tabela abaixo é o registro que antecedia a revisão do PR #89; não representa a execução mais recente e não possui rodada/data individualizada neste README.
+ 
+ | Indicador | Resultado |
+ |---|---|
+@@ -448,17 +468,24 @@ Para validar manualmente o fluxo real no Expo Web, inicie o banco e o backend, c
+ 
+ ### Cenários a conferir
+ 
++Os resultados abaixo incluem exercício automatizado pelo navegador com API real na R17. Estados de falha/vazio indicados como Jest usam rede simulada. Isso não registra uma sessão manual em dispositivo.
++
+ | Teste | Resultado esperado | Status |
+ |---|---|---|
+-| Abrir `/studies` sem sessão | Redirecionar ao login sem exibir a área do participante | Pendente de execução manual |
+-| Login com credenciais incorretas | Permanecer no login e exibir erro | Pendente de execução manual |
+-| Login participante válido | Abrir Meus Estudos | Pendente de execução manual |
+-| Meus Estudos com API disponível | Exibir os vínculos do participante, status, período e objetivo retornados pela API | Pendente de execução manual |
+-| Meus Estudos sem vínculos ou com API indisponível | Exibir estado vazio ou erro com opção de tentar novamente | Pendente de execução manual |
+-| Minhas Visitas com agendamentos | Exibir próximas visitas, histórico, data/horário e situações da API | Pendente de execução manual |
+-| Minhas Visitas vazia ou API indisponível | Exibir estado vazio ou erro com opção de tentar novamente | Pendente de execução manual |
+-| Atualizar app com sessão válida | Consultar `/api/auth/me` e restaurar a sessão | Pendente de execução manual |
+-| Sair e usar voltar no navegador | Permanecer fora das rotas do participante | Pendente de execução manual |
++| Abrir `/studies` sem sessão | Redirecionar ao login sem exibir a área do participante | Aprovado no Chromium/API real — R17 |
++| Login com credenciais incorretas | Permanecer no login e exibir erro | Aprovado no Chromium/API real — R17 |
++| Login participante válido | Abrir Meus Estudos | Aprovado no Chromium/API real — R17 |
++| Meus Estudos com API disponível | Exibir os vínculos do participante, status, período e objetivo retornados pela API | Aprovado em Jest e Chromium/API real — R17 |
++| Meus Estudos sem vínculos ou com API indisponível | Exibir estado vazio ou erro com opção de tentar novamente | Vazio aprovado com API real; falha/retry em Jest — R17 |
++| Minhas Visitas com agendamentos | Exibir próximas visitas, histórico, data/horário e situações da API | Aprovado no Chromium/API real — R17 |
++| Minhas Visitas vazia ou API indisponível | Exibir estado vazio ou erro com opção de tentar novamente | Aprovado em Jest — R17 |
++| Atualizar app com sessão válida | Consultar `/api/auth/me` e restaurar a sessão | Aprovado no Chromium/API real — R17 |
++| Sair e usar voltar no navegador | Permanecer fora das rotas do participante | Aprovado no Chromium/API real — R17 |
++| API devolve 401 durante o uso | Remover sessão e retornar ao login | Aprovado em Jest e Chromium/API real — R17 |
++| Equipe processa reagendamento | Atualizar situação e data ao retornar à aba | Aprovado em Jest e Chromium/API real — R17 |
++| Horário original vence com solicitação pendente | Mostrar solicitação no histórico, sem ações | Aprovado em Jest e Chromium/API real — R17 |
++
++Para repetir o exercício com API real, consulte os pré-requisitos e o roteiro `scripts/qa-participant-web.cjs` no [relatório R17](../docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/README.md).
+ 
+ ---
+ 
+@@ -490,8 +517,8 @@ A arquitetura atual foi organizada para permitir a substituição gradual dos da
+ | Serviço de login | `login` chama `POST /api/auth/login` e retorna `LoginResponse`; `getCurrentUser` chama `GET /api/auth/me` | Implementado e coberto com `fetch` mockado |
+ | Login e sessão | API real, SecureStore nativo e guard de rotas | Implementado; Expo Web usa `sessionStorage` |
+ | Estudos do participante | `getMyStudies` consulta `GET /api/me/studies` com Bearer | Implementado; loading, vazio e erro com retry cobertos |
+-| Próximas visitas | `getMyVisits` consulta `GET /api/me/visits` com Bearer | Implementado; carregamento, vazio e erro com retry cobertos |
+-| Histórico de visitas | Campo `history` da resposta de `GET /api/me/visits` | Implementado; status e ordenação são fornecidos pelo backend |
++| Próximas visitas | `getMyVisits` consulta `GET /api/me/visits` com Bearer e atualiza por foco | Implementado; ações, carregamento, vazio e erro com retry cobertos |
++| Histórico de visitas | `history` associado às solicitações de `GET /api/me/reschedule-requests` | Implementado; mantém situação do pedido e não disponibiliza ações |
+ | Estados da interface | Implementados | Reutilizáveis na integração |
+ | Testes de componentes | Implementados | Podem ser ampliados |
+ 
+@@ -517,13 +544,19 @@ O desenvolvimento inicial do módulo mobile contemplou as seguintes tasks:
+ |---|---|---|
+ | #3701 | Alinhamento visual e documentação de campos e estados | Implementação/documentação preparada; aprovação pendente |
+ | #3702 | Listagem visual dos estudos do participante | Implementada |
+-| #3703 | Próximas visitas e histórico | Implementada com dados simulados |
++| #3703 | Próximas visitas e histórico | Integração real atual substitui a implementação inicial com mocks |
+ | #3704 | Testes automatizados dos componentes e estados | Implementada |
+-| #3696 | Login com validações e tratamento de erros | Login integrado; Minhas Visitas segue simulada |
++| #3696 | Login com validações e tratamento de erros | Login integrado à API e à sessão protegida |
++| #3694 | Contrato de login e URL da API por ambiente | Documentados; Swagger/CORS/DataSeeder conferidos na R16 e R17 |
++| #3695 | Cliente HTTP e serviço de autenticação | Implementados; erros e login real exercitados |
++| #3697 | Token protegido, rotas e logout | Implementados; 401 em uso corrigido na R17; execução nativa pendente |
++| #3698 | Testes do login real | Aprovados com rede simulada; exercício com API real registrado separadamente |
+ | #3858 | Integrar Meus Estudos à API | Implementada com `GET /api/me/studies` |
+ | #3859 | Criar testes de integração mobile de estudos | Implementada; cobre sucesso, lista vazia, autenticação e falhas |
+ | #3864 | Integrar Minhas Visitas à API | Implementada com `GET /api/me/visits` |
+ | #3865 | Criar testes da tela de visitas mobile | Implementada; cobre próximas visitas, histórico, status, falhas e autenticação |
++| #4188 | Confirmar presença e solicitar reagendamento | Implementada; atualização por foco e situação no histórico revalidadas na R17 |
++| #4196 | Solicitar retirada voluntária | Implementada; solicitação, processamento e atualização exercitados com API real |
+ 
+ As entregas foram desenvolvidas de forma incremental, com separação entre telas, componentes, tipos, serviços de API e testes.
+ 
+@@ -535,12 +568,11 @@ O aplicativo ainda está em desenvolvimento e não deve ser tratado como uma sol
+ 
+ As principais pendências são:
+ 
+-- Validar manualmente a consulta de estudos e as demais operações com backend e banco em execução.
+-- Ampliar os testes dos serviços e das integrações.
+-- Ampliar a validação para dispositivos físicos e outras versões de Android/iOS; as duas telas foram verificadas no Android 15 emulado no QA #3705.
+-- Validar manualmente login, restauração e logout com backend e banco em execução, além de dispositivos nativos.
++- Exercitar autenticação real, SecureStore, expiração, navegação e ações em Android/iOS nativos; os bundles foram gerados, mas não havia dispositivo conectado na R17.
++- Ampliar a validação para dispositivos físicos e outras versões de Android/iOS. O QA #3705 usou telas/sessão demonstrativas e não comprova os fluxos integrados atuais.
++- Manter a revalidação com API real e novas massas fictícias após mudanças nos contratos.
+ 
+-As tasks **#3694, #3695, #3697 e #3698** foram identificadas para continuidade das funcionalidades dependentes do backend, conforme o planejamento da equipe.
++As evidências da R16 e da R17 distinguem testes com rede simulada, exercício real no navegador e validação nativa pendente; não substituem aprovação no dispositivo nem atualização dos cartões do planejamento.
+ 
+ ---
+ 
+@@ -556,4 +588,4 @@ O objetivo das próximas etapas é validar manualmente os fluxos em emulador/dis
+ 
+ As telas foram exercitadas em Android 15/API 35 (Pixel 5 virtual), incluindo listas fictícias, carregamento, vazio, erro/retry, navegação entre abas e saída. O estado de carregamento de visitas e os ícones das abas foram corrigidos; os defeitos estão nas Issues #65 e #66. [Registro, capturas e instruções para repetir](../docs/qa/sprint2-pendencias-2026-11-12/README.md).
+ 
+-O roteiro `scripts/qa-participant-android.py` usa Python padrão e ADB para testar o app aberto no Expo Go. Execute da raiz: `python mobile/scripts/qa-participant-android.py --output docs/qa/nova-execucao`, com o login visível no emulador. Ele grava capturas nativas e `android-results.json`.
++O roteiro histórico `scripts/qa-participant-android.py` usa Python padrão e ADB, mas seus dados de login e suas expectativas ainda correspondem à versão demonstrativa. Ele deve ser atualizado antes de validar a integração atual; suas capturas e `android-results.json` anteriores continuam no registro do QA #3705.
+diff --git a/mobile/__tests__/ParticipantVisits.integration.test.tsx b/mobile/__tests__/ParticipantVisits.integration.test.tsx
+index d5e84cb..cc7c88f 100644
+--- a/mobile/__tests__/ParticipantVisits.integration.test.tsx
++++ b/mobile/__tests__/ParticipantVisits.integration.test.tsx
+@@ -29,6 +29,13 @@ jest.mock('../src/auth/AuthContext', () => ({
+   useAuth: () => mockAuthState,
+ }));
+ 
++jest.mock('expo-router', () => ({
++  useFocusEffect: (callback: () => void | (() => void)) => {
++    const React = jest.requireActual('react') as typeof import('react');
++    React.useEffect(callback, [callback]);
++  },
++}));
++
+ function mockResponse(status: number, body: unknown): Response {
+   return {
+     ok: status >= 200 && status < 300,
+diff --git a/mobile/__tests__/VisitComponents.test.tsx b/mobile/__tests__/VisitComponents.test.tsx
+index 7ed7721..18f9e7a 100644
+--- a/mobile/__tests__/VisitComponents.test.tsx
++++ b/mobile/__tests__/VisitComponents.test.tsx
+@@ -29,6 +29,13 @@ import type {
+ 
+ const mockToken = 'test-participant-token';
+ 
++jest.mock('expo-router', () => ({
++  useFocusEffect: (callback: () => void | (() => void)) => {
++    const React = jest.requireActual('react') as typeof import('react');
++    React.useEffect(callback, [callback]);
++  },
++}));
++
+ jest.mock('../src/auth/AuthContext', () => ({
+   useAuth: () => ({
+     session: {
+diff --git a/mobile/src/app/(participant)/visits.tsx b/mobile/src/app/(participant)/visits.tsx
+index c1554b7..c21244f 100644
+--- a/mobile/src/app/(participant)/visits.tsx
++++ b/mobile/src/app/(participant)/visits.tsx
+@@ -1,5 +1,6 @@
+ 
+-import { useCallback, useEffect, useState } from 'react';
++import { useCallback, useState } from 'react';
++import { useFocusEffect } from 'expo-router';
+ import {
+   ActivityIndicator,
+   ScrollView,
+@@ -19,9 +20,9 @@ import {
+   requestMyVisitReschedule,
+ } from '../../services/participantApi';
+ import type {
+-  Visit,
+   VisitRescheduleRequestResponse,
+   VisitWithAttendance,
++  VisitWithReschedule,
+ } from '../../types/visit';
+ import { theme } from '../../theme';
+ 
+@@ -29,7 +30,7 @@ type ViewState = 'success' | 'loading' | 'empty' | 'error';
+ 
+ type VisitsView = {
+   upcoming: VisitWithAttendance[];
+-  history: Visit[];
++  history: VisitWithReschedule[];
+ };
+ 
+ type ActionFeedback = {
+@@ -94,7 +95,12 @@ export default function VisitsScreen() {
+       }))
+     );
+ 
+-    return { upcoming, history: response.history };
++    const history = response.history.map(visit => ({
++      ...visit,
++      rescheduleRequest: newestRequestByVisit.get(visit.scheduledVisitId) ?? null,
++    }));
++
++    return { upcoming, history };
+   }, [token]);
+ 
+   const showVisits = useCallback((response: VisitsView) => {
+@@ -179,21 +185,27 @@ export default function VisitsScreen() {
+     [refreshAfterAction, token]
+   );
+ 
+-  useEffect(() => {
+-    let active = true;
++  useFocusEffect(
++    useCallback(() => {
++      let active = true;
+ 
+-    requestVisits()
+-      .then(response => {
+-        if (active) showVisits(response);
+-      })
+-      .catch(error => {
+-        if (active) showLoadError(error);
+-      });
++      setState('loading');
++      setLoadError('');
++      setActionFeedback(null);
+ 
+-    return () => {
+-      active = false;
+-    };
+-  }, [requestVisits, showLoadError, showVisits]);
++      requestVisits()
++        .then(response => {
++          if (active) showVisits(response);
++        })
++        .catch(error => {
++          if (active) showLoadError(error);
++        });
++
++      return () => {
++        active = false;
++      };
++    }, [requestVisits, showLoadError, showVisits])
++  );
+ 
+   return (
+     <ScrollView
+diff --git a/mobile/src/auth/AuthContext.tsx b/mobile/src/auth/AuthContext.tsx
+index ab6c6ad..e4c0f17 100644
+--- a/mobile/src/auth/AuthContext.tsx
++++ b/mobile/src/auth/AuthContext.tsx
+@@ -12,6 +12,7 @@ import {
+   ApiHttpError,
+   ApiNetworkError,
+ } from '../services/apiErrors';
++import { subscribeToUnauthorized } from '../services/apiClient';
+ import {
+   getCurrentUser,
+   login,
+@@ -62,6 +63,22 @@ export function AuthProvider({ children }: PropsWithChildren) {
+   const [isLoading, setIsLoading] = useState(true);
+   const [sessionError, setSessionError] = useState<string | null>(null);
+ 
++  useEffect(() => {
++    if (!session) return;
++    let invalidated = false;
++
++    return subscribeToUnauthorized(token => {
++      // A late response for a previous token must not terminate a new login.
++      if (token !== session.token || invalidated) return;
++      invalidated = true;
++      setSession(null);
++      setSessionError('Sua sessão expirou. Entre novamente.');
++      void clearAuthSession().catch(error => {
++        setSessionError(getSessionErrorMessage(error));
++      });
++    });
++  }, [session]);
++
+   useEffect(() => {
+     let active = true;
+ 
+diff --git a/mobile/src/components/VisitActions.tsx b/mobile/src/components/VisitActions.tsx
+index ff60356..a0ff17f 100644
+--- a/mobile/src/components/VisitActions.tsx
++++ b/mobile/src/components/VisitActions.tsx
+@@ -9,6 +9,7 @@ import {
+ 
+ import type { VisitWithAttendance } from '../types/visit';
+ import { theme } from '../theme';
++import { VisitRescheduleStatus } from './VisitRescheduleStatus';
+ 
+ type Props = {
+   visit: VisitWithAttendance;
+@@ -23,12 +24,6 @@ type Props = {
+   ) => Promise<void>;
+ };
+ 
+-const requestStatusLabels = {
+-  PENDENTE: 'Pendente',
+-  APROVADA: 'Aprovada',
+-  REJEITADA: 'Rejeitada',
+-} as const;
+-
+ function formatDate(value: string): string {
+   return new Intl.DateTimeFormat('pt-BR', {
+     dateStyle: 'short',
+@@ -137,24 +132,10 @@ export function VisitActions({
+         </Text>
+       )}
+ 
+-      {visit.rescheduleRequest && (
+-        <View style={styles.requestStatus}>
+-          <Text style={styles.status}>
+-            Reagendamento: {requestStatusLabels[visit.rescheduleRequest.status]}.
+-          </Text>
+-          <Text style={styles.details}>
+-            Data proposta: {formatDate(visit.rescheduleRequest.proposedAt)}
+-          </Text>
+-          {visit.rescheduleRequest.decisionNote && (
+-            <Text style={styles.details}>
+-              Observação: {visit.rescheduleRequest.decisionNote}
+-            </Text>
+-          )}
+-        </View>
+-      )}
++      <VisitRescheduleStatus request={visit.rescheduleRequest} />
+ 
+-      {feedback && <Text style={styles.success}>{feedback}</Text>}
+-      {error && <Text style={styles.error}>{error}</Text>}
++      {!!feedback && <Text style={styles.success}>{feedback}</Text>}
++      {error !== '' && <Text style={styles.error}>{error}</Text>}
+ 
+       {!visit.confirmation && !isPending && (
+         <TouchableOpacity
+@@ -269,20 +250,12 @@ const styles = StyleSheet.create({
+     marginTop: 14,
+     paddingTop: 12,
+   },
+-  requestStatus: {
+-    marginBottom: 8,
+-  },
+   status: {
+     color: theme.navy,
+     fontSize: 13,
+     fontWeight: '600',
+     marginBottom: 5,
+   },
+-  details: {
+-    color: theme.muted,
+-    fontSize: 12,
+-    marginBottom: 4,
+-  },
+   success: {
+     color: theme.tealDark,
+     fontSize: 13,
+diff --git a/mobile/src/components/VisitCard.tsx b/mobile/src/components/VisitCard.tsx
+index fdb527b..c751d58 100644
+--- a/mobile/src/components/VisitCard.tsx
++++ b/mobile/src/components/VisitCard.tsx
+@@ -5,12 +5,13 @@ import {
+   View,
+ } from 'react-native';
+ 
+-import type { Visit, VisitWithAttendance } from '../types/visit';
++import type { Visit, VisitWithAttendance, VisitWithReschedule } from '../types/visit';
+ import { theme } from '../theme';
+ import { VisitActions } from './VisitActions';
++import { VisitRescheduleStatus } from './VisitRescheduleStatus';
+ 
+ type Props = {
+-  visit: Visit | VisitWithAttendance;
++  visit: Visit | VisitWithAttendance | VisitWithReschedule;
+   attendanceActions?: {
+     busy: boolean;
+     disabled: boolean;
+@@ -85,6 +86,10 @@ export function VisitCard({ visit, attendanceActions }: Props) {
+         </Text>
+       </View>
+ 
++      {!attendanceActions && 'rescheduleRequest' in visit && (
++        <VisitRescheduleStatus request={visit.rescheduleRequest} />
++      )}
++
+       {attendanceActions &&
+         visit.status === 'AGENDADA' &&
+         'confirmation' in visit && (
+diff --git a/mobile/src/components/VisitList.tsx b/mobile/src/components/VisitList.tsx
+index 24be89e..5a3f139 100644
+--- a/mobile/src/components/VisitList.tsx
++++ b/mobile/src/components/VisitList.tsx
+@@ -1,11 +1,11 @@
+ 
+ import { View } from 'react-native';
+ 
+-import type { Visit, VisitWithAttendance } from '../types/visit';
++import type { Visit, VisitWithAttendance, VisitWithReschedule } from '../types/visit';
+ import { VisitCard } from './VisitCard';
+ 
+ type Props = {
+-  visits: (Visit | VisitWithAttendance)[];
++  visits: (Visit | VisitWithAttendance | VisitWithReschedule)[];
+   testID?: string;
+   attendanceActions?: {
+     busyVisitId: string | null;
+diff --git a/mobile/src/services/apiClient.ts b/mobile/src/services/apiClient.ts
+index 64babb2..8c3e462 100644
+--- a/mobile/src/services/apiClient.ts
++++ b/mobile/src/services/apiClient.ts
+@@ -13,6 +13,16 @@ interface ApiRequestOptions {
+   signal?: AbortSignal;
+ }
+ 
++type UnauthorizedListener = (token: string) => void;
++const unauthorizedListeners = new Set<UnauthorizedListener>();
++
++export function subscribeToUnauthorized(listener: UnauthorizedListener): () => void {
++  unauthorizedListeners.add(listener);
++  return () => {
++    unauthorizedListeners.delete(listener);
++  };
++}
++
+ export async function apiRequest<T>(
+   path: string,
+   options: ApiRequestOptions = {}
+@@ -47,6 +57,11 @@ export async function apiRequest<T>(
+     throw new ApiNetworkError();
+   }
+ 
++  const rejectedToken = options.token;
++  if (response.status === 401 && rejectedToken) {
++    unauthorizedListeners.forEach(listener => listener(rejectedToken));
++  }
++
+   await assertApiResponse(response);
+ 
+   if (response.status === 204) {
+diff --git a/mobile/src/types/visit.ts b/mobile/src/types/visit.ts
+index 028aeb8..f75bac2 100644
+--- a/mobile/src/types/visit.ts
++++ b/mobile/src/types/visit.ts
+@@ -53,7 +53,10 @@ export interface VisitRescheduleRequestResponse {
+   decisionNote: string | null;
+ }
+ 
+-export interface VisitWithAttendance extends Visit {
+-  confirmation: VisitConfirmationResponse | null;
++export interface VisitWithReschedule extends Visit {
+   rescheduleRequest: VisitRescheduleRequestResponse | null;
+ }
++
++export interface VisitWithAttendance extends VisitWithReschedule {
++  confirmation: VisitConfirmationResponse | null;
++}
+diff --git a/mobile/__tests__/AuthenticatedVisits.regression.test.tsx b/mobile/__tests__/AuthenticatedVisits.regression.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/mobile/__tests__/AuthenticatedVisits.regression.test.tsx
+@@ -0,0 +1,189 @@
++import React from 'react';
++import { Text } from 'react-native';
++import { act, cleanup, render, waitFor } from '@testing-library/react-native';
++import { AuthProvider, useAuth } from '../src/auth/AuthContext';
++import { ParticipantRouteGuard } from '../src/auth/ParticipantRouteGuard';
++import { apiRequest } from '../src/services/apiClient';
++import { clearAuthSession } from '../src/services/authStorage';
++import VisitsScreen from '../src/app/(participant)/visits';
++import { mockUpcomingVisits } from '../src/mocks/visits';
++
++const mockReplace = jest.fn();
++const mockFocusCallbacks = new Set<() => void>();
++jest.mock('expo-router', () => ({
++  useRouter: () => ({ replace: mockReplace }),
++  useFocusEffect: (callback: () => void | (() => void)) => {
++    const React = jest.requireActual('react') as typeof import('react');
++    React.useEffect(() => {
++      let dispose = callback();
++      const focus = () => { dispose?.(); dispose = callback(); };
++      mockFocusCallbacks.add(focus);
++      return () => { dispose?.(); mockFocusCallbacks.delete(focus); };
++    }, [callback]);
++  },
++}));
++jest.mock('../src/services/authStorage', () => ({
++  readAuthSession: jest.fn(async () => ({
++    token: 'review89-token', type: 'Bearer',
++    expiresAt: new Date(Date.now() + 3_600_000).toISOString(),
++  })),
++  clearAuthSession: jest.fn(async () => {}),
++  saveAuthSession: jest.fn(async () => {}),
++  isAuthSessionExpired: (value: string) => Date.parse(value) <= Date.now(),
++}));
++
++function Probe() {
++  const { session, sessionError } = useAuth();
++  return <><Text testID="review-session">{session ? 'authenticated' : 'anonymous'}</Text><Text testID="review-error">{sessionError}</Text></>;
++}
++function App() {
++  return <AuthProvider><Probe /><ParticipantRouteGuard><VisitsScreen /></ParticipantRouteGuard></AuthProvider>;
++}
++function response(status: number, body: unknown): Response {
++  return { ok: status >= 200 && status < 300, status,
++    json: jest.fn(async () => body) } as unknown as Response;
++}
++const originalFetch = globalThis.fetch;
++let mockFetch: jest.Mock;
++let mockRejected: boolean;
++let mockHistorical: boolean;
++let mockRequestStatus: 'PENDENTE' | 'APROVADA' | 'REJEITADA';
++let mockHistoricalStatus: 'AGENDADA' | 'CANCELADA';
++beforeEach(() => {
++  jest.clearAllMocks();
++  mockRejected = false;
++  mockHistorical = false;
++  mockRequestStatus = 'PENDENTE';
++  mockHistoricalStatus = 'AGENDADA';
++  mockFetch = jest.fn(async (input: string) => {
++    const path = new URL(String(input)).pathname;
++    if (path === '/api/auth/me') return response(200, {
++      id: 'review-user', email: 'participante@clinicalstudypb.local',
++      name: 'QA', role: 'PARTICIPANTE', active: true,
++      createdAt: '2026-01-01T00:00:00Z',
++    });
++    if (mockRejected) return response(401, { message: 'Token expirado' });
++    if (path === '/api/me/visits') return response(200, {
++      upcoming: mockHistorical ? [] : [mockUpcomingVisits[0]],
++      history: mockHistorical ? [{ ...mockUpcomingVisits[0], status: mockHistoricalStatus, scheduledAt: '2020-01-01T12:00:00Z' }] : [],
++    });
++    if (path === '/api/me/reschedule-requests') return response(200, [{
++      id: 'request-1', scheduledVisitId: mockUpcomingVisits[0].scheduledVisitId,
++      status: mockRequestStatus,
++      requestedAt: '2026-01-01T00:00:00Z', proposedAt: '2030-01-01T12:00:00Z',
++    }]);
++    return response(404, {});
++  });
++  globalThis.fetch = mockFetch;
++});
++afterEach(async () => { await cleanup(); globalThis.fetch = originalFetch; });
++
++test('401 durante uso deve encerrar a sessão e remover a área protegida', async () => {
++  mockRejected = true;
++  const screen = await render(<App />);
++  await waitFor(() => expect(screen.getByTestId('review-error').props.children).toBe('Sua sessão expirou. Entre novamente.'));
++  expect(screen.getByTestId('review-session').props.children).toBe('anonymous');
++  expect(clearAuthSession).toHaveBeenCalledTimes(1);
++  expect(screen.queryByText('Histórico de visitas')).toBeNull();
++  expect(mockReplace).toHaveBeenCalledWith('/');
++});
++
++test('retornar à aba deve consultar a decisão atualizada do reagendamento', async () => {
++  const screen = await render(<App />);
++  await screen.findByText('Reagendamento: Pendente.');
++  mockRequestStatus = 'APROVADA';
++  await act(async () => { mockFocusCallbacks.forEach(focus => focus()); });
++  expect(mockFetch.mock.calls.filter(([url]) => String(url).endsWith('/api/me/visits'))).toHaveLength(2);
++  expect(await screen.findByText('Reagendamento: Aprovada.')).toBeTruthy();
++});
++
++test('solicitação pendente deve continuar visível após o horário original vencer', async () => {
++  mockHistorical = true;
++  const screen = await render(<App />);
++  await screen.findByText(mockUpcomingVisits[0].plannedVisitName);
++  expect(screen.queryByText('Reagendamento: Pendente.')).not.toBeNull();
++  expect(screen.queryByTestId(`confirm-visit-${mockUpcomingVisits[0].scheduledVisitId}`)).toBeNull();
++  expect(screen.queryByTestId(`open-reschedule-${mockUpcomingVisits[0].scheduledVisitId}`)).toBeNull();
++});
++
++test.each([
++  ['APROVADA', 'Aprovada'],
++  ['REJEITADA', 'Rejeitada'],
++] as const)('mostra solicitação %s em visita cancelada, sem ações de presença ou reagendamento', async (status, label) => {
++  mockHistorical = true;
++  mockHistoricalStatus = 'CANCELADA';
++  mockRequestStatus = status;
++  const screen = await render(<App />);
++  expect(await screen.findByText(`Reagendamento: ${label}.`)).toBeTruthy();
++  expect(screen.getByText('Cancelada')).toBeTruthy();
++  expect(screen.queryByTestId(`confirm-visit-${mockUpcomingVisits[0].scheduledVisitId}`)).toBeNull();
++  expect(screen.queryByTestId(`open-reschedule-${mockUpcomingVisits[0].scheduledVisitId}`)).toBeNull();
++});
++
++test('401 atrasado de outro token não encerra a sessão atual', async () => {
++  const screen = await render(<App />);
++  await screen.findByText('Reagendamento: Pendente.');
++  mockRejected = true;
++  await act(async () => {
++    await expect(apiRequest('/api/me/studies', { token: 'previous-token' })).rejects.toMatchObject({ status: 401 });
++  });
++  expect(screen.getByTestId('review-session').props.children).toBe('authenticated');
++  expect(clearAuthSession).not.toHaveBeenCalled();
++});
++
++test('401 de login sem Bearer não invalida a sessão em uso', async () => {
++  const screen = await render(<App />);
++  await screen.findByText('Reagendamento: Pendente.');
++  mockRejected = true;
++  await act(async () => {
++    await expect(apiRequest('/api/auth/login', { method: 'POST', body: { email: 'qa@example.test', password: 'wrong' } })).rejects.toMatchObject({ status: 401 });
++  });
++  expect(screen.getByTestId('review-session').props.children).toBe('authenticated');
++  expect(clearAuthSession).not.toHaveBeenCalled();
++});
++
++test('401 simultâneos invalidam a sessão e limpam o armazenamento uma única vez', async () => {
++  const screen = await render(<App />);
++  await screen.findByText('Reagendamento: Pendente.');
++  mockRejected = true;
++  await act(async () => {
++    await Promise.allSettled([
++      apiRequest('/api/me/studies', { token: 'review89-token' }),
++      apiRequest('/api/me/visits', { token: 'review89-token' }),
++    ]);
++  });
++  expect(screen.getByTestId('review-session').props.children).toBe('anonymous');
++  expect(clearAuthSession).toHaveBeenCalledTimes(1);
++});
++
++test('falha ao remover o token mantém a área protegida fechada e exibe o erro', async () => {
++  const screen = await render(<App />);
++  await screen.findByText('Reagendamento: Pendente.');
++  jest.mocked(clearAuthSession).mockRejectedValueOnce(new Error('Falha ao limpar armazenamento'));
++  mockRejected = true;
++  await act(async () => {
++    await expect(apiRequest('/api/me/studies', { token: 'review89-token' })).rejects.toMatchObject({ status: 401 });
++  });
++  expect(screen.getByTestId('review-session').props.children).toBe('anonymous');
++  expect(screen.getByTestId('review-error').props.children).toBe('Falha ao limpar armazenamento');
++  expect(screen.queryByText('Histórico de visitas')).toBeNull();
++});
++
++test('ignora consulta antiga ao sair e voltar à aba enquanto a resposta está pendente', async () => {
++  const implementation = mockFetch.getMockImplementation()!;
++  let releaseOldResponse: (value: Response) => void = () => {};
++  let visitRequests = 0;
++  mockFetch.mockImplementation((input: string) => {
++    if (String(input).endsWith('/api/me/visits') && visitRequests++ === 0) {
++      return new Promise<Response>(resolve => { releaseOldResponse = resolve; });
++    }
++    return implementation(input);
++  });
++  const screen = await render(<App />);
++  await waitFor(() => expect(visitRequests).toBe(1));
++  await act(async () => { mockFocusCallbacks.forEach(focus => focus()); });
++  expect(await screen.findByText('Reagendamento: Pendente.')).toBeTruthy();
++  await act(async () => { releaseOldResponse(response(200, { upcoming: [], history: [] })); });
++  expect(screen.getByText('Reagendamento: Pendente.')).toBeTruthy();
++  expect(screen.queryByText('Nenhuma visita encontrada')).toBeNull();
++});
+diff --git a/mobile/scripts/qa-participant-web.cjs b/mobile/scripts/qa-participant-web.cjs
+new file mode 100644
+--- /dev/null
++++ b/mobile/scripts/qa-participant-web.cjs
+@@ -0,0 +1,172 @@
++const { chromium, expect } = require('../../web/node_modules/@playwright/test');
++const { Client } = require('../../web/node_modules/pg');
++const { randomUUID } = require('node:crypto');
++const fs = require('node:fs');
++const path = require('node:path');
++const api = 'http://127.0.0.1:18081';
++const app = 'http://localhost:18082';
++const outputDir = path.resolve(process.env.QA_OUTPUT_DIR || path.join(__dirname, '../../backend/target/review89-r17'));
++fs.mkdirSync(outputDir, { recursive: true });
++const results = [];
++const record = (name, details = {}) => { results.push({ name, result: 'PASS', ...details }); console.log(JSON.stringify(results.at(-1))); };
++async function request(route, body, token, method = 'POST') {
++  const r = await fetch(api + route, { method, headers: {
++    ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
++    ...(token ? { Authorization: `Bearer ${token}` } : {}),
++  }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
++  const payload = await r.json().catch(() => null);
++  return { status: r.status, payload };
++}
++async function main() {
++  const swagger = await (await fetch(api + '/v3/api-docs')).json();
++  expect(swagger.paths['/api/auth/login'].post).toBeTruthy();
++  expect(swagger.paths['/api/auth/me'].get).toBeTruthy();
++  expect(Object.keys(swagger.components.schemas.LoginResponse.properties).sort()).toEqual(['expiresAt','token','type','user']);
++  record('Swagger: contrato LoginRequest/LoginResponse e /auth/me conferidos');
++  expect((await request('/api/auth/login', {})).status).toBe(400);
++  expect((await request('/api/auth/login', { email: 'participante@clinicalstudypb.local', password: 'incorreta' })).status).toBe(401);
++  const login = await request('/api/auth/login', { email: 'participante@clinicalstudypb.local', password: 'Senha@123' });
++  expect(login.status).toBe(200);
++  expect(login.payload.user.role).toBe('PARTICIPANTE');
++  expect((await request('/api/auth/me', undefined, login.payload.token, 'GET')).status).toBe(200);
++  record('API real: DataSeeder autentica; login 400/401 e /auth/me 200');
++  const cors = await fetch(api + '/api/auth/login', { method: 'OPTIONS', headers: {
++    Origin: app, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type,authorization',
++  } });
++  expect(cors.headers.get('access-control-allow-origin')).toBe(app);
++  record('CORS: preflight permite origem do Expo configurada e Authorization');
++  const browser = await chromium.launch({ headless: true });
++  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
++  const page = await context.newPage();
++  page.setDefaultTimeout(20000);
++  const browserErrors = [];
++  page.on('pageerror', e => browserErrors.push(e.message));
++  page.on('console', message => {
++    if (message.type() === 'error' && message.text().includes('Unexpected text node')) browserErrors.push(message.text());
++  });
++  const db = new Client({ host: '127.0.0.1', port: 55432, database: 'clinicalstudypb_qa', user: 'qa', password: 'qa' });
++  await db.connect();
++  try {
++    expect((await db.query('select current_database() as name')).rows[0].name).toBe('clinicalstudypb_qa');
++    const old = (await db.query("select id from studies where title='Estudo QA PR89'")).rows.map(r=>r.id);
++    if (old.length) {
++      for (const table of ['visit_confirmations','visit_reschedule_requests','visit_status_history','visit_evaluation_results'])
++        await db.query(`delete from ${table} where scheduled_visit_id in(select id from scheduled_visits where study_id=any($1::uuid[]))`,[old]);
++      await db.query('delete from participant_withdrawal_requests where included_participant_id in(select id from included_participants where study_id=any($1::uuid[]))',[old]);
++      for (const table of ['scheduled_visits','visit_activities','planned_visits','included_participants','candidates','study_team'])
++        await db.query(`delete from ${table} where study_id=any($1::uuid[])`,[old]);
++      await db.query('delete from studies where id=any($1::uuid[])',[old]);
++    }
++    await page.goto(app + '/studies');
++    await expect(page.getByTestId('login-button')).toBeVisible();
++    expect(new URL(page.url()).pathname).toBe('/');
++    await page.getByTestId('login-button').click();
++    await expect(page.getByText('Preencha o e-mail e a senha.')).toBeVisible();
++    await page.getByTestId('login-email').fill('participante@clinicalstudypb.local');
++    await page.getByTestId('login-password').fill('errada');
++    await page.getByTestId('login-button').click();
++    await expect(page.getByText('E-mail ou senha inválidos.')).toBeVisible();
++    await page.getByTestId('login-password').fill('Senha@123');
++    await page.getByTestId('login-button').click();
++    await expect(page.getByText('Nenhum estudo encontrado')).toBeVisible();
++    record('Expo Web: rota sem sessão, campos vazios, credencial inválida, login real e lista vazia');
++    const researcher = (await db.query("select id from users where email='pesquisador@clinicalstudypb.local'")).rows[0].id;
++    const coord = (await db.query("select id from users where email='coordenador@clinicalstudypb.local'")).rows[0].id;
++    const ids = { study: randomUUID(), candidate: randomUUID(), participant: randomUUID(), planned1: randomUUID(), planned2: randomUUID(), planned3: randomUUID(), visit1: randomUUID(), visit2: randomUUID(), visit3: randomUUID() };
++    await db.query("insert into studies(id,title,objective,responsible_id,start_date,end_date,participant_limit,status) values($1,'Estudo QA PR89','Integração real mobile',$2,'2026-01-01','2032-12-31',10,'EXECUCAO')",[ids.study,researcher]);
++    await db.query('insert into study_team(study_id,user_id,granted_by_id) values($1,$2,$3)',[ids.study,coord,researcher]);
++    await db.query("insert into candidates(id,study_id,code,name) values($1,$2,'QA89','Participante QA PR89')",[ids.candidate,ids.study]);
++    await db.query('insert into included_participants(id,study_id,candidate_id,user_id) values($1,$2,$3,$4)',[ids.participant,ids.study,ids.candidate,login.payload.user.id]);
++    for(let i=1;i<=3;i++) {
++      await db.query('insert into planned_visits(id,study_id,name,visit_order,relative_day) values($1,$2,$3,$4,$4)',[ids['planned'+i],ids.study,'Visita QA89 '+i,i]);
++      await db.query("insert into scheduled_visits(id,study_id,included_participant_id,planned_visit_id,scheduled_at,status) values($1,$2,$3,$4,$5,$6)",[ids['visit'+i],ids.study,ids.participant,ids['planned'+i],i===3?'2026-01-01T12:00:00Z':'2030-01-0'+i+'T12:00:00Z',i===3?'REALIZADA':'AGENDADA']);
++    }
++    await page.reload();
++    await expect(page.getByText('Estudo QA PR89',{exact:true})).toBeVisible();
++    record('Expo Web: restaura sessão em /auth/me e consulta estudos reais');
++    const tab = async name => {
++      const button = page.getByRole('tab', { name: new RegExp(name) });
++      await button.click();
++      await page.waitForURL(app + (name === 'Meus Estudos' ? '/studies' : '/visits'));
++      await expect(button).toHaveAttribute('aria-selected', 'true');
++    };
++    await tab('Minhas Visitas');
++    await expect(page.getByTestId('upcoming-visits')).toBeVisible();
++    await expect(page.getByTestId('visits-history')).toBeVisible();
++    await page.getByTestId('confirm-visit-'+ids.visit1).click();
++    await expect(page.getByText('Presença confirmada com sucesso.')).toBeVisible();
++    record('Expo Web: próximas visitas, histórico e confirmação de presença persistida');
++    await page.getByTestId('open-reschedule-'+ids.visit2).click();
++    await page.getByTestId('reschedule-date-'+ids.visit2).fill('15/01/2030');
++    await page.getByTestId('reschedule-time-'+ids.visit2).fill('14:30');
++    await page.getByTestId('reschedule-reason-'+ids.visit2).fill('QA PR89');
++    await page.getByTestId('submit-reschedule-'+ids.visit2).click();
++    await expect(page.getByText('Reagendamento: Pendente.')).toBeVisible();
++    record('Expo Web: solicitação real de reagendamento com feedback e situação pendente');
++    const coordinator = await request('/api/auth/login', {email:'coordenador@clinicalstudypb.local',password:'Senha@123'});
++    const list = await request('/api/me/reschedule-requests',undefined,login.payload.token,'GET');
++    const reschedule = list.payload.find(r=>r.scheduledVisitId===ids.visit2);
++    const processed = await request(`/api/studies/${ids.study}/reschedule-requests/${reschedule.id}/process`,{decision:'APROVAR'},coordinator.payload.token,'PATCH');
++    expect(processed.status).toBe(200);
++    await tab('Meus Estudos');
++    await tab('Minhas Visitas');
++    await expect(page.getByText('Reagendamento: Aprovada.')).toBeVisible();
++    const updatedDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(processed.payload.proposedAt));
++    await expect(page.getByTestId('visit-card-'+ids.visit2).getByText('Data e horário: '+updatedDate)).toBeVisible();
++    record('MOB89-QA-02 corrigido: retornar à aba consulta aprovação e data atualizadas');
++    await page.screenshot({path:path.join(outputDir,'visitas-atualizadas.png'),fullPage:true});
++    await page.reload();
++    await expect(page.getByText('Reagendamento: Aprovada.')).toBeVisible();
++
++    const nextRequest = await request(`/api/me/visits/${ids.visit2}/reschedule-requests`, { proposedAt: '2030-01-20T17:30:00Z', reason: 'Verificação temporal QA' }, login.payload.token);
++    expect(nextRequest.status).toBe(201);
++    // Simulate the original appointment passing, keeping the API request pending.
++    await db.query("update scheduled_visits set scheduled_at=now()-interval '1 day' where id=$1", [ids.visit2]);
++    await tab('Meus Estudos');
++    await tab('Minhas Visitas');
++    const historyCard = page.getByTestId('visits-history').getByTestId('visit-card-'+ids.visit2);
++    await expect(historyCard.getByText('Reagendamento: Pendente.')).toBeVisible();
++    await expect(historyCard.getByTestId('confirm-visit-'+ids.visit2)).toHaveCount(0);
++    await expect(historyCard.getByTestId('open-reschedule-'+ids.visit2)).toHaveCount(0);
++    await expect(page.getByTestId('upcoming-visits').getByTestId('visit-card-'+ids.visit2)).toHaveCount(0);
++    record('MOB89-QA-03 corrigido: visita vencida mantém solicitação pendente no histórico, sem ações');
++    await page.screenshot({path:path.join(outputDir,'historico-reagendamento-pendente.png'),fullPage:true});
++    await tab('Meus Estudos');
++    await page.getByTestId('withdrawal-open-'+ids.study).click();
++    await page.getByTestId('withdrawal-reason-'+ids.study).fill('Retirada QA PR89');
++    await page.getByTestId('withdrawal-submit-'+ids.study).click();
++    await expect(page.getByText('Solicitação de retirada pendente de análise.')).toBeVisible();
++    const withdrawal = await request(`/api/participant/studies/${ids.study}/withdrawal-requests/me`,undefined,login.payload.token,'GET');
++    const withdrawn = await request(`/api/studies/${ids.study}/withdrawal-requests/${withdrawal.payload.id}/process`,{decision:'APROVAR'},coordinator.payload.token,'PATCH');
++    expect(withdrawn.status).toBe(200);
++    await tab('Minhas Visitas');
++    await tab('Meus Estudos');
++    await expect(page.getByText('Retirada efetivada.')).toBeVisible();
++    await expect(page.getByText('Participação encerrada')).toBeVisible();
++    record('Expo Web: retirada voluntária, confirmação, processamento pela equipe e estudo atualizado');
++    await db.query('update users set active=false where id=$1',[login.payload.user.id]);
++    await page.getByRole('tab', { name: /Minhas Visitas/ }).click();
++    await expect(page.getByTestId('login-button')).toBeVisible();
++    await expect(page.getByText('Sua sessão expirou. Entre novamente.')).toBeVisible();
++    const persisted = await page.evaluate(()=>Boolean(sessionStorage.getItem('clinicalstudypb.auth-session')));
++    expect(persisted).toBe(false);
++    expect(new URL(page.url()).pathname).toBe('/');
++    record('MOB89-QA-01 corrigido: 401 limpa token e redireciona ao login');
++    await page.screenshot({path:path.join(outputDir,'sessao-invalidada-401.png'),fullPage:true});
++    await db.query('update users set active=true where id=$1',[login.payload.user.id]);
++    await page.getByTestId('login-email').fill('participante@clinicalstudypb.local');
++    await page.getByTestId('login-password').fill('Senha@123');
++    await page.getByTestId('login-button').click();
++    await expect(page.getByText('Retirada efetivada.')).toBeVisible();
++    await page.getByTestId('logout-button').click();
++    await expect(page.getByTestId('login-button')).toBeVisible();
++    await page.goBack();
++    await page.goto(app+'/studies');
++    await expect(page.getByTestId('login-button')).toBeVisible();
++    expect(await page.evaluate(()=>sessionStorage.getItem('clinicalstudypb.auth-session'))).toBe(null);
++    record('Expo Web: logout limpa token; voltar e acesso direto não reabrem a área protegida');
++    expect(browserErrors).toEqual([]);
++    record('Interface sem erros JavaScript ou aviso Unexpected text node; nenhuma intervenção no toast');
++  } finally { await db.end(); await browser.close(); fs.writeFileSync(path.join(outputDir,'mobile-api-real.json'),JSON.stringify(results,null,2)); }
++}
++main().catch(e=>{ console.error(e); process.exitCode=1; });
+diff --git a/mobile/src/components/VisitRescheduleStatus.tsx b/mobile/src/components/VisitRescheduleStatus.tsx
+new file mode 100644
+--- /dev/null
++++ b/mobile/src/components/VisitRescheduleStatus.tsx
+@@ -0,0 +1,39 @@
++import { StyleSheet, Text, View } from 'react-native';
++
++import type { VisitRescheduleRequestResponse } from '../types/visit';
++import { theme } from '../theme';
++
++const labels = {
++  PENDENTE: 'Pendente',
++  APROVADA: 'Aprovada',
++  REJEITADA: 'Rejeitada',
++} as const;
++
++export function VisitRescheduleStatus({
++  request,
++}: {
++  request: VisitRescheduleRequestResponse | null;
++}) {
++  if (!request) return null;
++
++  const proposedAt = new Intl.DateTimeFormat('pt-BR', {
++    dateStyle: 'short',
++    timeStyle: 'short',
++  }).format(new Date(request.proposedAt));
++
++  return (
++    <View style={styles.container}>
++      <Text style={styles.status}>Reagendamento: {labels[request.status]}.</Text>
++      <Text style={styles.details}>Data proposta: {proposedAt}</Text>
++      {!!request.decisionNote && (
++        <Text style={styles.details}>Observação: {request.decisionNote}</Text>
++      )}
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  container: { marginBottom: 8 },
++  status: { color: theme.navy, fontSize: 13, fontWeight: '600', marginBottom: 5 },
++  details: { color: theme.muted, fontSize: 12, marginBottom: 4 },
++});
