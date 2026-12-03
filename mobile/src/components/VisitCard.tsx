@@ -5,12 +5,13 @@ import {
   View,
 } from 'react-native';
 
-import type { Visit, VisitWithAttendance } from '../types/visit';
+import type { Visit, VisitWithAttendance, VisitWithReschedule } from '../types/visit';
 import { theme } from '../theme';
 import { VisitActions } from './VisitActions';
+import { VisitRescheduleStatus } from './VisitRescheduleStatus';
 
 type Props = {
-  visit: Visit | VisitWithAttendance;
+  visit: Visit | VisitWithAttendance | VisitWithReschedule;
   attendanceActions?: {
     busy: boolean;
     disabled: boolean;
@@ -84,6 +85,10 @@ export function VisitCard({ visit, attendanceActions }: Props) {
           {statusLabels[visit.status]}
         </Text>
       </View>
+
+      {!attendanceActions && 'rescheduleRequest' in visit && (
+        <VisitRescheduleStatus request={visit.rescheduleRequest} />
+      )}
 
       {attendanceActions &&
         visit.status === 'AGENDADA' &&

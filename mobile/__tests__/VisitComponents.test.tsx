@@ -29,6 +29,13 @@ import type {
 
 const mockToken = 'test-participant-token';
 
+jest.mock('expo-router', () => ({
+  useFocusEffect: (callback: () => void | (() => void)) => {
+    const React = jest.requireActual('react') as typeof import('react');
+    React.useEffect(callback, [callback]);
+  },
+}));
+
 jest.mock('../src/auth/AuthContext', () => ({
   useAuth: () => ({
     session: {

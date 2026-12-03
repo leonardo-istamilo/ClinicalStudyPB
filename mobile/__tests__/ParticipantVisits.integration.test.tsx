@@ -29,6 +29,13 @@ jest.mock('../src/auth/AuthContext', () => ({
   useAuth: () => mockAuthState,
 }));
 
+jest.mock('expo-router', () => ({
+  useFocusEffect: (callback: () => void | (() => void)) => {
+    const React = jest.requireActual('react') as typeof import('react');
+    React.useEffect(callback, [callback]);
+  },
+}));
+
 function mockResponse(status: number, body: unknown): Response {
   return {
     ok: status >= 200 && status < 300,

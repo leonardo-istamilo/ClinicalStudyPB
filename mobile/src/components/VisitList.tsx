@@ -1,11 +1,11 @@
 
 import { View } from 'react-native';
 
-import type { Visit, VisitWithAttendance } from '../types/visit';
+import type { Visit, VisitWithAttendance, VisitWithReschedule } from '../types/visit';
 import { VisitCard } from './VisitCard';
 
 type Props = {
-  visits: (Visit | VisitWithAttendance)[];
+  visits: (Visit | VisitWithAttendance | VisitWithReschedule)[];
   testID?: string;
   attendanceActions?: {
     busyVisitId: string | null;

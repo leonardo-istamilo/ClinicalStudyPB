@@ -1,5 +1,6 @@
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 import {
   ActivityIndicator,
   ScrollView,
@@ -19,9 +20,9 @@ import {
   requestMyVisitReschedule,
 } from '../../services/participantApi';
 import type {
-  Visit,
   VisitRescheduleRequestResponse,
   VisitWithAttendance,
+  VisitWithReschedule,
 } from '../../types/visit';
 import { theme } from '../../theme';
 
@@ -29,7 +30,7 @@ type ViewState = 'success' | 'loading' | 'empty' | 'error';
 
 type VisitsView = {
   upcoming: VisitWithAttendance[];
-  history: Visit[];
+  history: VisitWithReschedule[];
 };
 
 type ActionFeedback = {
@@ -94,7 +95,12 @@ export default function VisitsScreen() {
       }))
     );
 
-    return { upcoming, history: response.history };
+    const history = response.history.map(visit => ({
+      ...visit,
+      rescheduleRequest: newestRequestByVisit.get(visit.scheduledVisitId) ?? null,
+    }));
+
+    return { upcoming, history };
   }, [token]);
 
   const showVisits = useCallback((response: VisitsView) => {
@@ -179,21 +185,27 @@ export default function VisitsScreen() {
     [refreshAfterAction, token]
   );
 
-  useEffect(() => {
-    let active = true;
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
 
-    requestVisits()
-      .then(response => {
-        if (active) showVisits(response);
-      })
-      .catch(error => {
-        if (active) showLoadError(error);
-      });
+      setState('loading');
+      setLoadError('');
+      setActionFeedback(null);
 
-    return () => {
-      active = false;
-    };
-  }, [requestVisits, showLoadError, showVisits]);
+      requestVisits()
+        .then(response => {
+          if (active) showVisits(response);
+        })
+        .catch(error => {
+          if (active) showLoadError(error);
+        });
+
+      return () => {
+        active = false;
+      };
+    }, [requestVisits, showLoadError, showVisits])
+  );
 
   return (
     <ScrollView

@@ -9,6 +9,7 @@ import {
 
 import type { VisitWithAttendance } from '../types/visit';
 import { theme } from '../theme';
+import { VisitRescheduleStatus } from './VisitRescheduleStatus';
 
 type Props = {
   visit: VisitWithAttendance;
@@ -22,12 +23,6 @@ type Props = {
     reason: string
   ) => Promise<void>;
 };
-
-const requestStatusLabels = {
-  PENDENTE: 'Pendente',
-  APROVADA: 'Aprovada',
-  REJEITADA: 'Rejeitada',
-} as const;
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
@@ -137,24 +132,10 @@ export function VisitActions({
         </Text>
       )}
 
-      {visit.rescheduleRequest && (
-        <View style={styles.requestStatus}>
-          <Text style={styles.status}>
-            Reagendamento: {requestStatusLabels[visit.rescheduleRequest.status]}.
-          </Text>
-          <Text style={styles.details}>
-            Data proposta: {formatDate(visit.rescheduleRequest.proposedAt)}
-          </Text>
-          {visit.rescheduleRequest.decisionNote && (
-            <Text style={styles.details}>
-              Observação: {visit.rescheduleRequest.decisionNote}
-            </Text>
-          )}
-        </View>
-      )}
+      <VisitRescheduleStatus request={visit.rescheduleRequest} />
 
-      {feedback && <Text style={styles.success}>{feedback}</Text>}
-      {error && <Text style={styles.error}>{error}</Text>}
+      {!!feedback && <Text style={styles.success}>{feedback}</Text>}
+      {error !== '' && <Text style={styles.error}>{error}</Text>}
 
       {!visit.confirmation && !isPending && (
         <TouchableOpacity
@@ -269,19 +250,11 @@ const styles = StyleSheet.create({
     marginTop: 14,
     paddingTop: 12,
   },
-  requestStatus: {
-    marginBottom: 8,
-  },
   status: {
     color: theme.navy,
     fontSize: 13,
     fontWeight: '600',
     marginBottom: 5,
-  },
-  details: {
-    color: theme.muted,
-    fontSize: 12,
-    marginBottom: 4,
   },
   success: {
     color: theme.tealDark,

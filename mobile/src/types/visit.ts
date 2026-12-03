@@ -53,7 +53,10 @@ export interface VisitRescheduleRequestResponse {
   decisionNote: string | null;
 }
 
-export interface VisitWithAttendance extends Visit {
-  confirmation: VisitConfirmationResponse | null;
+export interface VisitWithReschedule extends Visit {
   rescheduleRequest: VisitRescheduleRequestResponse | null;
+}
+
+export interface VisitWithAttendance extends VisitWithReschedule {
+  confirmation: VisitConfirmationResponse | null;
 }
