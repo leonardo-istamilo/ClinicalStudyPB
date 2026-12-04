@@ -43,6 +43,9 @@ import { ParticipantHistoryPage } from "../features/studies/history/pages/Partic
 import { WithdrawalProvider } from "../features/studies/withdrawal/context/WithdrawalProvider";
 import { StudyParticipantsPage } from "../features/studies/withdrawal/pages/StudyParticipantsPage";
 
+// RF22: relatório de recrutamento e acompanhamento
+import { ReportsPage } from "../features/reports/pages/ReportsPage";
+
 // Layout compartilhado
 import { CandidatesProvider } from "../features/candidates/context/CandidatesProvider";
 import { CandidatesPage } from "../features/candidates/pages/CandidatesPage";
@@ -242,6 +245,16 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.withdrawalRead}>
             <StudyParticipantsPage />
+          </ProtectedRoute>
+        ),
+      },
+      
+      // RF22 / Task #4198: relatório de recrutamento e acompanhamento.
+      {
+        path: "/reports",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.reportsRead}>
+            <ReportsPage />
           </ProtectedRoute>
         ),
       },
