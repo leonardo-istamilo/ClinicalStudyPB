@@ -112,7 +112,16 @@ export function ReportsPage() {
         </p>
       )}
 
-      {studiesReady && !requestedId && (
+      {studiesReady && !requestedId && studies.length === 0 && (
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm print:hidden">
+          <p className="font-semibold text-slate-700">Nenhum estudo disponível.</p>
+          <p className="mt-2 text-sm text-slate-500">
+            Você ainda não tem acesso a estudos para gerar relatórios.
+          </p>
+        </div>
+      )}
+
+      {studiesReady && !requestedId && studies.length > 0 && (
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm print:hidden">
           <p className="font-semibold text-slate-700">Nenhum estudo selecionado.</p>
           <p className="mt-2 text-sm text-slate-500">
@@ -204,13 +213,11 @@ export function ReportsPage() {
             </>
           )}
 
-          <p className="text-xs leading-relaxed text-slate-500">
-            {isDemo
-              ? "Sessão demonstrativa: "
-              : "Nesta versão da interface "}
-            os números do relatório são fictícios e não vêm de nenhum estudo. A consulta aos dados
-            do sistema será integrada na task #4200.
-          </p>
+          {isDemo && (
+            <p className="text-xs leading-relaxed text-slate-500">
+              Sessão demonstrativa: os números do relatório são fictícios e não vêm de nenhum estudo.
+            </p>
+          )}
         </article>
       )}
     </main>
