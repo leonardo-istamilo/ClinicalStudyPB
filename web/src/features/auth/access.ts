@@ -38,7 +38,9 @@ export const routePermissions = {
   historyRead: ["PESQUISADOR", "COORDENADOR"],
   // RF16 (matriz do README): COORDENADOR registra a retirada; PESQUISADOR apenas consulta.
   withdrawalRead: ["COORDENADOR", "PESQUISADOR"],
-  withdrawalWrite: ["COORDENADOR"]
+  withdrawalWrite: ["COORDENADOR"],
+    // RF22: relatório de recrutamento e acompanhamento (o controller também aceita ADMIN).
+  reportsRead: ["PESQUISADOR", "COORDENADOR", "ADMIN"],
 } as const satisfies Record<string, readonly UserRole[]>;
 
 export function canAccessRole(
@@ -68,6 +70,12 @@ export const navigationItems = [
     label: "Estudos clínicos",
     crumb: "Estudos",
     allowedRoles: routePermissions.studies,
+  },
+    {
+    to: "/reports",
+    label: "Relatórios",
+    crumb: "Relatórios",
+    allowedRoles: routePermissions.reportsRead,
   },
 ] as const;
 

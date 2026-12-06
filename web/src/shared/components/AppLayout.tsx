@@ -24,7 +24,7 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen bg-[#f5f8fa] text-slate-800">
-      <aside className="hidden w-64 shrink-0 flex-col bg-linear-to-b from-[#06454e] to-[#08736d] px-5 py-8 text-white lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col bg-linear-to-b from-[#06454e] to-[#08736d] px-5 py-8 text-white lg:flex print:hidden">
         <Brand light />
         <nav aria-label="Navegação principal" className="mt-12">
           <p className="px-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal-100/75">
@@ -54,7 +54,7 @@ export function AppLayout() {
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="flex min-h-20 items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 sm:px-8">
+        <header className="flex min-h-20 items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 sm:px-8 print:hidden">
           <div className="lg:hidden">
             <Brand />
           </div>
@@ -85,7 +85,7 @@ export function AppLayout() {
         {visibleItems.length > 0 && (
           <nav
             aria-label="Navegação principal em telas pequenas"
-            className="flex gap-2 overflow-x-auto border-b border-slate-200 bg-white px-4 py-3 lg:hidden sm:px-8"
+            className="flex gap-2 overflow-x-auto border-b border-slate-200 bg-white px-4 py-3 lg:hidden sm:px-8 print:hidden"
           >
             {visibleItems.map((item) => (
               <NavLink
@@ -105,7 +105,11 @@ export function AppLayout() {
           </nav>
         )}
 
-        {import.meta.env.DEV && <DevHttpErrorPanel />}
+        {import.meta.env.DEV && (
+          <div className="print:hidden">
+            <DevHttpErrorPanel />
+          </div>
+        )}
         <Outlet />
       </div>
     </div>
