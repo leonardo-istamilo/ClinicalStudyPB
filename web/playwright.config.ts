@@ -18,6 +18,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: webURL,
+    ...(process.env.E2E_CHROMIUM_CHANNEL ? { channel: process.env.E2E_CHROMIUM_CHANNEL } : {}),
     locale: "pt-BR",
     timezoneId: "America/Sao_Paulo",
     trace: "retain-on-failure",
