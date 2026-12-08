@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -19,10 +20,14 @@ from datetime import datetime, timezone
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    default_adb = str(Path(os.environ["LOCALAPPDATA"]) / "Android/Sdk/platform-tools/adb.exe") if os.name == "nt" else shutil.which("adb") or "adb"
+    default_adb = shutil.which("adb") or (
+        str(Path(os.environ["LOCALAPPDATA"]) / "Android/Sdk/platform-tools/adb.exe")
+        if os.name == "nt" else "adb"
+    )
     parser.add_argument("--adb", default=default_adb)
     parser.add_argument("--serial", default="emulator-5554")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--real-attendance", action="store_true", help="Lê massa QA em JSON da entrada padrão")
     args = parser.parse_args()
     screenshots = args.output / "capturas"
     screenshots.mkdir(parents=True, exist_ok=True)
@@ -38,8 +43,14 @@ def main():
         return ET.fromstring(adb("exec-out", "cat", "/sdcard/clinicalstudypb-qa.xml"))
 
     def locate(root, value):
-        return [node for node in root.iter("node") if value in (
-            node.get("resource-id"), node.get("text"), node.get("content-desc"))]
+        def matches(attribute):
+            if isinstance(value, re.Pattern):
+                return bool(value.search(attribute or ""))
+            return attribute == value
+
+        return [node for node in root.iter("node") if any(
+            matches(node.get(key)) for key in ("resource-id", "text", "content-desc")
+        )]
 
     def wait_for(value, timeout=25):
         deadline = time.monotonic() + timeout
@@ -63,7 +74,9 @@ def main():
                 time.sleep(0.35)
                 return
             if scroll and attempt < 4:
-                adb("shell", "input", "swipe", "540", "1750", "540", "700", "350")
+                width, height = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+                x = str(width // 2)
+                adb("shell", "input", "swipe", x, str(height * 3 // 4), x, str(height // 3), "350")
         raise AssertionError(f"Controle não encontrado: {value}")
 
     def record(name, visible, absent=()):
@@ -75,9 +88,34 @@ def main():
         png = adb("exec-out", "screencap", "-p", binary=True)
         assert png.startswith(b"\x89PNG\r\n\x1a\n"), "Captura inválida"
         (screenshots / f"{name}.png").write_bytes(png)
-        cases.append({"case": name, "result": "PASS", "visible": visible,
+        cases.append({"case": name, "result": "PASS", "visible": [str(value) for value in visible],
                       "absent": absent, "screenshot": f"capturas/{name}.png"})
         print(f"PASS {name}", flush=True)
+
+    def login(email, password):
+        wait_for("login-email")
+        for field, text in (("login-email", email), ("login-password", password)):
+            tap(field)
+            adb("shell", "input", "text", text)
+            adb("shell", "input", "keyevent", "4")
+        tap("login-button")
+
+    def real_attendance(fixture):
+        login(fixture["email"], fixture["password"])
+        record("01-meus-estudos", ["studies-list", fixture["study"]])
+        tap("Minhas Visitas")
+        record("02-antes-da-confirmacao", ["upcoming-visits", fixture["visit"]])
+        tap("confirm-visit-" + fixture["visitId"], scroll=True)
+        confirmed = re.compile(r"^Presença confirmada em ")
+        record("03-presenca-confirmada", [confirmed], ["confirm-visit-" + fixture["visitId"]])
+        tap("Meus Estudos")
+        wait_for("studies-list")
+        tap("logout-button", scroll=True)
+        record("04-sessao-encerrada", ["login-email"], ["studies-list"])
+        login(fixture["email"], fixture["password"])
+        wait_for(fixture["study"])
+        tap("Minhas Visitas")
+        record("05-confirmacao-reaberta", [confirmed], ["confirm-visit-" + fixture["visitId"]])
 
     result = {
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -89,6 +127,14 @@ def main():
         "cases": cases,
     }
     try:
+        if args.real_attendance:
+            fixture = json.load(sys.stdin)
+            result["backend"] = fixture["backend"]
+            result["app_version"] = fixture["appVersion"]
+            real_attendance(fixture)
+            result["result"] = "PASS"
+            return
+
         record("01-login", ["login-email", "login-password", "login-button"])
         tap("login-email")
         adb("shell", "input", "text", "participante@exemplo.com")
