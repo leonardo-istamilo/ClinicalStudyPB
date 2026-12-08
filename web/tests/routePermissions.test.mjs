@@ -30,21 +30,21 @@ test("nenhum perfil permite acesso restrito", () => {
 test("ADMIN visualiza Usuarios e Estudos, sem candidatos RF08", () => {
   assert.deepEqual(
     getVisibleNavigationItems("ADMIN").map((item) => item.to),
-    ["/users", "/studies", "/reports"],
+    ['/dashboard', "/users", "/studies", "/reports"],
   );
 });
 
 test("COORDENADOR visualiza Candidatos e Estudos", () => {
   assert.deepEqual(
     getVisibleNavigationItems("COORDENADOR").map((item) => item.to),
-    ["/candidates", "/studies", "/reports"],
+    ['/dashboard', "/candidates", "/studies", "/reports"],
   );
 });
 
 test("PESQUISADOR visualiza Candidatos e Estudos", () => {
   assert.deepEqual(
     getVisibleNavigationItems("PESQUISADOR").map((item) => item.to),
-    ["/candidates", "/studies", "/reports"],
+    ['/dashboard', "/candidates", "/studies", "/reports"],
   );
 });
 
@@ -63,6 +63,7 @@ test("todos os itens de menu usam as mesmas permissoes das rotas", () => {
     "/candidates": routePermissions.candidatesRead,
     "/studies": routePermissions.studies,
     "/reports": routePermissions.reportsRead,
+    "/dashboard": routePermissions.dashboardRead,
   };
 
   for (const item of navigationItems) {
