@@ -3,6 +3,7 @@ import type { APIRequestContext } from "@playwright/test";
 import { apiURL } from "./environment";
 import { expect, test } from "./fixtures";
 import { login } from "./session";
+import { androidEnabled, runAndroid } from "./android-runner";
 
 async function authenticate(request: APIRequestContext, email: string, password: string) {
   const response = await request.post(`${apiURL}/api/auth/login`, { data: { email, password } });
@@ -104,6 +105,7 @@ test("#4201 #4195 — relatório e indicadores por estudo, atualização, autori
 });
 
 test("#4189 — participante solicita e coordenação decide pela web", async ({ page, request, scenario }, testInfo) => {
+  if (androidEnabled) test.setTimeout(900_000);
   const participant = await authenticate(request, scenario.participantEmail, scenario.password);
   const researcher = await authenticate(request, scenario.researcherEmail, scenario.password);
   const access = `${apiURL}/api/studies/${scenario.studyId}`;
@@ -120,7 +122,16 @@ test("#4189 — participante solicita e coordenação decide pela web", async ({
   }));
   const confirmation = `${apiURL}/api/me/visits/${visits[0].id}/confirmation`;
   expect((await request.post(confirmation, { headers: researcher })).status()).toBe(403);
-  expect((await request.post(confirmation, { headers: participant })).status()).toBe(201);
+  const signIn = { action: "login" as const, email: scenario.participantEmail, password: scenario.password };
+  if (androidEnabled) {
+    await runAndroid(testInfo, "rf19-confirmacao", [
+      signIn,
+      { action: "tap", target: "Minhas Visitas" },
+      { action: "tap", target: `confirm-visit-${visits[0].id}`, scroll: true },
+    ]);
+  } else {
+    expect((await request.post(confirmation, { headers: participant })).status()).toBe(201);
+  }
   expect((await request.post(confirmation, { headers: participant })).status()).toBe(409);
   expect((await request.get(confirmation, { headers: participant })).status()).toBe(200);
 
@@ -130,13 +141,35 @@ test("#4189 — participante solicita e coordenação decide pela web", async ({
   const row = (name: string) => page.getByRole("row").filter({ has: page.getByText(name, { exact: true }) });
   await expect(row(visits[0].name).getByText(/Presença confirmada/)).toBeVisible();
 
+  const timeZone = process.env.QA_ANDROID_TIME_ZONE ?? "America/Sao_Paulo";
+  const mobileDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone });
+  const decided: { id: string; status: string; date: string }[] = [];
   for (const [visit, approve] of [[visits[1], true], [visits[2], false]] as const) {
-    const requested = new Date(visit.original.getTime() + 86_400_000).toISOString();
+    const requested = new Date(visit.original.getTime() + 3 * 86_400_000).toISOString();
     const url = `${apiURL}/api/me/visits/${visit.id}/reschedule-requests`;
     const data = { proposedAt: requested, reason: "Conflito fictício de horário" };
-    const created = await request.post(url, { headers: participant, data });
-    expect(created.status()).toBe(201);
-    const { id } = await created.json();
+    let id: string;
+    if (androidEnabled) {
+      const [date, time] = mobileDate.format(new Date(requested)).split(", ");
+      await runAndroid(testInfo, `rf19-solicitacao-${visit.id}`, [
+        { action: "tap", target: `open-reschedule-${visit.id}`, scroll: true },
+        { action: "input", target: `reschedule-date-${visit.id}`, value: date, scroll: true },
+        { action: "input", target: `reschedule-time-${visit.id}`, value: time, scroll: true },
+        { action: "tap", target: `submit-reschedule-${visit.id}`, scroll: true },
+        { action: "check", name: "01-reagendamento-pendente", within: `visit-card-${visit.id}`,
+          visible: ["Reagendamento: Pendente."], scroll: true },
+      ]);
+      const mine = await request.get(`${apiURL}/api/me/reschedule-requests`, { headers: participant });
+      expect(mine.status()).toBe(200);
+      const matches = (await mine.json()).filter((item: { scheduledVisitId: string }) => item.scheduledVisitId === visit.id);
+      expect(matches).toEqual([expect.objectContaining({ id: expect.any(String), status: "PENDENTE" })]);
+      expect(new Date(matches[0].proposedAt).toISOString()).toBe(requested);
+      id = matches[0].id;
+    } else {
+      const created = await request.post(url, { headers: participant, data });
+      expect(created.status()).toBe(201);
+      ({ id } = await created.json());
+    }
     expect((await request.post(url, { headers: participant, data })).status()).toBe(409);
     const process = `${access}/reschedule-requests/${id}/process`;
     const decision = { decision: approve ? "APROVAR" : "REJEITAR" };
@@ -169,12 +202,23 @@ test("#4189 — participante solicita e coordenação decide pela web", async ({
     await expect(row(visit.name).getByText(webDate, { exact: true })).toBeVisible();
     const saved = await scenario.db.query("select scheduled_at from scheduled_visits where id = $1", [visit.id]);
     expect(saved.rows[0].scheduled_at.toISOString()).toBe(expectedDate);
+    decided.push({ id: visit.id, status: approve ? "Aprovada" : "Rejeitada", date: expectedDate });
     console.log("RF19", JSON.stringify({ name: visit.name, status, previous: visit.original, current: expectedDate }));
   }
+  if (androidEnabled) await runAndroid(testInfo, "rf19-decisoes-no-app", [
+    { action: "logout" }, signIn,
+    { action: "tap", target: "Minhas Visitas" },
+    ...decided.sort((a, b) => a.date.localeCompare(b.date))
+      .map((visit, index) => ({ action: "check" as const, name: `0${index + 1}-data-e-decisao`,
+      within: `visit-card-${visit.id}`, scroll: true,
+      visible: [`Reagendamento: ${visit.status}.`, `Data e horário: ${mobileDate.format(new Date(visit.date))}`] })),
+    { action: "logout" },
+  ]);
   await testInfo.attach("rf19-decisoes-web", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
 });
 
 test("#4199 — solicitação pendente, efetivação web e histórico preservado", async ({ page, request, scenario }, testInfo) => {
+  if (androidEnabled) test.setTimeout(540_000);
   const { db, studyId, participantId, plannedVisitId } = scenario;
   const historicPlan = randomUUID();
   const historic = randomUUID();
@@ -202,8 +246,18 @@ test("#4199 — solicitação pendente, efetivação web e histórico preservado
   const url = `${apiURL}/api/participant/studies/${studyId}/withdrawal-requests`;
   const data = { reason: "Retirada fictícia exclusiva para QA" };
   expect((await request.post(url, { headers: researcher, data })).status()).toBe(403);
-  const created = await request.post(url, { headers: participant, data });
-  expect(created.status()).toBe(201);
+  const signIn = { action: "login" as const, email: scenario.participantEmail, password: scenario.password };
+  if (androidEnabled) await runAndroid(testInfo, "rf20-solicitacao-no-app", [
+    signIn,
+    { action: "tap", target: `withdrawal-open-${studyId}`, scroll: true },
+    { action: "tap", target: `withdrawal-submit-${studyId}` },
+    { action: "check", name: "01-retirada-pendente", visible: ["Solicitação de retirada pendente de análise."],
+      absent: ["Participação encerrada"], scroll: true },
+  ]);
+  const created = androidEnabled
+    ? await request.get(`${url}/me`, { headers: participant })
+    : await request.post(url, { headers: participant, data });
+  expect(created.status()).toBe(androidEnabled ? 200 : 201);
   const pendingRequest = await created.json();
   expect(pendingRequest.status).toBe("PENDENTE");
   expect(await snapshot()).toEqual(initial);
@@ -240,11 +294,23 @@ test("#4199 — solicitação pendente, efetivação web e histórico preservado
     visits: ["REALIZADA", "CANCELADA"],
   });
   expect(await evaluation()).toEqual(original);
+  if (androidEnabled) await runAndroid(testInfo, "rf20-efetivada-no-app", [
+    { action: "logout" }, signIn,
+    { action: "check", name: "01-retirada-efetivada", visible: ["Retirada efetivada.", "Participação encerrada"],
+      absent: [`withdrawal-open-${studyId}`], scroll: true },
+    { action: "tap", target: "Minhas Visitas" },
+    { action: "check", name: "02-pendente-cancelada", within: `visit-card-${pending}`,
+      visible: [scenario.visitName, "Cancelada"], scroll: true },
+    { action: "check", name: "03-visita-realizada-preservada", within: `visit-card-${historic}`,
+      visible: ["Visita anterior fictícia", "Realizada"], scroll: true },
+    { action: "logout" },
+  ]);
   await testInfo.attach("rf20-efetivada", { body: await row.screenshot(), contentType: "image/png" });
   console.log("RF20", JSON.stringify({ initial, requested: pendingRequest.status, final, preservedEvaluations: original.length }));
 });
 
-test("#3861 #3866 — API isola duas contas e reflete atualização e histórico", async ({ request, scenario }) => {
+test("#3861 #3866 — isolamento de duas contas, atualização e histórico", async ({ request, scenario }, testInfo) => {
+  if (androidEnabled) test.setTimeout(540_000);
   const { db, studyId, emptyStudyId, participantId, plannedVisitId } = scenario;
   const userB = randomUUID();
   const candidateB = randomUUID();
@@ -282,12 +348,35 @@ test("#3861 #3866 — API isola duas contas e reflete atualização e histórico
       history: [],
     });
     expect(await readVisits(b)).toEqual({ upcoming: [], history: [] });
+    const signIn = { action: "login" as const, email: scenario.participantEmail, password: scenario.password };
+    if (androidEnabled) await runAndroid(testInfo, "rf17-rf18-antes", [
+      signIn,
+      { action: "check", name: "01-estudo-da-conta-a", visible: [scenario.studyTitle], absent: [scenario.emptyStudyTitle] },
+      { action: "tap", target: "Minhas Visitas" },
+      { action: "check", name: "02-visita-agendada", within: "upcoming-visits", visible: [scenario.visitName, "Agendada"] },
+      { action: "logout" },
+      { action: "check", name: "03-logout-a", visible: ["login-email"], absent: ["studies-list"] },
+      { ...signIn, email: emailB },
+      { action: "check", name: "04-estudo-da-conta-b", visible: [scenario.emptyStudyTitle], absent: [scenario.studyTitle] },
+      { action: "logout" },
+      signIn,
+      { action: "check", name: "05-retorno-a-conta-a", visible: [scenario.studyTitle], absent: [scenario.emptyStudyTitle] },
+    ]);
     await db.query("update scheduled_visits set status = 'REALIZADA', scheduled_at = now() - interval '1 day' where id = $1", [visit]);
     expect(await readVisits(a)).toMatchObject({
       upcoming: [],
       history: [expect.objectContaining({ scheduledVisitId: visit, status: "REALIZADA" })],
     });
     expect(await readVisits(b)).toEqual({ upcoming: [], history: [] });
+    if (androidEnabled) await runAndroid(testInfo, "rf18-depois", [
+      { action: "tap", target: "Minhas Visitas" },
+      { action: "check", name: "01-sem-proxima-visita", visible: ["Nenhuma próxima visita agendada."], absent: ["upcoming-visits"] },
+      { action: "check", name: "02-visita-no-historico", within: "visits-history", visible: [scenario.visitName, "Realizada"] },
+      { action: "logout" },
+      { ...signIn, email: scenario.coordinatorEmail },
+      { action: "check", name: "03-perfil-profissional-negado",
+        visible: ["Esta conta não pode acessar o portal do participante."], absent: ["studies-list"] },
+    ]);
     console.log("RF17/RF18 API", JSON.stringify({ studyA: studyId, studyB: emptyStudyId, before: "AGENDADA", after: "REALIZADA" }));
   } finally {
     await db.query("delete from included_participants where id = $1", [inclusionB]);
