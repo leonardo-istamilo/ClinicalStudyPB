@@ -1,0 +1,60 @@
+﻿[
+    {
+        "id":  47952212179,
+        "jobs":  [
+                     {
+                         "name":  "Web E2E (acompanhamento, retirada e permissões)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47952212179/job/147092935751"
+                     },
+                     {
+                         "name":  "Backend (testes e cobertura)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47952212179/job/147092936029"
+                     },
+                     {
+                         "name":  "PostgreSQL (regressão e permissões Sprint 3)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47952212179/job/147092936173"
+                     },
+                     {
+                         "name":  "Web (lint, testes e build)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47952212179/job/147092936265"
+                     }
+                 ]
+    },
+    {
+        "id":  47593055675,
+        "jobs":  [
+                     {
+                         "name":  "Web (lint, testes e build)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47593055675/job/145903638978"
+                     },
+                     {
+                         "name":  "Backend (testes e cobertura)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47593055675/job/145903639119"
+                     },
+                     {
+                         "name":  "PostgreSQL (regressão e permissões Sprint 3)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47593055675/job/145903639142"
+                     },
+                     {
+                         "name":  "Web E2E (acompanhamento, retirada e permissões)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47593055675/job/145903639183"
+                     }
+                 ]
+    }
+]

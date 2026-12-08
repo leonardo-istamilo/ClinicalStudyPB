@@ -293,6 +293,10 @@ O tratamento de sessão não é um interceptor global: alguns hooks e painéis d
 
 ## 8. Comandos e testes
 
+### Testes e cobertura da Release 2
+
+O [relatório final de qualidade da Release 2](releases/release2/relatorio-qualidade-release2.md) reúne a regressão da Sprint 4, o recorte JaCoCo, os cenários por task e as evidências de execução.
+
 Execute em `web/`, após `npm ci`:
 
 ```powershell

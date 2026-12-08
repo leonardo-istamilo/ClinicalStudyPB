@@ -1,0 +1,324 @@
+﻿node : [WebServer] Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx512m -XX:ActiveProcessorCount=2
+No linha:2 caractere:1196
++ ...  --version; node node_modules/@playwright/test/cli.js test 2>&1 | Out ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] Pic...rocessorCount=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] WARNING: A restricted method in [WebServer] java.lang.System has been called
+[WebServer] WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (jar:
+nested:/C:/Users/Leona/AppData/Local/Temp/clinicalstudypb-s4-run/backend/target/clinicalstudypb-0.0.1-SNAPSHOT.jar/!BOO
+T-INF/lib/tomcat-embed-core-10.1.31.jar!/)
+[WebServer] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[WebServer] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[WebServer] 
+[WebServer] (node:22652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+(node:20640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar REALIZADA e consultar persistência (877ms)
+(node:880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar AUSENTE e consultar persistência (1.4s)
+(node:13060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar CANCELADA e consultar persistência (657ms)
+(node:7940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   4 [chromium] › e2e\android.spec.ts:9:1 › #4202 — Android confirma presença e reabre a visita com persistência real
+  x   5 [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe (581ms)
+(node:16668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões (531ms)
+(node:15056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões (587ms)
+(node:19220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 [chromium] › e2e\release2.spec.ts:15:1 › #4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão (455ms)
+(node:21236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 [chromium] › e2e\release2.spec.ts:106:1 › #4189 — participante solicita e coordenação decide pela web (998ms)
+(node:14760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 [chromium] › e2e\release2.spec.ts:176:1 › #4199 — solicitação pendente, efetivação web e histórico preservado (785ms)
+(node:18220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+RF17/RF18 API {"studyA":"c1d80c7a-2acf-4d52-99d4-7f8547b90ae2","studyB":"52801314-b45a-4403-92ff-3e1c0ac74c8c","before":"AGENDADA","after":"REALIZADA"}
+  ok 11 [chromium] › e2e\release2.spec.ts:241:1 › #3861 #3866 — API isola duas contas e reflete atualização e histórico (1.9s)
+  x  12 [chromium] › e2e\retirada.spec.ts:8:1 › Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações (509ms)
+(node:12412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 [chromium] › e2e\retirada.spec.ts:128:1 › Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso (588ms)
+
+
+  1) [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar REALIZADA e consultar persistência 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar AUSENTE e consultar persistência 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar CANCELADA e consultar persistência 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\permissoes-Task-3871-rotas-9f491-orme-a-matriz-de-permissões-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-rotas-9f491-orme-a-matriz-de-permissões-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\permissoes-Task-3871-rotas-9f491-orme-a-matriz-de-permissões-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\permissoes-Task-3871-rotas-9fcf3-orme-a-matriz-de-permissões-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-rotas-9fcf3-orme-a-matriz-de-permissões-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\permissoes-Task-3871-rotas-9fcf3-orme-a-matriz-de-permissões-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › e2e\release2.spec.ts:15:1 › #4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\release2--4201-4195-—-rela-dd78b-ção-autorização-e-impressão-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\release2--4201-4195-—-rela-dd78b-ção-autorização-e-impressão-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\release2--4201-4195-—-rela-dd78b-ção-autorização-e-impressão-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › e2e\release2.spec.ts:106:1 › #4189 — participante solicita e coordenação decide pela web 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › e2e\release2.spec.ts:176:1 › #4199 — solicitação pendente, efetivação web e histórico preservado 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › e2e\retirada.spec.ts:8:1 › Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium] › e2e\retirada.spec.ts:128:1 › Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso 
+
+    Error: browserContext.newPage: Executable doesn't exist at C:\Users\Leona\AppData\Local\ms-playwright\ffmpeg-1013\ffmpeg-win64.exe
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11 failed
+    [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar REALIZADA e consultar persistência 
+    [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar AUSENTE e consultar persistência 
+    [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar CANCELADA e consultar persistência 
+    [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe 
+    [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões 
+    [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões 
+    [chromium] › e2e\release2.spec.ts:15:1 › #4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão 
+    [chromium] › e2e\release2.spec.ts:106:1 › #4189 — participante solicita e coordenação decide pela web 
+    [chromium] › e2e\release2.spec.ts:176:1 › #4199 — solicitação pendente, efetivação web e histórico preservado 
+    [chromium] › e2e\retirada.spec.ts:8:1 › Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações 
+    [chromium] › e2e\retirada.spec.ts:128:1 › Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso 
+  1 skipped
+  1 passed (1.2m)

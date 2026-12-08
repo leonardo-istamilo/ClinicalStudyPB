@@ -1,0 +1,43 @@
+﻿
+> web@0.0.0 test
+> vitest run && node --test tests/*.test.mjs
+
+
+ RUN  v5.0.5 H:/PROGRAMACAO/ClinicalStudyPB/web
+
+ ❯ src/features/studies/visits/scheduling/pages/SchedulingFormPage.real.test.tsx (3 tests | 1 failed) 9255ms
+   ❯ SchedulingFormPage — sessão real (RF12 / #3841) (3)
+     × envia o agendamento à API e volta para a listagem já com o item criado 5134ms
+npm.cmd : 
+No linha:2 caractere:132
++ ... heck in @('lint','test','build')) { npm.cmd run $qaCheck 2>&1 | Out-F ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/studies/visits/scheduling/pages/SchedulingFormPage.real.test.tsx > SchedulingFormPage — sessão 
+real (RF12 / #3841) > envia o agendamento à API e volta para a listagem já com o item criado
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/studies/visits/scheduling/pages/SchedulingFormPage.real.test.tsx:82:3
+     80|
+     81| describe("SchedulingFormPage — sessão real (RF12 / #3841)", () => {
+     82|   it("envia o agendamento à API e volta para a listagem já com o item …
+       |   ^
+     83|     const stored: unknown[] = [];
+     84|     const fetchMock = vi.fn((_url: string, init?: RequestInit) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 67 passed (68)
+      Tests  1 failed | 429 passed (430)
+   Start at  21:36:27
+   Duration  166.22s (environment 74%, setup 15%, tests 8%, import 2%)
+
+Environment  jsdom was created 68 times · 793.15s total, 74% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -1,0 +1,20 @@
+﻿[
+    {
+        "id":  47952212179,
+        "name":  "CI",
+        "event":  "push",
+        "head_sha":  "22fe13da528c3008bbc27cc9935986b15eebc655",
+        "status":  "completed",
+        "conclusion":  "success",
+        "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47952212179"
+    },
+    {
+        "id":  47593055675,
+        "name":  "CI",
+        "event":  "push",
+        "head_sha":  "22fe13da528c3008bbc27cc9935986b15eebc655",
+        "status":  "completed",
+        "conclusion":  "success",
+        "html_url":  "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47593055675"
+    }
+]

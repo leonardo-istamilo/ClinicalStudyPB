@@ -1,0 +1,104 @@
+<testsuites id="" name="" tests="13" failures="0" skipped="1" errors="0" time="82.922287">
+<testsuite name="acompanhamento.spec.ts" timestamp="2026-12-08T01:02:34.033Z" hostname="chromium" tests="3" failures="0" skipped="0" time="22.294" errors="0">
+<testcase name="Task 3870: agendar, registrar REALIZADA e consultar persistência" classname="acompanhamento.spec.ts" time="9.775">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\attachments\situacao-REALIZADA-png-84047158aa29963bc160e94124839da3b5de655f.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3870: agendar, registrar AUSENTE e consultar persistência" classname="acompanhamento.spec.ts" time="7.043">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\attachments\situacao-AUSENTE-png-9a4bf68b0fe88633f192c02ce8ad0f09a923a24c.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3870: agendar, registrar CANCELADA e consultar persistência" classname="acompanhamento.spec.ts" time="5.476">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\attachments\situacao-CANCELADA-png-ac85a5a9df7ec42409d77e58fc81f0ec02556143.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="android.spec.ts" timestamp="2026-12-08T01:02:34.033Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0.262" errors="0">
+<testcase name="#4202 — Android confirma presença e reabre a visita com persistência real" classname="android.spec.ts">
+<properties>
+<property name="skip" value="Exige Android com o app aberto e conectado à API QA">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="permissoes.spec.ts" timestamp="2026-12-08T01:02:34.033Z" hostname="chromium" tests="3" failures="0" skipped="0" time="17.156" errors="0">
+<testcase name="Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe" classname="permissoes.spec.ts" time="8.161">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\attachments\vinculo-concedido-2f0ccaa0fd8ba3e5abf1f8afc03b91031ba3c0b3.png]]
+
+[[ATTACHMENT|permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\attachments\acesso-revogado-ff20e4620d7ae053c8fe4702a3b5531a239dd80b.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões" classname="permissoes.spec.ts" time="4.144">
+</testcase>
+<testcase name="Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões" classname="permissoes.spec.ts" time="4.851">
+</testcase>
+</testsuite>
+<testsuite name="release2.spec.ts" timestamp="2026-12-08T01:02:34.033Z" hostname="chromium" tests="4" failures="0" skipped="0" time="12.368" errors="0">
+<testcase name="#4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão" classname="release2.spec.ts" time="4.348">
+<system-out>
+<![CDATA[RF21/RF22 {"title":"Estudo fictício E2E 4204 4418f809","data":{"studyId":"c6fa350e-1b0e-47e6-acad-07092f8ecdc9","generatedAt":"2026-12-08T01:03:16.493977400Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"REALIZADA":0,"AGENDADA":1,"AUSENTE":0,"CANCELADA":0}}},"reportData":{"studyId":"c6fa350e-1b0e-47e6-acad-07092f8ecdc9","generatedAt":"2026-12-08T01:03:16.355478600Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"9cb9ce9e-bc77-41dd-a139-d09d21aea4c4","visitName":"Visita fictícia E2E 4204 4418f809","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo vazio E2E 4204 4418f809","data":{"studyId":"1301c0de-1bc7-410f-b358-7a21710fbfc5","generatedAt":"2026-12-08T01:03:17.092869500Z","candidates":{"total":0,"byStatus":{"CADASTRADO":0}},"participants":{"limit":5,"totalIncluded":0,"active":0,"withdrawn":0,"remainingSlots":5,"occupancyRate":0},"visits":{"total":0,"scheduled":0,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"REALIZADA":0,"AGENDADA":0,"AUSENTE":0,"CANCELADA":0}}},"reportData":{"studyId":"1301c0de-1bc7-410f-b358-7a21710fbfc5","generatedAt":"2026-12-08T01:03:17.044287200Z","recruitment":{"candidates":0,"eligible":0,"ineligible":0,"pendingEligibility":0,"consented":0,"included":0,"withdrawn":0,"activeParticipants":0},"followUp":{"plannedVisits":0,"scheduledVisits":0,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[],"visitsByStatus":{"AGENDADA":0,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo fictício E2E 4204 4418f809","data":{"studyId":"c6fa350e-1b0e-47e6-acad-07092f8ecdc9","generatedAt":"2026-12-08T01:03:17.469527400Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"REALIZADA":0,"AGENDADA":1,"AUSENTE":0,"CANCELADA":0}}},"reportData":{"studyId":"c6fa350e-1b0e-47e6-acad-07092f8ecdc9","generatedAt":"2026-12-08T01:03:17.418688300Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"9cb9ce9e-bc77-41dd-a139-d09d21aea4c4","visitName":"Visita fictícia E2E 4204 4418f809","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 atualização {"updatedData":{"studyId":"c6fa350e-1b0e-47e6-acad-07092f8ecdc9","generatedAt":"2026-12-08T01:03:17.789459100Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":0,"completed":1,"absent":0,"cancelled":0,"attendanceRate":100,"byStatus":{"REALIZADA":1,"AGENDADA":0,"AUSENTE":0,"CANCELADA":0}}},"refreshedReport":{"studyId":"c6fa350e-1b0e-47e6-acad-07092f8ecdc9","generatedAt":"2026-12-08T01:03:17.996354200Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":1,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[{"plannedVisitId":"9cb9ce9e-bc77-41dd-a139-d09d21aea4c4","visitName":"Visita fictícia E2E 4204 4418f809","visitOrder":1,"scheduled":1,"completed":1,"absent":0,"cancelled":0,"pending":0}],"visitsByStatus":{"AGENDADA":0,"REALIZADA":1,"AUSENTE":0,"CANCELADA":0}}}
+]]>
+</system-out>
+</testcase>
+<testcase name="#4189 — participante solicita e coordenação decide pela web" classname="release2.spec.ts" time="4.478">
+<system-out>
+<![CDATA[RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-11T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-12T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+]]>
+</system-out>
+<system-err>
+<![CDATA[(node:11076) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+]]>
+</system-err>
+</testcase>
+<testcase name="#4199 — solicitação pendente, efetivação web e histórico preservado" classname="release2.spec.ts" time="2.777">
+<system-out>
+<![CDATA[RF20 {"initial":{"inclusion":{"withdrawn_at":null,"withdrawn_by_id":null},"visits":["REALIZADA","AGENDADA"]},"requested":"PENDENTE","final":{"inclusion":{"withdrawn_at":"2026-12-08T01:03:26.205Z","withdrawn_by_id":"81f5aa42-ed51-47be-8bce-1cc1cdd781a1"},"visits":["REALIZADA","CANCELADA"]},"preservedEvaluations":1}
+]]>
+</system-out>
+</testcase>
+<testcase name="#3861 #3866 — API isola duas contas e reflete atualização e histórico" classname="release2.spec.ts" time="0.765">
+<system-out>
+<![CDATA[RF17/RF18 API {"studyA":"de494275-f4b0-4f78-9772-6ed09a0c8eef","studyB":"928b125e-7aae-4254-ac6b-825e7db07be4","before":"AGENDADA","after":"REALIZADA"}
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="retirada.spec.ts" timestamp="2026-12-08T01:02:34.033Z" hostname="chromium" tests="2" failures="0" skipped="0" time="8.907" errors="0">
+<testcase name="Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações" classname="retirada.spec.ts" time="5.044">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\retirada-persistida-6e22bdb0bcea913553b9f4f9931db6a9437ae214.png]]
+
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\agendamento-bloqueado-6ae9570dafdda2ef195209baf09a0a31d74975bd.png]]
+
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\historico-preservado-f4dc264ef1ca1d693b9b550aadc65a4c2638f635.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso" classname="retirada.spec.ts" time="3.863">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\attachments\duplicidade-409-5bf7f02d4ae7d3041e60f19bde72897cf673ae95.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

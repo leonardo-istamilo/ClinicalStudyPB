@@ -1,0 +1,85 @@
+﻿node : [WebServer] Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx512m -XX:ActiveProcessorCount=2
+No linha:2 caractere:693
++ ... TEXITCODE}; node node_modules/@playwright/test/cli.js test 2>&1 | Out ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] Pic...rocessorCount=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (node:18060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+(node:4404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar REALIZADA e consultar persistência (10.2s)
+  ok  2 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar AUSENTE e consultar persistência (6.1s)
+  ok  3 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar CANCELADA e consultar persistência (6.7s)
+  -   4 [chromium] › e2e\android.spec.ts:9:1 › #4202 — Android confirma presença e reabre a visita com persistência real
+  ok  5 [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe (12.2s)
+  ok  6 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões (5.4s)
+  ok  7 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões (5.6s)
+RF21/RF22 {"title":"Estudo fictício E2E 4204 47cb2d00","data":{"studyId":"8bba37d5-a698-428e-8fe2-9811ef551e7b","generatedAt":"2026-12-08T01:00:29.663302600Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AUSENTE":0,"REALIZADA":0,"CANCELADA":0,"AGENDADA":1}}},"reportData":{"studyId":"8bba37d5-a698-428e-8fe2-9811ef551e7b","generatedAt":"2026-12-08T01:00:29.499963700Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"e1553b2c-9e55-4c2b-afef-106607951252","visitName":"Visita fictícia E2E 4204 47cb2d00","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo vazio E2E 4204 47cb2d00","data":{"studyId":"5eeebb2d-9f49-42b5-8023-87692498584b","generatedAt":"2026-12-08T01:00:30.360150600Z","candidates":{"total":0,"byStatus":{"CADASTRADO":0}},"participants":{"limit":5,"totalIncluded":0,"active":0,"withdrawn":0,"remainingSlots":5,"occupancyRate":0},"visits":{"total":0,"scheduled":0,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AUSENTE":0,"REALIZADA":0,"CANCELADA":0,"AGENDADA":0}}},"reportData":{"studyId":"5eeebb2d-9f49-42b5-8023-87692498584b","generatedAt":"2026-12-08T01:00:30.321963800Z","recruitment":{"candidates":0,"eligible":0,"ineligible":0,"pendingEligibility":0,"consented":0,"included":0,"withdrawn":0,"activeParticipants":0},"followUp":{"plannedVisits":0,"scheduledVisits":0,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[],"visitsByStatus":{"AGENDADA":0,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo fictício E2E 4204 47cb2d00","data":{"studyId":"8bba37d5-a698-428e-8fe2-9811ef551e7b","generatedAt":"2026-12-08T01:00:30.771731700Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AUSENTE":0,"REALIZADA":0,"CANCELADA":0,"AGENDADA":1}}},"reportData":{"studyId":"8bba37d5-a698-428e-8fe2-9811ef551e7b","generatedAt":"2026-12-08T01:00:30.727843300Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"e1553b2c-9e55-4c2b-afef-106607951252","visitName":"Visita fictícia E2E 4204 47cb2d00","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 atualização {"updatedData":{"studyId":"8bba37d5-a698-428e-8fe2-9811ef551e7b","generatedAt":"2026-12-08T01:00:31.175951900Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":0,"completed":1,"absent":0,"cancelled":0,"attendanceRate":100,"byStatus":{"AUSENTE":0,"REALIZADA":1,"CANCELADA":0,"AGENDADA":0}}},"refreshedReport":{"studyId":"8bba37d5-a698-428e-8fe2-9811ef551e7b","generatedAt":"2026-12-08T01:00:31.343516800Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":1,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[{"plannedVisitId":"e1553b2c-9e55-4c2b-afef-106607951252","visitName":"Visita fictícia E2E 4204 47cb2d00","visitOrder":1,"scheduled":1,"completed":1,"absent":0,"cancelled":0,"pending":0}],"visitsByStatus":{"AGENDADA":0,"REALIZADA":1,"AUSENTE":0,"CANCELADA":0}}}
+  ok  8 [chromium] › e2e\release2.spec.ts:15:1 › #4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão (5.5s)
+(node:4404) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and 
+will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-11T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-12T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+  ok  9 [chromium] › e2e\release2.spec.ts:106:1 › #4189 — participante solicita e coordenação decide pela web (5.7s)
+  x  10 [chromium] › e2e\release2.spec.ts:177:1 › #4199 — solicitação pendente, efetivação web e histórico preservado (13.0s)
+(node:7416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+RF17/RF18 API {"studyA":"21979bad-b0b4-4cd9-b100-60a350618bc6","studyB":"b291beef-585d-45f1-a8d3-606012abe390","before":"AGENDADA","after":"REALIZADA"}
+  ok 11 [chromium] › e2e\release2.spec.ts:246:1 › #3861 #3866 — API isola duas contas e reflete atualização e histórico (766ms)
+  ok 12 [chromium] › e2e\retirada.spec.ts:8:1 › Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações (11.7s)
+  ok 13 [chromium] › e2e\retirada.spec.ts:128:1 › Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso (7.9s)
+
+
+  1) [chromium] › e2e\release2.spec.ts:177:1 › #4199 — solicitação pendente, efetivação web e histórico preservado 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('row').filter({ hasText: 'Participante fictício E2E 4204 27ea1726' }).getByText('Retirado', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('row').filter({ hasText: 'Participante fictício E2E 4204 27ea1726' }).getByText('Retirado', { exact: true }) with timeout 10000ms
+      - waiting for getByRole('row').filter({ hasText: 'Participante fictício E2E 4204 27ea1726' }).getByText('Retirado', { exact: true })
+
+
+      229 |   expect(response.status(), await response.text()).toBe(200);
+      230 |   expect(await response.json()).toMatchObject({ status: "EFETIVADA", cancelledVisits: 1 });
+    > 231 |   await expect(row.getByText("Retirado", { exact: true })).toBeVisible();
+          |                                                            ^
+      232 |   expect((await request.patch(process, { headers: { Authorization: `Bearer ${token}` }, data: decision })).status()).toBe(409);
+      233 |   const mine = await request.get(`${url}/me`, { headers: participant });
+      234 |   expect(mine.status()).toBe(200);
+        at C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\web\e2e\release2.spec.ts:231:60
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\release2.spec.ts:177:1 › #4199 — solicitação pendente, efetivação web e histórico preservado 
+  1 skipped
+  11 passed (2.1m)

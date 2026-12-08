@@ -1,0 +1,136 @@
+﻿node : [WebServer] Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx512m -XX:ActiveProcessorCount=2
+No linha:2 caractere:734
++ ... orCount=2'; node node_modules/@playwright/test/cli.js test 2>&1 | Out ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] Pic...rocessorCount=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] WARNING: A restricted method in [WebServer] java.lang.System has been called
+[WebServer] WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (jar:
+nested:/C:/Users/Leona/AppData/Local/Temp/clinicalstudypb-s4-run/backend/target/clinicalstudypb-0.0.1-SNAPSHOT.jar/!BOO
+T-INF/lib/tomcat-embed-core-10.1.31.jar!/)
+[WebServer] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[WebServer] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[WebServer] 
+[WebServer] (node:15272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+(node:23248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar REALIZADA e consultar persistência (13.4s)
+  ok  2 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar AUSENTE e consultar persistência (10.1s)
+  ok  3 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar CANCELADA e consultar persistência (11.8s)
+  -   4 [chromium] › e2e\android.spec.ts:9:1 › #4202 — Android confirma presença e reabre a visita com persistência real
+  x   5 [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe (8.0s)
+(node:17504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões (17.7s)
+  ok  7 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões (10.1s)
+RF21/RF22 {"title":"Estudo fictício E2E 4204 0922843d","data":{"studyId":"c10e4721-a34c-4b35-934e-e21b0963faa7","generatedAt":"2026-12-08T00:56:17.829410200Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}},"reportData":{"studyId":"c10e4721-a34c-4b35-934e-e21b0963faa7","generatedAt":"2026-12-08T00:56:17.459916600Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"25ef779b-24b5-40c1-aa17-c766c7f24e51","visitName":"Visita fictícia E2E 4204 0922843d","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo vazio E2E 4204 0922843d","data":{"studyId":"938c377a-6c88-4012-8914-41a83c896195","generatedAt":"2026-12-08T00:56:21.261475800Z","candidates":{"total":0,"byStatus":{"CADASTRADO":0}},"participants":{"limit":5,"totalIncluded":0,"active":0,"withdrawn":0,"remainingSlots":5,"occupancyRate":0},"visits":{"total":0,"scheduled":0,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AGENDADA":0,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}},"reportData":{"studyId":"938c377a-6c88-4012-8914-41a83c896195","generatedAt":"2026-12-08T00:56:21.200646Z","recruitment":{"candidates":0,"eligible":0,"ineligible":0,"pendingEligibility":0,"consented":0,"included":0,"withdrawn":0,"activeParticipants":0},"followUp":{"plannedVisits":0,"scheduledVisits":0,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[],"visitsByStatus":{"AGENDADA":0,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo fictício E2E 4204 0922843d","data":{"studyId":"c10e4721-a34c-4b35-934e-e21b0963faa7","generatedAt":"2026-12-08T00:56:24.182192400Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}},"reportData":{"studyId":"c10e4721-a34c-4b35-934e-e21b0963faa7","generatedAt":"2026-12-08T00:56:24.105244Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"25ef779b-24b5-40c1-aa17-c766c7f24e51","visitName":"Visita fictícia E2E 4204 0922843d","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 atualização {"updatedData":{"studyId":"c10e4721-a34c-4b35-934e-e21b0963faa7","generatedAt":"2026-12-08T00:56:25.108405600Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":0,"completed":1,"absent":0,"cancelled":0,"attendanceRate":100,"byStatus":{"AGENDADA":0,"REALIZADA":1,"AUSENTE":0,"CANCELADA":0}}},"refreshedReport":{"studyId":"c10e4721-a34c-4b35-934e-e21b0963faa7","generatedAt":"2026-12-08T00:56:25.381431800Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":1,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[{"plannedVisitId":"25ef779b-24b5-40c1-aa17-c766c7f24e51","visitName":"Visita fictícia E2E 4204 0922843d","visitOrder":1,"scheduled":1,"completed":1,"absent":0,"cancelled":0,"pending":0}],"visitsByStatus":{"AGENDADA":0,"REALIZADA":1,"AUSENTE":0,"CANCELADA":0}}}
+  ok  8 [chromium] › e2e\release2.spec.ts:15:1 › #4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão (17.6s)
+(node:17504) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and 
+will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-11T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-12T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+  ok  9 [chromium] › e2e\release2.spec.ts:106:1 › #4189 — participante solicita e coordenação decide pela web (12.2s)
+  x  10 [chromium] › e2e\release2.spec.ts:176:1 › #4199 — solicitação pendente, efetivação web e histórico preservado (25.0s)
+(node:5708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+RF17/RF18 API {"studyA":"de7dd623-d654-4401-97f2-9d71d594d706","studyB":"bd49fa5e-54c9-4d07-9b81-7e1c70fb8c8d","before":"AGENDADA","after":"REALIZADA"}
+  ok 11 [chromium] › e2e\release2.spec.ts:241:1 › #3861 #3866 — API isola duas contas e reflete atualização e histórico (2.6s)
+  ok 12 [chromium] › e2e\retirada.spec.ts:8:1 › Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações (11.6s)
+  ok 13 [chromium] › e2e\retirada.spec.ts:128:1 › Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso (6.7s)
+
+
+  1) [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe › Coordenador e pesquisador externos não listam nem consultam o estudo 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      24 |         const list = await request.get(`${apiURL}/api/studies`, { headers: { Authorization: `Bearer ${token}` } });
+      25 |         expect(list.status()).toBe(200);
+    > 26 |         expect((await list.json()).totalElements).toBe(0);
+         |                                                   ^
+      27 |         const response = await request.get(`${apiURL}${historyPath}`, { headers: { Authorization: `Bearer ${token}` } });
+      28 |         expect(response.status()).toBe(403);
+      29 |         const body = await response.json();
+        at C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\web\e2e\permissoes.spec.ts:26:51
+        at C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\web\e2e\permissoes.spec.ts:19:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\release2.spec.ts:176:1 › #4199 — solicitação pendente, efetivação web e histórico preservado 
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "status": "APROVADA",
+    +   "status": "EFETIVADA",
+      }
+
+      224 |   const response = await processed;
+      225 |   expect(response.status(), await response.text()).toBe(200);
+    > 226 |   expect(await response.json()).toMatchObject({ status: "APROVADA" });
+          |                                 ^
+      227 |   await expect(row.getByText("Retirado", { exact: true })).toBeVisible();
+      228 |   expect((await request.patch(process, { headers: { Authorization: `Bearer ${token}` }, data: decision })).status()).toBe(409);
+      229 |   const mine = await request.get(`${url}/me`, { headers: participant });
+        at C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\web\e2e\release2.spec.ts:226:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe 
+    [chromium] › e2e\release2.spec.ts:176:1 › #4199 — solicitação pendente, efetivação web e histórico preservado 
+  1 skipped
+  10 passed (3.9m)

@@ -1,0 +1,2 @@
+﻿__tests__/AuthStorage.test.ts(1,30): error TS2307: Cannot find module 'expo-secure-store' or its corresponding type declarations.
+src/services/authStorage.ts(2,30): error TS2307: Cannot find module 'expo-secure-store' or its corresponding type declarations.

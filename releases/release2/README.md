@@ -130,6 +130,12 @@ A especificação completa dos contratos REST fica no Swagger UI (`http://localh
 
 ## 5. Testes, qualidade, segurança e cobertura
 
+### Encerramento da Sprint 4
+
+Consulte o [relatório final de qualidade da Release 2](relatorio-qualidade-release2.md) para os resultados da versão candidata, a medição do JaCoCo e as pendências de validação. Os resultados da Sprint 3 permanecem nas seções históricas e no [relatório da Sprint 3](relatorio-qualidade-release-2-sprint-3.md).
+
+Na Sprint 4, a regressão local registrou **525 Surefire**, **5 Failsafe**, **430 Vitest**, **67 Node** e **12 Playwright** aprovados. O Jest mobile passou com **97 testes** no reteste com prazo local ampliado. O JaCoCo mediu **771/839 linhas (91,90%)** no recorte de 22 classes de serviço e **1.248/1.332 linhas (93,69%)** no bundle do gate Maven. O aceite integral segue pendente da validação Android, do painel RF21 na interface e do disparo de CI no PR.
+
 **Fonte oficial das evidências:** [histórico QA por sprint, rodadas R07–R15](../../docs/qa/README.md). O documento consolida resultados de execuções datadas; estes números não foram reexecutados para produzir este README.
 
 | Escopo / rodada | Evidência documentada | Limites |
