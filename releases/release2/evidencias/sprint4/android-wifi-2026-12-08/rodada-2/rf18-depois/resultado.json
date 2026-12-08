@@ -1,0 +1,49 @@
+{
+  "started_at_utc": "2026-12-08T11:55:02.061134+00:00",
+  "serial": "dispositivo-wifi-de-qa",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [
+    {
+      "case": "01-sem-proxima-visita",
+      "result": "PASS",
+      "visible": [
+        "Nenhuma próxima visita agendada."
+      ],
+      "absent": [
+        "upcoming-visits"
+      ],
+      "within": null,
+      "screenshot": "capturas/01-sem-proxima-visita.png"
+    },
+    {
+      "case": "02-visita-no-historico",
+      "result": "PASS",
+      "visible": [
+        "Visita fictícia E2E 4204 527376d0",
+        "Realizada"
+      ],
+      "absent": [],
+      "within": "visits-history",
+      "screenshot": "capturas/02-visita-no-historico.png"
+    },
+    {
+      "case": "03-perfil-profissional-negado",
+      "result": "PASS",
+      "visible": [
+        "Esta conta não pode acessar o portal do participante."
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "within": null,
+      "screenshot": "capturas/03-perfil-profissional-negado.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-08T11:55:40.256629+00:00"
+}

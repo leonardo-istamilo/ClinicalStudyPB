@@ -1,0 +1,51 @@
+node : [WebServer] Picked up JAVA_TOOL_OPTIONS: -Xms48m -Xmx384m -XX:ActiveProcessorCount=2
+No C:\Users\Leona\AppData\Local\ClinicalStudyPB-QA\wifi-run\run-native.ps1:28 caractere:1
++ node node_modules/@playwright/test/cli.js test android.spec.ts releas ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] Pic...rocessorCount=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (node:20472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:13696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13696) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and 
+will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+
+PASS 01-reagendamento-pendente
+
+RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-11T14:00:00.000Z","current":"2026-12-14T14:00:00.000Z"}
+PASS 01-reagendamento-pendente
+
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-12T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+PASS 01-data-e-decisao
+PASS 02-data-e-decisao
+
+  ok 1 [chromium] › e2e\release2.spec.ts:107:1 › #4189 — participante solicita e coordenação decide pela web (1.9m)
+PASS 01-retirada-pendente
+
+PASS 01-retirada-efetivada
+PASS 02-pendente-cancelada
+PASS 03-visita-realizada-preservada
+
+RF20 {"initial":{"inclusion":{"withdrawn_at":null,"withdrawn_by_id":null},"visits":["REALIZADA","AGENDADA"]},"requested":"PENDENTE","final":{"inclusion":{"withdrawn_at":"2026-12-08T11:52:50.798Z","withdrawn_by_id":"4d70b027-a1d7-494b-8052-18c98257f53b"},"visits":["REALIZADA","CANCELADA"]},"preservedEvaluations":1}
+  ok 2 [chromium] › e2e\release2.spec.ts:220:1 › #4199 — solicitação pendente, efetivação web e histórico preservado (1.3m)
+PASS 01-estudo-da-conta-a
+PASS 02-visita-agendada
+PASS 03-logout-a
+PASS 04-estudo-da-conta-b
+PASS 05-retorno-a-conta-a
+
+PASS 01-sem-proxima-visita
+PASS 02-visita-no-historico
+PASS 03-perfil-profissional-negado
+
+RF17/RF18 API {"studyA":"d378ae1a-a091-4c0b-a8cf-a83eaddd6d94","studyB":"de3fd865-1913-4f8f-9a55-8a8522520153","before":"AGENDADA","after":"REALIZADA"}
+  ok 3 [chromium] › e2e\release2.spec.ts:312:1 › #3861 #3866 — isolamento de duas contas, atualização e histórico (2.0m)
+
+  Slow test file: [chromium] › e2e\release2.spec.ts (5.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 passed (5.4m)

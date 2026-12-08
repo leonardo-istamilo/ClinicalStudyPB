@@ -1,4 +1,4 @@
-﻿java.exe : Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx512m -XX:ActiveProcessorCount=2
+java.exe : Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx512m -XX:ActiveProcessorCount=2
 No linha:2 caractere:435
 + ... orCount=2'; & "$env:JAVA_HOME/bin/java.exe" -jar backend/target/clini ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -41,7 +41,7 @@ No linha:2 caractere:435
 2026-12-07T21:55:25.891-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
 2026-12-07T21:55:34.877-03:00  WARN 23512 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: ba0b2d30-bae1-4e27-8692-f65297b2877c
+Using generated security password: [omitido]
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 

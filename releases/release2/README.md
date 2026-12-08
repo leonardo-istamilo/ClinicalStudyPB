@@ -1,13 +1,13 @@
 # Release 2 — ClinicalStudyPB | Acompanhamento de participantes
 
-> **Fechamento documental da Sprint 3 (23/11/2026).** Este README registra os resultados técnicos, as Tasks/PBIs, os testes e o burndown real do Azure. A Release 2 abrange também as pendências transferidas à Sprint 4; portanto, **não significa que a tag `release2` já tenha sido publicada**. O roteiro da demonstração está disponível separadamente, sem ata de feedback ou retrospectiva.
+> **Release 2 com registro técnico da Sprint 4, atualizado em 08/12/2026.** Consulte o [fechamento de QA](relatorio-qualidade-release2.md) para os resultados atuais. As seções da Sprint 3 preservam o recorte do Azure de 23/11/2026.
 
 | Identificação | Registro |
 |---|---|
 | Projeto | ClinicalStudyPB — Engenharia de Software II, UEPB, 2026.2 |
 | Release | Release 2 — acompanhamento e evolução da aplicação |
 | Sprint encerrada neste recorte | **Sprint 3: 10/11 a 23/11/2026** |
-| Próxima sprint | **Sprint 4: 24/11 a 07/12/2026**, conforme cronograma da proposta |
+| Sprint 4 | **24/11 a 07/12/2026**, conforme cronograma da proposta, com reteste Android em 08/12/2026 |
 | Ponto de corte dos estados | Capturas do Azure encaminhadas em **23/11/2026** |
 | Gerente / Product Owner na Sprint 3 | **Raiff Telecio** |
 | Base documental | README principal; Release 1; código backend/web/mobile; relatórios `docs/qa/` |
@@ -134,7 +134,7 @@ A especificação completa dos contratos REST fica no Swagger UI (`http://localh
 
 Consulte o [relatório final de qualidade da Release 2](relatorio-qualidade-release2.md) para os resultados da versão candidata, a medição do JaCoCo e as pendências de validação. Os resultados da Sprint 3 permanecem nas seções históricas e no [relatório da Sprint 3](relatorio-qualidade-release-2-sprint-3.md).
 
-Na Sprint 4, a regressão local registrou **525 Surefire**, **5 Failsafe**, **430 Vitest**, **67 Node** e **12 Playwright** aprovados. O Jest mobile passou com **97 testes** no reteste com prazo local ampliado. O JaCoCo mediu **771/839 linhas (91,90%)** no recorte de 22 classes de serviço e **1.248/1.332 linhas (93,69%)** no bundle do gate Maven. Uma execução focada adicional aprovou o E2E Android da #4202. O aceite integral segue pendente dos demais cenários Android, do painel RF21 na interface e do disparo de CI no PR.
+Na Sprint 4, a regressão local registrou **525 Surefire**, **5 Failsafe**, **430 Vitest**, **67 Node** e **12 Playwright** aprovados. O Jest mobile passou com **97 testes** no reteste com prazo local ampliado. O JaCoCo mediu **771/839 linhas (91,90%)** no recorte de 22 classes de serviço e **1.248/1.332 linhas (93,69%)** no bundle do gate Maven. A execução adicional em Android físico aprovou quatro E2E, cobrindo #3861, #3866, #4189, #4199 e #4202. O aceite integral segue pendente do painel RF21 na interface e do disparo de CI no PR.
 
 **Fonte oficial das evidências:** [histórico QA por sprint, rodadas R07–R15](../../docs/qa/README.md). O documento consolida resultados de execuções datadas; estes números não foram reexecutados para produzir este README.
 
@@ -404,18 +404,15 @@ O teste original da RF15 encontrou consulta indevida a históricos por usuários
 4. Executar testes de integração mobile e emulador (#3859, #3861, #3865, #3866).
 5. Integrar testes mobile ao pipeline (#3869), fazer regressão geral e documentar a Release 2 final.
 
-### Registro da Sprint 4 — a preencher na próxima iteração
+### Registro técnico da Sprint 4
 
-- **Backlog/capacidade revisados:** [PREENCHER].
-- **Burndown Sprint 4:** [ADICIONAR GRÁFICO ORIGINAL, não simulado].
-- **Resultados das 11 Tasks transferidas:** [PREENCHER com Azure e PRs].
-- **QA mobile com API real e testes de dispositivo:** [PREENCHER com logs e capturas].
-- **Demonstração e status final das funcionalidades:** [ATUALIZAR com as entregas efetivas da Sprint 4].
-- **Estado final da Release 2:** [PREENCHER após verificação e entrega].
+- O Galaxy A54 em Android 16 passou em quatro cenários E2E via Wi-Fi. Os testes cobriram troca de contas, atualização de visitas, presença, decisões de reagendamento e retirada com preservação do histórico. [Relatório e evidências](relatorio-qualidade-release2.md#rodada-em-android-físico-de-08122026)
+- O job mobile executou instalação pelo lockfile, lint, TypeScript e Jest e publicou o artefato no push de `1c5f137`. A execução no PR com o reteste em Android físico permanece pendente. [GitHub Actions](https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47965603829)
+- O [relatório de qualidade](relatorio-qualidade-release2.md) registra o alcance técnico por task. A atualização dos estados no Azure, o burndown e a demonstração da Sprint 4 dependem de registros da equipe.
 
 ## 9. Identificação da versão, tag, GitHub Release e critérios de fechamento
 
-A proposta solicita a tag **`release2`** e uma GitHub Release associada, com resumo da entrega e link para este documento. Como a Sprint 4 e a integração mobile ainda não estão concluídas neste recorte, **não há comprovação de que a Release 2 formal esteja pronta para tag**.
+A proposta solicita a tag **`release2`** e uma GitHub Release associada. O fechamento formal depende da interface do painel RF21 e da CI no PR da versão candidata. [Relatório final de qualidade](relatorio-qualidade-release2.md#parecer)
 
 Na conclusão da Release 2:
 
