@@ -1,0 +1,62 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="47.774213">
+<testsuite name="android.spec.ts" timestamp="2026-12-08T01:28:31.772Z" hostname="chromium" tests="1" failures="1" skipped="0" time="30.718" errors="0">
+<testcase name="#4202 — Android confirma presença e reabre a visita com persistência real" classname="android.spec.ts" time="30.718">
+<system-out>
+<![CDATA[
+
+[[ATTACHMENT|..\test-results-android-rodada2\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results-android-rodada2\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="Traceback (most recent call last):" type="expect.toBe">
+<![CDATA[  [chromium] › android.spec.ts:10:1 › #4202 — Android confirma presença e reabre a visita com persistência real 
+
+    Error: Traceback (most recent call last):
+      File "C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\mobile\scripts\qa-participant-android.py", line 189, in <module>
+        main()
+      File "C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\mobile\scripts\qa-participant-android.py", line 124, in main
+        "android_release": adb("shell", "getprop", "ro.build.version.release").strip(),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\mobile\scripts\qa-participant-android.py", line 38, in adb
+        result = subprocess.run([args.adb, "-s", args.serial, *command],
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 550, in run
+        stdout, stderr = process.communicate(input, timeout=timeout)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1209, in communicate
+        stdout, stderr = self._communicate(input, endtime, timeout)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1630, in _communicate
+        raise TimeoutExpired(self.args, orig_timeout)
+    subprocess.TimeoutExpired: Command '['C:\\Users\\Leona\\AppData\\Local\\ClinicalStudyPB-QA\\Android/platform-tools/adb.exe', '-s', 'emulator-5554', 'shell', 'getprop', 'ro.build.version.release']' timed out after 30 seconds
+
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      38 |     const report = join(output, "android-results.json");
+      39 |     if (existsSync(report)) await testInfo.attach("android-results", { path: report, contentType: "application/json" });
+    > 40 |     expect(native.status, native.stderr).toBe(0);
+         |                                          ^
+      41 |   } finally {
+      42 |     unlinkSync(fixture);
+      43 |   }
+        at C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\web\e2e\android.spec.ts:40:42
+
+    Error Context: ..\test-results-android-rodada2\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results-android-rodada2\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results-android-rodada2\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

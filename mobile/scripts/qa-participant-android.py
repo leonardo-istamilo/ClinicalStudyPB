@@ -27,7 +27,8 @@ def main():
     parser.add_argument("--adb", default=default_adb)
     parser.add_argument("--serial", default="emulator-5554")
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--real-attendance", action="store_true", help="Lê massa QA em JSON da entrada padrão")
+    parser.add_argument("--real-attendance", action="store_true", help="Executa a confirmação de presença com massa de QA")
+    parser.add_argument("--fixture", type=Path, help="Arquivo JSON de QA em UTF-8; se omitido, lê a entrada padrão")
     args = parser.parse_args()
     screenshots = args.output / "capturas"
     screenshots.mkdir(parents=True, exist_ok=True)
@@ -128,7 +129,8 @@ def main():
     }
     try:
         if args.real_attendance:
-            fixture = json.load(sys.stdin)
+            fixture = (json.loads(args.fixture.read_text(encoding="utf-8"))
+                       if args.fixture else json.load(sys.stdin.buffer))
             result["backend"] = fixture["backend"]
             result["app_version"] = fixture["appVersion"]
             real_attendance(fixture)

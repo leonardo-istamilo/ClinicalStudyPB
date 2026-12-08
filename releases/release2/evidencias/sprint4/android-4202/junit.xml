@@ -1,0 +1,17 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="172.33678100000003">
+<testsuite name="android.spec.ts" timestamp="2026-12-08T01:34:24.247Z" hostname="chromium" tests="1" failures="0" skipped="0" time="137.915" errors="0">
+<testcase name="#4202 — Android confirma presença e reabre a visita com persistência real" classname="android.spec.ts" time="137.915">
+<system-out>
+<![CDATA[PASS 01-meus-estudos
+PASS 02-antes-da-confirmacao
+PASS 03-presenca-confirmada
+PASS 04-sessao-encerrada
+PASS 05-confirmacao-reaberta
+
+
+[[ATTACHMENT|..\test-results-android-rodada3\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\attachments\android-results-6a40a2ecee1e7237ad8e08e1cac005b269db41fb.json]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
