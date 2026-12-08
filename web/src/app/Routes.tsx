@@ -43,6 +43,9 @@ import { ParticipantHistoryPage } from "../features/studies/history/pages/Partic
 import { WithdrawalProvider } from "../features/studies/withdrawal/context/WithdrawalProvider";
 import { StudyParticipantsPage } from "../features/studies/withdrawal/pages/StudyParticipantsPage";
 
+// RF21: painel de acompanhamento
+import { DashboardPage } from "../features/dashboard/pages/DashboardPage";
+
 // RF22: relatório de recrutamento e acompanhamento
 import { ReportsPage } from "../features/reports/pages/ReportsPage";
 
@@ -245,6 +248,16 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute allowedRoles={routePermissions.withdrawalRead}>
             <StudyParticipantsPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // RF21 / Task #4192: painel de acompanhamento dos estudos.
+      {
+        path: "/dashboard",
+        element: (
+          <ProtectedRoute allowedRoles={routePermissions.dashboardRead}>
+            <DashboardPage />
           </ProtectedRoute>
         ),
       },
