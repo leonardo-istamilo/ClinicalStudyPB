@@ -1,0 +1,93 @@
+﻿Starting project at C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-mobile-deps
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+
+Waiting on http://localhost:18082
+
+Logs for your project will appear below.
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+λ Bundled 46657ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (942 modules)
+Web Bundled 36863ms node_modules\expo-router\entry.js (822 modules)
+λ Bundled 3675ms src\app\(participant)\studies.tsx (62 modules)
+
+Metro error: This operation was aborted
+
+Code: http.js
+[0m [90m 103 |[39m         [36mif[39m ([33m![39mres[33m.[39mwritableEnded) {
+ [90m 104 |[39m             [36mif[39m ([33m![39mcontroller[33m.[39msignal[33m.[39maborted) {
+[31m[1m>[22m[39m[90m 105 |[39m                 controller[33m.[39mabort()[33m;[39m
+ [90m     |[39m                            [31m[1m^[22m[39m
+ [90m 106 |[39m             }
+ [90m 107 |[39m             [36mif[39m ([33m![39mreq[33m.[39mdestroyed) {
+ [90m 108 |[39m                 req[33m.[39mdestroy()[33m;[39m[0m
+Call Stack
+  new DOMException (node:internal\per_context\domexception)
+  AbortController.abort (node:internal\abort_controller)
+  ServerResponse.<anonymous> (node_modules\expo-server\build\cjs\vendor\http.js:105:28)
+  ServerResponse.wrapper (node:events)
+  ServerResponse.emit (node:events)
+  emitCloseNT (node:_http_server)
+  Socket.onServerResponseClose (node:_http_server)
+  Socket.emit (node:events)
+  TCP.<anonymous> (node:net)
+λ Bundled 117ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 66ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 9ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 14548ms node_modules\expo-router\entry.js (822 modules)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 4388ms src\app\_layout.tsx (803 modules)
+Web Bundled 4715ms src\app\(participant)\_layout.tsx (840 modules)
+λ Bundled 223ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 886ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 22ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 371ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 120ms src\app\_layout.tsx (1 module)
+Web Bundled 147ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 1746ms src\app\index.tsx (804 modules)
+Web Bundled 3110ms src\app\(participant)\studies.tsx (809 modules)
+λ Bundled 97ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 90ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 15ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 64ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 56ms src\app\_layout.tsx (1 module)
+Web Bundled 61ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 60ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 1826ms src\app\(participant)\visits.tsx (810 modules)
+λ Bundled 102ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 118ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 296ms src\app\(participant)\visits.tsx (51 modules)
+Web Bundled 60ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 66ms src\app\_layout.tsx (1 module)
+Web Bundled 99ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 59ms src\app\(participant)\visits.tsx (1 module)
+Web Bundled 57ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 62ms src\app\index.tsx (1 module)
+λ Bundled 73ms node_modules\expo\node_modules\@expo\cli\node_modules\@expo\router-server\node\render.js (1 module)
+Web Bundled 154ms node_modules\expo-router\entry.js (1 module)
+λ Bundled 15ms src\app\(participant)\studies.tsx (1 module)
+Web Bundled 62ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams: {"hydrate": true, "rootTag": "#root"}
+Web Bundled 40ms src\app\_layout.tsx (1 module)
+Web Bundled 46ms src\app\(participant)\_layout.tsx (1 module)
+Web Bundled 48ms src\app\index.tsx (1 module)
