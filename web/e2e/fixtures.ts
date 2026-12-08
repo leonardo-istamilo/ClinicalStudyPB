@@ -17,11 +17,16 @@ type Scenario = {
   password: string;
   participantName: string;
   visitName: string;
+  studyTitle: string;
+  emptyStudyId: string;
+  emptyStudyTitle: string;
+  participantEmail: string;
 };
 
-export const test = base.extend<{ scenario: Scenario; taskId: string }>({
+export const test = base.extend<{ scenario: Scenario; taskId: string; withEmptyStudy: boolean }>({
   taskId: ["3870", { option: true }],
-  scenario: async ({ browserName, taskId }, provide) => {
+  withEmptyStudy: [false, { option: true }],
+  scenario: async ({ browserName, taskId, withEmptyStudy }, provide) => {
     // Referência explícita ao navegador garante execução somente como fixture E2E.
     expect(browserName).toBe("chromium");
     const db = new Client(database);
@@ -34,6 +39,13 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
     const researcherEmail = `e2e-${taskId}-pesq-${suffix}@example.test`;
     const outsiderEmail = `e2e-${taskId}-externo-${suffix}@example.test`;
     const adminEmail = `e2e-${taskId}-admin-${suffix}@example.test`;
+    const participantEmail = `e2e-${taskId}-participant-${suffix}@example.test`;
+    const portalUserId = randomUUID();
+    const emptyStudyId = randomUUID();
+    const studyTitle = `Estudo fictício E2E ${taskId} ${suffix}`;
+    const emptyStudyTitle = `Estudo vazio E2E ${taskId} ${suffix}`;
+    const studyIds = withEmptyStudy ? [ids.study, emptyStudyId] : [ids.study];
+    const userIds = [ids.coordinator, ids.researcher, ids.outsider, ids.admin, portalUserId];
     const participantName = `Participante fictício E2E ${taskId} ${suffix}`;
     const visitName = `Visita fictícia E2E ${taskId} ${suffix}`;
     try {
@@ -50,13 +62,22 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
         ($1, 'Pesquisador externo fictício', $2, $3, 'PESQUISADOR'),
         ($4, 'Administrador fictício', $5, $3, 'ADMIN')`,
       [ids.outsider, outsiderEmail, passwordHash, ids.admin, adminEmail]);
+      await db.query("insert into users(id, name, email, password_hash, role) values ($1, $2, $3, $4, 'PARTICIPANTE')",
+        [portalUserId, participantName, participantEmail, passwordHash]);
       await db.query(`insert into studies
         (id, title, objective, responsible_id, start_date, end_date, participant_limit, status)
         values ($1, $2, 'Massa fictícia para acompanhamento E2E', $3, current_date,
         current_date + 30, 5, 'EXECUCAO')`,
-      [ids.study, `Estudo fictício E2E ${taskId} ${suffix}`, ids.researcher]);
-      await db.query("insert into study_team(study_id, user_id, granted_by_id) values ($1, $2, $3)",
-        [ids.study, ids.coordinator, ids.researcher]);
+      [ids.study, studyTitle, ids.researcher]);
+      if (withEmptyStudy) {
+        await db.query(`insert into studies
+          (id, title, objective, responsible_id, start_date, end_date, participant_limit, status)
+          values ($1, $2, 'Controle vazio QA', $3, current_date, current_date + 30, 5, 'EXECUCAO')`,
+        [emptyStudyId, emptyStudyTitle, ids.researcher]);
+      }
+      await db.query(`insert into study_team(study_id, user_id, granted_by_id)
+        select id, $2, $3 from studies where id = any($1::uuid[])`,
+      [studyIds, ids.coordinator, ids.researcher]);
       await db.query("insert into candidates (id, study_id, code, name) values ($1, $2, $3, $4)",
         [ids.candidate, ids.study, `E2E${taskId}-${suffix}`, participantName]);
       await db.query(`insert into candidate_evaluations (id, candidate_id, eligibility_result)
@@ -64,18 +85,24 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
       await db.query(`insert into candidate_consents (id, candidate_id, decision, registered_by, note)
         values ($1, $2, 'ACEITO', $3, 'Aceite exclusivamente fictício para E2E')`,
       [randomUUID(), ids.candidate, ids.coordinator]);
-      await db.query("insert into included_participants (id, study_id, candidate_id) values ($1, $2, $3)",
-        [ids.participant, ids.study, ids.candidate]);
+      await db.query("insert into included_participants (id, study_id, candidate_id, user_id) values ($1, $2, $3, $4)",
+        [ids.participant, ids.study, ids.candidate, portalUserId]);
       await db.query(`insert into planned_visits (id, study_id, name, visit_order, relative_day)
         values ($1, $2, $3, 1, 7)`, [ids.planned, ids.study, visitName]);
       await db.query("COMMIT");
       await provide({ db, studyId: ids.study, participantId: ids.participant, plannedVisitId: ids.planned,
-        coordinatorId: ids.coordinator, coordinatorEmail, researcherEmail, outsiderEmail, adminEmail, password, participantName, visitName });
+        coordinatorId: ids.coordinator, coordinatorEmail, researcherEmail, outsiderEmail, adminEmail,
+        password, participantName, visitName, studyTitle, emptyStudyId, emptyStudyTitle, participantEmail });
     } finally {
       try {
         await db.query("ROLLBACK");
         await db.query("BEGIN");
         // Remove exclusivamente os IDs deste teste, inclusive em caso de asserção reprovada.
+        await db.query("delete from participant_withdrawal_requests where included_participant_id = $1", [ids.participant]);
+        for (const table of ["visit_confirmations", "visit_reschedule_requests"]) {
+          await db.query(`delete from ${table} where scheduled_visit_id in
+            (select id from scheduled_visits where study_id = $1)`, [ids.study]);
+        }
         await db.query(`delete from visit_evaluation_results where scheduled_visit_id in
           (select id from scheduled_visits where study_id = $1)`, [ids.study]);
         await db.query(`delete from visit_status_history where scheduled_visit_id in
@@ -87,13 +114,13 @@ export const test = base.extend<{ scenario: Scenario; taskId: string }>({
         await db.query("delete from candidate_consents where candidate_id = $1", [ids.candidate]);
         await db.query("delete from candidate_evaluations where candidate_id = $1", [ids.candidate]);
         await db.query("delete from candidates where id = $1", [ids.candidate]);
-        await db.query("delete from studies where id = $1", [ids.study]);
-        await db.query("delete from users where id = any($1::uuid[])", [[ids.coordinator, ids.researcher, ids.outsider, ids.admin]]);
+        await db.query("delete from studies where id = any($1::uuid[])", [studyIds]);
+        await db.query("delete from users where id = any($1::uuid[])", [userIds]);
         await db.query("COMMIT");
         const remaining = await db.query<{ count: number }>(`select
-          (select count(*) from studies where id = $1)::int +
+          (select count(*) from studies where id = any($1::uuid[]))::int +
           (select count(*) from users where id = any($2::uuid[]))::int as count`,
-        [ids.study, [ids.coordinator, ids.researcher, ids.outsider, ids.admin]]);
+        [studyIds, userIds]);
         expect(remaining.rows[0].count, "massa fictícia removida após o teste").toBe(0);
       } finally {
         await db.end();

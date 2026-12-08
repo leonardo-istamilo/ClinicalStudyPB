@@ -1,0 +1,161 @@
+﻿
+> mobile@1.0.0 test:ci
+> jest --ci --coverage --runInBand
+
+npm.cmd : FAIL __tests__/ParticipantVisits.integration.test.tsx (59.258 s)
+No linha:2 caractere:336
++ ... types=$LASTEXITCODE"; npm.cmd run test:ci -- --runInBand 2>&1 | Out-F ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL __tests__/....tsx (59.258 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ● Integração de Minhas Visitas com a API › consulta a API autenticada e separa próximas visitas do histórico
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+          148 |   });
+          149 |
+        > 150 |   it('consulta a API autenticada e separa próximas visitas do histórico', async () => {
+              |   ^
+          151 |     configureApi();
+          152 |
+          153 |     const screen = await render(<VisitsScreen />);
+
+          at it (__tests__/ParticipantVisits.integration.test.tsx:150:3)
+          at Object.describe (__tests__/ParticipantVisits.integration.test.tsx:131:1)
+
+FAIL __tests__/ParticipantStudies.integration.test.tsx (11.973 s)
+  ● Integração de Meus Estudos com a API › consulta estudos e solicitações de retirada com o token da sessão
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+          140 |   });
+          141 |
+        > 142 |   it('consulta estudos e solicitações de retirada com o token da sessão', async () => {
+              |   ^
+          143 |     configureApi();
+          144 |
+          145 |     const screen = await render(<StudiesScreen />);
+
+          at it (__tests__/ParticipantStudies.integration.test.tsx:142:3)
+          at Object.describe (__tests__/ParticipantStudies.integration.test.tsx:120:1)
+
+FAIL __tests__/AuthContext.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module 'expo-secure-store' from 'src/services/authStorage.ts'
+
+    Require stack:
+      src/services/authStorage.ts
+      __tests__/AuthContext.test.tsx
+
+      1 | import { Platform } from 'react-native';
+    > 2 | import * as SecureStore from 'expo-secure-store';
+        | ^
+      3 |
+      4 | const SESSION_KEY = 'clinicalstudypb.auth-session';
+      5 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/services/authStorage.ts:2:1)
+      at requireActual (__tests__/AuthContext.test.tsx:38:30)
+      at Object.require (src/auth/AuthContext.tsx:20:1)
+      at Object.require (__tests__/AuthContext.test.tsx:11:1)
+
+FAIL __tests__/AuthStorage.test.ts
+  ● Test suite failed to run
+
+    Cannot find module 'expo-secure-store' from '__tests__/AuthStorage.test.ts'
+
+    To mock a module that does not exist on disk, pass `{virtual: true}` in the mock options. See 
+https://jestjs.io/docs/jest-object#jestmockmodulename-factory-options
+
+       7 | } from '../src/services/authStorage';
+       8 |
+    >  9 | jest.mock('expo-secure-store', () => ({
+         |      ^
+      10 |   getItemAsync: jest.fn(),
+      11 |   setItemAsync: jest.fn(),
+      12 |   deleteItemAsync: jest.fn(),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.mock (__tests__/AuthStorage.test.ts:9:6)
+
+FAIL __tests__/AuthStorageWeb.test.ts
+  ● Test suite failed to run
+
+    Cannot find module 'expo-secure-store' from '__tests__/AuthStorageWeb.test.ts'
+
+    To mock a module that does not exist on disk, pass `{virtual: true}` in the mock options. See 
+https://jestjs.io/docs/jest-object#jestmockmodulename-factory-options
+
+       9 | }));
+      10 |
+    > 11 | jest.mock('expo-secure-store', () => ({
+         |      ^
+      12 |   getItemAsync: jest.fn(),
+      13 |   setItemAsync: jest.fn(),
+      14 |   deleteItemAsync: jest.fn(),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.mock (__tests__/AuthStorageWeb.test.ts:11:6)
+
+----------------------------|---------|----------|---------|---------|-----------------------------------------------------
+File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                   
+----------------------------|---------|----------|---------|---------|-----------------------------------------------------
+All files                   |   88.24 |    85.28 |   92.38 |   90.09 |                                                     
+ src                        |     100 |      100 |     100 |     100 |                                                     
+  theme.ts                  |     100 |      100 |     100 |     100 |                                                     
+ src/app                    |   94.59 |       90 |     100 |   97.14 |                                                     
+  index.tsx                 |   94.59 |       90 |     100 |   97.14 | 76                                                  
+ src/app/(participant)      |      93 |    81.94 |   94.11 |   94.89 |                                                     
+  studies.tsx               |   92.95 |       75 |   94.11 |   94.28 | 84-85,144,162                                       
+  visits.tsx                |   93.05 |     87.5 |   94.11 |   95.52 | 77,127,135                                          
+ src/auth                   |   72.64 |    60.65 |   89.47 |   74.22 |                                                     
+  AuthContext.tsx           |   69.79 |       52 |   88.23 |   71.26 | 50,53,58,96-100,107-111,116-127,144-147,159,162,203 
+  ParticipantRouteGuard.tsx |     100 |      100 |     100 |     100 |                                                     
+ src/components             |   91.75 |    96.99 |    87.5 |   92.63 |                                                     
+  ScreenState.tsx           |     100 |      100 |     100 |     100 |                                                     
+  StudyCard.tsx             |     100 |      100 |     100 |     100 |                                                     
+  StudyList.tsx             |     100 |      100 |     100 |     100 |                                                     
+  StudyWithdrawalAction.tsx |   85.71 |    95.83 |   71.42 |   85.71 | 117-160                                             
+  VisitActions.tsx          |      90 |    94.73 |    87.5 |   91.83 | 101-102,123,218                                     
+  VisitCard.tsx             |     100 |      100 |     100 |     100 |                                                     
+  VisitList.tsx             |     100 |      100 |     100 |     100 |                                                     
+  VisitRescheduleStatus.tsx |     100 |      100 |     100 |     100 |                                                     
+ src/mocks                  |     100 |      100 |     100 |     100 |                                                     
+  studies.ts                |     100 |      100 |     100 |     100 |                                                     
+  visits.ts                 |     100 |      100 |     100 |     100 |                                                     
+ src/services               |   92.59 |    85.91 |   95.83 |   94.73 |                                                     
+  apiClient.ts              |   95.45 |    89.47 |     100 |   95.23 | 68                                                  
+  apiConfig.ts              |     100 |      100 |     100 |     100 |                                                     
+  apiErrors.ts              |   85.71 |    82.35 |   85.71 |   91.66 | 40,53                                               
+  authApi.ts                |     100 |      100 |     100 |     100 |                                                     
+  participantApi.ts         |      95 |    83.33 |     100 |      95 | 30                                                  
+----------------------------|---------|----------|---------|---------|-----------------------------------------------------
+
+Test Suites: 5 failed, 9 passed, 14 total
+Tests:       2 failed, 83 passed, 85 total
+Snapshots:   0 total
+Time:        110.702 s
+Ran all test suites.

@@ -1,0 +1,67 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="324.260893">
+<testsuite name="release2.spec.ts" timestamp="2026-12-08T11:50:29.861Z" hostname="chromium" tests="3" failures="0" skipped="0" time="309.663" errors="0">
+<testcase name="#4189 — participante solicita e coordenação decide pela web" classname="release2.spec.ts" time="114.884">
+<system-out>
+<![CDATA[
+PASS 01-reagendamento-pendente
+
+RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-11T14:00:00.000Z","current":"2026-12-14T14:00:00.000Z"}
+PASS 01-reagendamento-pendente
+
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-12T14:00:00.000Z","current":"2026-12-12T14:00:00.000Z"}
+PASS 01-data-e-decisao
+PASS 02-data-e-decisao
+
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-confirmacao-888e15307f72ec9c8be81f142ed7f8a68cfd624d.json]]
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-solicitacao-23082e8e-33e2-41e0-944e-a0f3a6ff5281-a1243aa8750e9518bab7884ec2fc162d552ebfbe.json]]
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-solicitacao-2de17769-6bc2-4606-8915-0b7110c1c3c5-c2097cca8c90aa3e3af62642c8d1bb894fb42de6.json]]
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-decisoes-no-app-842a82e0dd3912b68163a4954f15e4bcbbf98e9c.json]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[(node:13696) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+]]>
+</system-err>
+</testcase>
+<testcase name="#4199 — solicitação pendente, efetivação web e histórico preservado" classname="release2.spec.ts" time="75.615">
+<system-out>
+<![CDATA[PASS 01-retirada-pendente
+
+PASS 01-retirada-efetivada
+PASS 02-pendente-cancelada
+PASS 03-visita-realizada-preservada
+
+RF20 {"initial":{"inclusion":{"withdrawn_at":null,"withdrawn_by_id":null},"visits":["REALIZADA","AGENDADA"]},"requested":"PENDENTE","final":{"inclusion":{"withdrawn_at":"2026-12-08T11:52:50.798Z","withdrawn_by_id":"4d70b027-a1d7-494b-8052-18c98257f53b"},"visits":["REALIZADA","CANCELADA"]},"preservedEvaluations":1}
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\attachments\rf20-solicitacao-no-app-f27fb7108dada24daea4afd952569a391e6dd21f.json]]
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--4199-—-solicitaç-045d0--web-e-histórico-preservado-chromium\attachments\rf20-efetivada-no-app-25ee0db8a9b2190315db18e2451bd0a0c75fad85.json]]
+]]>
+</system-out>
+</testcase>
+<testcase name="#3861 #3866 — isolamento de duas contas, atualização e histórico" classname="release2.spec.ts" time="119.164">
+<system-out>
+<![CDATA[PASS 01-estudo-da-conta-a
+PASS 02-visita-agendada
+PASS 03-logout-a
+PASS 04-estudo-da-conta-b
+PASS 05-retorno-a-conta-a
+
+PASS 01-sem-proxima-visita
+PASS 02-visita-no-historico
+PASS 03-perfil-profissional-negado
+
+RF17/RF18 API {"studyA":"d378ae1a-a091-4c0b-a8cf-a83eaddd6d94","studyB":"de3fd865-1913-4f8f-9a55-8a8522520153","before":"AGENDADA","after":"REALIZADA"}
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--3861-3866-—-isol-e4b08-tas-atualização-e-histórico-chromium\attachments\rf17-rf18-antes-283d0a6f0e727519bcc413058fdffcd3349fdc39.json]]
+
+[[ATTACHMENT|..\test-results-wifi-2\release2--3861-3866-—-isol-e4b08-tas-atualização-e-histórico-chromium\attachments\rf18-depois-fded629cd6d963ae43227f192bbf1ac47d5daaa8.json]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

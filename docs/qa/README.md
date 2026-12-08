@@ -1,6 +1,6 @@
 # Histórico de testes por sprint
 
-Consolidação das execuções documentadas até **03/12/2026** (America/Sao_Paulo). Este README deve ser atualizado **a cada rodada de testes e no fechamento de cada sprint**.
+Consolidação das execuções documentadas até **08/12/2026** (America/Sao_Paulo). Este README deve ser atualizado **a cada rodada de testes e no fechamento de cada sprint**.
 
 ## Como interpretar
 
@@ -8,7 +8,7 @@ Consolidação das execuções documentadas até **03/12/2026** (America/Sao_Pau
 - **Reprovado → Aprovado**: houve falha e posterior revalidação na mesma sprint. As evidências das duas execuções permanecem disponíveis.
 - **Célula vazia**: não foi localizado resultado atribuível àquela sprint; não significa aprovação, reprovação ou ausência de testes no código.
 - Cada linha representa um cenário ou grupo identificado, e não necessariamente um método de teste. Não somar as linhas nem os totais de rodadas diferentes: há reexecuções dos mesmos testes.
-- Os links `R01` a `R17` identificam as rodadas do registro abaixo. Os IDs existentes RF14/RF15/RF16 e E2E foram mantidos; `RF12-CTxx` e `RF13-CTxx` distinguem os `CTxx` dos dois relatórios. Os demais IDs são identificadores estáveis deste histórico.
+- Os links `R01` a `R20` identificam as rodadas do registro abaixo. Os IDs existentes RF14/RF15/RF16 e E2E foram mantidos; `RF12-CTxx` e `RF13-CTxx` distinguem os `CTxx` dos dois relatórios. Os demais IDs são identificadores estáveis deste histórico.
 
 A [Release 1](../../releases/release1/README.md) abrange Sprint 1 (13–26/10/2026) e Sprint 2 (27/10–09/11/2026). Não foi localizada evidência de execução individualizada da Sprint 1; tarefas concluídas e arquivos de teste não comprovam aprovação. Por isso, sua coluna está vazia. Na Sprint 2, há resultados agregados datados de 09/11, mas não uma matriz individual de todos os cenários.
 
@@ -251,6 +251,18 @@ Rodada [R16]: testes Jest com rede simulada e exercício no Expo Web com API/Pos
 | MOB-89-10 | Bundles Android, iOS e Web | | | | Aprovado [R16]; revalidado [R17] |
 | MOB-89-11 | Execução nativa e SecureStore em dispositivo | | | | Pendente: sem dispositivo/emulador conectado [R16]; pendência mantida [R17] |
 
+### Release 2 — fechamento técnico e Android físico
+
+| Task | Cenário | Resultado Sprint 4 |
+|---|---|---|
+| #3861 e #3866 | Isolamento A → B → A, atualização das visitas e restrição por perfil | Aprovado no Galaxy A54 e na API [R20] |
+| #4189 | Presença e decisões de reagendamento entre app, web e banco | Reprovado no seletor Android → aprovado após ajuste [R20] |
+| #4199 | Retirada voluntária e preservação do histórico | Aprovado no percurso Android, web e PostgreSQL [R20] |
+| #4202 | Confirmação e persistência após reautenticação | Aprovado no Pixel 5 emulado [R19] e no Galaxy A54 por Wi-Fi [R20] |
+| #3869 | Workflow mobile | Cinco jobs de CI aprovados no push de `1c5f137`, incluindo o job mobile. Execução no PR da versão final pendente. [Run de push](https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/47965603829) |
+| #4195 e #4201 | Indicadores, relatório, permissões e impressão | Aprovado nas APIs e na tela de relatório. Falta a interface do painel RF21 [R18] |
+| #4204 | Regressão integrada e linhas de negócio | Regressão local aprovada e 771/839 linhas dos serviços cobertas, 91,90% [R18] |
+
 ## Registro das rodadas e fontes
 
 Cada ID abaixo identifica uma campanha documentada; os relatórios vinculados preservam os comandos e as execuções/repetições de cada suíte. Novas rodadas devem ser acrescentadas, inclusive quando houver reprovação. Não substituir a evidência anterior.
@@ -274,6 +286,9 @@ Cada ID abaixo identifica uma campanha documentada; os relatórios vinculados pr
 | R15 | 23/11/2026, após a correção | 3 | Task 3871: 500 backend aprovados, zero ignorados + 5 integrações; web 359 + 67; E2E 8; gate, lint/tipos aprovados. Checagem Maven sem banco: 460 aprovados + 29 métodos ignorados, distinta da validação completa. RF15-QA-01 corrigido/revalidado. | [Relatório][R15], [backend](pbi27-task3871-regressao/logs/backend-depois.log) e [JUnit E2E](pbi27-task3871-regressao/logs/e2e-junit.xml) |
 | R16 | 03/12/2026 | 4 | PR #89, commit `9afa688`: 87 mobile aprovados + 3 regressões adicionais reprovadas; 525 backend + 5 integrações, zero ignorados; web 401 + 67; E2E 8. Lint/tipos, build web e bundles Android/iOS/Web aprovados. Expo Web/API real confirma dois defeitos; execução nativa pendente. | [Relatório][R16], [resumo](sprint4-mobile-pr89-2026-12-03/relatorios/resumo-execucao.json) e [regressões](sprint4-mobile-pr89-2026-12-03/logs/mobile-regressoes.log) |
 | R17 | 03/12/2026, após correções | 4 | PR #89, base `9afa688` + alterações locais: 97 mobile aprovados em 14 suítes; 10 regressões novas; lint/tipos e bundles Android/iOS/Web aprovados; 13 verificações Chromium/API real aprovadas. MOB89-QA-01/02/03 corrigidos/revalidados, execução nativa pendente. Backend/web não reexecutados. | [Relatório][R17], [resumo](sprint4-mobile-pr89-correcao-2026-12-03/relatorios/resumo-execucao.json) e [capturas](sprint4-mobile-pr89-correcao-2026-12-03/capturas/) |
+| R18 | 07/12/2026 | 4 | Regressão da Release 2: 525 Surefire, 5 Failsafe, 430 Vitest, 67 Node, 12 Playwright e 97 Jest aprovados nas execuções finais. JaCoCo de 91,90% nos serviços e 93,69% no bundle. O caso Android esteve ignorado nessa rodada. | [Relatório][R18] |
+| R19 | 07/12/2026 | 4 | Execução focada da #4202 no Pixel 5 emulado com API e PostgreSQL de QA. Um caso aprovado após ajuste do executor no Windows e recuperação do AVD. | [Relatório e evidências][R19] |
+| R20 | 08/12/2026 | Reteste da 4 | Galaxy A54 via Wi-Fi. #4202 aprovada na rodada inicial, com falha de seletor na #4189. Reteste aprovou 3 cenários, cobrindo #4189, #4199 e #3861/#3866. Quatro casos web/API reexecutados e aprovados em separado. | [Relatório e evidências][R20] |
 
 O recorte de cobertura de [R03] e o gate agregado medem conjuntos diferentes: testes aprovados não significam que todo recorte de cobertura atingiu 80%. O complemento [R06] preserva os dois registros. A existência de workflows não é evidência de execução remota aprovada; não foi preenchido resultado de CI sem log de execução associado.
 
@@ -321,3 +336,6 @@ O arquivamento da R16 foi documental. A R17 registra a reexecução mobile e o e
 [R15]: pbi27-task3871-regressao/README.md
 [R16]: sprint4-mobile-pr89-2026-12-03/README.md
 [R17]: sprint4-mobile-pr89-correcao-2026-12-03/README.md
+[R18]: ../../releases/release2/relatorio-qualidade-release2.md#execuções-da-candidata
+[R19]: ../../releases/release2/relatorio-qualidade-release2.md#execução-nativa-da-4202
+[R20]: ../../releases/release2/relatorio-qualidade-release2.md#rodada-em-android-físico-de-08122026

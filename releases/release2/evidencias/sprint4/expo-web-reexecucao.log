@@ -1,0 +1,50 @@
+﻿{"name":"Swagger: contrato LoginRequest/LoginResponse e /auth/me conferidos","result":"PASS"}
+{"name":"API real: DataSeeder autentica; login 400/401 e /auth/me 200","result":"PASS"}
+{"name":"CORS: preflight permite origem do Expo configurada e Authorization","result":"PASS"}
+node : ExpectError: expect(locator).toBeVisible() failed
+No linha:2 caractere:522
++ ... o-results'; node "$qaLayout/mobile/scripts/qa-participant-web.cjs" 2> ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ExpectError: ex...isible() failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Locator: getByTestId('login-button')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByTestId('login-button') with timeout 5000ms
+  - waiting for getByTestId('login-button')
+
+    at captureRawStack 
+(C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-web-deps\node_modules\playwright-core\lib\coreBundle.js:9551:17)
+    at callMatcherAsStep 
+(C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-web-deps\node_modules\playwright\lib\matchers\expect.js:13342:57)
+    at Object.toBeVisible 
+(C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-web-deps\node_modules\playwright\lib\matchers\expect.js:13334:23)
+    at main (C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\mobile\scripts\qa-participant-web.cjs:61:52) {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByTestId('login-button')\n" +
+      'Expected: visible\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" getByTestId('login-button') with timeout 5000ms\n` +
+      "  - waiting for getByTestId('login-button')\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" getByTestId('login-button') with timeout 5000ms`,
+      "  - waiting for getByTestId('login-button')"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- progressbar:\n  - img'
+  }
+}

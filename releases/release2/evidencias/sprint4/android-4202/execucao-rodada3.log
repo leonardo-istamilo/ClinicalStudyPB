@@ -1,0 +1,21 @@
+node : [WebServer] Picked up JAVA_TOOL_OPTIONS: -Xms48m -Xmx384m -XX:ActiveProcessorCount=2
+No linha:50 caractere:1
++ node node_modules/@playwright/test/cli.js test --config playwright.an ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] Pic...rocessorCount=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Running 1 test using 1 worker
+
+(node:20100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS 01-meus-estudos
+PASS 02-antes-da-confirmacao
+PASS 03-presenca-confirmada
+PASS 04-sessao-encerrada
+PASS 05-confirmacao-reaberta
+
+  ok 1 [chromium] › e2e\android.spec.ts:10:1 › #4202 — Android confirma presença e reabre a visita com persistência real (2.3m)
+
+  1 passed (2.9m)

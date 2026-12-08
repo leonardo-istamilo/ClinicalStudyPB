@@ -1,0 +1,19 @@
+﻿{"name":"Swagger: contrato LoginRequest/LoginResponse e /auth/me conferidos","result":"PASS"}
+{"name":"API real: DataSeeder autentica; login 400/401 e /auth/me 200","result":"PASS"}
+{"name":"CORS: preflight permite origem do Expo configurada e Authorization","result":"PASS"}
+node : page.goto: Timeout 20000ms exceeded.
+No linha:2 caractere:524
++ ... o-results'; node "$qaLayout/mobile/scripts/qa-participant-web.cjs" 2> ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (page.goto: Timeout 20000ms exceeded.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Call log:
+[2m  - navigating to "http://localhost:18082/studies", waiting until "load"[22m
+
+    at main (C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\mobile\scripts\qa-participant-web.cjs:60:16) {
+  log: [
+    '  - navigating to "http://localhost:18082/studies", waiting until "load"'
+  ],
+  name: 'TimeoutError'
+}

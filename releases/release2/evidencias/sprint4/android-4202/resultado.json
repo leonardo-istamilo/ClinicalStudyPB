@@ -1,0 +1,67 @@
+{
+  "started_at_utc": "2026-12-08T01:34:28.962527+00:00",
+  "serial": "emulator-5554",
+  "android_release": "15",
+  "android_api": "35",
+  "resolution": "Physical size: 1080x2340\r\nOverride size: 720x1560",
+  "density": "Physical density: 440\r\nOverride density: 293",
+  "cases": [
+    {
+      "case": "01-meus-estudos",
+      "result": "PASS",
+      "visible": [
+        "studies-list",
+        "Estudo fictício E2E 4202 8cd14928"
+      ],
+      "absent": [],
+      "screenshot": "capturas/01-meus-estudos.png"
+    },
+    {
+      "case": "02-antes-da-confirmacao",
+      "result": "PASS",
+      "visible": [
+        "upcoming-visits",
+        "Visita fictícia E2E 4202 8cd14928"
+      ],
+      "absent": [],
+      "screenshot": "capturas/02-antes-da-confirmacao.png"
+    },
+    {
+      "case": "03-presenca-confirmada",
+      "result": "PASS",
+      "visible": [
+        "re.compile('^Presença confirmada em ')"
+      ],
+      "absent": [
+        "confirm-visit-fa337c13-ef2f-4207-9f2f-24201009a508"
+      ],
+      "screenshot": "capturas/03-presenca-confirmada.png"
+    },
+    {
+      "case": "04-sessao-encerrada",
+      "result": "PASS",
+      "visible": [
+        "login-email"
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "screenshot": "capturas/04-sessao-encerrada.png"
+    },
+    {
+      "case": "05-confirmacao-reaberta",
+      "result": "PASS",
+      "visible": [
+        "re.compile('^Presença confirmada em ')"
+      ],
+      "absent": [
+        "confirm-visit-fa337c13-ef2f-4207-9f2f-24201009a508"
+      ],
+      "screenshot": "capturas/05-confirmacao-reaberta.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-08T01:36:44.445711+00:00"
+}

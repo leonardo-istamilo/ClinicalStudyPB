@@ -1,0 +1,42 @@
+﻿python3.11.exe :   File "<string>", line 1
+No linha:2 caractere:144
++ ... n3.11.exe'; & $qaPython -c 'import ast, pathlib; ast.parse(pathlib.Pa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    import ast, pathlib; ast.parse(pathlib.Path(mobile/scripts/qa-participant-android.py).read_text(encoding=utf-8)); 
+print(Python
+                                                                                                                       
+    ^
+SyntaxError: '(' was never closed
+python3.11.exe : Traceback (most recent call last):
+No linha:2 caractere:395
++ ... TEXITCODE"; & $qaPython mobile/scripts/qa-participant-android.py --ou ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "H:\PROGRAMACAO\ClinicalStudyPB\mobile\scripts\qa-participant-android.py", line 187, in <module>
+    main()
+  File "H:\PROGRAMACAO\ClinicalStudyPB\mobile\scripts\qa-participant-android.py", line 123, in main
+    "android_release": adb("shell", "getprop", "ro.build.version.release").strip(),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\PROGRAMACAO\ClinicalStudyPB\mobile\scripts\qa-participant-android.py", line 37, in adb
+    result = subprocess.run([args.adb, "-s", args.serial, *command],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in 
+run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, 
+in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, 
+in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] O sistema n�o pode encontrar o arquivo especificado

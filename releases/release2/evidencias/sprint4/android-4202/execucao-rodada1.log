@@ -1,0 +1,70 @@
+node : [WebServer] Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx512m -XX:ActiveProcessorCount=2
+No linha:30 caractere:1
++ node node_modules/@playwright/test/cli.js test android.spec.ts --outp ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] Pic...rocessorCount=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (node:10008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:23056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  x  1 [chromium] › e2e\android.spec.ts:9:1 › #4202 — Android confirma presença e reabre a visita com persistência real (8.5s)
+
+
+  1) [chromium] › e2e\android.spec.ts:9:1 › #4202 — Android confirma presença e reabre a visita com persistência real 
+
+    Error: Traceback (most recent call last):
+      File "C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\mobile\scripts\qa-participant-android.py", line 187, in <module>
+        main()
+      File "C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\mobile\scripts\qa-participant-android.py", line 131, in main
+        fixture = json.load(sys.stdin.buffer)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\__init__.py", line 293, in load
+        return loads(fp.read(),
+               ^^^^^^^^^^^^^^^^
+      File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\__init__.py", line 346, in loads
+        return _default_decoder.decode(s)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\decoder.py", line 337, in decode
+        obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\decoder.py", line 355, in raw_decode
+        raise JSONDecodeError("Expecting value", s, err.value) from None
+    json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      32 |   const report = `${output}/android-results.json`;
+      33 |   if (existsSync(report)) await testInfo.attach("android-results", { path: report, contentType: "application/json" });
+    > 34 |   expect(native.status, native.stderr).toBe(0);
+         |                                        ^
+      35 |   const saved = await scenario.db.query("select confirmed_at from visit_confirmations where scheduled_visit_id = $1", [visitId]);
+      36 |   expect(saved.rows).toEqual([{ confirmed_at: expect.any(Date) }]);
+      37 | });
+        at C:\Users\Leona\AppData\Local\Temp\clinicalstudypb-s4-run\web\e2e\android.spec.ts:34:40
+
+    attachment #1: android-results (application/json) ──────────────────────────────────────────────
+    test-results-android\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\attachments\android-results-2038742a2ef1f1f07b3d124b8405a575196a5d2b.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-android\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-android\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-android\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\android.spec.ts:9:1 › #4202 — Android confirma presença e reabre a visita com persistência real 

@@ -1,0 +1,110 @@
+<testsuites id="" name="" tests="4" failures="1" skipped="2" errors="0" time="154.532557">
+<testsuite name="android.spec.ts" timestamp="2026-12-08T11:46:30.066Z" hostname="chromium" tests="1" failures="0" skipped="0" time="79.476" errors="0">
+<testcase name="#4202 — Android confirma presença e reabre a visita com persistência real" classname="android.spec.ts" time="79.476">
+<system-out>
+<![CDATA[PASS 01-meus-estudos
+PASS 02-antes-da-confirmacao
+PASS 03-presenca-confirmada
+PASS 04-sessao-encerrada
+PASS 05-confirmacao-reaberta
+
+
+[[ATTACHMENT|..\test-results-wifi\android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium\attachments\android-results-48defe9515f2be1a89251c4bd0a056790b9359bf.json]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="release2.spec.ts" timestamp="2026-12-08T11:46:30.066Z" hostname="chromium" tests="3" failures="1" skipped="2" time="56.665" errors="0">
+<testcase name="#4189 — participante solicita e coordenação decide pela web" classname="release2.spec.ts" time="56.665">
+<system-out>
+<![CDATA[
+
+
+[[ATTACHMENT|..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-confirmacao-37ef8fd1eeeaa754ba7d521202fac05e28030e80.json]]
+
+[[ATTACHMENT|..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-solicitacao-67c70ad0-4c00-46c2-ac62-52c803828a8d-ba37c310c744bac3e7897ba07c659e67fcb270bf.json]]
+
+[[ATTACHMENT|..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\video.webm]]
+
+[[ATTACHMENT|..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\trace.zip]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[(node:20352) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+]]>
+</system-err>
+<failure message="Traceback (most recent call last):" type="expect.toBe">
+<![CDATA[  [chromium] › release2.spec.ts:107:1 › #4189 — participante solicita e coordenação decide pela web 
+
+    Error: Traceback (most recent call last):
+      File "C:\Users\Leona\AppData\Local\ClinicalStudyPB-QA\wifi-run\mobile\scripts\qa-participant-android.py", line 238, in <module>
+        main()
+      File "C:\Users\Leona\AppData\Local\ClinicalStudyPB-QA\wifi-run\mobile\scripts\qa-participant-android.py", line 183, in main
+        portal_scenario(fixture["steps"])
+      File "C:\Users\Leona\AppData\Local\ClinicalStudyPB-QA\wifi-run\mobile\scripts\qa-participant-android.py", line 144, in portal_scenario
+        record(step["name"], step["visible"], step.get("absent", ()),
+      File "C:\Users\Leona\AppData\Local\ClinicalStudyPB-QA\wifi-run\mobile\scripts\qa-participant-android.py", line 100, in record
+        assert locate(section, value), f"{name}: faltou {value}"
+               ^^^^^^^^^^^^^^^^^^^^^^
+    AssertionError: 01-reagendamento-pendente: faltou Reagendamento: Pendente.
+
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+       at android-runner.ts:42
+
+      40 |     const report = join(output, "android-results.json");
+      41 |     if (existsSync(report)) await info.attach(name, { path: report, contentType: "application/json" });
+    > 42 |     expect(native.status, native.stderr).toBe(0);
+         |                                          ^
+      43 |   } finally {
+      44 |     unlinkSync(fixturePath);
+      45 |   }
+        at runAndroid (C:\Users\Leona\AppData\Local\ClinicalStudyPB-QA\wifi-run\web\e2e\android-runner.ts:42:42)
+        at C:\Users\Leona\AppData\Local\ClinicalStudyPB-QA\wifi-run\web\e2e\release2.spec.ts:154:7
+
+    attachment #1: rf19-confirmacao (application/json) ─────────────────────────────────────────────
+    ..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-confirmacao-37ef8fd1eeeaa754ba7d521202fac05e28030e80.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: rf19-solicitacao-67c70ad0-4c00-46c2-ac62-52c803828a8d (application/json) ────────
+    ..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\attachments\rf19-solicitacao-67c70ad0-4c00-46c2-ac62-52c803828a8d-ba37c310c744bac3e7897ba07c659e67fcb270bf.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results-wifi\release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="#4199 — solicitação pendente, efetivação web e histórico preservado" classname="release2.spec.ts">
+<skipped>
+</skipped>
+</testcase>
+<testcase name="#3861 #3866 — isolamento de duas contas, atualização e histórico" classname="release2.spec.ts">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+</testsuites>

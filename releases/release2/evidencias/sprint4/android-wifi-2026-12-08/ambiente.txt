@@ -1,0 +1,12 @@
+﻿Branch: qa/release2
+HEAD: 1c5f137f9c4f32b80f5b6d59ab343008e6b51a0b
+Rodada local: 08/12/2026 (America/Sao_Paulo)
+Dispositivo: Samsung Galaxy A54 (SM-A546E), Android 16/API 36, fuso America/Fortaleza
+App 1.0.0, Expo SDK 58, Expo Go 58.0.5
+ADB 37.0.3 pareado via Wi-Fi, com adb reverse nas portas 8081 e 18080
+API local Java 21: http://127.0.0.1:18080
+PostgreSQL 18.6 dedicado de QA: clinicalstudypb_qa, 127.0.0.1:55432
+Web local: http://127.0.0.1:4173, Playwright 1.65.1 e Chrome
+Rodada 1: node node_modules/@playwright/test/cli.js test android.spec.ts release2.spec.ts -g "#4202|#4189|#4199|#3861" --max-failures=1
+Rodada 2: node node_modules/@playwright/test/cli.js test android.spec.ts release2.spec.ts -g "#4189|#4199|#3861" --max-failures=1
+Cada rodada usou seu próprio diretório --output. Os dados de negócio e credenciais são fictícios.

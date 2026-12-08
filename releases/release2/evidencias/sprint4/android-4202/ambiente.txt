@@ -1,0 +1,20 @@
+﻿Branch: qa/release4
+HEAD: ad7420251f85bd120deac9c94f3f859f87cb99a4
+Time zone: America/Sao_Paulo
+Data local: 2026-12-07 22:25:56 -03:00
+Windows: Microsoft Windows 11 Pro
+Node: v26.13.0
+AVD: ClinicalStudyPB_QA_API35 (perfil Pixel 5) — system-images;android-35;google_apis;x86_64
+Android: 15
+Android API: 35
+versionName=58.0.6
+App 1.0.0, Expo SDK 58, Metro em localhost:8081
+ADB reverse: tcp:8081 -> tcp:8081 e tcp:18080 -> tcp:18080
+Backend JAR versão 0.0.1-SNAPSHOT: http://127.0.0.1:18080
+SHA256 do JAR: 576B6AF3E5F2BDF03B45C762006F16085CF682383197302A41FD95BA9CF11444
+Banco dedicado: clinicalstudypb_qa, PostgreSQL 18.6, 127.0.0.1:55432
+Execução focada: node node_modules/@playwright/test/cli.js test android.spec.ts --output test-results-android
+Rodada final: AVD com 1536 MB, 2 núcleos, SwiftShader e WHPX; 720x1560, densidade 293.
+Configuração local do Playwright: mesmos testes, fixtures e backend do projeto; somente o primeiro webServer da configuração padrão (API).
+Rodada final: node node_modules/@playwright/test/cli.js test --config playwright.android.local.config.ts android.spec.ts --output test-results-android-rodada3
+O código de produção é o do HEAD indicado; a rodada final inclui o ajuste local de fixture UTF-8 no executor de teste.

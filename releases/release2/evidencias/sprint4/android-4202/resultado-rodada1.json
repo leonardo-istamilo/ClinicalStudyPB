@@ -1,0 +1,12 @@
+{
+  "started_at_utc": "2026-12-08T01:26:04.051637+00:00",
+  "serial": "emulator-5554",
+  "android_release": "15",
+  "android_api": "35",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 440",
+  "cases": [],
+  "result": "FAIL",
+  "error": "Expecting value: line 1 column 1 (char 0)",
+  "finished_at_utc": "2026-12-08T01:26:10.129602+00:00"
+}

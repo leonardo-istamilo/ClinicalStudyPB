@@ -1,0 +1,13 @@
+{
+  "started_at_utc": "2026-12-08T11:50:32.727742+00:00",
+  "serial": "dispositivo-wifi-de-qa",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-08T11:50:52.357057+00:00"
+}

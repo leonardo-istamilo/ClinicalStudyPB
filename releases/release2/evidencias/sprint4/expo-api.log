@@ -1,0 +1,58 @@
+java.exe : Picked up JAVA_TOOL_OPTIONS: -Xms64m -Xmx512m -XX:ActiveProcessorCount=2
+No linha:2 caractere:435
++ ... orCount=2'; & "$env:JAVA_HOME/bin/java.exe" -jar backend/target/clini ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Picked up JAVA_...rocessorCount=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-07T21:54:54.799-03:00  INFO 23512 --- [clinicalstudypb] [           main] b.e.u.c.ClinicalStudyPbApplication       : Starting ClinicalStudyPbApplication v0.0.1-SNAPSHOT using Java 21.0.6 with PID 23512 (H:\PROGRAMACAO\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar started by Leo in H:\PROGRAMACAO\ClinicalStudyPB)
+2026-12-07T21:54:54.809-03:00  INFO 23512 --- [clinicalstudypb] [           main] b.e.u.c.ClinicalStudyPbApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T21:55:00.346-03:00  INFO 23512 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T21:55:00.792-03:00  INFO 23512 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 417 ms. Found 16 JPA repository interfaces.
+2026-12-07T21:55:06.812-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18081 (http)
+2026-12-07T21:55:06.940-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T21:55:06.941-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-07T21:55:07.335-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T21:55:07.357-03:00  INFO 23512 --- [clinicalstudypb] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12145 ms
+2026-12-07T21:55:08.799-03:00  INFO 23512 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T21:55:09.581-03:00  INFO 23512 --- [clinicalstudypb] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@59ec7020
+2026-12-07T21:55:09.587-03:00  INFO 23512 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T21:55:09.835-03:00  INFO 23512 --- [clinicalstudypb] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:55432/clinicalstudypb_qa (PostgreSQL 18.6)
+2026-12-07T21:55:09.867-03:00  WARN 23512 --- [clinicalstudypb] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: PostgreSQL 18.6 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
+2026-12-07T21:55:10.062-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 21 migrations (execution time 00:00.148s)
+2026-12-07T21:55:10.104-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 21
+2026-12-07T21:55:10.114-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-07T21:55:10.788-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T21:55:11.213-03:00  INFO 23512 --- [clinicalstudypb] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-07T21:55:11.519-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T21:55:13.437-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T21:55:23.416-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T21:55:23.603-03:00  INFO 23512 --- [clinicalstudypb] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T21:55:25.891-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T21:55:34.877-03:00  WARN 23512 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [omitido]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-07T21:55:34.915-03:00  INFO 23512 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-07T21:55:37.605-03:00  INFO 23512 --- [clinicalstudypb] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18081 (http) with context path '/'
+2026-12-07T21:55:37.757-03:00  INFO 23512 --- [clinicalstudypb] [           main] b.e.u.c.ClinicalStudyPbApplication       : Started ClinicalStudyPbApplication in 46.735 seconds (process running for 49.501)
+2026-12-07T21:55:38.821-03:00  INFO 23512 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: admin@clinicalstudypb.local (ADMIN)
+2026-12-07T21:55:39.053-03:00  INFO 23512 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: pesquisador@clinicalstudypb.local (PESQUISADOR)
+2026-12-07T21:55:39.243-03:00  INFO 23512 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: participante@clinicalstudypb.local (PARTICIPANTE)
+2026-12-07T21:55:39.458-03:00  INFO 23512 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: coordenador@clinicalstudypb.local (COORDENADOR)
+2026-12-07T21:55:41.443-03:00  INFO 23512 --- [clinicalstudypb] [.1-18081-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T21:55:41.445-03:00  INFO 23512 --- [clinicalstudypb] [.1-18081-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T21:55:41.449-03:00  INFO 23512 --- [clinicalstudypb] [.1-18081-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-12-07T21:55:45.344-03:00  INFO 23512 --- [clinicalstudypb] [.1-18081-exec-2] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 3676 ms

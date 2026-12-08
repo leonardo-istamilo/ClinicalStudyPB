@@ -1,0 +1,36 @@
+{
+  "started_at_utc": "2026-12-08T11:51:34.539693+00:00",
+  "serial": "dispositivo-wifi-de-qa",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [
+    {
+      "case": "01-data-e-decisao",
+      "result": "PASS",
+      "visible": [
+        "Reagendamento: Rejeitada.",
+        "Data e horário: 12/12/2026, 11:00"
+      ],
+      "absent": [],
+      "within": "visit-card-2de17769-6bc2-4606-8915-0b7110c1c3c5",
+      "screenshot": "capturas/01-data-e-decisao.png"
+    },
+    {
+      "case": "02-data-e-decisao",
+      "result": "PASS",
+      "visible": [
+        "Reagendamento: Aprovada.",
+        "Data e horário: 14/12/2026, 11:00"
+      ],
+      "absent": [],
+      "within": "visit-card-23082e8e-33e2-41e0-944e-a0f3a6ff5281",
+      "screenshot": "capturas/02-data-e-decisao.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-08T11:52:23.253788+00:00"
+}

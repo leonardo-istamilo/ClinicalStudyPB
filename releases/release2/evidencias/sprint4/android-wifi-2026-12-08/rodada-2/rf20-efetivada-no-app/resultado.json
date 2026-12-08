@@ -1,0 +1,49 @@
+{
+  "started_at_utc": "2026-12-08T11:52:51.456491+00:00",
+  "serial": "dispositivo-wifi-de-qa",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [
+    {
+      "case": "01-retirada-efetivada",
+      "result": "PASS",
+      "visible": [
+        "Retirada efetivada.",
+        "Participação encerrada"
+      ],
+      "absent": [
+        "withdrawal-open-877855cb-c559-4938-900d-7071f9e3dace"
+      ],
+      "within": null,
+      "screenshot": "capturas/01-retirada-efetivada.png"
+    },
+    {
+      "case": "02-pendente-cancelada",
+      "result": "PASS",
+      "visible": [
+        "Visita fictícia E2E 4204 5e077f7b",
+        "Cancelada"
+      ],
+      "absent": [],
+      "within": "visit-card-f6e7229d-cc8d-4f81-84b2-e4ac7610a72a",
+      "screenshot": "capturas/02-pendente-cancelada.png"
+    },
+    {
+      "case": "03-visita-realizada-preservada",
+      "result": "PASS",
+      "visible": [
+        "Visita anterior fictícia",
+        "Realizada"
+      ],
+      "absent": [],
+      "within": "visit-card-6f6a3450-598d-495b-9d8a-ddb8da7891cd",
+      "screenshot": "capturas/03-visita-realizada-preservada.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-08T11:53:38.539354+00:00"
+}
