@@ -23,6 +23,11 @@ Antonio Lins: responsável pelos três itens acima conforme Azure. Leonardo: QA 
 
 Pendente: exportar gráfico da Sprint 4 e salvar em `imagens/burndown-sprint4.png`; registrar datas, esforço planejado/realizado, desvios e causas com base no gráfico real. Não reutilizar o gráfico da Sprint 3 como se fosse da Sprint 4.
 
-## Encerramento
+## Encerramento da Sprint 4
 
-Sprint Review, retrospectiva, decisões e aprovação: registrar após as reuniões (Task #4209). Impedimentos técnicos: [validação integrada](validacao-integrada.md) e [limitações](limitacoes-conhecidas.md).
+A condução da Sprint Review, da retrospectiva e da publicação oficial da Release 2 está associada à Task #4209.
+
+- [Sprint Review](sprint-review-sprint4.md)
+- [Retrospectiva](retrospectiva-sprint4.md)
+
+O encerramento depende da aprovação da equipe, da validação do commit final e da publicação oficial da Release 2.
