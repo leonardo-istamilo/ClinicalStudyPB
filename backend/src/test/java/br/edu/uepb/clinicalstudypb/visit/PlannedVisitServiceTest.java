@@ -114,6 +114,53 @@ class PlannedVisitServiceTest {
         verify(plannedVisitRepository, never()).save(any());
     }
 
+    @Test
+    void updatesVisitWithoutChangingItsOrderWhenOmitted() {
+        Study study = study();
+        PlannedVisit visit = new PlannedVisit();
+        visit.setId(UUID.randomUUID());
+        visit.setStudy(study);
+        visit.setVisitOrder(3);
+        when(plannedVisitRepository.findByIdAndStudyId(visit.getId(), study.getId())).thenReturn(Optional.of(visit));
+        when(plannedVisitRepository.save(visit)).thenReturn(visit);
+        when(visitActivityRepository.findByPlannedVisitIdOrderByActivityOrderAscIdAsc(visit.getId())).thenReturn(List.of());
+
+        var result = plannedVisitService.update(study.getId(), visit.getId(),
+                new PlannedVisitRequest("  Retorno  ", null, 14, null, 2, 4));
+
+        assertThat(result.name()).isEqualTo("Retorno");
+        assertThat(result.order()).isEqualTo(3);
+        assertThat(result.day()).isEqualTo(14);
+        assertThat(visit.getWindowBeforeDays()).isEqualTo(2);
+        assertThat(visit.getWindowAfterDays()).isEqualTo(4);
+        verify(plannedVisitRepository).existsByStudyIdAndVisitOrderAndIdNot(study.getId(), 3, visit.getId());
+    }
+
+    @Test
+    void rejectsUpdatingToAnOrderAlreadyUsedByAnotherVisit() {
+        Study study = study();
+        PlannedVisit visit = new PlannedVisit();
+        visit.setId(UUID.randomUUID());
+        when(plannedVisitRepository.findByIdAndStudyId(visit.getId(), study.getId())).thenReturn(Optional.of(visit));
+        when(plannedVisitRepository.existsByStudyIdAndVisitOrderAndIdNot(study.getId(), 2, visit.getId())).thenReturn(true);
+
+        assertThatThrownBy(() -> plannedVisitService.update(study.getId(), visit.getId(),
+                new PlannedVisitRequest("Retorno", 2, 14, null, null, null)))
+                .isInstanceOf(ConflictException.class);
+        verify(plannedVisitRepository, never()).save(any());
+    }
+
+    @Test
+    void refusesUpdatingVisitOutsideTheSelectedStudy() {
+        UUID studyId = UUID.randomUUID();
+        UUID visitId = UUID.randomUUID();
+        when(plannedVisitRepository.findByIdAndStudyId(visitId, studyId)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> plannedVisitService.update(studyId, visitId,
+                new PlannedVisitRequest("Retorno", 1, 14, null, null, null)))
+                .isInstanceOf(ResourceNotFoundException.class);
+        verify(plannedVisitRepository, never()).save(any());
+    }
+
     private Study study() {
         Study study = new Study();
         study.setId(UUID.randomUUID());
