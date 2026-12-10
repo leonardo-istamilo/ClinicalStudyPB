@@ -1,8 +1,6 @@
-# Implementação RF12–RF15
+# Implementação RF12–RF15 — registro da Sprint 3
 
-## Endpoints
-
-Todos os endpoints exigem JWT.
+Este registro preserva os contratos de agenda, situação, resultados e histórico e a correção de autorização da Sprint 3. Consulte o [catálogo vigente da Release 2](README.md#referência-da-api) para confirmações, reagendamentos, retirada e demais fluxos. Os endpoints abaixo exigem JWT.
 
 ## Escopo de acesso por estudo — correção QA 3871
 
@@ -19,6 +17,8 @@ A migration `V19__study_team_access.sql` cria vínculos explícitos, com usuári
 O vínculo aceita somente PESQUISADOR/COORDENADOR ativo e não amplia suas permissões de perfil. Repetir a concessão é idempotente; a remoção devolve 204 e retira o acesso já na próxima requisição, inclusive com JWT emitido antes da remoção. Sem vínculo: 403. Profissional inativo/inexistente: 404. Perfil inválido para a equipe ou tentativa de remover o responsável: 422. Apenas responsável/ADMIN pode editar os metadados do estudo; pesquisadores criam estudos sob sua própria responsabilidade.
 
 Os testes anteriormente reprovados do RF15 são executados com `RUN_RF15_DB_TESTS=true`, junto de `StudyPermissionsHttpTest`. Consulte a [regressão e matriz de permissões da task 3871](../docs/qa/pbi27-task3871-regressao/README.md).
+
+## Endpoints de acompanhamento
 
 | Método | Endpoint | Perfil |
 |---|---|---|
@@ -44,4 +44,4 @@ Os testes anteriormente reprovados do RF15 são executados com `RUN_RF15_DB_TEST
 
 ## Swagger
 
-Com a aplicação em execução, consulte `/swagger-ui/index.html`.
+Com a aplicação em execução, consulte [Swagger UI](http://localhost:8080/swagger-ui.html).
