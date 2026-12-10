@@ -39,7 +39,9 @@ export const routePermissions = {
   // RF16 (matriz do README): COORDENADOR registra a retirada; PESQUISADOR apenas consulta.
   withdrawalRead: ["COORDENADOR", "PESQUISADOR"],
   withdrawalWrite: ["COORDENADOR"],
-    // RF22: relatório de recrutamento e acompanhamento (o controller também aceita ADMIN).
+  // RF21: painel de acompanhamento (o controller também aceita ADMIN).
+  dashboardRead: ["PESQUISADOR", "COORDENADOR", "ADMIN"],
+  // RF22: relatório de recrutamento e acompanhamento (o controller também aceita ADMIN).
   reportsRead: ["PESQUISADOR", "COORDENADOR", "ADMIN"],
 } as const satisfies Record<string, readonly UserRole[]>;
 
@@ -53,6 +55,12 @@ export function canAccessRole(
 // Os menus reutilizam EXATAMENTE as permissoes das rotas protegidas.
 // Se surgirem novas telas, adicionar uma entrada somente apos definir suas permissoes.
 export const navigationItems = [
+  {
+    to: "/dashboard",
+    label: "Painel",
+    crumb: "Painel",
+    allowedRoles: routePermissions.dashboardRead,
+  },
   {
     to: "/users",
     label: "Gerenciar usuários",
@@ -71,7 +79,7 @@ export const navigationItems = [
     crumb: "Estudos",
     allowedRoles: routePermissions.studies,
   },
-    {
+  {
     to: "/reports",
     label: "Relatórios",
     crumb: "Relatórios",
