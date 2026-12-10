@@ -112,3 +112,9 @@ No RF20, antes do processamento, a inclusão permaneceu ativa com uma visita rea
 ## Parecer
 
 O gate JaCoCo, as rodadas finais de regressão backend, web e mobile e os quatro cenários Android passaram no ambiente local descrito. O aceite integral da Release 2 fica pendente da prova da CI no PR e da integração do painel RF21 na interface.
+
+## Atualização de integração — rodada de 10/12/2026 (Task #4208)
+
+O parecer anterior permanece como histórico. A [rodada QA R21](../../docs/qa/r2-final/README.md), realizada na branch `fix/release2-quality-devops` sobre a base `5e6dcf3`, registra validação do painel RF21 no navegador com API e PostgreSQL reais, incluindo permissões, paginação e comparação com RF22. Foram registrados 543 testes backend, 531 web, 98 mobile, 14 E2E web aprovados e quatro cenários Android físico aprovados. A cobertura de linhas foi de 96,33% no geral e 95,09% nos serviços.
+
+A pendência histórica de validação local da interface RF21 possui evidência posterior de resolução. A CI de 5/5 jobs refere-se ao merge do PR #93, não às alterações posteriores. O aceite definitivo permanece condicionado à conferência do SHA final, da CI correspondente e dos impedimentos residuais. Consultar [validação integrada da Task #4208](validacao-integrada.md) para rastreabilidade, tratamento de ocorrências e checklist de aceite.
