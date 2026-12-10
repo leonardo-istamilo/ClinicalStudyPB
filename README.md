@@ -1,402 +1,691 @@
-﻿# ClinicalStudyPB — Frontend Web
+﻿# ClinicalStudyPB
 
-Interface web do **ClinicalStudyPB**, projeto acadêmico de **Engenharia de Software II da UEPB**, construída com React e TypeScript para gestão de estudos clínicos e recrutamento de candidatos fictícios.
+O **ClinicalStudyPB** é um projeto acadêmico desenvolvido na disciplina de **Engenharia de Software II da Universidade Estadual da Paraíba (UEPB)**, voltado à gestão de estudos clínicos, recrutamento de candidatos e acompanhamento de participantes.
 
-> **Estado atual — 23/11/2026:** o fluxo web autenticado já integra visitas/atividades previstas (RF06), agendamento RF12, situação/auditoria RF13, resultados fictícios RF14, histórico RF15 e retirada RF16 ao backend real. O modo DEV pode manter dados locais. Após a migration V19, pesquisadores/coordenadores precisam ser responsáveis ou vinculados à equipe do estudo; a autorização é verificada também no backend. A descrição histórica da Sprint 2 abaixo foi preservada como contexto, mas **não deve ser usada para inferir o estado atual**. Use apenas dados fictícios. Veja [Release 2 — Sprint 3](../releases/release2/README.md).
+O sistema permite gerenciar estudos, critérios de elegibilidade, consentimentos simulados, inclusão de participantes, agendamento de visitas, acompanhamento de atividades, resultados fictícios, solicitações de retirada, indicadores e relatórios.
 
-## 1. Escopo e entregas da Sprint 2
+> **Aviso:** este projeto possui finalidade exclusivamente acadêmica e demonstrativa. Todos os dados utilizados devem ser fictícios. O sistema não é homologado para utilização em ambientes clínicos reais.
 
-Esta seção guarda o histórico da Sprint 2. **O estado consolidado mais recente** está no [README da Release 2](../releases/release2/README.md) e nos testes E2E e de permissão descritos abaixo. Em 23/11, os requisitos web RF06 e RF12–RF16 estão integrados no modo autenticado.
+---
 
-O monorepo reúne `web/` (React), `backend/` (Spring Boot/PostgreSQL) e `mobile/` (React Native/Expo). A persistência da aplicação web ocorre pela API REST; o navegador não acessa o banco diretamente. O mobile mantém seu próprio fluxo demonstrativo, descrito no [README mobile](../mobile/README.md).
+## 1. Estado atual do projeto
 
-Em relação à Sprint 1, o frontend passou a consumir os endpoints de estudos, separou permissões de consulta e escrita e acrescentou o gerenciamento de critérios, visitas previstas e o fluxo de recrutamento até a inclusão.
+O projeto está organizado em um monorepo, contemplando três aplicações integradas:
 
-| Requisito | Funcionalidades disponíveis no web | Situação dos dados |
-| --- | --- | --- |
-| **RF01 — Usuários** | Listagem paginada, consulta individual, cadastro, edição, busca e filtro por perfil | API real / PostgreSQL |
-| **RF02 — Autenticação** | Login por e-mail/senha, JWT, confirmação via `/api/auth/me` e logout local | API real; sessão em memória |
-| **RF03 — Controle de acesso** | Rotas protegidas, menus e ações por perfil; tratamento de 401/403 nos fluxos que usam o handler de autenticação | Frontend e autorização no backend |
-| **RF04 — Estudos** | Listagem paginada, consulta, cadastro e edição com responsável, datas e limite de participantes | **Integrado à API nesta evolução**; dados locais em sessão DEV demonstrativa |
-| **RF05 — Critérios** | Listagem por estudo, agrupamento em inclusão/exclusão, cadastro, edição e ordenação | API real; dados locais em sessão DEV demonstrativa |
-| **RF06 — Visitas e atividades previstas** | Listagem, cadastro e edição de visitas do protocolo e de suas atividades | **API real em sessão autenticada**; modo DEV continua local. Integração incorporada após o registro inicial da Sprint 2 |
-| **RF07 — Estado do estudo** | Ação com confirmação, indicação das transições permitidas e atualização após resposta do servidor | API real; simulação em sessão DEV demonstrativa |
-| **RF08 — Candidatos** | Cadastro, listagem agregada por estudo, filtros e consulta individual | API real; edição disponível somente na demonstração local |
-| **RF09 — Elegibilidade** | Formulário por critério, envio de avaliação, resultado, histórico e consulta de detalhes | API real; avaliação local separada no modo DEV |
-| **RF10 — Consentimento simulado** | Consulta e registro de aceite acadêmico com confirmação explícita | Persistido na API; simulação local separada no modo DEV |
-| **RF11 — Inclusão** | Consulta de inclusões por estudo, verificações prévias e confirmação da inclusão do candidato | Persistido na API; prévia local separada no modo DEV |
+- **Backend:** API REST responsável pelas regras de negócio, autenticação, autorização e persistência dos dados.
+- **Web:** interface destinada à gestão e ao acompanhamento dos estudos clínicos.
+- **Mobile:** aplicativo destinado à interação e ao acompanhamento dos participantes.
+- **Banco de dados:** PostgreSQL, responsável pela persistência das informações.
 
-O consentimento é **acadêmico e simulado**, mesmo quando salvo no PostgreSQL: não constitui assinatura ou consentimento legal. As visitas do RF06 representam o planejamento do protocolo, não agendamentos individuais ou visitas realizadas.
+A Release 1 contempla os requisitos RF01 a RF11, enquanto a Release 2 amplia o sistema com os requisitos RF12 a RF22.
 
-### Fluxo de uso da Sprint 2
+Os resultados da rodada de QA de 10/12/2026 estão documentados no relatório final de qualidade. A publicação oficial da Release 2 está condicionada à validação integrada, à aprovação da CI do commit definitivo e ao aceite da equipe.
 
-1. Como `ADMIN` ou `PESQUISADOR`, cadastre o estudo com título, objetivo, responsável, datas e limite de participantes. O responsável deve ser pesquisador ativo.
-2. Como `PESQUISADOR`, cadastre critérios de inclusão e exclusão. Visitas e atividades também podem ser demonstradas, mas permanecem locais no web.
-3. Como `PESQUISADOR` ou `COORDENADOR`, avance o estudo para recrutamento.
-4. Como `COORDENADOR`, cadastre um candidato fictício e responda aos critérios de elegibilidade.
-5. Consulte o resultado calculado pelo backend e o histórico de avaliações. Para inclusão, a avaliação mais recente deve ser `ELEGIVEL`.
-6. Como `COORDENADOR`, registre o aceite simulado. O backend exige candidato `CADASTRADO` em estudo `RECRUTAMENTO` e permite apenas um consentimento por candidato.
-7. Consulte as verificações de inclusão e confirme a operação. A API valida novamente elegibilidade, consentimento aceito, vínculo com o estudo, duplicidade e disponibilidade de vagas.
+---
 
-A inclusão efetiva ocupa uma vaga e cria um registro persistente. O frontend mantém o sucesso confirmado pelo POST mesmo que uma consulta posterior falhe; falhas de consulta não são interpretadas como ausência de consentimento ou inclusão.
+## 2. Funcionalidades
 
-## 2. Tecnologias
+### 2.1. Release 1 — Gestão e recrutamento
 
-| Tecnologia | Utilização |
+| Requisito | Funcionalidade |
 | --- | --- |
-| **React 19** e **React DOM 19** | Interface por componentes |
-| **TypeScript 5.9** | Tipagem e validação na compilação |
-| **Vite 8** | Desenvolvimento, build e prévia local |
-| **Tailwind CSS 4** | Estilos e responsividade |
-| **React Router 7** | Navegação e proteção de rotas |
-| **Context API** e hooks | Autenticação, estado por funcionalidade e consultas |
-| **Fetch API** | Comunicação HTTP/JSON com JWT Bearer |
-| **Vitest 5**, **Testing Library** e **jsdom** | Testes de componentes, hooks, regras e contratos |
-| **Node.js `node:test`** | Suíte adicional em `tests/*.test.mjs` |
-| **ESLint 10** | Análise estática |
+| RF01 | Gerenciamento de usuários |
+| RF02 | Autenticação |
+| RF03 | Controle de acesso por perfil |
+| RF04 | Gerenciamento de estudos clínicos |
+| RF05 | Gerenciamento de critérios de elegibilidade |
+| RF06 | Gerenciamento de visitas e atividades previstas |
+| RF07 | Gerenciamento do estado do estudo |
+| RF08 | Cadastro e gerenciamento de candidatos |
+| RF09 | Avaliação de elegibilidade |
+| RF10 | Registro de consentimento simulado |
+| RF11 | Inclusão de participantes |
 
-Consulte [`package.json`](package.json) para as faixas de versões e [`package-lock.json`](package-lock.json) para as versões fixadas na instalação.
+### 2.2. Release 2 — Acompanhamento e evolução
 
-## 3. Perfis e permissões
+A Release 2 amplia as funcionalidades de acompanhamento dos estudos e dos participantes, contemplando:
 
-As permissões da interface estão centralizadas em [`src/features/auth/access.ts`](src/features/auth/access.ts). As rotas usam `ProtectedRoute`; menus e ações reutilizam a mesma matriz.
+- Agendamento de visitas.
+- Registro da situação das visitas e auditoria.
+- Registro de resultados fictícios.
+- Consulta ao histórico de acompanhamento.
+- Retirada de participantes.
+- Integração das funcionalidades destinadas aos participantes no aplicativo mobile.
+- Confirmação e reagendamento de visitas.
+- Solicitação de retirada voluntária.
+- Painel de indicadores dos estudos.
+- Geração e consulta de relatórios.
 
-| Operação | ADMIN | PESQUISADOR | COORDENADOR | PARTICIPANTE |
-| --- | :---: | :---: | :---: | :---: |
-| Gerenciar usuários | Sim | — | — | — |
-| Consultar estudos | Sim | Sim | Sim | — |
-| Criar/editar dados de estudos | Sim | Sim | — | — |
-| Alterar estado do estudo | — | Sim | Sim | — |
-| Consultar critérios e visitas previstas | — | Sim | Sim | — |
-| Criar/editar critérios e visitas previstas | — | Sim | — | — |
-| Consultar candidatos, avaliações, consentimentos e inclusões | — | Sim | Sim | — |
-| Cadastrar candidatos, avaliar, registrar aceite e incluir | — | — | Sim | — |
+Os detalhes dos requisitos RF12 a RF22, suas regras de negócio, evidências e limitações estão disponíveis na [documentação da Release 2](releases/release2/README.md).
 
-A permissão de escrita de estudos foi separada da consulta: `COORDENADOR` já não acessa os formulários de criação/edição. `ADMIN` não recebe acesso automático às demais funcionalidades clínicas. O perfil `PARTICIPANTE` existe no domínio, mas não possui área funcional neste frontend.
+---
 
-Ocultar ações no React não substitui a autorização do Spring Security. O backend continua responsável por validar perfis e regras de negócio.
+## 3. Tecnologias utilizadas
 
-## 4. Organização do código
+### 3.1. Backend
 
-```text
-web/
-├── public/
-├── src/
-│   ├── app/Routes.tsx              # Rotas e composição dos providers
-│   ├── features/
-│   │   ├── auth/                  # Login, sessão, permissões, proteção e painéis DEV
-│   │   ├── users/                 # Páginas, contexto, serviços e validações de usuários
-│   │   ├── studies/
-│   │   │   ├── components/        # Formulário, badges e diálogo de transição
-│   │   │   ├── context/           # StudiesProvider: API real e modo demo
-│   │   │   ├── pages/             # Listagem e cadastro/edição
-│   │   │   ├── services/          # StudiesApi e StudyStatusApi
-│   │   │   ├── criteria/          # Critérios: páginas, contexto, API e validação
-│   │   │   ├── visits/            # Visitas/atividades: páginas e estado local
-│   │   │   ├── validation/
-│   │   │   └── studyTransitions.ts # Regras de transição da interface
-│   │   └── candidates/
-│   │       ├── components/        # Diálogos do fluxo de recrutamento
-│   │       ├── context/           # Candidatos reais e estado demonstrativo separado
-│   │       ├── hooks/             # Carregamento de opções de estudos
-│   │       ├── pages/             # Listagem, cadastro e detalhes
-│   │       ├── services/          # Contrato HTTP RF08
-│   │       ├── validation/
-│   │       ├── eligibility/       # Avaliação local/real, histórico e payloads RF09
-│   │       ├── consent/           # Consulta e registro de consentimento RF10
-│   │       └── inclusion/         # Verificações, consulta e inclusão RF11
-│   ├── shared/
-│   │   ├── api/                   # apiClient e interpretação de erros HTTP
-│   │   └── components/            # Layout, marca e mensagens de feedback
-│   ├── test/setup.ts              # Configuração de testes de interface
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
-├── tests/                         # Suíte node:test
-├── .env.example
-├── package.json
-└── vite.config.ts                 # React, Tailwind e Vitest
+| Tecnologia | Finalidade |
+| --- | --- |
+| Java 21 | Linguagem de programação |
+| Spring Boot | Desenvolvimento da API REST |
+| Spring Security | Autenticação e autorização |
+| JWT | Autenticação baseada em tokens |
+| Spring Data JPA | Persistência e acesso aos dados |
+| PostgreSQL 16 | Banco de dados relacional |
+| Flyway | Versionamento e execução de migrations |
+| Maven | Gerenciamento de dependências e build |
+| Swagger/OpenAPI | Documentação e exploração da API |
+| JUnit | Testes automatizados |
+| JaCoCo | Análise de cobertura de código |
+
+### 3.2. Frontend Web
+
+| Tecnologia | Finalidade |
+| --- | --- |
+| React | Desenvolvimento da interface |
+| TypeScript | Tipagem estática |
+| Vite | Ambiente de desenvolvimento e build |
+| Tailwind CSS | Estilização e responsividade |
+| React Router | Navegação e proteção de rotas |
+| Context API | Gerenciamento de estado |
+| Vitest | Testes automatizados |
+| Testing Library | Testes de componentes |
+| Playwright | Testes ponta a ponta |
+| ESLint | Análise estática de código |
+
+### 3.3. Mobile
+
+| Tecnologia | Finalidade |
+| --- | --- |
+| React Native | Desenvolvimento do aplicativo |
+| Expo | Ambiente de desenvolvimento e execução |
+| TypeScript | Tipagem estática |
+| Jest | Testes automatizados |
+
+### 3.4. Infraestrutura e gerenciamento
+
+| Tecnologia | Finalidade |
+| --- | --- |
+| Docker | Execução de serviços em containers |
+| Docker Compose | Configuração dos ambientes locais |
+| Git | Controle de versão |
+| GitHub | Hospedagem do código e Pull Requests |
+| GitHub Actions | Integração contínua |
+| Azure DevOps | Gerenciamento de PBIs, Tasks e Sprints |
+
+As versões específicas das dependências podem ser consultadas nos arquivos de configuração de cada módulo.
+
+---
+
+## 4. Arquitetura do sistema
+
+O ClinicalStudyPB utiliza uma arquitetura cliente-servidor, na qual as aplicações web e mobile se comunicam com o backend por meio de uma API REST.
+
+O backend centraliza as regras de negócio, autenticação, autorização e persistência dos dados.
+
+```mermaid
+flowchart TD
+    WEB["Frontend Web<br/>React + TypeScript"]
+    MOBILE["Aplicativo Mobile<br/>React Native + Expo"]
+    API["API REST<br/>Spring Boot"]
+    SECURITY["Spring Security<br/>JWT"]
+    SERVICE["Serviços<br/>Regras de negócio"]
+    REPOSITORY["Repositórios<br/>Spring Data JPA"]
+    DB[("PostgreSQL 16")]
+    FLYWAY["Flyway<br/>Migrations"]
+
+    WEB -->|HTTP / JSON| API
+    MOBILE -->|HTTP / JSON| API
+    API --> SECURITY
+    SECURITY --> SERVICE
+    SERVICE --> REPOSITORY
+    REPOSITORY --> DB
+    FLYWAY --> DB
 ```
 
-A organização é por funcionalidade. Os testes Vitest ficam próximos aos arquivos testados (`*.test.ts` e `*.test.tsx`); a suíte nativa do Node permanece em `tests/`.
+### 4.1. Organização do repositório
+
+```text
+ClinicalStudyPB/
+├── .github/
+│   └── workflows/
+├── backend/
+│   ├── src/
+│   ├── pom.xml
+│   └── README.md
+├── web/
+│   ├── src/
+│   ├── tests/
+│   ├── package.json
+│   └── README.md
+├── mobile/
+│   ├── package.json
+│   └── README.md
+├── docs/
+│   ├── qa/
+│   └── organizacao-e-padroes.md
+├── releases/
+│   ├── release1/
+│   ├── release2/
+│   └── release3/
+├── docker-compose.yml
+├── docker-compose.qa.yml
+└── README.md
+```
+
+### 4.2. Princípios de arquitetura
+
+- Separação de responsabilidades entre frontend, mobile e backend.
+- Centralização das regras de negócio no backend.
+- Comunicação entre clientes e servidor por meio de API REST.
+- Autenticação baseada em JWT.
+- Controle de acesso por perfil e vínculo com o estudo.
+- Persistência de dados por meio do PostgreSQL.
+- Versionamento do banco de dados com Flyway.
+- Organização do código por responsabilidades e funcionalidades.
+- Validação das regras de negócio e permissões no servidor.
+- Utilização de testes automatizados e integração contínua.
+
+Para mais informações, consulte:
+
+- [Organização e padrões do projeto](docs/organizacao-e-padroes.md).
+- [Diagramas da Release 2](releases/release2/diagramas/README.md).
+- [Documentação do backend](backend/README.md).
+- [Documentação do frontend web](web/README.md).
+- [Documentação do aplicativo mobile](mobile/README.md).
+
+---
 
 ## 5. Configuração e execução local
 
-### Pré-requisitos
+### 5.1. Verificar os pré-requisitos
 
-- **Node.js 24 ou superior**, com npm. `web/.nvmrc` indica a versão de referência. A verificação desta atualização utilizou Node.js 24.13.0; a configuração local posterior iniciou a web com Node.js 26.13.0.
+Antes de executar o projeto, certifique-se de possuir as seguintes ferramentas instaladas:
 
-Como primeiro passo, execute a [verificação de pré-requisitos do projeto](../README.md#51-verificar-os-pré-requisitos) na raiz do repositório.
-- **JDK 21** e **Maven** para o backend.
-- **Docker Desktop / Docker Compose** para o PostgreSQL local.
-- Monorepo com `web/`, `backend/` e `docker-compose.yml`.
+- Git.
+- Java JDK 21.
+- Maven.
+- Node.js 24 ou superior.
+- npm.
+- Docker.
+- Docker Compose.
+- Expo Go, caso deseje executar o aplicativo em um dispositivo físico compatível.
 
-Se a API estiver disponível em outro ambiente, configure sua URL e a origem permitida no CORS. Não é necessário executar o banco e o backend localmente nesse caso.
+Verifique as instalações:
 
-### Banco e backend
+```bash
+git --version
+java -version
+mvn -version
+node -v
+npm -v
+docker --version
+docker compose version
+```
 
-Na raiz do repositório:
+### 5.2. Clonar o repositório
 
-```powershell
+```bash
+git clone https://github.com/leonardo-istamilo/ClinicalStudyPB.git
+```
+
+Acesse a pasta do projeto:
+
+```bash
+cd ClinicalStudyPB
+```
+
+### 5.3. Executar o banco de dados
+
+Na raiz do projeto, execute:
+
+```bash
 docker compose up -d db
+```
+
+Verifique se o container está em execução:
+
+```bash
 docker compose ps
 ```
 
-O PostgreSQL é exposto em `localhost:5433` (porta interna `5432`). Em outro terminal, partindo da raiz:
+O PostgreSQL utiliza a porta externa `5433` e a porta interna `5432`.
 
-```powershell
+As configurações do banco de dados estão disponíveis no arquivo `docker-compose.yml` e na documentação do backend.
+
+### 5.4. Executar o backend
+
+Em um novo terminal, partindo da raiz do projeto:
+
+```bash
 cd backend
 mvn spring-boot:run
 ```
 
-Confira Java 21 com `mvn -version` e aguarde a inicialização do Spring Boot e a validação das migrations Flyway (atualmente V1–V13).
+Durante a inicialização, o Flyway verifica e aplica as migrations necessárias ao banco de dados.
 
-- API: `http://localhost:8080`
-- Swagger: `http://localhost:8080/swagger-ui.html`
-- Configuração e contratos completos: [README do backend](../backend/README.md).
+Após a inicialização, os seguintes endereços estarão disponíveis:
 
-### Frontend
+| Serviço | Endereço |
+| --- | --- |
+| API REST | http://localhost:8080 |
+| Swagger UI | http://localhost:8080/swagger-ui.html |
 
-Em outro terminal, partindo da raiz:
+Para configurações adicionais, variáveis de ambiente, endpoints e regras de negócio, consulte o [README do backend](backend/README.md).
 
-```powershell
+### 5.5. Executar o frontend web
+
+Em outro terminal, partindo da raiz do projeto:
+
+```bash
 cd web
 npm ci
+```
+
+Crie o arquivo de configuração local utilizando o modelo disponível.
+
+Linux ou Git Bash:
+
+```bash
+cp .env.example .env.local
+```
+
+Windows PowerShell:
+
+```powershell
 Copy-Item .env.example .env.local
+```
+
+Configure a URL da API:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080
+```
+
+Inicie a aplicação:
+
+```bash
 npm run dev
 ```
 
-No Git Bash, use `cp .env.example .env.local` para copiar o modelo. Se o PowerShell bloquear `npm.ps1` por política de execução, execute os mesmos comandos com **`npm.cmd`** (por exemplo, `npm.cmd ci` e `npm.cmd run dev`).
+Acesse:
 
-Abra a URL informada pelo Vite, normalmente `http://localhost:5173/login`.
+http://localhost:5173
 
-| Variável | Configuração |
+Caso o Vite utilize uma porta diferente, consulte o endereço informado no terminal e ajuste as origens permitidas pelo CORS do backend, quando necessário.
+
+Para mais informações, consulte o [README do frontend web](web/README.md).
+
+### 5.6. Executar o aplicativo mobile
+
+Em outro terminal, partindo da raiz do projeto:
+
+```bash
+cd mobile
+npm ci
+```
+
+Configure a variável de ambiente `EXPO_PUBLIC_API_URL` conforme o ambiente de execução.
+
+Para execução no navegador local:
+
+```env
+EXPO_PUBLIC_API_URL=http://localhost:8080
+```
+
+Para execução em um dispositivo físico, utilize o endereço IP do computador que está executando o backend.
+
+Exemplo:
+
+```env
+EXPO_PUBLIC_API_URL=http://192.168.1.100:8080
+```
+
+Substitua o endereço acima pelo IP real do computador.
+
+Inicie o Expo:
+
+```bash
+npm start
+```
+
+O aplicativo poderá ser executado utilizando as opções apresentadas pelo Expo, incluindo o Expo Go em um dispositivo compatível.
+
+Para execução em dispositivo físico:
+
+- O computador e o dispositivo devem estar em uma rede que permita comunicação entre eles.
+- O backend deve estar acessível pelo endereço configurado.
+- A porta da API deve estar liberada, quando necessário.
+- Não utilize `localhost` para acessar o backend do computador a partir do celular físico.
+
+Consulte o [README do mobile](mobile/README.md) para informações adicionais.
+
+### 5.7. Resumo dos serviços
+
+| Serviço | Porta padrão |
 | --- | --- |
-| `VITE_API_BASE_URL` | Base da API, sem `/api` ao final; padrão `http://localhost:8080` |
-| `VITE_RF07_STATUS_API_ENABLED` | Consta no modelo com valor `true`, mas **não é consultada pelo código atual**; a integração de status depende da sessão real/demo |
+| PostgreSQL | 5433 |
+| Backend | 8080 |
+| Frontend Web | 5173 |
+| Expo | 8081 |
 
-O `.env.local` é ignorado pelo Git. Variáveis `VITE_` são públicas no navegador: não inclua senhas, segredos ou tokens. Reinicie o Vite após alterá-las. Se o Vite escolher outra porta, ajuste `CORS_ORIGINS` no backend para a origem utilizada.
+As portas do frontend e do Expo podem variar conforme a disponibilidade no ambiente local.
 
-### Contas demonstrativas da API
+---
 
-Com `SEED_ENABLED=true`, o backend cria contas fictícias se ainda não existirem:
+## 6. Autenticação e perfis de acesso
+
+O sistema utiliza autenticação baseada em JWT e controle de acesso de acordo com o perfil do usuário.
+
+| Perfil | Responsabilidade |
+| --- | --- |
+| ADMIN | Administração de usuários e operações administrativas |
+| PESQUISADOR | Gestão e acompanhamento dos estudos sob sua responsabilidade ou vínculo |
+| COORDENADOR | Recrutamento e acompanhamento dos participantes conforme suas permissões |
+| PARTICIPANTE | Acesso às funcionalidades destinadas ao participante |
+
+As permissões dependem tanto do perfil quanto das regras de acesso ao estudo.
+
+A autorização é validada pelo backend. A ocultação de menus e ações nas interfaces não substitui a validação de segurança realizada pela API.
+
+### 6.1. Contas demonstrativas
+
+Quando a configuração `SEED_ENABLED=true` estiver habilitada, o backend poderá criar as seguintes contas fictícias:
 
 | Perfil | E-mail |
 | --- | --- |
-| `ADMIN` | `admin@clinicalstudypb.local` |
-| `PESQUISADOR` | `pesquisador@clinicalstudypb.local` |
-| `COORDENADOR` | `coordenador@clinicalstudypb.local` |
-| `PARTICIPANTE` | `participante@clinicalstudypb.local` |
+| ADMIN | admin@clinicalstudypb.local |
+| PESQUISADOR | pesquisador@clinicalstudypb.local |
+| COORDENADOR | coordenador@clinicalstudypb.local |
+| PARTICIPANTE | participante@clinicalstudypb.local |
 
-A senha inicial é definida por `SEED_PASSWORD` no backend (padrão local: `Senha@123`). Alterar essa variável não redefine automaticamente contas já existentes. As credenciais padrão destinam-se apenas ao desenvolvimento local.
+A senha demonstrativa padrão do ambiente local é:
 
-## 6. Rotas do frontend
-
-Todas as rotas funcionais exigem sessão; o modo demonstrativo é permitido apenas em desenvolvimento.
-
-| Rota | Finalidade | Perfis |
-| --- | --- | --- |
-| `/login` | Login | Pública |
-| `/403` | Acesso negado | Pública |
-| `/users` | Listagem de usuários | ADMIN |
-| `/users/new` | Cadastro de usuário | ADMIN |
-| `/users/:userId/edit` | Edição de usuário | ADMIN |
-| `/studies` | Listagem de estudos | ADMIN, PESQUISADOR, COORDENADOR |
-| `/studies/new` | Cadastro de estudo | ADMIN, PESQUISADOR |
-| `/studies/:studyId/edit` | Edição de estudo | ADMIN, PESQUISADOR |
-| `/studies/:studyId/criteria` | Critérios do estudo | PESQUISADOR, COORDENADOR |
-| `/studies/:studyId/criteria/new` | Cadastro de critério | PESQUISADOR |
-| `/studies/:studyId/criteria/:criterionId/edit` | Edição de critério | PESQUISADOR |
-| `/studies/:studyId/visits` | Visitas previstas (locais) | PESQUISADOR, COORDENADOR |
-| `/studies/:studyId/visits/new` | Cadastro de visita local | PESQUISADOR |
-| `/studies/:studyId/visits/:visitId/edit` | Edição de visita local | PESQUISADOR |
-| `/studies/:studyId/visits/:visitId/activities/new` | Cadastro de atividade local | PESQUISADOR |
-| `/studies/:studyId/visits/:visitId/activities/:activityId/edit` | Edição de atividade local | PESQUISADOR |
-| `/candidates` | Listagem de candidatos | PESQUISADOR, COORDENADOR |
-| `/candidates/new` | Cadastro de candidato | COORDENADOR |
-| `/candidates/:candidateId/edit` | Edição **somente em modo demo**; indisponível com API real | COORDENADOR |
-| `/studies/:studyId/candidates/:candidateId` | Consulta individual, consentimento e inclusão | PESQUISADOR, COORDENADOR |
-| `/candidates/:candidateId/eligibility` | Avaliação e histórico | PESQUISADOR, COORDENADOR; registro exclusivo de COORDENADOR |
-
-A mudança de estado é uma ação na listagem de estudos. Consentimento e inclusão aparecem em painéis/diálogos e nos detalhes do candidato, sem rotas próprias. Caminhos não reconhecidos redirecionam para `/login`.
-
-## 7. Integração com a API e regras do fluxo
-
-[`apiClient.ts`](src/shared/api/apiClient.ts) centraliza `fetch`, JSON, cancelamento via `AbortSignal` e o cabeçalho `Authorization: Bearer <token>`. [`apiErrors.ts`](src/shared/api/apiErrors.ts) interpreta falhas em respostas HTTP.
-
-### Endpoints consumidos
-
-Os caminhos abaixo são relativos a `VITE_API_BASE_URL`. IDs reais são UUIDs. Para abreviar, `C = /api/studies/{studyId}/candidates/{candidateId}`.
-
-| Método | Endpoint | Uso no web |
-| --- | --- | --- |
-| POST | `/api/auth/login` | Obter token |
-| GET | `/api/auth/me` | Validar sessão e consultar usuário autenticado |
-| GET / POST | `/api/users` | Listar usuários / cadastrar |
-| GET / PUT | `/api/users/{id}` | Consultar / editar |
-| GET / POST | `/api/studies` | Listar estudos paginados / cadastrar |
-| GET / PUT | `/api/studies/{id}` | Consultar / editar |
-| PATCH | `/api/studies/{id}/status` | Avançar estado com `{ status }` |
-| GET / POST | `/api/studies/{studyId}/criteria` | Listar / cadastrar critérios |
-| PUT | `/api/studies/{studyId}/criteria/{criterionId}` | Editar critério |
-| GET / POST | `/api/studies/{studyId}/candidates` | Listar / cadastrar candidatos |
-| GET | `C` | Consultar candidato individual |
-| GET / POST | `C/evaluations` | Histórico / registrar nova avaliação |
-| GET | `C/evaluations/{evaluationId}` | Detalhes da avaliação |
-| GET / POST | `C/consent` | Consultar / registrar aceite simulado |
-| POST | `C/inclusion` | Efetivar inclusão |
-| GET | `/api/studies/{studyId}/included-participants` | Consultar participantes incluídos |
-
-Não há chamadas web aos endpoints de visitas/atividades nesta versão. O backend também oferece desativação lógica de usuário via DELETE, mas a interface não possui botão específico para essa operação.
-
-### Sessão e demonstração local
-
-O login executa `POST /api/auth/login` e confirma o token com `GET /api/auth/me`. O JWT permanece **somente em memória**; recarregar a página exige novo login. Sair descarta a sessão local. Não há refresh automático nem endpoint de revogação de JWT nesta versão.
-
-Os painéis DEV permitem simular perfis e erros HTTP. A sessão demo não possui JWT e mantém os dados demonstrativos em memória, sem autenticar na API. As prévias locais de elegibilidade, consentimento e inclusão não efetivam inclusões no banco. Os painéis não aparecem no build de produção.
-
-### Estudos, critérios e paginação
-
-- Estudos usam páginas de 10 registros. Busca, filtro de estado e contagens da tela consideram os registros carregados, não todo o banco.
-- `ADMIN` escolhe o responsável entre pesquisadores ativos obtidos da primeira página de até 200 usuários. Para `PESQUISADOR`, a opção de responsável é o próprio usuário autenticado.
-- As transições seguem `PLANEJAMENTO → RECRUTAMENTO → EXECUCAO → ENCERRADO`. Saltos, retornos e repetição são rejeitados pelo backend. A interface aplica o estado confirmado na resposta do PATCH.
-- Critérios pertencem ao estudo e possuem tipo `INCLUSAO` ou `EXCLUSAO`, descrição e ordem. O modo autenticado consulta e grava na API; a sessão demo mantém estado separado.
-
-### Candidatos e elegibilidade
-
-- Não existe endpoint global `/api/candidates`: a listagem web agrega candidatos consultados por estudo, com até quatro requisições simultâneas e aviso de falhas parciais.
-- As opções de estudos carregam até 20 páginas de 50 registros (até 1.000 estudos), com indicação de truncamento quando necessário.
-- O cadastro exige nome fictício de até 150 caracteres e identificador de 3–30 caracteres (letras, números, ponto, hífen ou sublinhado). O identificador é normalizado para maiúsculas e deve ser único no estudo.
-- O formulário adapta seus campos ao contrato da API. Não há PUT de candidatos; a edição real é bloqueada e permanece somente na demonstração.
-- A avaliação real envia uma resposta por critério: `ATENDE`, `NAO_ATENDE` ou `PENDENTE`. O servidor calcula `ELEGIVEL`, `INELEGIVEL` ou `PENDENTE`; novas avaliações são acrescentadas ao histórico.
-- Para inclusão, vale a avaliação mais recente. No modo demo, a avaliação e a prévia usam regras locais e não substituem esse resultado persistido.
-
-### Consentimento e inclusão
-
-O formulário web de consentimento envia **POST sem corpo**, registrando `ACEITO` pelo padrão da API. O contrato atual do backend também aceita `RECUSADO` e `note`, mas a tela ainda não oferece esses campos. Parte dos textos da interface ainda descreve o contrato anterior; consulte o [README do backend](../backend/README.md) para o contrato atualizado.
-
-A inclusão consulta avaliações, consentimento e registros de incluídos antes de habilitar a confirmação. Somente `COORDENADOR` pode enviar o POST. O backend verifica novamente as condições e protege a operação contra duplicidade e concorrência no preenchimento de vagas.
-
-### Erros e feedback
-
-| Situação | Tratamento |
-| --- | --- |
-| 401 no login | Mensagem de credenciais inválidas |
-| 401 em fluxo que utiliza `useApiErrorHandler` | Limpa sessão e redireciona ao login |
-| 403 em fluxo que utiliza `useApiErrorHandler` | Redireciona para acesso negado |
-| 400, 409 e 422 | Feedback de validação, conflito ou regra de negócio |
-| 404 ao consultar consentimento de candidato já conhecido | Tratado como ausência de registro |
-| Falha de consulta de inclusão/consentimento | Mostra erro e permite nova tentativa; não presume ausência |
-| Falha de rede ou servidor | Mensagem de erro no fluxo correspondente |
-
-O tratamento de sessão não é um interceptor global: alguns hooks e painéis de candidatos usam `getErrorMessage` e exibem o erro localmente. O painel DEV de erros produz respostas artificiais e não comprova uma chamada ao backend.
-
-## 8. Comandos e testes
-
-### Testes e cobertura da Release 2
-
-O [relatório final de qualidade da Release 2](releases/release2/relatorio-qualidade-release2.md) reúne a regressão da Sprint 4, o recorte JaCoCo, os cenários por task e as evidências de execução.
-
-Execute em `web/`, após `npm ci`:
-
-```powershell
-npm run dev        # Desenvolvimento
-npm run build      # TypeScript + build de produção Vite
-npm run lint       # ESLint
-npm run preview    # Prévia do build gerado
-npm test           # Vitest seguido da suíte node:test
-npm run test:watch # Vitest em modo de acompanhamento
+```text
+Senha@123
 ```
 
-Para executar as suítes separadamente:
+A senha inicial pode ser configurada pela variável `SEED_PASSWORD` do backend.
 
-```powershell
-npx vitest run
-node --test tests/*.test.mjs
+A alteração dessa variável não redefine automaticamente a senha de contas existentes.
+
+> As contas demonstrativas destinam-se exclusivamente ao ambiente acadêmico e de desenvolvimento local. Não utilize credenciais reais ou informações pessoais nos ambientes de demonstração.
+
+---
+
+## 7. Testes e qualidade de software
+
+O projeto utiliza testes automatizados para validar regras de negócio, componentes, contratos de integração, permissões e fluxos ponta a ponta.
+
+### 7.1. Testes do backend
+
+```bash
+cd backend
+mvn clean verify
 ```
 
-O Vitest usa jsdom e a configuração de `src/test/setup.ts`. Os testes existentes abrangem autenticação, usuários, estudos e transições, critérios, cadastro/listagem/detalhes de candidatos, providers, contratos HTTP, avaliações e histórico, consentimento, inclusão, validações e cenários de erro. A suíte nativa cobre erros da API, permissões, contrato de usuários e validações de usuários/estudos.
+Os testes de integração que dependem de PostgreSQL possuem configurações específicas, descritas na documentação do backend e nos relatórios de QA.
 
-Esses testes usam respostas simuladas e não substituem testes ponta a ponta com a API e o PostgreSQL. O projeto web não define script nem meta de cobertura no `package.json` atual. Registre resultados e evidências da versão efetivamente executada.
+### 7.2. Testes do frontend web
 
-**Verificação desta atualização (09/11/2026):** `npm test` aprovado, com 37 arquivos e 208 testes Vitest, mais 59 testes Node (267 testes no total); `npm run build` e `npm run lint` aprovados. Não foi executada validação manual com backend/PostgreSQL nesta revisão documental.
+```bash
+cd web
+npm ci
+npm test
+npm run lint
+npm run build
+```
 
-### E2E web de acompanhamento — Sprint 3 / task 3870
+### 7.3. Testes do aplicativo mobile
 
-O Playwright executa Chromium contra a build de produção, API Java e PostgreSQL reais. O fluxo cria um agendamento pela interface, registra realização/ausência/cancelamento, verifica persistência e auditoria no banco, recarrega a página e consulta a situação e o histórico como pesquisador. Não há interceptação de HTTP nem sessão demonstrativa.
+```bash
+cd mobile
+npm ci
+npm run test:ci
+npm run lint
+npx tsc --noEmit
+```
 
-Pré-requisitos: Node 24, Java 21, Maven e Docker. Na raiz:
+### 7.4. Testes ponta a ponta
 
-```powershell
+O projeto utiliza Playwright para validar fluxos integrados envolvendo o frontend web, o backend e o PostgreSQL.
+
+Na raiz do projeto, prepare o banco de testes:
+
+```bash
 docker compose -f docker-compose.qa.yml up -d --wait
-Set-Location web
+```
+
+Em seguida:
+
+```bash
+cd web
 npm ci
 npx playwright install chromium
 npm run test:e2e
 ```
 
-Em Linux, a instalação do navegador pode exigir `npx playwright install --with-deps chromium`, como configurado no CI. O comando E2E compila o backend e a web, verifica os tipos dos testes e gerencia os dois servidores automaticamente (API em `127.0.0.1:18080`, web em `127.0.0.1:4173`). As portas devem estar livres.
+Para visualizar o relatório:
 
-A massa é fictícia, criada por teste e removida ao final. O destino é exclusivamente o banco local `clinicalstudypb_qa` na porta 55432; as configurações `E2E_DB_PORT`, `E2E_DB_USER` e `E2E_DB_PASSWORD` permitem ajustar somente o acesso ao QA. Recarregar a aplicação encerra a sessão atual; o teste faz novo login para verificar os dados persistidos.
-
-Relatórios: `playwright-report/` (HTML) e `test-results/e2e-junit.xml`. Screenshots das situações são anexadas; falhas preservam screenshot, vídeo e trace. Para abrir o relatório: `npx playwright show-report`. O job `web-e2e` publica os artefatos no GitHub Actions.
-
-Veja o [roteiro, resultados e evidências da task 3870](../docs/qa/pbi27-task3870-e2e/README.md). Essa suíte cobre o acompanhamento de visitas; a falha de autorização RF15-QA-01 inicialmente encontrada no PBI 23 foi **corrigida e revalidada na Task #3871**, com [evidências de regressão](../docs/qa/pbi27-task3871-regressao/README.md).
-
-### Retirada e preservação do histórico — RF16 / task 3855
-
-A suíte E2E também cobre retirada pela interface, confirmação desatualizada com HTTP 409, persistência após novo login, bloqueio de agendamentos e consulta da avaliação anterior pelo pesquisador. As fixtures são identificadas por task e removidas por IDs. Para executar somente RF16 após preparar banco, dependências e Chromium como acima:
-
-```powershell
-npm run test:e2e -- retirada.spec.ts
-# Repetibilidade com novas massas fictícias:
-npm run test:e2e -- retirada.spec.ts --repeat-each=2
+```bash
+npx playwright show-report
 ```
 
-Os testes HTTP com PostgreSQL do backend são habilitados por `RUN_RF16_DB_TESTS=true`, inclusive no job de integração do CI. Veja o [relatório e evidências da task 3855](../docs/qa/pbi24-task3855-rf16/README.md).
+O ambiente de QA utiliza um banco separado do ambiente de desenvolvimento.
 
-### Permissões e equipe do estudo — task 3871
+Os testes devem utilizar exclusivamente dados fictícios.
 
-Profissionais visualizam apenas os estudos sob sua responsabilidade ou aos quais foram vinculados. O pesquisador responsável e o administrador podem abrir **Equipe** nas ações do estudo para vincular um pesquisador/coordenador ativo pelo e-mail ou remover o vínculo. O responsável tem acesso implícito e não é removido pela equipe. A revogação passa a valer na próxima consulta à API, sem depender do vencimento do JWT.
+### 7.5. Resultados da Release 2
 
-A migration V19 não concede acesso global aos coordenadores existentes: os vínculos precisam ser cadastrados antes que eles operem os estudos. O perfil continua determinando quais ações são permitidas dentro de cada estudo. Administradores podem gerenciar a equipe, mas não recebem acesso às telas clínicas de acompanhamento, resultados ou retirada.
+Os resultados abaixo correspondem à rodada de QA registrada em 10/12/2026.
 
-O E2E de concessão/revogação e bloqueio por perfil roda com `npm run test:e2e -- permissoes.spec.ts`. Para a regressão completa de acompanhamento, retirada e permissões: `npm run test:e2e`. Veja os [resultados e a matriz de permissões](../docs/qa/pbi27-task3871-regressao/README.md).
+| Indicador | Resultado |
+| --- | --- |
+| Testes unitários do backend — Surefire | 536 aprovados |
+| Testes de integração do backend — Failsafe | 7 aprovados |
+| Total de testes do backend | 543 aprovados |
+| Testes web — Vitest | 464 aprovados |
+| Testes web — Node.js | 67 aprovados |
+| Total de testes web | 531 aprovados |
+| Testes mobile — Jest | 98 aprovados |
+| Suítes mobile | 14 |
+| Testes E2E web | 14 aprovados e 1 ignorado |
+| Cenários em Android físico | 4 aprovados |
+| Cobertura geral de linhas — JaCoCo | 96,33% |
+| Cobertura de linhas dos serviços | 95,09% |
+| Serviços com cobertura superior a 80% | 22 |
 
-### Verificação manual da Sprint 2
+O cenário Android ignorado na execução E2E web foi validado separadamente em dispositivo físico.
 
-1. Inicie banco, backend e web; autentique com as contas fictícias de cada perfil.
-2. Como `ADMIN`, valide listagem/cadastro/edição de usuários e cadastro de estudo com pesquisador ativo como responsável.
-3. Como `PESQUISADOR`, crie/edite estudos e critérios. Confira a persistência após sair e entrar novamente.
-4. Teste a transição sequencial do estudo e mensagens de rejeição de transições inválidas pela API.
-5. Como `COORDENADOR`, cadastre um candidato, consulte detalhes e teste identificador duplicado/inválido. Confira que a edição real está indisponível.
-6. Registre avaliações com resultados elegível, inelegível e pendente; consulte histórico e detalhes como coordenador e pesquisador.
-7. Em estudo em recrutamento, registre aceite simulado e consulte o registro após novo login. Teste duplicidade e falha de consulta.
-8. Com última avaliação elegível e aceite registrado, confirme inclusão. Consulte o vínculo persistido e teste bloqueios de duplicidade, falta de consentimento e limite de vagas.
-9. Confira menus, ações e acesso direto a rotas com cada perfil; teste logout e falhas de autenticação/autorização.
-10. **Procedimento histórico anterior à integração RF06:** as visitas/atividades eram locais. No código atual, verificar **persistência pela API em sessão real** e somente **memória no modo DEV**; confira o layout em telas menores.
+A cobertura de linhas registrada pelo JaCoCo corresponde a:
 
-## 9. Limitações e próximos passos
+- Cobertura geral: 1.312 de 1.362 linhas.
+- Cobertura dos serviços: 814 de 856 linhas.
 
-- **RF06 web:** **integração já concluída** após a Sprint 2; manter os testes de regressão e a distinção entre sessão autenticada e modo DEV.
-- **Consentimento:** expor recusa e observação, se fizerem parte do escopo da interface, e atualizar os textos que ainda descrevem a API anterior.
-- **Candidatos:** não há edição persistente sem evolução do backend; a agregação atual pode ficar incompleta por limite de estudos ou falhas parciais informadas na tela.
-- **Sessão:** JWT em memória, sem renovação automática ou revogação remota. Uniformizar o tratamento de 401/403 nos painéis que hoje apenas exibem erros locais.
-- **Buscas e seleções:** filtros de usuários/estudos limitados à página carregada e seleção administrativa de responsável limitada aos primeiros 200 usuários.
-- **Confirmação de cadastro:** usuários e estudos ainda podem confundir uma gravação bem-sucedida com falha na consulta posterior da lista; o fluxo de candidatos já utiliza a resposta do POST como confirmação.
-- **Escopo futuro:** a web já implementa agendamentos, situações, resultados fictícios, histórico e retirada (RF12–RF16). A integração mobile para RF17/RF18 permanece pendente, assim como RF19–RF22; indicadores e relatórios não foram entregues neste recorte.
-- **Qualidade:** a Sprint 3 acrescentou testes E2E reais com Chromium/API/PostgreSQL e regressão de permissões. Continuar vinculando evidências ao commit de release; testes com mocks não comprovam integração mobile.
+Os resultados detalhados, evidências, procedimentos de reprodução e limitações estão disponíveis em:
 
-## 10. Colaboração e documentação relacionada
+- [Relatório final de qualidade da Release 2](releases/release2/relatorio-qualidade-release2.md).
+- [Relatório de QA R21](docs/qa/r2-final/README.md).
+- [Validação integrada da Release 2](releases/release2/validacao-integrada.md).
+- [Evidências da Sprint 4](releases/release2/evidencias-sprint4.md).
 
-As entregas são organizadas por funcionalidade, versionadas em branches e integradas por Pull Requests vinculados às tarefas do Azure DevOps. O histórico da Sprint 2 registra integrações de estudos, critérios, estado, candidatos, elegibilidade, consentimento e inclusão, além da interface local de visitas e atividades.
+Os resultados apresentados correspondem à versão avaliada pelo QA e não substituem a validação do commit definitivo da Release 2.
 
-Antes de abrir um PR, execute testes, lint e build e revise se a documentação distingue dados persistidos e demonstrativos. Evidências devem usar dados fictícios e omitir tokens e credenciais pessoais.
+---
 
-- [README principal](../README.md)
-- [Backend: execução, regras, endpoints e migrations](../backend/README.md)
-- [Mobile: funcionalidades e limites da demonstração](../mobile/README.md)
-- [Organização e padrões de desenvolvimento](../docs/organizacao-e-padroes.md)
-- [Documento da Release 1](../releases/release1/README.md)
+## 8. Integração contínua
 
-Este README preserva parte da documentação histórica da Sprint 2, com correções do estado atual. Para o fechamento da Sprint 3, referências e indicadores, usar o [README da Release 2](../releases/release2/README.md).
+O projeto utiliza GitHub Actions para executar verificações automatizadas de qualidade e integração.
+
+O pipeline contempla cinco jobs relacionados a:
+
+1. Testes e verificações do backend.
+2. Testes de integração com PostgreSQL.
+3. Testes e verificações do frontend web.
+4. Testes ponta a ponta do frontend web.
+5. Testes e verificações do aplicativo mobile.
+
+A configuração do pipeline está disponível em:
+
+[GitHub Actions — CI](.github/workflows/ci.yml).
+
+A execução associada à integração do PR #93 registrou a aprovação dos cinco jobs.
+
+A rodada final de QA utilizou a base `5e6dcf3` com alterações locais. Portanto, a aprovação dos cinco jobs deve ser confirmada novamente no commit definitivo antes da publicação oficial da Release 2.
+
+As execuções podem ser consultadas na página:
+
+[GitHub Actions do ClinicalStudyPB](https://github.com/leonardo-istamilo/ClinicalStudyPB/actions).
+
+---
+
+## 9. Documentação do projeto
+
+### 9.1. Documentação técnica
+
+| Documento | Descrição |
+| --- | --- |
+| [Backend](backend/README.md) | Configuração, arquitetura, endpoints e regras de negócio |
+| [Frontend Web](web/README.md) | Funcionalidades, execução, rotas e testes |
+| [Mobile](mobile/README.md) | Funcionalidades, configuração e execução do aplicativo |
+| [Organização e padrões](docs/organizacao-e-padroes.md) | Estrutura e padrões de desenvolvimento |
+| [Diagramas](releases/release2/diagramas/README.md) | Arquitetura, domínio, casos de uso e sequências |
+| [Padronização de commits](docs/padronizacao_commit.md) | Convenções de versionamento e colaboração |
+
+### 9.2. Documentação de qualidade
+
+| Documento | Descrição |
+| --- | --- |
+| [Documentação de QA](docs/qa/README.md) | Organização dos registros de qualidade |
+| [QA final da Release 2](docs/qa/r2-final/README.md) | Resultados da rodada R21 |
+| [Relatório de qualidade](releases/release2/relatorio-qualidade-release2.md) | Consolidação dos testes e cobertura |
+| [Validação integrada](releases/release2/validacao-integrada.md) | Registro da integração entre os componentes |
+| [Evidências da Sprint 4](releases/release2/evidencias-sprint4.md) | Organização das evidências funcionais e técnicas |
+| [Limitações conhecidas](releases/release2/limitacoes-conhecidas.md) | Restrições e orientações para continuidade |
+
+### 9.3. Documentação gerencial
+
+| Documento | Descrição |
+| --- | --- |
+| [Sprint 4](releases/release2/sprint4.md) | Objetivos, resultados, atividades e acompanhamento |
+| [Release 2](releases/release2/README.md) | Consolidação das entregas técnicas e gerenciais |
+
+---
+
+## 10. Releases
+
+As entregas do projeto são organizadas em releases, permitindo acompanhar a evolução das funcionalidades, documentação e resultados de qualidade.
+
+| Release | Escopo | Documentação |
+| --- | --- | --- |
+| Release 1 | Gestão de usuários, estudos e recrutamento — RF01 a RF11 | [Acessar Release 1](releases/release1/README.md) |
+| Release 2 | Acompanhamento de participantes, integração mobile, indicadores e relatórios — RF12 a RF22 | [Acessar Release 2](releases/release2/README.md) |
+| Release 3 | Continuidade e evolução do projeto | [Acessar Release 3](releases/release3/README.md) |
+
+As publicações oficiais podem ser consultadas em:
+
+[GitHub Releases](https://github.com/leonardo-istamilo/ClinicalStudyPB/releases).
+
+A publicação da tag `release2` deve ocorrer após a conclusão das verificações finais e a aprovação da equipe.
+
+---
+
+## 11. Gerenciamento e colaboração
+
+O desenvolvimento do ClinicalStudyPB é organizado utilizando práticas ágeis, com planejamento e acompanhamento das atividades por meio de Sprints.
+
+O Azure DevOps é utilizado para:
+
+- Gerenciamento do Product Backlog.
+- Organização dos PBIs.
+- Distribuição e acompanhamento das Tasks.
+- Planejamento das Sprints.
+- Registro de impedimentos.
+- Acompanhamento do Burndown.
+- Registro das entregas e resultados.
+
+O GitHub é utilizado para:
+
+- Controle de versão.
+- Desenvolvimento em branches.
+- Revisão de código.
+- Pull Requests.
+- Integração contínua.
+- Publicação das releases.
+
+### 11.1. Fluxo de contribuição
+
+1. Atualizar a branch principal.
+2. Criar uma branch específica para a atividade.
+3. Implementar as alterações necessárias.
+4. Executar os testes relacionados.
+5. Atualizar a documentação correspondente.
+6. Realizar commits seguindo os padrões do projeto.
+7. Abrir um Pull Request.
+8. Vincular o Pull Request à Task correspondente.
+9. Aguardar revisão e aprovação.
+10. Integrar as alterações à branch principal.
+
+### 11.2. Encerramento da Release 2
+
+O encerramento da Release 2 contempla as seguintes atividades:
+
+| Task | Responsabilidade |
+| --- | --- |
+| #4208 | Validação do ambiente integrado e apoio à correção de impedimentos |
+| #4206 | Consolidação da documentação técnica e evidências |
+| #4209 | Sprint Review, retrospectiva e publicação da Release 2 |
+
+A conclusão formal das atividades deve ser registrada no Azure DevOps após o atendimento dos respectivos critérios de aceite.
+
+---
+
+## 12. Limitações conhecidas
+
+Por se tratar de um projeto acadêmico, o ClinicalStudyPB apresenta limitações que devem ser consideradas durante sua utilização e evolução.
+
+- O sistema não deve ser utilizado com dados clínicos reais.
+- O consentimento registrado possui caráter exclusivamente acadêmico e simulado.
+- A autenticação e autorização devem continuar sendo avaliadas em futuras evoluções.
+- A validação em Android físico não equivale à homologação de um aplicativo distribuído em produção.
+- Os ambientes demonstrativos não substituem a validação com a API e o banco de dados reais.
+- Os resultados de QA devem permanecer vinculados à versão efetivamente testada.
+- As configurações locais e credenciais demonstrativas não devem ser utilizadas em produção.
+- A publicação oficial da Release 2 depende da aprovação da versão definitiva.
+
+As limitações funcionais e técnicas específicas estão descritas nos READMEs dos módulos e no documento de [limitações conhecidas da Release 2](releases/release2/limitacoes-conhecidas.md).
+
+---
+
+## 13. Orientações para a próxima equipe
+
+Para garantir a continuidade do desenvolvimento, recomenda-se:
+
+1. Ler a documentação principal e os READMEs dos módulos.
+2. Consultar os requisitos e entregas das releases anteriores.
+3. Configurar o ambiente de desenvolvimento local.
+4. Verificar o funcionamento do backend, web, mobile e banco de dados.
+5. Executar os testes automatizados existentes.
+6. Consultar os relatórios de QA e as limitações conhecidas.
+7. Preservar as regras de negócio e permissões já implementadas.
+8. Manter o versionamento do banco de dados por meio do Flyway.
+9. Atualizar os diagramas sempre que houver alterações relevantes na arquitetura ou no domínio.
+10. Registrar novas funcionalidades, correções e evidências nas respectivas documentações.
+11. Manter a rastreabilidade entre código, Pull Requests, PBIs e Tasks.
+12. Utilizar exclusivamente dados fictícios durante o desenvolvimento e os testes.
+
+---
+
+## 14. Contexto acadêmico
+
+**Projeto:** ClinicalStudyPB
+
+**Instituição:** Universidade Estadual da Paraíba — UEPB
+
+**Disciplina:** Engenharia de Software II
+
+**Finalidade:** desenvolvimento acadêmico de um sistema para gestão e acompanhamento de estudos clínicos simulados, aplicando conceitos de engenharia de software, arquitetura, desenvolvimento web e mobile, testes, qualidade de software e gerenciamento ágil de projetos.
+
+---
+
+ClinicalStudyPB — Projeto acadêmico desenvolvido na Universidade Estadual da Paraíba (UEPB).

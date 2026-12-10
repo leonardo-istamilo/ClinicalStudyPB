@@ -412,7 +412,7 @@ O teste original da RF15 encontrou consulta indevida a históricos por usuários
 
 ## 9. Identificação da versão, tag, GitHub Release e critérios de fechamento
 
-A proposta solicita a tag **`release2`** e uma GitHub Release associada. O fechamento formal depende da interface do painel RF21 e da CI no PR da versão candidata. [Relatório final de qualidade](relatorio-qualidade-release2.md#parecer)
+A proposta solicita a tag **`release2`** e uma GitHub Release associada. O painel RF21 foi validado localmente na R21; o fechamento formal depende da CI do commit definitivo e do aceite da equipe. [Relatório final de qualidade](relatorio-qualidade-release2.md#parecer)
 
 Na conclusão da Release 2:
 
@@ -445,3 +445,38 @@ Na conclusão da Release 2:
 ## 11. Validação integrada — Task #4208
 
 A [validação integrada da Release 2](validacao-integrada.md) consolida as evidências da rodada QA de 10/12/2026, os fluxos entre backend, PostgreSQL, web e mobile, os impedimentos registrados e as condições de aceite. O [relatório QA R21](../../docs/qa/r2-final/README.md) registra a validação local do painel RF21 e os resultados mais recentes de testes e cobertura. Os resultados históricos deste README são preservados. A CI do commit final e o aceite formal ainda precisam ser confirmados.
+
+## 12. Consolidação da Sprint 4 — Task #4206
+
+Os recortes da Sprint 3 e os resultados de 07–08/12 acima são históricos. O estado técnico mais recente disponível é o QA R21 de 10/12/2026, sobre a base `5e6dcf3` com alterações locais.
+
+| RF | Escopo consolidado |
+|---|---|
+| RF12 | Agendamento individual de visitas |
+| RF13 | Situação e histórico de visitas |
+| RF14 | Registro de resultados fictícios |
+| RF15 | Histórico de visitas e avaliações |
+| RF16 | Retirada do participante |
+| RF17 | Consulta de estudos no mobile |
+| RF18 | Consulta de visitas no mobile |
+| RF19 | Confirmação e reagendamento |
+| RF20 | Solicitação e processamento de retirada voluntária |
+| RF21 | Painel de acompanhamento |
+| RF22 | Relatório de recrutamento e acompanhamento |
+
+Os resultados técnicos não equivalem ao aceite formal de todos os PBIs. Consulte [evidências](evidencias-sprint4.md), [diagramas](diagramas/README.md), [limitações e continuidade](limitacoes-conhecidas.md) e [registro gerencial](sprint4.md).
+
+### Resultados finais disponíveis
+
+| Indicador | Resultado registrado |
+|---|---|
+| Backend (Surefire + Failsafe) | 536 + 7 = 543 aprovados |
+| Web (Vitest + Node) | 464 + 67 = 531 aprovados |
+| Mobile Jest | 98 aprovados, 14 suítes |
+| E2E web | 14 aprovados, 1 ignorado (Android, aprovado separadamente) |
+| Android físico | 4 cenários distintos aprovados |
+| JaCoCo geral (linhas) | 1.312/1.362 — 96,33% |
+| Serviços (linhas) | 814/856 — 95,09%; 22 serviços acima de 80% |
+| CI da base PR #93 | 5/5 jobs; não comprova o commit final |
+
+Fonte: [QA R21](../../docs/qa/r2-final/README.md). A CI do SHA definitivo, o burndown, as contribuições completas, o aceite e a publicação ainda precisam ser confirmados. Instruções de execução: [README principal](../../README.md).

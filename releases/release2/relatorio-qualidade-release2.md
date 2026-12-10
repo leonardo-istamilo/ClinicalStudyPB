@@ -109,11 +109,13 @@ No RF19, a rodada final confirmou a presença em uma visita independente. Nas ou
 
 No RF20, antes do processamento, a inclusão permaneceu ativa com uma visita realizada e uma agendada. Depois da aprovação pela web, a resposta foi `EFETIVADA` com uma visita cancelada. A visita realizada e a avaliação permaneceram iguais no PostgreSQL. O teste comprovou 403 para perfis sem permissão, 409 na solicitação repetida e 409 no novo processamento. O roteiro Expo Web conferiu uma massa independente. Em 08/12, o Galaxy A54 enviou a solicitação e exibiu a efetivação processada pela web. [Antes](evidencias/sprint4/rf20-pendente.png), [depois](evidencias/sprint4/rf20-efetivada.png), [log com estados](evidencias/sprint4/web-e2e-regressao.log)
 
-## Parecer
+## Parecer histórico — 07–08/12
 
 O gate JaCoCo, as rodadas finais de regressão backend, web e mobile e os quatro cenários Android passaram no ambiente local descrito. O aceite integral da Release 2 fica pendente da prova da CI no PR e da integração do painel RF21 na interface.
 
-## Atualização de integração — rodada de 10/12/2026 (Task #4208)
+## Parecer
+
+### Atualização de integração — rodada de 10/12/2026 (Task #4208)
 
 O parecer anterior permanece como histórico. A [rodada QA R21](../../docs/qa/r2-final/README.md), realizada na branch `fix/release2-quality-devops` sobre a base `5e6dcf3`, registra validação do painel RF21 no navegador com API e PostgreSQL reais, incluindo permissões, paginação e comparação com RF22. Foram registrados 543 testes backend, 531 web, 98 mobile, 14 E2E web aprovados e quatro cenários Android físico aprovados. A cobertura de linhas foi de 96,33% no geral e 95,09% nos serviços.
 

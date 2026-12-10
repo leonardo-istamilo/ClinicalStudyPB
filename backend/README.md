@@ -7,6 +7,12 @@ agendamento e acompanhamento de visitas (RF12–RF16), retirada e consultas do
 participante (API RF17/RF18). O projeto é acadêmico/demonstrativo: use somente dados
 fictícios; não armazene dados clínicos ou pessoais reais.
 
+## Estado consolidado — Release 2 / Sprint 4
+
+RF17/RF18: `GET /api/me/studies` e `GET /api/me/visits`. RF21: `GET /api/studies/{studyId}/indicators`; RF22: `GET /api/studies/{studyId}/reports/recruitment-follow-up`. RF20 permite novo pedido após rejeição, preservando histórico; V22 corrige pedidos pendentes de participantes já retirados e impede dois pedidos pendentes. Consulte Swagger para contratos completos. A rodada R21 registra 543 testes e cobertura geral de 96,33%, serviços 95,09%.
+
+Fonte: [QA R21 de 10/12/2026](../docs/qa/r2-final/README.md). As seções anteriores à rodada R21 mantêm valor histórico; o aceite final depende da CI do commit definitivo.
+
 ## Sumário
 
 - [Escopo atual — Release 1 e Sprint 3](#escopo-atual--release-1-e-sprint-3)
@@ -374,8 +380,8 @@ PostgreSQL disponível e confirmando as mensagens do Flyway e do Hibernate.
 
 ## Limites conhecidos da entrega
 
-- O RF22 disponibiliza `GET /api/studies/{studyId}/reports/recruitment-follow-up`, com consolidação de candidatos, resultado de elegibilidade mais recente, consentimentos aceitos, inclusões, retiradas e situação das visitas por protocolo. O código-base não possuía uma implementação identificável de indicadores do RF21; por isso, o relatório usa os dados já persistidos pelas funcionalidades existentes, sem inventar métricas adicionais.
-- O RF20 disponibiliza `POST /api/participant/studies/{studyId}/withdrawal-requests` e `GET /api/participant/studies/{studyId}/withdrawal-requests/me`, além de `GET /api/studies/{studyId}/withdrawal-requests` e `PATCH /api/studies/{studyId}/withdrawal-requests/{requestId}/process` para a equipe. Cada participante pode registrar uma única solicitação histórica por vínculo; a aprovação reaproveita a retirada RF16 e o cancelamento das visitas pendentes.
+- O RF22 disponibiliza `GET /api/studies/{studyId}/reports/recruitment-follow-up`, com consolidação de candidatos, resultado de elegibilidade mais recente, consentimentos aceitos, inclusões, retiradas e situação das visitas por protocolo. O RF21 possui endpoint de indicadores e foi exercitado no navegador no QA R21; RF22 usa os dados persistidos.
+- O RF20 disponibiliza `POST /api/participant/studies/{studyId}/withdrawal-requests` e `GET /api/participant/studies/{studyId}/withdrawal-requests/me`, além de `GET /api/studies/{studyId}/withdrawal-requests` e `PATCH /api/studies/{studyId}/withdrawal-requests/{requestId}/process` para a equipe. Após rejeição, um novo pedido pode ser registrado, preservando o histórico; apenas um pedido pendente é permitido por vínculo; a aprovação reaproveita a retirada RF16 e o cancelamento das visitas pendentes.
 - Visitas/atividades do RF06 são exclusivamente planejamento de protocolo; não criam
   agendamentos de participantes.
 - O participante pode solicitar a retirada voluntária (RF20); a efetivação continua restrita ao coordenador por meio do serviço RF16.

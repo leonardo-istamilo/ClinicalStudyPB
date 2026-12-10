@@ -8,6 +8,12 @@ O aplicativo possui autenticação contra a API, proteção da área do particip
 
 Na [rodada R17](../docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/README.md), foram corrigidos o encerramento de sessão após 401, a atualização de visitas ao retornar à aba e a apresentação de solicitações no histórico. Os resultados anteriores e as três reprovações estão preservados na [R16](../docs/qa/sprint4-mobile-pr89-2026-12-03/README.md).
 
+## Estado consolidado — Release 2 / Sprint 4
+
+O portal integra RF17/RF18 (estudos e visitas), RF19 (confirmação e reagendamento) e RF20 (retirada voluntária, rejeição e reenvio). R21 registrou 98 testes Jest e quatro cenários Android físico aprovados no Galaxy A54 com Expo Go. Isso não comprova iOS nem APK de produção assinado. Configure a URL alcançável da API e use dados fictícios.
+
+Fonte: [QA R21 de 10/12/2026](../docs/qa/r2-final/README.md). As seções anteriores à rodada R21 mantêm valor histórico; o aceite final depende da CI do commit definitivo.
+
 ## Sumário
 
 1. [Tecnologias Utilizadas](#tecnologias-utilizadas)
@@ -568,7 +574,7 @@ O aplicativo ainda está em desenvolvimento e não deve ser tratado como uma sol
 
 As principais pendências são:
 
-- Exercitar autenticação real, SecureStore, expiração, navegação e ações em Android/iOS nativos; os bundles foram gerados, mas não havia dispositivo conectado na R17.
+- A R17 não tinha dispositivo conectado; a R21 exercitou quatro cenários Android físico. Ampliar a validação de sessão e ações para outros dispositivos e iOS.
 - Ampliar a validação para dispositivos físicos e outras versões de Android/iOS. O QA #3705 usou telas/sessão demonstrativas e não comprova os fluxos integrados atuais.
 - Manter a revalidação com API real e novas massas fictícias após mudanças nos contratos.
 

@@ -4,6 +4,12 @@ Interface web do **ClinicalStudyPB**, projeto acadêmico de **Engenharia de Soft
 
 > **Estado atual — 23/11/2026:** o fluxo web autenticado já integra visitas/atividades previstas (RF06), agendamento RF12, situação/auditoria RF13, resultados fictícios RF14, histórico RF15 e retirada RF16 ao backend real. O modo DEV pode manter dados locais. Após a migration V19, pesquisadores/coordenadores precisam ser responsáveis ou vinculados à equipe do estudo; a autorização é verificada também no backend. A descrição histórica da Sprint 2 abaixo foi preservada como contexto, mas **não deve ser usada para inferir o estado atual**. Use apenas dados fictícios. Veja [Release 2 — Sprint 3](../releases/release2/README.md).
 
+## Estado consolidado — Release 2 / Sprint 4
+
+A Release 2 integra RF12–RF16, decisões de reagendamento RF19, processamento de retirada RF20, painel RF21 e relatório RF22. O QA R21 exercitou painel com dados/vazio, autorização por vínculo, paginação de 103 estudos e comparação com RF22. O modo demonstrativo não comprova integração real. `npm test` executa Vitest e Node; `npm run build`, `npm run lint` e `npm run test:e2e` complementam a validação. R21: 531 testes e 14 E2E web aprovados.
+
+Fonte: [QA R21 de 10/12/2026](../docs/qa/r2-final/README.md). As seções anteriores à rodada R21 mantêm valor histórico; o aceite final depende da CI do commit definitivo.
+
 ## 1. Escopo e entregas da Sprint 2
 
 Esta seção guarda o histórico da Sprint 2. **O estado consolidado mais recente** está no [README da Release 2](../releases/release2/README.md) e nos testes E2E e de permissão descritos abaixo. Em 23/11, os requisitos web RF06 e RF12–RF16 estão integrados no modo autenticado.
@@ -380,7 +386,7 @@ O E2E de concessão/revogação e bloqueio por perfil roda com `npm run test:e2e
 - **Sessão:** JWT em memória, sem renovação automática ou revogação remota. Uniformizar o tratamento de 401/403 nos painéis que hoje apenas exibem erros locais.
 - **Buscas e seleções:** filtros de usuários/estudos limitados à página carregada e seleção administrativa de responsável limitada aos primeiros 200 usuários.
 - **Confirmação de cadastro:** usuários e estudos ainda podem confundir uma gravação bem-sucedida com falha na consulta posterior da lista; o fluxo de candidatos já utiliza a resposta do POST como confirmação.
-- **Escopo futuro:** a web já implementa agendamentos, situações, resultados fictícios, histórico e retirada (RF12–RF16). A integração mobile para RF17/RF18 permanece pendente, assim como RF19–RF22; indicadores e relatórios não foram entregues neste recorte.
+- **Escopo futuro:** a web já implementa agendamentos, situações, resultados fictícios, histórico e retirada (RF12–RF16). Essa era a situação histórica da Sprint 3; a rodada R21 registra integração mobile e validação de RF19–RF22.
 - **Qualidade:** a Sprint 3 acrescentou testes E2E reais com Chromium/API/PostgreSQL e regressão de permissões. Continuar vinculando evidências ao commit de release; testes com mocks não comprovam integração mobile.
 
 ## 10. Colaboração e documentação relacionada
