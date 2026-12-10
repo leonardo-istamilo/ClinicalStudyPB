@@ -480,3 +480,17 @@ Os resultados técnicos não equivalem ao aceite formal de todos os PBIs. Consul
 | CI da base PR #93 | 5/5 jobs; não comprova o commit final |
 
 Fonte: [QA R21](../../docs/qa/r2-final/README.md). A CI do SHA definitivo, o burndown, as contribuições completas, o aceite e a publicação ainda precisam ser confirmados. Instruções de execução: [README principal](../../README.md).
+
+## Gestão e encerramento da Release 2 — Task #4209
+
+Os registros de encerramento da Sprint 4 estão disponíveis nos seguintes documentos:
+
+- [Sprint Review](sprint-review-sprint4.md)
+- [Retrospectiva](retrospectiva-sprint4.md)
+- [Documentação gerencial](sprint4.md)
+
+A publicação oficial será realizada após a integração das alterações na main, a validação da CI e a aprovação da equipe.
+
+Tag prevista: `release2`.
+
+Situação da publicação: Pendente.
