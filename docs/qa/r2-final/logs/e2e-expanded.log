@@ -1,0 +1,228 @@
+
+> web@0.0.0 test:e2e
+> node e2e/run.mjs dashboard.spec.ts release2.spec.ts
+
+[INFO] Scanning for projects...
+[INFO] Loaded 24734 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< br.edu.uepb:clinicalstudypb >---------------------
+[INFO] Building clinicalstudypb 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Loaded 24734 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ clinicalstudypb ---
+[INFO] argLine set to -javaagent:C:\\Users\\Leona\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\Leona\\Documents\\GitHub\\ClinicalStudyPB\\backend\\target\\jacoco.exec,excludes=br/edu/uepb/clinicalstudypb/ClinicalStudyPbApplication.class
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ clinicalstudypb ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 22 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ clinicalstudypb ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ clinicalstudypb ---
+[INFO] skip non existing resourceDirectory C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ clinicalstudypb ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ clinicalstudypb ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ clinicalstudypb ---
+[INFO] Building jar: C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ clinicalstudypb ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.955 s
+[INFO] Finished at: 2026-12-10T09:54:40-03:00
+[INFO] ------------------------------------------------------------------------
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 177 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:   0.34 kB
+dist/assets/index-DVx2FEEI.css   41.37 kB │ gzip:   8.17 kB
+dist/assets/index-vHUzEaxn.js   611.92 kB │ gzip: 161.05 kB
+
+npm.cmd : [plugin builtin:vite-reporter] 
+No linha:2 caractere:32
++ ... INE='true'; npm.cmd run test:e2e -- dashboard.spec.ts release2.spec.t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 224ms
+[WebServer] (node:37852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:32084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\dashboard.spec.ts:8:1 › RF21 — painel real, estudo vazio, atualização e consistência com RF22 (11.2s)
+(node:37288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › e2e\dashboard.spec.ts:46:1 › RF21/RF22 — seletores incluem estudos após a primeira página da API (10.7s)
+(node:12420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+RF21/RF22 {"title":"Estudo fictício E2E 4204 eaee38be","data":{"studyId":"f326974c-b4fd-46ae-8ec8-5649607253f2","generatedAt":"2026-12-10T12:55:14.395423800Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AGENDADA":1,"CANCELADA":0,"REALIZADA":0,"AUSENTE":0}}},"reportData":{"studyId":"f326974c-b4fd-46ae-8ec8-5649607253f2","generatedAt":"2026-12-10T12:55:14.366873900Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"a6896e87-0947-4bd9-b124-ac5d2fc6e5ca","visitName":"Visita fictícia E2E 4204 eaee38be","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo vazio E2E 4204 eaee38be","data":{"studyId":"90258feb-ca50-4dde-b177-7ffb44199cbf","generatedAt":"2026-12-10T12:55:14.674388300Z","candidates":{"total":0,"byStatus":{"CADASTRADO":0}},"participants":{"limit":5,"totalIncluded":0,"active":0,"withdrawn":0,"remainingSlots":5,"occupancyRate":0},"visits":{"total":0,"scheduled":0,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AGENDADA":0,"CANCELADA":0,"REALIZADA":0,"AUSENTE":0}}},"reportData":{"studyId":"90258feb-ca50-4dde-b177-7ffb44199cbf","generatedAt":"2026-12-10T12:55:14.661383100Z","recruitment":{"candidates":0,"eligible":0,"ineligible":0,"pendingEligibility":0,"consented":0,"included":0,"withdrawn":0,"activeParticipants":0},"followUp":{"plannedVisits":0,"scheduledVisits":0,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[],"visitsByStatus":{"AGENDADA":0,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo fictício E2E 4204 eaee38be","data":{"studyId":"f326974c-b4fd-46ae-8ec8-5649607253f2","generatedAt":"2026-12-10T12:55:14.798887200Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"AGENDADA":1,"CANCELADA":0,"REALIZADA":0,"AUSENTE":0}}},"reportData":{"studyId":"f326974c-b4fd-46ae-8ec8-5649607253f2","generatedAt":"2026-12-10T12:55:14.786375900Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"a6896e87-0947-4bd9-b124-ac5d2fc6e5ca","visitName":"Visita fictícia E2E 4204 eaee38be","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 atualização {"updatedData":{"studyId":"f326974c-b4fd-46ae-8ec8-5649607253f2","generatedAt":"2026-12-10T12:55:14.910610700Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":0,"completed":1,"absent":0,"cancelled":0,"attendanceRate":100,"byStatus":{"AGENDADA":0,"CANCELADA":0,"REALIZADA":1,"AUSENTE":0}}},"refreshedReport":{"studyId":"f326974c-b4fd-46ae-8ec8-5649607253f2","generatedAt":"2026-12-10T12:55:14.952628900Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":1,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[{"plannedVisitId":"a6896e87-0947-4bd9-b124-ac5d2fc6e5ca","visitName":"Visita fictícia E2E 4204 eaee38be","visitOrder":1,"scheduled":1,"completed":1,"absent":0,"cancelled":0,"pending":0}],"visitsByStatus":{"AGENDADA":0,"REALIZADA":1,"AUSENTE":0,"CANCELADA":0}}}
+  ok 3 [chromium] › e2e\release2.spec.ts:16:1 › #4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão (1.5s)
+(node:12420) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and 
+will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-13T14:00:00.000Z","current":"2026-12-16T14:00:00.000Z"}
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-14T14:00:00.000Z","current":"2026-12-14T14:00:00.000Z"}
+  ok 4 [chromium] › e2e\release2.spec.ts:107:1 › #4189 — participante solicita e coordenação decide pela web (1.6s)
+  x  5 [chromium] › e2e\release2.spec.ts:220:1 › #4199 — rejeição, reenvio, efetivação web e histórico preservado (11.2s)
+(node:28064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+RF17/RF18 API {"studyA":"3d71f9fb-a476-4293-b3ea-31c54e958c50","studyB":"af92bbb6-92b2-41d4-8731-aa9a70134045","before":"AGENDADA","after":"REALIZADA"}
+  ok 6 [chromium] › e2e\release2.spec.ts:359:1 › #3861 #3866 — isolamento de duas contas, atualização e histórico (317ms)
+
+
+  1) [chromium] › e2e\dashboard.spec.ts:8:1 › RF21 — painel real, estudo vazio, atualização e consistência com RF22 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/ainda não tem registros/)
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/ainda não tem registros/) with timeout 10000ms
+      - waiting for getByText(/ainda não tem registros/)
+
+
+      23 |     expect(data.participants.withdrawn).toBe(recruitment.withdrawn);
+      24 |     if (id === scenario.emptyStudyId) {
+    > 25 |       await expect(page.getByText(/ainda não tem registros/)).toBeVisible();
+         |                                                               ^
+      26 |     } else {
+      27 |       await expect(occupancy.getByText("1 de 5 vagas ocupadas")).toBeVisible();
+      28 |       await expect(occupancy.getByText("Restam 4 vagas")).toBeVisible();
+        at C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\web\e2e\dashboard.spec.ts:25:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\dashboard-RF21-—-painel-re-0a6d3-ção-e-consistência-com-RF22-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\dashboard-RF21-—-painel-re-0a6d3-ção-e-consistência-com-RF22-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\dashboard-RF21-—-painel-re-0a6d3-ção-e-consistência-com-RF22-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\dashboard-RF21-—-painel-re-0a6d3-ção-e-consistência-com-RF22-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\dashboard-RF21-—-painel-re-0a6d3-ção-e-consistência-com-RF22-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\dashboard.spec.ts:46:1 › RF21/RF22 — seletores incluem estudos após a primeira página da API 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('combobox', { name: /Estudo/ }).locator('option')
+    Expected: 104
+    Received: 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('combobox', { name: /Estudo/ }).locator('option') with timeout 10000ms
+      - waiting for getByRole('combobox', { name: /Estudo/ }).locator('option')
+        23 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      58 |       await page.goto(route);
+      59 |       const select = page.getByRole("combobox", { name: /Estudo/ });
+    > 60 |       await expect(select.locator("option")).toHaveCount(104);
+         |                                              ^
+      61 |       await select.selectOption(scenario.studyId);
+      62 |       await expect(page.getByText(scenario.studyTitle, { exact: true }).last()).toBeVisible();
+      63 |     }
+        at C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\web\e2e\dashboard.spec.ts:60:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\dashboard-RF21-RF22-—-sele-f5a65-ós-a-primeira-página-da-API-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\dashboard-RF21-RF22-—-sele-f5a65-ós-a-primeira-página-da-API-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\dashboard-RF21-RF22-—-sele-f5a65-ós-a-primeira-página-da-API-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\dashboard-RF21-RF22-—-sele-f5a65-ós-a-primeira-página-da-API-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\dashboard-RF21-RF22-—-sele-f5a65-ós-a-primeira-página-da-API-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\release2.spec.ts:220:1 › #4199 — rejeição, reenvio, efetivação web e histórico preservado 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('row').filter({ hasText: 'Participante fictício E2E 4204 a56bfb70' }).getByRole('button', { name: 'Processar solicitação de Participante fictício E2E 4204 a56bfb70' })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('row').filter({ hasText: 'Participante fictício E2E 4204 a56bfb70' }).getByRole('button', { name: 'Processar solicitação de Participante fictício E2E 4204 a56bfb70' }) with timeout 10000ms
+      - waiting for getByRole('row').filter({ hasText: 'Participante fictício E2E 4204 a56bfb70' }).getByRole('button', { name: 'Processar solicitação de Participante fictício E2E 4204 a56bfb70' })
+
+
+      303 |   process = `${apiURL}/api/studies/${studyId}/withdrawal-requests/${pendingRequest.id}/process`;
+      304 |   await page.reload();
+    > 305 |   await expect(processButton).toBeVisible();
+          |                               ^
+      306 |   await processButton.click();
+      307 |   await dialog.getByRole("radio", { name: "Efetivar retirada" }).check();
+      308 |   await dialog.getByRole("checkbox").check();
+        at C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\web\e2e\release2.spec.ts:305:31
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › e2e\dashboard.spec.ts:8:1 › RF21 — painel real, estudo vazio, atualização e consistência com RF22 
+    [chromium] › e2e\dashboard.spec.ts:46:1 › RF21/RF22 — seletores incluem estudos após a primeira página da API 
+    [chromium] › e2e\release2.spec.ts:220:1 › #4199 — rejeição, reenvio, efetivação web e histórico preservado 
+  3 passed (45.5s)

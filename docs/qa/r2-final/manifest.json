@@ -1,0 +1,1069 @@
+{
+  "files": [
+    {
+      "path": "android/p01/capturas/01-meus-estudos.png",
+      "bytes": 141957,
+      "sha256": "8bf696d898b952868c483a5b78e8b30b294ea339481788591f3a5312cf35d22d"
+    },
+    {
+      "path": "android/p01/capturas/02-antes-da-confirmacao.png",
+      "bytes": 175000,
+      "sha256": "63d86c09afb835c993e10cbe973a1aa9e4b21d4bbcbf46330ae175e66b9c2f01"
+    },
+    {
+      "path": "android/p01/capturas/03-presenca-confirmada.png",
+      "bytes": 188045,
+      "sha256": "7d6552885ff22237da8b34b20dc6c15051719e4934201b83c30ff287453571ac"
+    },
+    {
+      "path": "android/p01/capturas/04-sessao-encerrada.png",
+      "bytes": 70690,
+      "sha256": "fb70dc54e4d2c2b1ff8005df1e423dabfd75cc64c2956e34e8e807a1de73f2b2"
+    },
+    {
+      "path": "android/p01/capturas/05-confirmacao-reaberta.png",
+      "bytes": 180238,
+      "sha256": "456346cf961aee3f77644d1c80e5c357d9ce0070d3590c27ef9464de1392879c"
+    },
+    {
+      "path": "android/p01/result.json",
+      "bytes": 1890,
+      "sha256": "8297a30ae1c7c780fd09040b3046f7f9563bc5f6f9eb0dedcade8c5a5ee6b2ee"
+    },
+    {
+      "path": "android/p02/result.json",
+      "bytes": 391,
+      "sha256": "c6f7ee20e09390557996679441effb5344442195d6dcdf08d7725d57fba9e741"
+    },
+    {
+      "path": "android/p03/capturas/01-data-e-decisao.png",
+      "bytes": 215130,
+      "sha256": "828a7c884f4ca1b6ffae96c4aaf1cc6395e6428371e660a3096fa07d60fde626"
+    },
+    {
+      "path": "android/p03/capturas/02-data-e-decisao.png",
+      "bytes": 201308,
+      "sha256": "3c4fa5487455b43960c0e5b14c79b298348dc48841114a9324ebb09af112be10"
+    },
+    {
+      "path": "android/p03/result.json",
+      "bytes": 1059,
+      "sha256": "c02369c4ceac9529412a22c783038c6d1044837f3b5e58ee1c441b4d67dce066"
+    },
+    {
+      "path": "android/p04/capturas/01-reagendamento-pendente.png",
+      "bytes": 202354,
+      "sha256": "4ab0f175817197f0384ba6e552b30d5dcba951f2c71ab3042e5982873b2cd79d"
+    },
+    {
+      "path": "android/p04/result.json",
+      "bytes": 695,
+      "sha256": "ecca3fc0a617f288e36d1f77623773d7b17b263300d7524d33188eeffb42fabc"
+    },
+    {
+      "path": "android/p05/capturas/01-reagendamento-pendente.png",
+      "bytes": 213474,
+      "sha256": "10571ce45ad7b5f329fea74c033c1e4d6ca76360bfe0f62e5ceb1b42939316cc"
+    },
+    {
+      "path": "android/p05/result.json",
+      "bytes": 695,
+      "sha256": "c6c0e46ad5cb58a10198d82d637a801ff6aa6ba5fe2a4787db9f0f5248702c6a"
+    },
+    {
+      "path": "android/p06/capturas/01-retirada-pendente.png",
+      "bytes": 163096,
+      "sha256": "de012ab9139fd149f871711d8d2c38b124587a392ad753498fab95536ddd32fc"
+    },
+    {
+      "path": "android/p06/result.json",
+      "bytes": 707,
+      "sha256": "b77dac179d9ac303d2f56d4243777194dfb74521c2eb250232a6ddb79d4f5e4a"
+    },
+    {
+      "path": "android/p07/capturas/01-estudo-da-conta-a.png",
+      "bytes": 141205,
+      "sha256": "8be2c54f32c2a67c35f51363aa8d74efeeb2af511d576255d7a9f444f5848a47"
+    },
+    {
+      "path": "android/p07/capturas/02-visita-agendada.png",
+      "bytes": 174034,
+      "sha256": "ba3372a41b4ab531f1244d47d85d575cab22bcac7bbd48b5896f8c930398aab6"
+    },
+    {
+      "path": "android/p07/capturas/03-logout-a.png",
+      "bytes": 70690,
+      "sha256": "fb70dc54e4d2c2b1ff8005df1e423dabfd75cc64c2956e34e8e807a1de73f2b2"
+    },
+    {
+      "path": "android/p07/capturas/04-estudo-da-conta-b.png",
+      "bytes": 138649,
+      "sha256": "5ac8469303fd2349e2138c7197a680eb5a0ca5fbea7c0ec3db2ff441daab91a3"
+    },
+    {
+      "path": "android/p07/capturas/05-retorno-a-conta-a.png",
+      "bytes": 140922,
+      "sha256": "5f7c689c24a17f4c0c501524e7aa8ebf3b15087b1f899989504174015d1b57ad"
+    },
+    {
+      "path": "android/p07/result.json",
+      "bytes": 1845,
+      "sha256": "b41ae66cf302ee0e243d5a57637426fc2fd1471a061a4f0eb91fa369665f39a7"
+    },
+    {
+      "path": "android/p08/capturas/01-sem-proxima-visita.png",
+      "bytes": 154983,
+      "sha256": "eaeb564a76a75f12cad3929b8777399a4cbf1af17b236314fb7ac85ba5f09916"
+    },
+    {
+      "path": "android/p08/capturas/02-visita-no-historico.png",
+      "bytes": 154983,
+      "sha256": "eaeb564a76a75f12cad3929b8777399a4cbf1af17b236314fb7ac85ba5f09916"
+    },
+    {
+      "path": "android/p08/capturas/03-perfil-profissional-negado.png",
+      "bytes": 88333,
+      "sha256": "52ece5637e869676f4b27255eab14e844d0e29fe0e35d11c80e34e007402f361"
+    },
+    {
+      "path": "android/p08/result.json",
+      "bytes": 1306,
+      "sha256": "24c402de02be05141a74c06b45fd24184138044a7d979d98b4d7c0cda8d20ba6"
+    },
+    {
+      "path": "android/p09/capturas/01-retirada-efetivada.png",
+      "bytes": 151257,
+      "sha256": "daa2ee7a99311875c9bc6aa09cab32ea2fd46e4c5579b621ef87ecb16fb63aa3"
+    },
+    {
+      "path": "android/p09/capturas/02-pendente-cancelada.png",
+      "bytes": 191241,
+      "sha256": "1704ba853fca6999648006e6dbdd5832475978a1048651b71c37f89737af717d"
+    },
+    {
+      "path": "android/p09/capturas/03-visita-realizada-preservada.png",
+      "bytes": 191241,
+      "sha256": "1704ba853fca6999648006e6dbdd5832475978a1048651b71c37f89737af717d"
+    },
+    {
+      "path": "android/p09/result.json",
+      "bytes": 1405,
+      "sha256": "f6a0408fbb7ab2a01cb0eaa54375cbb826c91f53b26c86ef69298760fe9f376a"
+    },
+    {
+      "path": "android/p10/capturas/01-rejeitada-com-reenvio.png",
+      "bytes": 162098,
+      "sha256": "f1ce31de484905273c99a8ad9cc75c51ff0e57e1b53fb10b6669307a4afc5b1b"
+    },
+    {
+      "path": "android/p10/capturas/02-nova-pendencia.png",
+      "bytes": 162866,
+      "sha256": "709b8864b4c98c6f79589eba13cc4b33ca53ea9d6f03b25c112884db0afa148d"
+    },
+    {
+      "path": "android/p10/result.json",
+      "bytes": 1032,
+      "sha256": "098935d8e9774759ea60c0cb4cb79899cf87eb11d6e15eb716b1aee39be80acc"
+    },
+    {
+      "path": "android/p11/capturas/01-retirada-pendente.png",
+      "bytes": 162866,
+      "sha256": "709b8864b4c98c6f79589eba13cc4b33ca53ea9d6f03b25c112884db0afa148d"
+    },
+    {
+      "path": "android/p11/result.json",
+      "bytes": 707,
+      "sha256": "2ed1277800c3665840f7bd5cf05b9f715f8ff83fa1f5e36650bf823a02d6d55d"
+    },
+    {
+      "path": "android-retest.xml",
+      "bytes": 2347,
+      "sha256": "067d7322083c9427d835272df0c892646a8850e87f303f3f1cf099df72ebea85"
+    },
+    {
+      "path": "android-summary.json",
+      "bytes": 1492,
+      "sha256": "0d4152f09af1b51ac4419f44fa53629bf1e4108d99742e1d0809fb346f346435"
+    },
+    {
+      "path": "attempt-1/paths.json",
+      "bytes": 1006,
+      "sha256": "1e30b9bec9a1917c3af634c8a2f8e507621c971e6b117057302874f65f1c4148"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/a430a1e941bdd26788fd-5b000a28aa54efeb171e-recording1.network",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/a430a1e941bdd26788fd-5b000a28aa54efeb171e-recording1.trace",
+      "bytes": 323,
+      "sha256": "2c78bc8671379a1a9b052d78f09b3d999e2f608d764ca19e9720d111884923bd"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/a430a1e941bdd26788fd-5b000a28aa54efeb171e-recording2.network",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/a430a1e941bdd26788fd-5b000a28aa54efeb171e-recording2.trace",
+      "bytes": 612,
+      "sha256": "33d61b342f633ef728e4757751cd863a09bc9404604e60d8c866661cc309f499"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/a430a1e941bdd26788fd-5b000a28aa54efeb171e.network",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/a430a1e941bdd26788fd-5b000a28aa54efeb171e.trace",
+      "bytes": 1184,
+      "sha256": "039584acdde2476f884ed73439147a7de85769f6dcd7f7785ae1c5f389b64986"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/resources/c6b3dc9419195c1d4d21b227ea348592dee31440.json",
+      "bytes": 89,
+      "sha256": "8a352827ba465cbf9210ee66ce8bf2a9ff16edc1e37519a5b578049aecca98a9"
+    },
+    {
+      "path": "attempt-1/results/t01/traces/screencast/page@a143ab419503d7d534637679f67011a1-1796907508859.jpeg",
+      "bytes": 2459,
+      "sha256": "3a829f9747ec49e0f7fafe05977cf3faa6dc229918ee73b807ec6dbf9d83c73f"
+    },
+    {
+      "path": "attempt-1/results/t02/attachments/situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png",
+      "bytes": 72366,
+      "sha256": "0e25f71568260a2cdb13cda760b9635896e8f9533029b851f815e55a99716c5e"
+    },
+    {
+      "path": "attempt-1/results/t02/situacao-CANCELADA.png",
+      "bytes": 72366,
+      "sha256": "0e25f71568260a2cdb13cda760b9635896e8f9533029b851f815e55a99716c5e"
+    },
+    {
+      "path": "attempt-1/results/t03/attachments/situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png",
+      "bytes": 73860,
+      "sha256": "937d5d6e291e23eab3ffa1b082b6f69abe2518a3391cc8d14ba8d48211a1c12d"
+    },
+    {
+      "path": "attempt-1/results/t03/situacao-REALIZADA.png",
+      "bytes": 73860,
+      "sha256": "937d5d6e291e23eab3ffa1b082b6f69abe2518a3391cc8d14ba8d48211a1c12d"
+    },
+    {
+      "path": "attempt-1/results/t04/attachments/situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png",
+      "bytes": 71790,
+      "sha256": "af727225ae4a70f6e7bcff7327b5f1ff27d9883f5b0839fbd59d12de6bda2423"
+    },
+    {
+      "path": "attempt-1/results/t04/situacao-AUSENTE.png",
+      "bytes": 71790,
+      "sha256": "af727225ae4a70f6e7bcff7327b5f1ff27d9883f5b0839fbd59d12de6bda2423"
+    },
+    {
+      "path": "attempt-1/results/t05/android-results/android-results.json",
+      "bytes": 1785,
+      "sha256": "80d77b4d8ee2daa3a9fd9dbb0de79d3326c278df741631c89522c65656b81e02"
+    },
+    {
+      "path": "attempt-1/results/t05/android-results/capturas/01-meus-estudos.png",
+      "bytes": 139726,
+      "sha256": "9a236ecfaa9eb71ba4afded59e1b47dddb58231b52e9ecea78be4a27f5573068"
+    },
+    {
+      "path": "attempt-1/results/t05/android-results/capturas/02-antes-da-confirmacao.png",
+      "bytes": 174874,
+      "sha256": "af5a9567421abd1255a1a973448886b1ce573a529ff9596d86c89797efaf22b0"
+    },
+    {
+      "path": "attempt-1/results/t05/android-results/capturas/03-presenca-confirmada.png",
+      "bytes": 188980,
+      "sha256": "4addb8dfaee1d33d1b7a888bcfce23491f0fddd31c8f2ba8b05da48bb54c8e39"
+    },
+    {
+      "path": "attempt-1/results/t05/android-results/capturas/04-sessao-encerrada.png",
+      "bytes": 70690,
+      "sha256": "fb70dc54e4d2c2b1ff8005df1e423dabfd75cc64c2956e34e8e807a1de73f2b2"
+    },
+    {
+      "path": "attempt-1/results/t05/android-results/capturas/falha.png",
+      "bytes": 180494,
+      "sha256": "04876914b5ca65a19427026ccf59270a7c9841bf78f802c2ddcc8931f4f81625"
+    },
+    {
+      "path": "attempt-1/results/t05/attachments/android-results-6561c3d86e9307c2457ea793aa0260bd4505443f.json",
+      "bytes": 1785,
+      "sha256": "80d77b4d8ee2daa3a9fd9dbb0de79d3326c278df741631c89522c65656b81e02"
+    },
+    {
+      "path": "attempt-1/results/t05/error-context.md",
+      "bytes": 4939,
+      "sha256": "5e837f5dfed71688d5084702c17217a9480020a0baca53e10c60303a4b66c4d5"
+    },
+    {
+      "path": "attempt-1/results/t07/acesso-revogado.png",
+      "bytes": 27944,
+      "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea"
+    },
+    {
+      "path": "attempt-1/results/t07/attachments/acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png",
+      "bytes": 27944,
+      "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea"
+    },
+    {
+      "path": "attempt-1/results/t07/attachments/vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png",
+      "bytes": 59970,
+      "sha256": "80ecac44ea2b51b28b4f22e18213fbf90adf38e7049e2ee0792044ae71f8eda3"
+    },
+    {
+      "path": "attempt-1/results/t07/vinculo-concedido.png",
+      "bytes": 59970,
+      "sha256": "80ecac44ea2b51b28b4f22e18213fbf90adf38e7049e2ee0792044ae71f8eda3"
+    },
+    {
+      "path": "attempt-1/results/t08/attachments/rf19-confirmacao-474fac4e6575dbbbab3387cbffd65e70dc7eb8bc.json",
+      "bytes": 444,
+      "sha256": "36fe3f89f26f9c0539e50d7688c290438ef5bc6372bd8cf5a8001a2ab0471c57"
+    },
+    {
+      "path": "attempt-1/results/t08/error-context.md",
+      "bytes": 4024,
+      "sha256": "e4f9843d930f0ed00b9ec0d62caf12cbee30c463b8457b554ff91d62ee818f57"
+    },
+    {
+      "path": "attempt-1/results/t08/rf19-confirmacao/android-results.json",
+      "bytes": 444,
+      "sha256": "36fe3f89f26f9c0539e50d7688c290438ef5bc6372bd8cf5a8001a2ab0471c57"
+    },
+    {
+      "path": "attempt-1/results/t08/rf19-confirmacao/capturas/falha.png",
+      "bytes": 181152,
+      "sha256": "541631fee18db9a21d250b1c8bd0922ec627c0d61ff044de70b67354b8b3a8f3"
+    },
+    {
+      "path": "attempt-1/results/t08/test-failed-1.png",
+      "bytes": 4254,
+      "sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+    },
+    {
+      "path": "attempt-2/paths.json",
+      "bytes": 1084,
+      "sha256": "0b90b9cc1a9e6583559f93f46525e388712af8db558988a978801d02025a030e"
+    },
+    {
+      "path": "attempt-2/t01/attachments/situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png",
+      "bytes": 72401,
+      "sha256": "6613829521e7edbecfbf8631f182ba9458639bea0c725ea582801e46de80b829"
+    },
+    {
+      "path": "attempt-2/t01/situacao-CANCELADA.png",
+      "bytes": 72401,
+      "sha256": "6613829521e7edbecfbf8631f182ba9458639bea0c725ea582801e46de80b829"
+    },
+    {
+      "path": "attempt-2/t02/attachments/situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png",
+      "bytes": 73600,
+      "sha256": "db7d30c3e8c40df651f7c9ad167427b969462ae665e8ad486464ba18e35e87dc"
+    },
+    {
+      "path": "attempt-2/t02/situacao-REALIZADA.png",
+      "bytes": 73600,
+      "sha256": "db7d30c3e8c40df651f7c9ad167427b969462ae665e8ad486464ba18e35e87dc"
+    },
+    {
+      "path": "attempt-2/t03/attachments/situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png",
+      "bytes": 71656,
+      "sha256": "61aa1bdcd026c552191a2bba23a3d2f862e224c885653dacb7df778a06595f6d"
+    },
+    {
+      "path": "attempt-2/t03/situacao-AUSENTE.png",
+      "bytes": 71656,
+      "sha256": "61aa1bdcd026c552191a2bba23a3d2f862e224c885653dacb7df778a06595f6d"
+    },
+    {
+      "path": "attempt-2/t04/android-results/android-results.json",
+      "bytes": 1890,
+      "sha256": "8297a30ae1c7c780fd09040b3046f7f9563bc5f6f9eb0dedcade8c5a5ee6b2ee"
+    },
+    {
+      "path": "attempt-2/t04/android-results/capturas/01-meus-estudos.png",
+      "bytes": 141957,
+      "sha256": "8bf696d898b952868c483a5b78e8b30b294ea339481788591f3a5312cf35d22d"
+    },
+    {
+      "path": "attempt-2/t04/android-results/capturas/02-antes-da-confirmacao.png",
+      "bytes": 175000,
+      "sha256": "63d86c09afb835c993e10cbe973a1aa9e4b21d4bbcbf46330ae175e66b9c2f01"
+    },
+    {
+      "path": "attempt-2/t04/android-results/capturas/03-presenca-confirmada.png",
+      "bytes": 188045,
+      "sha256": "7d6552885ff22237da8b34b20dc6c15051719e4934201b83c30ff287453571ac"
+    },
+    {
+      "path": "attempt-2/t04/android-results/capturas/04-sessao-encerrada.png",
+      "bytes": 70690,
+      "sha256": "fb70dc54e4d2c2b1ff8005df1e423dabfd75cc64c2956e34e8e807a1de73f2b2"
+    },
+    {
+      "path": "attempt-2/t04/android-results/capturas/05-confirmacao-reaberta.png",
+      "bytes": 180238,
+      "sha256": "456346cf961aee3f77644d1c80e5c357d9ce0070d3590c27ef9464de1392879c"
+    },
+    {
+      "path": "attempt-2/t04/attachments/android-results-6561c3d86e9307c2457ea793aa0260bd4505443f.json",
+      "bytes": 1890,
+      "sha256": "8297a30ae1c7c780fd09040b3046f7f9563bc5f6f9eb0dedcade8c5a5ee6b2ee"
+    },
+    {
+      "path": "attempt-2/t06/acesso-revogado.png",
+      "bytes": 27944,
+      "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea"
+    },
+    {
+      "path": "attempt-2/t06/attachments/acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png",
+      "bytes": 27944,
+      "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea"
+    },
+    {
+      "path": "attempt-2/t06/attachments/vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png",
+      "bytes": 60313,
+      "sha256": "dc6898e406d6935bfd1a38509fb3993ab50c33ad471b31631fd047004f1a9949"
+    },
+    {
+      "path": "attempt-2/t06/vinculo-concedido.png",
+      "bytes": 60313,
+      "sha256": "dc6898e406d6935bfd1a38509fb3993ab50c33ad471b31631fd047004f1a9949"
+    },
+    {
+      "path": "attempt-2/t07/attachments/rf19-confirmacao-474fac4e6575dbbbab3387cbffd65e70dc7eb8bc.json",
+      "bytes": 391,
+      "sha256": "c6f7ee20e09390557996679441effb5344442195d6dcdf08d7725d57fba9e741"
+    },
+    {
+      "path": "attempt-2/t07/attachments/rf19-decisoes-no-app-b31bf74e50fd7206327177e469fb6eed63d2ca02.json",
+      "bytes": 1059,
+      "sha256": "c02369c4ceac9529412a22c783038c6d1044837f3b5e58ee1c441b4d67dce066"
+    },
+    {
+      "path": "attempt-2/t07/attachments/rf19-solicitacao-7b939f95-73aa-4998-b3ea-33dfeb86afe9-9d5e787e5a35774a29fd017fcf7acbd5d25d4b0d.json",
+      "bytes": 695,
+      "sha256": "ecca3fc0a617f288e36d1f77623773d7b17b263300d7524d33188eeffb42fabc"
+    },
+    {
+      "path": "attempt-2/t07/attachments/rf19-solicitacao-c261f309-c40c-4eab-b39e-1c71e26a6c2f-34c39372483999daa41aba3fbde7bf0e8e52a8fe.json",
+      "bytes": 695,
+      "sha256": "c6c0e46ad5cb58a10198d82d637a801ff6aa6ba5fe2a4787db9f0f5248702c6a"
+    },
+    {
+      "path": "attempt-2/t07/rf19-confirmacao/android-results.json",
+      "bytes": 391,
+      "sha256": "c6f7ee20e09390557996679441effb5344442195d6dcdf08d7725d57fba9e741"
+    },
+    {
+      "path": "attempt-2/t07/rf19-decisoes-no-app/android-results.json",
+      "bytes": 1059,
+      "sha256": "c02369c4ceac9529412a22c783038c6d1044837f3b5e58ee1c441b4d67dce066"
+    },
+    {
+      "path": "attempt-2/t07/rf19-decisoes-no-app/capturas/01-data-e-decisao.png",
+      "bytes": 215130,
+      "sha256": "828a7c884f4ca1b6ffae96c4aaf1cc6395e6428371e660a3096fa07d60fde626"
+    },
+    {
+      "path": "attempt-2/t07/rf19-decisoes-no-app/capturas/02-data-e-decisao.png",
+      "bytes": 201308,
+      "sha256": "3c4fa5487455b43960c0e5b14c79b298348dc48841114a9324ebb09af112be10"
+    },
+    {
+      "path": "attempt-2/t07/rf19-solicitacao-7b939f95-73aa-4998-b3ea-33dfeb86afe9/android-results.json",
+      "bytes": 695,
+      "sha256": "ecca3fc0a617f288e36d1f77623773d7b17b263300d7524d33188eeffb42fabc"
+    },
+    {
+      "path": "attempt-2/t07/rf19-solicitacao-7b939f95-73aa-4998-b3ea-33dfeb86afe9/capturas/01-reagendamento-pendente.png",
+      "bytes": 202354,
+      "sha256": "4ab0f175817197f0384ba6e552b30d5dcba951f2c71ab3042e5982873b2cd79d"
+    },
+    {
+      "path": "attempt-2/t07/rf19-solicitacao-c261f309-c40c-4eab-b39e-1c71e26a6c2f/android-results.json",
+      "bytes": 695,
+      "sha256": "c6c0e46ad5cb58a10198d82d637a801ff6aa6ba5fe2a4787db9f0f5248702c6a"
+    },
+    {
+      "path": "attempt-2/t07/rf19-solicitacao-c261f309-c40c-4eab-b39e-1c71e26a6c2f/capturas/01-reagendamento-pendente.png",
+      "bytes": 213474,
+      "sha256": "10571ce45ad7b5f329fea74c033c1e4d6ca76360bfe0f62e5ceb1b42939316cc"
+    },
+    {
+      "path": "attempt-2/t08/attachments/rf20-solicitacao-no-app-e0036b440ed6755bc0eb2a0def8e0727da73bdfc.json",
+      "bytes": 707,
+      "sha256": "b77dac179d9ac303d2f56d4243777194dfb74521c2eb250232a6ddb79d4f5e4a"
+    },
+    {
+      "path": "attempt-2/t08/rf20-solicitacao-no-app/android-results.json",
+      "bytes": 707,
+      "sha256": "b77dac179d9ac303d2f56d4243777194dfb74521c2eb250232a6ddb79d4f5e4a"
+    },
+    {
+      "path": "attempt-2/t08/rf20-solicitacao-no-app/capturas/01-retirada-pendente.png",
+      "bytes": 163096,
+      "sha256": "de012ab9139fd149f871711d8d2c38b124587a392ad753498fab95536ddd32fc"
+    },
+    {
+      "path": "audit-mobile-after.json",
+      "bytes": 21615,
+      "sha256": "9fe66b5565db82ca010cb11109d0838c14b42fe5b22d6739a14446e45f358821"
+    },
+    {
+      "path": "audit-mobile-before.json",
+      "bytes": 37352,
+      "sha256": "ed5ec9745378223cd9793c733bb732b63ce11e9904838d3439db99f696d4b111"
+    },
+    {
+      "path": "audit-web-after.json",
+      "bytes": 6977,
+      "sha256": "80a265104b8c1431ba9f4cb4d314abdbfff3e06139aee01c41f182d11da33646"
+    },
+    {
+      "path": "audit-web-before.json",
+      "bytes": 8814,
+      "sha256": "ad39bbecd06f463f80c13e0589df0c65121a1273b9caa249bad999e7c8fa03bf"
+    },
+    {
+      "path": "ci-base.json",
+      "bytes": 1914,
+      "sha256": "49d08c81ff27a005874ddebafdb8e732f95ce4d833e90edf414141e5cb049e73"
+    },
+    {
+      "path": "e2e-base.xml",
+      "bytes": 10236,
+      "sha256": "67430a21e3d27453374b8046946d4300af3d523cad811506a1f7797c01886306"
+    },
+    {
+      "path": "e2e-web.xml",
+      "bytes": 10697,
+      "sha256": "dd4696a730099aa87e57c696fde9453e3a72584438315e27145ccd9f3f4257b9"
+    },
+    {
+      "path": "failsafe/ParticipantInclusionConcurrencyIT.xml",
+      "bytes": 1411,
+      "sha256": "86902ed413c60a21d6faac77d2b7e8e1bb85b4ab658af117881f9ff0063f8979"
+    },
+    {
+      "path": "failsafe/V22MigrationIT.xml",
+      "bytes": 543,
+      "sha256": "a663b88b10b79e24e573a746d740d15211d2371f1359f76c69eb5a03922c695a"
+    },
+    {
+      "path": "jacoco.csv",
+      "bytes": 13915,
+      "sha256": "50b5e0133b92dc19982dc91dd6a4a154efddb7dae6ac0953466763f4725212ac"
+    },
+    {
+      "path": "logs/android-withdrawal-isolation.log",
+      "bytes": 5440,
+      "sha256": "5b955e78b7dfc29a24728fc88d2efd1746b6a807e818904de974abb23249413a"
+    },
+    {
+      "path": "logs/backend-class-gate.log",
+      "bytes": 1103,
+      "sha256": "98110fe4c6b6ba9afbc917e6d9bb31cdaf86d0293fd6603918405f3464678a30"
+    },
+    {
+      "path": "logs/backend-final-2.log",
+      "bytes": 118932,
+      "sha256": "eb5e5c25443b531d3b3f8dfade6b0779cb7078d96845d9c2cb6a52ef21eb27ca"
+    },
+    {
+      "path": "logs/backend-final-recheck.log",
+      "bytes": 1779,
+      "sha256": "f564242a25dfbe1265c41c3cf523131ef21397f30e662c0a113d93a538378b97"
+    },
+    {
+      "path": "logs/backend-final.log",
+      "bytes": 102393,
+      "sha256": "98b021dcc5b8798391fb790a3a7de4bda03a469136baa0a1a2bc3ef698309849"
+    },
+    {
+      "path": "logs/backend-no-db-gate-final.log",
+      "bytes": 1094,
+      "sha256": "0a0dc67ee7e5b7dc528b0d25e8f8d77134cb892f938213da9e0e06aaba9c7ee3"
+    },
+    {
+      "path": "logs/backend-no-db-gate.log",
+      "bytes": 71195,
+      "sha256": "cab4c57aa2ff50ae1d0e39fa3c4c1cd10e248a3d1f70a90244da8951e3f7e5fd"
+    },
+    {
+      "path": "logs/backend.log",
+      "bytes": 114965,
+      "sha256": "46954fd86eb5609ac4c1741ddca981eb7443032a943492e9cb6e548ce9897483"
+    },
+    {
+      "path": "logs/e2e-android.log",
+      "bytes": 12643,
+      "sha256": "a7c110ad3a6305ef68244ddc212b49226002e4a59b3e6ff98b7aea08c02f654c"
+    },
+    {
+      "path": "logs/e2e-base.log",
+      "bytes": 11474,
+      "sha256": "bff12de9c40f2d690d8a177ca340c0b77e1dd5768a8479d8f9d8b17ba5a2fdb1"
+    },
+    {
+      "path": "logs/e2e-expanded.log",
+      "bytes": 21043,
+      "sha256": "34aa2ebd82ba42b6fac5301d5a03851ae1e2204ac4b50edd59824b6b7304a1ad"
+    },
+    {
+      "path": "logs/e2e-final.log",
+      "bytes": 10965,
+      "sha256": "c7959f9d7d7ccc7cfe66f5556628a37a2fb0b7cca802169464a3a971e247bf78"
+    },
+    {
+      "path": "logs/e2e-web-final.log",
+      "bytes": 11738,
+      "sha256": "35d78ae927bee1f23561a984088989f5fb486bab5561055925bfcd519b637668"
+    },
+    {
+      "path": "logs/gate-negative-expected.log",
+      "bytes": 2400,
+      "sha256": "81b4fd9685450836fc6c3e59bd6b22445caebac290e768d562c0e034f5d8a0b3"
+    },
+    {
+      "path": "logs/migration-v22-focused.log",
+      "bytes": 9472,
+      "sha256": "e3b05a044019215ddacd727bbad9bf014a08c530b178c4155af2c72ae75f6f46"
+    },
+    {
+      "path": "logs/mobile-eslint-direct.log",
+      "bytes": 583,
+      "sha256": "cc4e9ebf83f3ccde70c4cb88df29a8488a0d8c39b1b553562b83278e63851af1"
+    },
+    {
+      "path": "logs/mobile-final.log",
+      "bytes": 4369,
+      "sha256": "9050643e6a6bb9151112e8b3cdf09d98ac151707e424d16c6626158f6fb5f093"
+    },
+    {
+      "path": "logs/mobile-lint-final.log",
+      "bytes": 53,
+      "sha256": "8508da4e00ba5783ffa32c4019451e5cd2e0b03ba1383e3b71435775a79db8df"
+    },
+    {
+      "path": "logs/mobile-lint-offline.log",
+      "bytes": 53,
+      "sha256": "8508da4e00ba5783ffa32c4019451e5cd2e0b03ba1383e3b71435775a79db8df"
+    },
+    {
+      "path": "logs/mobile-lint-recheck.log",
+      "bytes": 87,
+      "sha256": "83ac8b5f6b5c0b6af95f842244f42b4ad0153f7f4dc25f11a542507fa36c8c20"
+    },
+    {
+      "path": "logs/mobile-lint.log",
+      "bytes": 87,
+      "sha256": "83ac8b5f6b5c0b6af95f842244f42b4ad0153f7f4dc25f11a542507fa36c8c20"
+    },
+    {
+      "path": "logs/mobile-security-update.log",
+      "bytes": 345,
+      "sha256": "f2126729fb50fce56d63647ee2faf2bd25fc7e3a2db3d93775e364c09a9211b5"
+    },
+    {
+      "path": "logs/mobile-tests.log",
+      "bytes": 4368,
+      "sha256": "82647901d06f7857bec8f08e78d40fca061c3fa2986da2cc024a20c784ff5a34"
+    },
+    {
+      "path": "logs/mobile-types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/pg-init.log",
+      "bytes": 1355,
+      "sha256": "fba937ac71ac9c445d810b64baeb2dfceb55ee55031a431034a2e64188204512"
+    },
+    {
+      "path": "logs/web-build-runner.log",
+      "bytes": 1056,
+      "sha256": "e67bebfb052771aba4f4dfdd5e02a831a786187e46dd6b2badc5859d5f6627de"
+    },
+    {
+      "path": "logs/web-build.log",
+      "bytes": 3595,
+      "sha256": "5e50a7d1279f0f91aac15d457718e2bf16df08d8b80b52e59b7505afb508bca9"
+    },
+    {
+      "path": "logs/web-lint-final.log",
+      "bytes": 30,
+      "sha256": "b14d175a92947de139ea8a592d6a7adef1230e4ff3f0c4b154398522cedb7dd8"
+    },
+    {
+      "path": "logs/web-lint.log",
+      "bytes": 30,
+      "sha256": "b14d175a92947de139ea8a592d6a7adef1230e4ff3f0c4b154398522cedb7dd8"
+    },
+    {
+      "path": "logs/web-node-final.log",
+      "bytes": 4074,
+      "sha256": "2d112c42de1e59740c29a362f3d44e4be04e4a8f046a18969ae1b9f12a7cbcfa"
+    },
+    {
+      "path": "logs/web-node.log",
+      "bytes": 4078,
+      "sha256": "52c441d910457a3862b489634074383849c943b78a20c773d8302f02142f37cc"
+    },
+    {
+      "path": "logs/web-npm-build-final.log",
+      "bytes": 1124,
+      "sha256": "c3d0a96ea8917ce3b123c2b5e53b45513f9be83cbce27d74c0ec1fbec2f3433b"
+    },
+    {
+      "path": "logs/web-npm-test-final.log",
+      "bytes": 4700,
+      "sha256": "abc1b2bdff074111b5ee9a501c6325985b976d04ec48f9b51a350e531c1b75a3"
+    },
+    {
+      "path": "logs/web-security-update.log",
+      "bytes": 233,
+      "sha256": "a31966be657fc094eede3e15a88bee91442d3e5f651fb96db446f040359d2b95"
+    },
+    {
+      "path": "logs/web-tests.log",
+      "bytes": 3810,
+      "sha256": "615eb8ec13f92c2f069c2d311a5eee88d234c90a5eaa4ca5e9b919f65dd85db3"
+    },
+    {
+      "path": "logs/web-vitest-final.log",
+      "bytes": 534,
+      "sha256": "8f749103e0fd33965468d3f2598b7451e1bc87a81a661959d73a1f7319d41183"
+    },
+    {
+      "path": "logs/web-vitest.log",
+      "bytes": 534,
+      "sha256": "5d774003841f2d004541b0c91d0855070242bdb29c58e6c32cf0aca7b256e00d"
+    },
+    {
+      "path": "path-map.json",
+      "bytes": 4315,
+      "sha256": "8898f0a888560ecca389742dda6818b4abf23f4b4ec9b767737fbb6f23af1b29"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14259,
+      "sha256": "d5c282f8441c55594b90ffe5f2f0d03deb6db988d5c3346812a26b7d14b50de2"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3349,
+      "sha256": "1fa0a903cefdc5d58d48055a11937f76ab248bb2c26fae2d4c1ee2ae6e5a22d7"
+    },
+    {
+      "path": "surefire/AuthApiTest.xml",
+      "bytes": 1368,
+      "sha256": "8e63aa0dab5852e655c694e0cdd874a8722b52f313d58a420fb5ca08ee6b0f2e"
+    },
+    {
+      "path": "surefire/AuthServiceTest.xml",
+      "bytes": 1041,
+      "sha256": "757abfc3a3a20d699d4d1a83fa410c1e72abbed4cf562bdf4f822038282e1286"
+    },
+    {
+      "path": "surefire/CandidateApiTest.xml",
+      "bytes": 1655,
+      "sha256": "2d40ce497ab7a36973477e7f06c855d77bf092fef249d322810c0a3add725df5"
+    },
+    {
+      "path": "surefire/CandidateConsentGetApiTest.xml",
+      "bytes": 1757,
+      "sha256": "1e293a9696eff056f60f98ad3c6cc75aa8e2214380e6baac53d3e77c719eb6c0"
+    },
+    {
+      "path": "surefire/CandidateConsentServiceTest.xml",
+      "bytes": 1708,
+      "sha256": "629aa6dd17d9ed6e30155e591a7c558148e98901d28682d94ca23704e4815255"
+    },
+    {
+      "path": "surefire/CandidateConsentTest.xml",
+      "bytes": 656,
+      "sha256": "de75ae8cdcd9f9a7b0abf7f8c84adbe3161a4e3a58053251764f14c6b6f1d164"
+    },
+    {
+      "path": "surefire/CandidateEvaluationTest.xml",
+      "bytes": 529,
+      "sha256": "8804031327044bf8ef8be95e3f9c3d6d65ce3d1c822abe6695247c132f3e6ffd"
+    },
+    {
+      "path": "surefire/CandidateServiceTest.xml",
+      "bytes": 1414,
+      "sha256": "5db0aa4e3f52e8d6e00a7ddc1a5e9940dfb71a5ce3279a92a50f0af526fc367f"
+    },
+    {
+      "path": "surefire/CriterionApiTest.xml",
+      "bytes": 1512,
+      "sha256": "aed6e6110b0fb547f17fad82258176d8c8adcd6535b6524ebaf90941ba0c967c"
+    },
+    {
+      "path": "surefire/CriterionServiceTest.xml",
+      "bytes": 1897,
+      "sha256": "9fe63e9afddf9c43b63a8def5514f81ad6e01f2febe0a4360ed05200dd81e203"
+    },
+    {
+      "path": "surefire/DataSeederTest.xml",
+      "bytes": 767,
+      "sha256": "6908692198860dd4df26deea962de3c3a73d225b090800604ff18feeb7712c16"
+    },
+    {
+      "path": "surefire/EligibilityEvaluationApiTest.xml",
+      "bytes": 1631,
+      "sha256": "6d736061a55f4e3a016a99a80a2ad3c87522d92a4f75a466a024b6c4b4e55da9"
+    },
+    {
+      "path": "surefire/EligibilityEvaluationServiceTest.xml",
+      "bytes": 2043,
+      "sha256": "91e75120cd5434168d76d6aaed0275ff519c165e53d2e3ab4ab5778a68a2851b"
+    },
+    {
+      "path": "surefire/IncludedParticipantLinkApiTest.xml",
+      "bytes": 1419,
+      "sha256": "e4826c6f0603abed618f3db59a020557d5414c54df431bfff0d88436f96f88f7"
+    },
+    {
+      "path": "surefire/IncludedParticipantLinkServiceTest.xml",
+      "bytes": 2138,
+      "sha256": "0f10838dcb6b9584cbd493f8324b4a2cde8a61eedadc6ec7ee90db58dc9eeae8"
+    },
+    {
+      "path": "surefire/IncludedParticipantListApiTest.xml",
+      "bytes": 1551,
+      "sha256": "d35e4a61818599ca56543c472fb06bcee8b0218375d0db1a1d387aaf1d3d2f07"
+    },
+    {
+      "path": "surefire/IncludedParticipantServiceTest.xml",
+      "bytes": 2084,
+      "sha256": "cff48e671e93b799c5e7bd5d2fa7069db1aae8795a0253b8e513e640f3615a27"
+    },
+    {
+      "path": "surefire/IncludedParticipantTest.xml",
+      "bytes": 530,
+      "sha256": "ff30fd99b96602070e266063873fd53603094a956f9ad41c59211d13cb2fc14a"
+    },
+    {
+      "path": "surefire/JwtServiceTest.xml",
+      "bytes": 976,
+      "sha256": "965882472e9adb7771d1e55a29210d56eca5e5fc63c526629a36b43da7e3dbca"
+    },
+    {
+      "path": "surefire/ParticipantHistoryApiTest.xml",
+      "bytes": 1636,
+      "sha256": "23d8b7f76e16c3a260b9a08c2e6acd4d7e247093b8420bf95f14850c0fe5da0d"
+    },
+    {
+      "path": "surefire/ParticipantHistoryHttpIsolationTest.xml",
+      "bytes": 1625,
+      "sha256": "ccae94e78e7c98ecfe4cd4529cc4a1146983d8b8813540fc83b2c1913866c512"
+    },
+    {
+      "path": "surefire/ParticipantHistoryServiceTest.xml",
+      "bytes": 848,
+      "sha256": "198bf9be04de9458e4c26f5a8e6eee6f1b9123d96fa63ca12cede3b367380d57"
+    },
+    {
+      "path": "surefire/ParticipantInclusionApiTest.xml",
+      "bytes": 1837,
+      "sha256": "5add5c37de6394b46215ff219f264531a015422590b462cad522b6a1114e93c6"
+    },
+    {
+      "path": "surefire/ParticipantPortalApiTest.xml",
+      "bytes": 2078,
+      "sha256": "1602ce62c6d9bc23a2d91d0cf6be2220b8fefe77bf651d664c1528ef71f14d3c"
+    },
+    {
+      "path": "surefire/ParticipantPortalServiceTest.xml",
+      "bytes": 1968,
+      "sha256": "d3f6615acb006b5b044bd6df7d6bda70f2298b57ffa1a4f4f4732bd3acd659ea"
+    },
+    {
+      "path": "surefire/ParticipantWithdrawalApiTest.xml",
+      "bytes": 2714,
+      "sha256": "c1d8a1cf314059fc7fdee1f597831aab331dbb1897cdb9940310eae589806b3d"
+    },
+    {
+      "path": "surefire/ParticipantWithdrawalHttpPersistenceTest.xml",
+      "bytes": 2507,
+      "sha256": "ebe5219a7ff20c4bd5b992e51c9e4355f4c4adbfdcdd5f293c6ef51b938e2376"
+    },
+    {
+      "path": "surefire/ParticipantWithdrawalRequestServiceTest.xml",
+      "bytes": 919,
+      "sha256": "20a32960df0d9d6c98bb26daa55c996ff353881696c1e78433316e10fab0225e"
+    },
+    {
+      "path": "surefire/ParticipantWithdrawalServiceTest.xml",
+      "bytes": 2080,
+      "sha256": "7980002bd1f7d731f7286fa92eeadf75c518b4d14e22b2bfb5cd0288c7851456"
+    },
+    {
+      "path": "surefire/PlannedVisitApiTest.xml",
+      "bytes": 2140,
+      "sha256": "57465f3203034570633aba0e54ff2f2fbd422397485f623d417bd5d8143629dc"
+    },
+    {
+      "path": "surefire/PlannedVisitServiceTest.xml",
+      "bytes": 1392,
+      "sha256": "946e01896cf324d7851513acfe3c6c6f4a875e2a7934c7b7ab1257b66a937831"
+    },
+    {
+      "path": "surefire/PlannedVisitTest.xml",
+      "bytes": 621,
+      "sha256": "a30fde1f72b1e14656fbe06c81194165b28631675ff32d423d0eb872a78bdcc3"
+    },
+    {
+      "path": "surefire/RestSecurityErrorHandlerTest.xml",
+      "bytes": 656,
+      "sha256": "6fe7bb24dbfd75c35b707f5467674a1b5d21c7ce909e4aa214557b74e702c922"
+    },
+    {
+      "path": "surefire/ScheduledVisitApiTest.xml",
+      "bytes": 4025,
+      "sha256": "41393247103a9fa7ddaa32d7552b661a7600b0f08902172540bc930b861ca391"
+    },
+    {
+      "path": "surefire/ScheduledVisitRepositoryIntegrationTest.xml",
+      "bytes": 1133,
+      "sha256": "ecec9178f7ba16f4bf7da0d0ca0fdd172cac34a6b89f25ac21169739f2c13524"
+    },
+    {
+      "path": "surefire/ScheduledVisitServiceTest.xml",
+      "bytes": 2995,
+      "sha256": "ff608f1c2979a54683137a34566d68d5c1cbe90e33765d70c12f19c049fcd263"
+    },
+    {
+      "path": "surefire/ScheduledVisitStatusApiTest.xml",
+      "bytes": 2858,
+      "sha256": "04b4b6ecd31ce212f0ba073a98916182d057de9fa9425058c2abfc41f7eea38c"
+    },
+    {
+      "path": "surefire/ScheduledVisitStatusServiceTest.xml",
+      "bytes": 4903,
+      "sha256": "aeeefa4e4b38162e49a0e1bcbda5ffd0492357c9cd0a51d07a9a2f0ed6a9664e"
+    },
+    {
+      "path": "surefire/ScheduledVisitStatusTest.xml",
+      "bytes": 1645,
+      "sha256": "f263dda0004b6fc1e11ef62e393ca2c01077dab6ed5eb250191ce0e649818853"
+    },
+    {
+      "path": "surefire/ScheduledVisitTest.xml",
+      "bytes": 791,
+      "sha256": "ffab43daf14b8d87f2a43ea0527cb385c0faad821e13794897468c9a4f6ed577"
+    },
+    {
+      "path": "surefire/ScheduledVisitWithdrawnParticipantTest.xml",
+      "bytes": 722,
+      "sha256": "a061ce5b0001e46fbc1986658209d72f253a6551edcd746f076651520cb95348"
+    },
+    {
+      "path": "surefire/StudyApiTest.xml",
+      "bytes": 1864,
+      "sha256": "083016da74c46e8df62c517b77ae8e8383511948dc04e684d40d6d915826f356"
+    },
+    {
+      "path": "surefire/StudyIndicatorsServiceTest.xml",
+      "bytes": 1659,
+      "sha256": "1c1260b107a56dfdc97312994da8825af6a6fd3e6b6e63af65a9de127377be2b"
+    },
+    {
+      "path": "surefire/StudyPermissionsHttpTest.xml",
+      "bytes": 2388,
+      "sha256": "8a575a2ae6f224c3a3dffb65222ccc20111888229cad28a7b31e684c7fe31616"
+    },
+    {
+      "path": "surefire/StudyRecruitmentReportServiceTest.xml",
+      "bytes": 573,
+      "sha256": "e9acb95d5d558cbeda2761a7ead5ac8aed9d04ff801e491c40e973bd310448eb"
+    },
+    {
+      "path": "surefire/StudyServiceTest.xml",
+      "bytes": 1662,
+      "sha256": "54c0ae9d4e6bae3f0abb7ab0c09935a0a2a401bea0736aa2443dcc85535541a6"
+    },
+    {
+      "path": "surefire/StudyStatusApiTest.xml",
+      "bytes": 1545,
+      "sha256": "938fc4896a3621b45a93f7c3c663633b6d6c98ecc85dc40e431fced511128da7"
+    },
+    {
+      "path": "surefire/StudyStatusServiceTest.xml",
+      "bytes": 2912,
+      "sha256": "aa96ac49962f50249f9d11fdd73541f1cf5df547a5f1e33f70552dbbb8f5400d"
+    },
+    {
+      "path": "surefire/StudyStatusTest.xml",
+      "bytes": 2815,
+      "sha256": "d51404c5634790988714265dca115f2f71789c7c9a779aff3f0933baf16dfdca"
+    },
+    {
+      "path": "surefire/UserApiTest.xml",
+      "bytes": 2521,
+      "sha256": "dd6462ad1442079ccc12cb7f9d9bd8611efeb18d309241920efc8aed15848ce6"
+    },
+    {
+      "path": "surefire/UserServiceTest.xml",
+      "bytes": 1621,
+      "sha256": "785c733dc12c5dbba61ab1089d684ad7c32698868a444aa4673c3c100b2c3361"
+    },
+    {
+      "path": "surefire/VisitActivityServiceTest.xml",
+      "bytes": 1678,
+      "sha256": "8e9a24c9028000515ed3a91f5f0740d89427b17a76faa033cf14b724afea903b"
+    },
+    {
+      "path": "surefire/VisitActivityTest.xml",
+      "bytes": 505,
+      "sha256": "22acf90de8e02cbb5db271d814670e1e9f00ed966f3fdb1ee0e961b951271719"
+    },
+    {
+      "path": "surefire/VisitAttendanceAndIndicatorsApiTest.xml",
+      "bytes": 1281,
+      "sha256": "88caf1d9e84fa4528a716cc5c9fbb8e5b0033248bdf0eec736292e81589c6278"
+    },
+    {
+      "path": "surefire/VisitAttendanceServiceTest.xml",
+      "bytes": 2217,
+      "sha256": "a6333e4ae35d56ade206e6dbd851a5504a13a3fe2b574b324d36a4ce49768512"
+    },
+    {
+      "path": "surefire/VisitEvaluationResultApiTest.xml",
+      "bytes": 3183,
+      "sha256": "2f02d054bd1981104ce4ec2bda445ab7052766deaff0b314059ce08da74b3e45"
+    },
+    {
+      "path": "surefire/VisitEvaluationResultHttpPersistenceTest.xml",
+      "bytes": 1336,
+      "sha256": "86d5ad4e9b8f55d586df6aff731e1519708c64060743d3648bae775197409864"
+    },
+    {
+      "path": "surefire/VisitEvaluationResultRepositoryIntegrationTest.xml",
+      "bytes": 1161,
+      "sha256": "2c5a6cd79c12bdf5256b84f672fa2428344e38d87bf9f0f01a691b80f7147520"
+    },
+    {
+      "path": "surefire/VisitEvaluationResultServiceTest.xml",
+      "bytes": 2357,
+      "sha256": "8b324496875310f9bbf9ae2ecb83a2628d8521d946720f564fba047c976dd631"
+    },
+    {
+      "path": "surefire/VisitEvaluationResultTest.xml",
+      "bytes": 685,
+      "sha256": "fbf51408bcf86ed650eaa234039cca71150a19a7843e9a1d82f3e02af485f444"
+    },
+    {
+      "path": "surefire/VisitStatusHistoryTest.xml",
+      "bytes": 645,
+      "sha256": "9f8e898e6d5ba202cd8ecec220f154f3a2cbb1f8e5a1dfade4137b6b52c7cad9"
+    }
+  ]
+}

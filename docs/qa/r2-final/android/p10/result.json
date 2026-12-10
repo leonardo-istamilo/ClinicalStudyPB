@@ -1,0 +1,37 @@
+{
+  "started_at_utc": "2026-12-10T13:11:11.555089+00:00",
+  "serial": "10.21.1.22:44203",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [
+    {
+      "case": "01-rejeitada-com-reenvio",
+      "result": "PASS",
+      "visible": [
+        "Solicitação de retirada rejeitada.",
+        "withdrawal-open-4ee165e6-ddbc-4418-b044-b6ff435c8f89"
+      ],
+      "absent": [],
+      "within": null,
+      "screenshot": "capturas/01-rejeitada-com-reenvio.png"
+    },
+    {
+      "case": "02-nova-pendencia",
+      "result": "PASS",
+      "visible": [
+        "Solicitação de retirada pendente de análise."
+      ],
+      "absent": [
+        "Participação encerrada"
+      ],
+      "within": null,
+      "screenshot": "capturas/02-nova-pendencia.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-10T13:11:51.158140+00:00"
+}

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.151" tests="12" errors="0" skipped="0" failures="0">
+  <testcase name="confirmsAttendanceForOwnAgendadaVisit" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.138" />
+  <testcase name="listsConfirmationsOnlyAfterStudyAuthorization" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.003" />
+  <testcase name="rejectsConfirmationWhenVisitBelongsToAnotherUser" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.002" />
+  <testcase name="rejectsDuplicateConfirmation" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+  <testcase name="rejectsActionWhenVisitIsNotAgendada" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+  <testcase name="listsNoConfirmationsAsEmptyList" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.0" />
+  <testcase name="listsMineFilteringByStudyId" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+  <testcase name="approvingRescheduleReusesScheduledVisitServiceAndClearsObsoleteConfirmation" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+  <testcase name="rejectingRescheduleDoesNotUpdateScheduledVisit" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+  <testcase name="createsRescheduleRequestAndBlocksDuplicatePendingRequest" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+  <testcase name="deniesConfirmationListingWithoutStudyAccess" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+  <testcase name="rejectsConfirmationWhenPendingRescheduleExists" classname="br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest" time="0.001" />
+</testsuite>

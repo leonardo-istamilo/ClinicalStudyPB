@@ -1,0 +1,19 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24734 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< br.edu.uepb:clinicalstudypb >---------------------
+[INFO] Building clinicalstudypb 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ clinicalstudypb ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Loading execution data file C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\jacoco.exec
+[INFO] Analyzed bundle 'clinicalstudypb' with 141 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.624 s
+[INFO] Finished at: 2026-12-10T10:12:35-03:00
+[INFO] ------------------------------------------------------------------------

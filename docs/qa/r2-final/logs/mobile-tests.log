@@ -1,0 +1,51 @@
+
+> mobile@1.0.0 test:ci
+> jest --ci --coverage --runInBand --json --outputFile=coverage/jest-results.json
+
+----------------------------|---------|----------|---------|---------|----------------------------------------
+File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                      
+----------------------------|---------|----------|---------|---------|----------------------------------------
+All files                   |   88.99 |    86.06 |    93.8 |   90.68 |                                        
+ src                        |     100 |      100 |     100 |     100 |                                        
+  theme.ts                  |     100 |      100 |     100 |     100 |                                        
+ src/app                    |   94.59 |       90 |     100 |   97.14 |                                        
+  index.tsx                 |   94.59 |       90 |     100 |   97.14 | 76                                     
+ src/app/(participant)      |      93 |    81.94 |   94.11 |   94.89 |                                        
+  studies.tsx               |   92.95 |       75 |   94.11 |   94.28 | 84-85,144,162                          
+  visits.tsx                |   93.05 |     87.5 |   94.11 |   95.52 | 77,127,135                             
+ src/auth                   |    84.9 |    73.77 |   94.73 |   87.62 |                                        
+  AuthContext.tsx           |   83.33 |       68 |   94.11 |    86.2 | 53,58,107-111,122-123,147,159,162,203  
+  ParticipantRouteGuard.tsx |     100 |      100 |     100 |     100 |                                        
+ src/components             |   91.83 |    97.08 |    87.5 |    92.7 |                                        
+  ScreenState.tsx           |     100 |      100 |     100 |     100 |                                        
+  StudyCard.tsx             |     100 |      100 |     100 |     100 |                                        
+  StudyList.tsx             |     100 |      100 |     100 |     100 |                                        
+  StudyWithdrawalAction.tsx |   85.71 |    96.15 |   71.42 |   85.71 | 116-159                                
+  VisitActions.tsx          |      90 |    94.73 |    87.5 |   91.83 | 101-102,123,218                        
+  VisitCard.tsx             |     100 |      100 |     100 |     100 |                                        
+  VisitList.tsx             |     100 |      100 |     100 |     100 |                                        
+  VisitRescheduleStatus.tsx |     100 |      100 |     100 |     100 |                                        
+ src/mocks                  |     100 |      100 |     100 |     100 |                                        
+  studies.ts                |     100 |      100 |     100 |     100 |                                        
+  visits.ts                 |     100 |      100 |     100 |     100 |                                        
+ src/services               |   83.84 |    80.39 |   96.87 |    84.8 |                                        
+  apiClient.ts              |   95.45 |    89.47 |     100 |   95.23 | 68                                     
+  apiConfig.ts              |     100 |      100 |     100 |     100 |                                        
+  apiErrors.ts              |   85.71 |    82.35 |   85.71 |   91.66 | 40,53                                  
+  authApi.ts                |     100 |      100 |     100 |     100 |                                        
+  authStorage.ts            |   69.38 |    67.74 |     100 |   69.38 | 21,36,42,54-58,65,77-78,97-101,114-118 
+  participantApi.ts         |      95 |    83.33 |     100 |      95 | 30                                     
+----------------------------|---------|----------|---------|---------|----------------------------------------
+npm.cmd : 
+No linha:2 caractere:1
++ npm.cmd run test:ci -- --runInBand --json --outputFile=coverage/jest- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Test Suites: 14 passed, 14 total
+Tests:       98 passed, 98 total
+Snapshots:   0 total
+Time:        7.43 s
+Ran all test suites.
+Test results written to: coverage\jest-results.json

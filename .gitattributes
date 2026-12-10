@@ -11,3 +11,4 @@ docs/qa/r2-final/logs/** -text -whitespace
 docs/qa/r2-final/**/*.xml -text -whitespace
 docs/qa/r2-final/**/*.json -text -whitespace
 docs/qa/r2-final/**/*.csv -text -whitespace
+docs/qa/r2-final/attempt-*/** -text -whitespace

@@ -1,0 +1,50 @@
+{
+  "pr": {
+    "number": 93,
+    "state": "closed",
+    "merged": true,
+    "merge_commit_sha": "5e6dcf3efc28b812bfca35b5a3ff8224c9f0a7b1",
+    "html_url": "https://github.com/leonardo-istamilo/ClinicalStudyPB/pull/93"
+  },
+  "runs": [
+    {
+      "id": 48548391780,
+      "head_sha": "5e6dcf3efc28b812bfca35b5a3ff8224c9f0a7b1",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/48548391780",
+      "jobs": [
+        {
+          "name": "Web (lint, testes e build)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/48548391780/job/149158527300"
+        },
+        {
+          "name": "PostgreSQL (regress\u00e3o e permiss\u00f5es Sprint 3)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/48548391780/job/149158527734"
+        },
+        {
+          "name": "Backend (testes e cobertura)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/48548391780/job/149158527735"
+        },
+        {
+          "name": "Mobile (lint, TypeScript e Jest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/48548391780/job/149158527740"
+        },
+        {
+          "name": "Web E2E (acompanhamento, retirada e permiss\u00f5es)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/leonardo-istamilo/ClinicalStudyPB/actions/runs/48548391780/job/149158527895"
+        }
+      ]
+    }
+  ]
+}

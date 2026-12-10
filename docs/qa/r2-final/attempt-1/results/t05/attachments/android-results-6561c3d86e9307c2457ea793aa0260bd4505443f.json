@@ -1,0 +1,61 @@
+{
+  "started_at_utc": "2026-12-10T12:56:52.325071+00:00",
+  "serial": "10.21.1.22:44203",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [
+    {
+      "case": "01-meus-estudos",
+      "result": "PASS",
+      "visible": [
+        "studies-list",
+        "Estudo fictício E2E 4202 cab72cd9"
+      ],
+      "absent": [],
+      "within": null,
+      "screenshot": "capturas/01-meus-estudos.png"
+    },
+    {
+      "case": "02-antes-da-confirmacao",
+      "result": "PASS",
+      "visible": [
+        "upcoming-visits",
+        "Visita fictícia E2E 4202 cab72cd9"
+      ],
+      "absent": [],
+      "within": null,
+      "screenshot": "capturas/02-antes-da-confirmacao.png"
+    },
+    {
+      "case": "03-presenca-confirmada",
+      "result": "PASS",
+      "visible": [
+        "re.compile('^Presença confirmada em ')"
+      ],
+      "absent": [
+        "confirm-visit-ff8bc5c4-9a10-4715-bb88-6239cf531797"
+      ],
+      "within": null,
+      "screenshot": "capturas/03-presenca-confirmada.png"
+    },
+    {
+      "case": "04-sessao-encerrada",
+      "result": "PASS",
+      "visible": [
+        "login-email"
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "within": null,
+      "screenshot": "capturas/04-sessao-encerrada.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "FAIL",
+  "error": "Command '['C:\\\\Users\\\\Leona\\\\AppData\\\\Local/Android/Sdk/platform-tools/adb.exe', '-s', '10.21.1.22:44203', 'shell', 'uiautomator', 'dump', '/sdcard/clinicalstudypb-qa.xml']' returned non-zero exit status 137.",
+  "finished_at_utc": "2026-12-10T12:57:51.373523+00:00"
+}

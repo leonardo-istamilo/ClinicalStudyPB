@@ -865,5 +865,5 @@
       "transformacao": "Somente imports e destino de saída adaptados para docs/qa; asserções originais preservadas"
     }
   ],
-  "manutencao_2026_12_10": "Nove anexos renomeados para reduzir caminhos Windows; refer?ncias JUnit atualizadas sem alterar resultados; hashes e tamanhos do arquivo atual recalculados. Origem e hash da origem preservados. Mapeamento em ../../r2-final/path-map.json."
+  "manutencao_2026_12_10": "Nove anexos renomeados para reduzir caminhos Windows; referências JUnit atualizadas sem alterar resultados; hashes e tamanhos do arquivo atual recalculados. Origem e hash da origem preservados. Mapeamento em ../../r2-final/path-map.json."
 }

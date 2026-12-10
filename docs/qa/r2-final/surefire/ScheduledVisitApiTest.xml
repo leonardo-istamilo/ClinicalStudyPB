@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.123" tests="26" errors="0" skipped="0" failures="0">
+  <testcase name="withoutTokenCannotScheduleVisit" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.002">
+    </testcase>
+  <testcase name="updateOfNonAgendadaVisitReturns422" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.007" />
+  <testcase name="duplicateScheduleReturns409" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.005" />
+  <testcase name="otherRolesCannotListSchedules(Role)[1]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.005" />
+  <testcase name="otherRolesCannotListSchedules(Role)[2]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="coordinatorCanUpdateSchedule" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.006" />
+  <testcase name="coordinatorCanScheduleVisit" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.004" />
+  <testcase name="withoutTokenCannotListSchedules" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.001" />
+  <testcase name="listOfMissingStudyReturns404" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.004" />
+  <testcase name="otherRolesCannotUpdateSchedule(Role)[1]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.004" />
+  <testcase name="otherRolesCannotUpdateSchedule(Role)[2]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.005" />
+  <testcase name="otherRolesCannotUpdateSchedule(Role)[3]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="invalidStudyIdentifierInPathReturns400" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="unknownStudyParticipantOrVisitReturns404" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="malformedDateIsRejected" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="invalidParticipantIdentifierIsRejected" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="updateOfUnknownScheduleReturns404" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.004" />
+  <testcase name="coordinatorAndResearcherCanListSchedules(Role)[1]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.005" />
+  <testcase name="coordinatorAndResearcherCanListSchedules(Role)[2]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="pastDateIsRejectedWithFieldError" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.004" />
+  <testcase name="updateRejectsPastDate" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="emptyBodyReportsRequiredFields" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.003" />
+  <testcase name="otherRolesCannotScheduleVisit(Role)[1]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.005" />
+  <testcase name="otherRolesCannotScheduleVisit(Role)[2]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.005" />
+  <testcase name="otherRolesCannotScheduleVisit(Role)[3]" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.006" />
+  <testcase name="studyWithoutSchedulesReturnsEmptyList" classname="br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest" time="0.004" />
+</testsuite>

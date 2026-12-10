@@ -1,0 +1,110 @@
+<testsuites id="" name="" tests="15" failures="0" skipped="1" errors="0" time="28.541773000000003">
+<testsuite name="acompanhamento.spec.ts" timestamp="2026-12-10T13:15:24.681Z" hostname="chromium" tests="3" failures="0" skipped="0" time="5.311" errors="0">
+<testcase name="Task 3870: agendar, registrar REALIZADA e consultar persistência" classname="acompanhamento.spec.ts" time="2.039">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\attachments\situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3870: agendar, registrar AUSENTE e consultar persistência" classname="acompanhamento.spec.ts" time="1.642">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\attachments\situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3870: agendar, registrar CANCELADA e consultar persistência" classname="acompanhamento.spec.ts" time="1.63">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\attachments\situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="android.spec.ts" timestamp="2026-12-10T13:15:24.681Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0.107" errors="0">
+<testcase name="#4202 — Android confirma presença e reabre a visita com persistência real" classname="android.spec.ts">
+<properties>
+<property name="skip" value="Exige Android com o app aberto e conectado à API QA">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="dashboard.spec.ts" timestamp="2026-12-10T13:15:24.681Z" hostname="chromium" tests="2" failures="0" skipped="0" time="1.623" errors="0">
+<testcase name="RF21 — painel real, estudo vazio, atualização e consistência com RF22" classname="dashboard.spec.ts" time="0.937">
+</testcase>
+<testcase name="RF21/RF22 — seletores incluem estudos após a primeira página da API" classname="dashboard.spec.ts" time="0.686">
+</testcase>
+</testsuite>
+<testsuite name="permissoes.spec.ts" timestamp="2026-12-10T13:15:24.681Z" hostname="chromium" tests="3" failures="0" skipped="0" time="4.915" errors="0">
+<testcase name="Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe" classname="permissoes.spec.ts" time="2.318">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\attachments\vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png]]
+
+[[ATTACHMENT|permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium\attachments\acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões" classname="permissoes.spec.ts" time="1.292">
+</testcase>
+<testcase name="Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões" classname="permissoes.spec.ts" time="1.305">
+</testcase>
+</testsuite>
+<testsuite name="release2.spec.ts" timestamp="2026-12-10T13:15:24.681Z" hostname="chromium" tests="4" failures="0" skipped="0" time="5.433" errors="0">
+<testcase name="#4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão" classname="release2.spec.ts" time="1.581">
+<system-out>
+<![CDATA[RF21/RF22 {"title":"Estudo fictício E2E 4204 c1d9503f","data":{"studyId":"92901e55-ebc1-4f56-b81a-9c777a50a701","generatedAt":"2026-12-10T13:15:37.514938600Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":0,"AGENDADA":1}}},"reportData":{"studyId":"92901e55-ebc1-4f56-b81a-9c777a50a701","generatedAt":"2026-12-10T13:15:37.490393300Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"5f2aa169-e657-4958-a295-6c3bc5cc59f8","visitName":"Visita fictícia E2E 4204 c1d9503f","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo vazio E2E 4204 c1d9503f","data":{"studyId":"e406388f-56ca-4065-9f4a-587ba4918389","generatedAt":"2026-12-10T13:15:37.803028Z","candidates":{"total":0,"byStatus":{"CADASTRADO":0}},"participants":{"limit":5,"totalIncluded":0,"active":0,"withdrawn":0,"remainingSlots":5,"occupancyRate":0},"visits":{"total":0,"scheduled":0,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":0,"AGENDADA":0}}},"reportData":{"studyId":"e406388f-56ca-4065-9f4a-587ba4918389","generatedAt":"2026-12-10T13:15:37.792502900Z","recruitment":{"candidates":0,"eligible":0,"ineligible":0,"pendingEligibility":0,"consented":0,"included":0,"withdrawn":0,"activeParticipants":0},"followUp":{"plannedVisits":0,"scheduledVisits":0,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[],"visitsByStatus":{"AGENDADA":0,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo fictício E2E 4204 c1d9503f","data":{"studyId":"92901e55-ebc1-4f56-b81a-9c777a50a701","generatedAt":"2026-12-10T13:15:37.941835600Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":0,"AGENDADA":1}}},"reportData":{"studyId":"92901e55-ebc1-4f56-b81a-9c777a50a701","generatedAt":"2026-12-10T13:15:37.926942900Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"5f2aa169-e657-4958-a295-6c3bc5cc59f8","visitName":"Visita fictícia E2E 4204 c1d9503f","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 atualização {"updatedData":{"studyId":"92901e55-ebc1-4f56-b81a-9c777a50a701","generatedAt":"2026-12-10T13:15:38.044108Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":0,"completed":1,"absent":0,"cancelled":0,"attendanceRate":100,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":1,"AGENDADA":0}}},"refreshedReport":{"studyId":"92901e55-ebc1-4f56-b81a-9c777a50a701","generatedAt":"2026-12-10T13:15:38.090315200Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":1,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[{"plannedVisitId":"5f2aa169-e657-4958-a295-6c3bc5cc59f8","visitName":"Visita fictícia E2E 4204 c1d9503f","visitOrder":1,"scheduled":1,"completed":1,"absent":0,"cancelled":0,"pending":0}],"visitsByStatus":{"AGENDADA":0,"REALIZADA":1,"AUSENTE":0,"CANCELADA":0}}}
+]]>
+</system-out>
+</testcase>
+<testcase name="#4189 — participante solicita e coordenação decide pela web" classname="release2.spec.ts" time="1.745">
+<system-out>
+<![CDATA[RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-13T14:00:00.000Z","current":"2026-12-16T14:00:00.000Z"}
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-14T14:00:00.000Z","current":"2026-12-14T14:00:00.000Z"}
+]]>
+</system-out>
+<system-err>
+<![CDATA[(node:35444) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+]]>
+</system-err>
+</testcase>
+<testcase name="#4199 — rejeição, reenvio, efetivação web e histórico preservado" classname="release2.spec.ts" time="1.646">
+<system-out>
+<![CDATA[RF20 {"initial":{"inclusion":{"withdrawn_at":null,"withdrawn_by_id":null},"visits":["REALIZADA","AGENDADA"]},"requested":"PENDENTE","final":{"inclusion":{"withdrawn_at":"2026-12-10T13:15:41.628Z","withdrawn_by_id":"a90f8860-b187-4981-969c-7a000a2cc6ab"},"visits":["REALIZADA","CANCELADA"]},"preservedEvaluations":1}
+]]>
+</system-out>
+</testcase>
+<testcase name="#3861 #3866 — isolamento de duas contas, atualização e histórico" classname="release2.spec.ts" time="0.461">
+<system-out>
+<![CDATA[RF17/RF18 API {"studyA":"6dc3a266-99a6-4c5e-9ec0-7bdeb954d0eb","studyB":"67c9ced2-d8a3-4a1a-8f19-da500a014766","before":"AGENDADA","after":"REALIZADA"}
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="retirada.spec.ts" timestamp="2026-12-10T13:15:24.681Z" hostname="chromium" tests="2" failures="0" skipped="0" time="2.966" errors="0">
+<testcase name="Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações" classname="retirada.spec.ts" time="1.788">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png]]
+
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png]]
+
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso" classname="retirada.spec.ts" time="1.178">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\attachments\duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

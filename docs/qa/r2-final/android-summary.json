@@ -1,0 +1,72 @@
+{
+  "scenarios": 4,
+  "phases": [
+    {
+      "phase": "android-results",
+      "archive": "android/p01",
+      "checks": 5,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf19-confirmacao",
+      "archive": "android/p02",
+      "checks": 0,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf19-decisoes-no-app",
+      "archive": "android/p03",
+      "checks": 2,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf19-solicitacao-7b939f95-73aa-4998-b3ea-33dfeb86afe9",
+      "archive": "android/p04",
+      "checks": 1,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf19-solicitacao-c261f309-c40c-4eab-b39e-1c71e26a6c2f",
+      "archive": "android/p05",
+      "checks": 1,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf20-solicitacao-no-app",
+      "archive": "android/p06",
+      "checks": 1,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf17-rf18-antes",
+      "archive": "android/p07",
+      "checks": 5,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf18-depois",
+      "archive": "android/p08",
+      "checks": 3,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf20-efetivada-no-app",
+      "archive": "android/p09",
+      "checks": 3,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf20-rejeicao-reenvio",
+      "archive": "android/p10",
+      "checks": 2,
+      "result": "PASS"
+    },
+    {
+      "phase": "rf20-solicitacao-no-app",
+      "archive": "android/p11",
+      "checks": 1,
+      "result": "PASS"
+    }
+  ],
+  "checks": 24
+}

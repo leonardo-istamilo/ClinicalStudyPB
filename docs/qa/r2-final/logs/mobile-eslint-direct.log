@@ -1,0 +1,13 @@
+
+C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\mobile\__tests__\AuthApi.test.ts
+  2:3  warning  'ApiHttpError' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\mobile\__tests__\AuthStorageWeb.test.ts
+  17:1  warning  Import in body of module; reorder to top  import/first
+
+C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\mobile\scripts\qa-participant-web.cjs
+  8:71  error  '__dirname' is not defined  no-undef
+
+✖ 3 problems (1 error, 2 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
