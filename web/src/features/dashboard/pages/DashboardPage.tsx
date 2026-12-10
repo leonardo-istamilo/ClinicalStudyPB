@@ -220,13 +220,6 @@ export function DashboardPage() {
           )}
         </div>
       )}
-
-      {!isDemo && study && indicators && !loading && !error && (
-        <p className="mt-6 text-xs leading-relaxed text-slate-500">
-          Nesta versão da interface os números do painel são fictícios e não vêm de nenhum estudo. A
-          consulta aos dados do sistema será integrada na task #4193.
-        </p>
-      )}
     </main>
   );
 }
