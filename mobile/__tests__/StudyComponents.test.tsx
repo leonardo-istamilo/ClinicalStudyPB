@@ -201,7 +201,7 @@ describe('Componentes de Estudos', () => {
     ).toBeNull();
   });
 
-  it('apresenta os status efetivada e rejeitada sem permitir nova solicitação', async () => {
+  it('permite novo pedido após rejeição e bloqueia o pedido efetivado', async () => {
     mockGetMyWithdrawalRequest.mockImplementation(async (_token, studyId) =>
       studyId === mockStudies[0].studyId
         ? withdrawalRequest('REJEITADA')
@@ -214,6 +214,24 @@ describe('Componentes de Estudos', () => {
       await screen.findByText('Solicitação de retirada rejeitada.')
     ).toBeTruthy();
     expect(screen.getByText('Retirada efetivada.')).toBeTruthy();
+    expect(
+      screen.getByTestId(`study-card-${mockStudies[1].studyId}`)
+    ).toHaveTextContent(/Participação encerrada/);
+    expect(
+      screen.queryByTestId(`withdrawal-open-${mockStudies[0].studyId}`)
+    ).toBeTruthy();
+    expect(
+      screen.queryByTestId(`withdrawal-open-${mockStudies[1].studyId}`)
+    ).toBeNull();
+  });
+
+  it('bloqueia novo pedido após retirada direta mesmo com rejeição anterior', async () => {
+    mockGetMyStudies.mockResolvedValue([{ ...mockStudies[0], withdrawn: true }]);
+    mockGetMyWithdrawalRequest.mockResolvedValue(withdrawalRequest('REJEITADA'));
+    const screen = await render(<StudiesScreen />);
+
+    expect(await screen.findByText('Participação encerrada')).toBeTruthy();
+    expect(screen.getByText('Solicitação de retirada rejeitada.')).toBeTruthy();
     expect(
       screen.queryByTestId(`withdrawal-open-${mockStudies[0].studyId}`)
     ).toBeNull();

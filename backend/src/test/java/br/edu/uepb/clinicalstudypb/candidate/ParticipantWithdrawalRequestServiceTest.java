@@ -47,7 +47,8 @@ class ParticipantWithdrawalRequestServiceTest {
     @Test void participantCanCreateARequestOnlyForTheirOwnStudyLink() {
         when(users.findByEmail(participantUser.getEmail())).thenReturn(Optional.of(participantUser));
         when(participants.findByStudyIdAndUserIdForUpdate(studyId, participantUser.getId())).thenReturn(Optional.of(included));
-        when(requests.findByParticipantId(participantId)).thenReturn(Optional.empty());
+        when(requests.findByParticipantIdAndStatus(participantId, WithdrawalRequestStatus.PENDENTE))
+                .thenReturn(Optional.empty());
         when(requests.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
         ParticipantWithdrawalRequestResponse result = service.request(studyId,
@@ -58,13 +59,25 @@ class ParticipantWithdrawalRequestServiceTest {
         assertThat(result.participantId()).isEqualTo(participantId);
     }
 
-    @Test void preventsCreatingAnotherRequestForTheSameParticipant() {
+    @Test void preventsCreatingAnotherPendingRequestForTheSameParticipant() {
         when(users.findByEmail(participantUser.getEmail())).thenReturn(Optional.of(participantUser));
         when(participants.findByStudyIdAndUserIdForUpdate(studyId, participantUser.getId())).thenReturn(Optional.of(included));
-        when(requests.findByParticipantId(participantId)).thenReturn(Optional.of(new ParticipantWithdrawalRequest()));
+        when(requests.findByParticipantIdAndStatus(participantId, WithdrawalRequestStatus.PENDENTE))
+                .thenReturn(Optional.of(new ParticipantWithdrawalRequest()));
 
         assertThatThrownBy(() -> service.request(studyId, null, participantUser.getEmail()))
                 .isInstanceOf(ConflictException.class);
         verify(requests, never()).save(any());
+    }
+
+    @Test void preventsRequestAfterWithdrawal() {
+        included.setWithdrawnAt(Instant.parse("2026-11-26T12:00:00Z"));
+        when(users.findByEmail(participantUser.getEmail())).thenReturn(Optional.of(participantUser));
+        when(participants.findByStudyIdAndUserIdForUpdate(studyId, participantUser.getId())).thenReturn(Optional.of(included));
+
+        assertThatThrownBy(() -> service.request(studyId, null, participantUser.getEmail()))
+                .isInstanceOf(ConflictException.class)
+                .hasMessage("Participante já foi retirado do estudo");
+        verifyNoInteractions(requests);
     }
 }

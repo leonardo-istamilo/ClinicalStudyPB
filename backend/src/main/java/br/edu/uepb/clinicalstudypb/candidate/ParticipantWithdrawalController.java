@@ -40,7 +40,8 @@ public class ParticipantWithdrawalController {
             description = "A data/hora é definida pelo servidor e o usuário autenticado fica registrado como "
                     + "responsável. A retirada é única e definitiva: as visitas ainda AGENDADA são canceladas e o "
                     + "participante deixa de aceitar novos agendamentos, alterações de agendamento e vínculo de "
-                    + "usuário. Retorna 409 se o participante já foi retirado.")
+                    + "usuário. Uma solicitação pendente de retirada é efetivada na mesma transação. "
+                    + "Retorna 409 se o participante já foi retirado.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Retirada registrada",
                     content = @Content(schema = @Schema(implementation = WithdrawalResponse.class))),

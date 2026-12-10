@@ -134,6 +134,7 @@ public abstract class VisitQaDatabaseSupport {
     void cleanOnlyCreatedFixtures() {
         tx.executeWithoutResult(status -> {
             for (UUID id : studyIds) {
+                jdbc.update("delete from participant_withdrawal_requests where included_participant_id in (select id from included_participants where study_id = ?)", id);
                 jdbc.update("delete from visit_evaluation_results where scheduled_visit_id in (select id from scheduled_visits where study_id = ?)", id);
                 jdbc.update("delete from visit_status_history where scheduled_visit_id in (select id from scheduled_visits where study_id = ?)", id);
                 jdbc.update("delete from scheduled_visits where study_id = ?", id);

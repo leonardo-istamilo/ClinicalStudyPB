@@ -71,7 +71,7 @@ export function StudyWithdrawalAction({
 
   return (
     <View style={styles.container} testID={`withdrawal-action-${studyId}`}>
-      {request ? (
+      {request && (
         <View>
           <Text style={styles.status} testID={`withdrawal-status-${studyId}`}>
             {statusLabels[request.status]}
@@ -80,26 +80,25 @@ export function StudyWithdrawalAction({
             Enviada em {formatRequestedAt(request.requestedAt)}
           </Text>
         </View>
-      ) : (
-        !withdrawn && (
-          <TouchableOpacity
-            accessibilityRole="button"
-            disabled={disabled || submitting}
-            onPress={() => {
-              setError('');
-              setDialogOpen(true);
-            }}
-            style={[
-              styles.openButton,
-              (disabled || submitting) && styles.disabled,
-            ]}
-            testID={`withdrawal-open-${studyId}`}
-          >
-            <Text style={styles.openButtonText}>
-              {submitting ? 'Enviando solicitação...' : 'Solicitar retirada voluntária'}
-            </Text>
-          </TouchableOpacity>
-        )
+      )}
+      {!withdrawn && (!request || request.status === 'REJEITADA') && (
+        <TouchableOpacity
+          accessibilityRole="button"
+          disabled={disabled || submitting}
+          onPress={() => {
+            setError('');
+            setDialogOpen(true);
+          }}
+          style={[
+            styles.openButton,
+            (disabled || submitting) && styles.disabled,
+          ]}
+          testID={`withdrawal-open-${studyId}`}
+        >
+          <Text style={styles.openButtonText}>
+            {submitting ? 'Enviando solicitação...' : 'Solicitar retirada voluntária'}
+          </Text>
+        </TouchableOpacity>
       )}
 
       {request?.id === submittedRequestId &&
@@ -129,8 +128,8 @@ export function StudyWithdrawalAction({
             </Text>
             <Text style={styles.description}>
               A retirada depende da análise da equipe do estudo. A justificativa
-              é opcional. Após o envio, não será possível solicitar novamente
-              para este estudo.
+              é opcional. Se a solicitação for rejeitada e sua participação
+              continuar ativa, você poderá solicitar novamente.
             </Text>
             <TextInput
               accessibilityLabel="Justificativa opcional"

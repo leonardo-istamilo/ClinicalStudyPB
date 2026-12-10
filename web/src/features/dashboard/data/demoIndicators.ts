@@ -1,19 +1,19 @@
 import type { StudyIndicators } from "../types";
 
-// Indicadores fictícios para a interface (task #4192). Os números são coerentes entre si, mas não
-// vêm de nenhum estudo: a task de integração troca esta fonte pelo endpoint de indicadores.
-export function buildDemoIndicators(studyId: string, generatedAt: string): StudyIndicators {
+// Indicadores fictícios usados na sessão de demonstração.
+export function buildDemoIndicators(studyId: string, limit: number, generatedAt: string): StudyIndicators {
+  const totalIncluded = 12;
   return {
     studyId,
     generatedAt,
     candidates: { total: 24, byStatus: { CADASTRADO: 24 } },
     participants: {
-      limit: 40,
-      totalIncluded: 12,
+      limit,
+      totalIncluded,
       active: 10,
       withdrawn: 2,
-      remainingSlots: 30,
-      occupancyRate: 25,
+      remainingSlots: Math.max(0, limit - totalIncluded),
+      occupancyRate: limit > 0 ? (100 * totalIncluded) / limit : 0,
     },
     visits: {
       total: 27,

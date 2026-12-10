@@ -53,7 +53,10 @@ export function DashboardPage() {
   const requestedId = searchParams.get("studyId") ?? "";
   const study = studies.find((item) => item.id === requestedId);
   // Os indicadores só são pedidos para um estudo da lista de autorizados.
-  const { indicators, loading, error, reload } = useStudyIndicators(study ? study.id : "");
+  const { indicators, loading, error, reload } = useStudyIndicators(
+    study?.id ?? "",
+    study?.participantLimit ?? 0,
+  );
 
   const studiesReady = !loadingStudies && !studiesError;
   const options = [{ id: "", title: "Selecione um estudo" }, ...studies];
@@ -173,7 +176,7 @@ export function DashboardPage() {
                 <IndicatorCard
                   label="Participantes incluídos"
                   value={indicators.participants.totalIncluded}
-                  hint={`${indicators.participants.active} ativos · ${indicators.participants.withdrawn} retirados`}
+                  hint={`${indicators.participants.active} ${indicators.participants.active === 1 ? "ativo" : "ativos"} · ${indicators.participants.withdrawn} ${indicators.participants.withdrawn === 1 ? "retirado" : "retirados"}`}
                   tone="sky"
                 />
                 <IndicatorCard

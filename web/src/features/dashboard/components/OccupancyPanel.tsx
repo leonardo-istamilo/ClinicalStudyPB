@@ -6,7 +6,6 @@ type OccupancyPanelProps = {
   participants: ParticipantIndicators;
 };
 
-// Ocupação das vagas do estudo pelos participantes ativos.
 export function OccupancyPanel({ participants }: OccupancyPanelProps) {
   const { limit, active, withdrawn, totalIncluded, remainingSlots, occupancyRate } = participants;
   return (
@@ -18,14 +17,14 @@ export function OccupancyPanel({ participants }: OccupancyPanelProps) {
         Ocupação das vagas
       </h3>
       <p className="mt-1 text-sm text-slate-500">
-        Participantes ativos em relação ao limite de participantes do estudo.
+        Inclusões registradas em relação ao limite do estudo, incluindo participantes retirados.
       </p>
 
       {limit > 0 ? (
         <div className="mt-4">
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="font-medium text-slate-700">
-              {active} de {limit} vagas ocupadas
+              {totalIncluded} de {limit} {limit === 1 ? "vaga ocupada" : "vagas ocupadas"}
             </span>
             <strong className="tabular-nums text-slate-800">{formatRate(occupancyRate)}</strong>
           </div>

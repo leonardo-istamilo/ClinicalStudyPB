@@ -37,7 +37,8 @@ export function StudyCard({
   disabled = false,
   onRequestWithdrawal,
 }: Props) {
-  const isActive = !study.withdrawn && study.studyStatus !== 'ENCERRADO';
+  const withdrawn = study.withdrawn || withdrawalRequest?.status === 'EFETIVADA';
+  const isActive = !withdrawn && study.studyStatus !== 'ENCERRADO';
 
   return (
     <View
@@ -74,7 +75,7 @@ export function StudyCard({
         Período: {formatDate(study.startDate)} a {formatDate(study.endDate)}
       </Text>
 
-      {study.withdrawn && (
+      {withdrawn && (
         <Text style={styles.withdrawn}>
           Participação encerrada
         </Text>
@@ -87,7 +88,7 @@ export function StudyCard({
           request={withdrawalRequest ?? null}
           studyId={study.studyId}
           submitting={submitting}
-          withdrawn={study.withdrawn}
+          withdrawn={withdrawn}
         />
       )}
     </View>

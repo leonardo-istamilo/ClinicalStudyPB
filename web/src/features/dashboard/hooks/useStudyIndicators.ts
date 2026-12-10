@@ -19,7 +19,7 @@ type StudyIndicatorsState = {
 // pessoa pede para atualizar. Falha de consulta fica em `error` e nunca vira "sem registros": um
 // painel vazio só existe quando a API responde com todos os totais em zero.
 // Sessão demo: indicadores fictícios, sem chamar a API.
-export function useStudyIndicators(studyId: string): StudyIndicatorsState {
+export function useStudyIndicators(studyId: string, participantLimit: number): StudyIndicatorsState {
   const { token, isDemo } = useAuth();
   const handleError = useApiErrorHandler();
   const [reloadCounter, setReloadCounter] = useState(0);
@@ -43,8 +43,8 @@ export function useStudyIndicators(studyId: string): StudyIndicatorsState {
   }, [real, token, studyId, key, handleError]);
 
   const demoIndicators = useMemo(
-    () => (isDemo && studyId ? buildDemoIndicators(studyId, demoGeneratedAt) : null),
-    [isDemo, studyId, demoGeneratedAt],
+    () => (isDemo && studyId ? buildDemoIndicators(studyId, participantLimit, demoGeneratedAt) : null),
+    [isDemo, studyId, participantLimit, demoGeneratedAt],
   );
 
   const reload = () => {

@@ -61,12 +61,13 @@ public class StudyIndicatorsService {
             totalCandidates += row.getTotal();
         }
 
-        long activeParticipants = participantRepository.countActiveByStudyId(studyId);
-        long withdrawnParticipants = participantRepository.countWithdrawnByStudyId(studyId);
-        long totalIncluded = activeParticipants + withdrawnParticipants;
+        var participation = participantRepository.countParticipationByStudyId(studyId);
+        long totalIncluded = participation.getTotal();
+        long withdrawnParticipants = participation.getWithdrawn();
+        long activeParticipants = totalIncluded - withdrawnParticipants;
         int limit = study.getParticipantLimit() == null ? 0 : study.getParticipantLimit();
-        long remainingSlots = Math.max(0L, limit - activeParticipants);
-        double occupancyRate = limit > 0 ? round((activeParticipants * 100.0) / limit) : 0.0;
+        long remainingSlots = Math.max(0L, limit - totalIncluded);
+        double occupancyRate = limit > 0 ? round((totalIncluded * 100.0) / limit) : 0.0;
 
         Map<ScheduledVisitStatus, Long> visitsByStatus = new EnumMap<>(ScheduledVisitStatus.class);
         for (ScheduledVisitStatus status : ScheduledVisitStatus.values()) {

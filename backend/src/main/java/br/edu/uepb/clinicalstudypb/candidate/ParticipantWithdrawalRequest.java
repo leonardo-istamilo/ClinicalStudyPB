@@ -12,8 +12,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "participant_withdrawal_requests", uniqueConstraints =
-        @UniqueConstraint(name = "uq_withdrawal_request_participant", columnNames = "included_participant_id"))
+@Table(name = "participant_withdrawal_requests")
 public class ParticipantWithdrawalRequest {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -43,6 +42,12 @@ public class ParticipantWithdrawalRequest {
 
     @Column(name = "processed_at")
     private Instant processedAt;
+
+    void recordDecision(WithdrawalRequestStatus decision, User actor, Instant decidedAt) {
+        status = decision;
+        processedBy = actor;
+        processedAt = decidedAt;
+    }
 
     @PrePersist
     void onCreate() { if (requestedAt == null) requestedAt = Instant.now(); }

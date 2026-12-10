@@ -11,6 +11,8 @@ import br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepository;
 import br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatus;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
@@ -61,6 +63,13 @@ class StudyIndicatorsServiceTest {
         };
     }
 
+    private void stubParticipation(UUID studyId, long total, long withdrawn) {
+        var counts = mock(IncludedParticipantRepository.ParticipationCounts.class);
+        when(counts.getTotal()).thenReturn(total);
+        when(counts.getWithdrawn()).thenReturn(withdrawn);
+        when(participantRepository.countParticipationByStudyId(studyId)).thenReturn(counts);
+    }
+
     @Test
     void returnsZeroedIndicatorsWhenStudyHasNoRecords() {
         UUID studyId = UUID.randomUUID();
@@ -71,8 +80,7 @@ class StudyIndicatorsServiceTest {
 
         when(studyRepository.findById(studyId)).thenReturn(Optional.of(study));
         when(candidateRepository.countByStudyIdGroupByStatus(studyId)).thenReturn(List.of());
-        when(participantRepository.countActiveByStudyId(studyId)).thenReturn(0L);
-        when(participantRepository.countWithdrawnByStudyId(studyId)).thenReturn(0L);
+        stubParticipation(studyId, 0, 0);
         when(scheduledVisitRepository.countByStudyIdGroupByStatus(studyId)).thenReturn(List.of());
 
         StudyIndicatorsResponse response = service().getIndicators(studyId, auth);
@@ -82,7 +90,9 @@ class StudyIndicatorsServiceTest {
         assertThat(response.candidates().total()).isZero();
         assertThat(response.candidates().byStatus()).containsEntry(CandidateStatus.CADASTRADO, 0L);
         assertThat(response.participants().limit()).isEqualTo(20);
+        assertThat(response.participants().totalIncluded()).isZero();
         assertThat(response.participants().active()).isZero();
+        assertThat(response.participants().withdrawn()).isZero();
         assertThat(response.participants().remainingSlots()).isEqualTo(20);
         assertThat(response.participants().occupancyRate()).isZero();
         assertThat(response.visits().total()).isZero();
@@ -101,8 +111,7 @@ class StudyIndicatorsServiceTest {
         when(candidateRepository.countByStudyIdGroupByStatus(studyId)).thenReturn(List.of(
                 candidateCount(CandidateStatus.CADASTRADO, 12L)
         ));
-        when(participantRepository.countActiveByStudyId(studyId)).thenReturn(4L);
-        when(participantRepository.countWithdrawnByStudyId(studyId)).thenReturn(1L);
+        stubParticipation(studyId, 5, 1);
         when(scheduledVisitRepository.countByStudyIdGroupByStatus(studyId)).thenReturn(List.of(
                 visitCount(ScheduledVisitStatus.REALIZADA, 3L),
                 visitCount(ScheduledVisitStatus.AUSENTE, 1L),
@@ -117,8 +126,8 @@ class StudyIndicatorsServiceTest {
         assertThat(response.participants().totalIncluded()).isEqualTo(5L);
         assertThat(response.participants().active()).isEqualTo(4L);
         assertThat(response.participants().withdrawn()).isEqualTo(1L);
-        assertThat(response.participants().remainingSlots()).isEqualTo(6);
-        assertThat(response.participants().occupancyRate()).isEqualTo(40.0);
+        assertThat(response.participants().remainingSlots()).isEqualTo(5);
+        assertThat(response.participants().occupancyRate()).isEqualTo(50.0);
 
         assertThat(response.visits().total()).isEqualTo(7L);
         assertThat(response.visits().completed()).isEqualTo(3L);
@@ -127,6 +136,24 @@ class StudyIndicatorsServiceTest {
         assertThat(response.visits().cancelled()).isEqualTo(1L);
         // 3 realizadas / (3 realizadas + 1 ausente) = 75.0%
         assertThat(response.visits().attendanceRate()).isEqualTo(75.0);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"4, 0, 6, 40.0", "10, 0, 0, 100.0", "10, 2, 0, 100.0", "12, 2, 0, 120.0"})
+    void derivesCapacityFromAllInclusions(long included, long withdrawn, long slots, double rate) {
+        UUID studyId = UUID.randomUUID();
+        Study study = new Study();
+        study.setParticipantLimit(10);
+        when(studyRepository.findById(studyId)).thenReturn(Optional.of(study));
+        stubParticipation(studyId, included, withdrawn);
+
+        var indicators = service().getIndicators(studyId, mock(Authentication.class)).participants();
+
+        assertThat(indicators.totalIncluded()).isEqualTo(included);
+        assertThat(indicators.active()).isEqualTo(included - withdrawn);
+        assertThat(indicators.withdrawn()).isEqualTo(withdrawn);
+        assertThat(indicators.remainingSlots()).isEqualTo(slots);
+        assertThat(indicators.occupancyRate()).isEqualTo(rate);
     }
 
     @Test

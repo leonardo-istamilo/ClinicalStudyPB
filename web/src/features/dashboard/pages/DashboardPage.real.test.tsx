@@ -32,7 +32,7 @@ const indicators: StudyIndicators = {
   studyId: "s1",
   generatedAt: "2026-12-10T15:30:00Z",
   candidates: { total: 10, byStatus: { CADASTRADO: 10 } },
-  participants: { limit: 40, totalIncluded: 6, active: 5, withdrawn: 1, remainingSlots: 35, occupancyRate: 12.5 },
+  participants: { limit: 40, totalIncluded: 6, active: 5, withdrawn: 1, remainingSlots: 34, occupancyRate: 15 },
   visits: {
     total: 12, scheduled: 3, completed: 6, absent: 2, cancelled: 1, attendanceRate: 75,
     byStatus: { AGENDADA: 3, REALIZADA: 6, AUSENTE: 2, CANCELADA: 1 },
@@ -135,7 +135,7 @@ describe("DashboardPage — sessão real (RF21 / #4193)", () => {
 
     const included = screen.getByRole("group", { name: "Participantes incluídos" });
     expect(within(included).getByText("6")).toBeInTheDocument();
-    expect(within(included).getByText("5 ativos · 1 retirados")).toBeInTheDocument();
+    expect(within(included).getByText("5 ativos · 1 retirado")).toBeInTheDocument();
 
     const completed = screen.getByRole("group", { name: "Visitas realizadas" });
     expect(within(completed).getByText("6")).toBeInTheDocument();
@@ -145,12 +145,12 @@ describe("DashboardPage — sessão real (RF21 / #4193)", () => {
     expect(within(pending).getByText("3")).toBeInTheDocument();
 
     const occupancy = screen.getByRole("region", { name: "Ocupação das vagas" });
-    expect(within(occupancy).getByText("5 de 40 vagas ocupadas")).toBeInTheDocument();
-    expect(within(occupancy).getByText("12,5%")).toBeInTheDocument();
-    expect(within(occupancy).getByText("Restam 35 vagas")).toBeInTheDocument();
+    expect(within(occupancy).getByText("6 de 40 vagas ocupadas")).toBeInTheDocument();
+    expect(within(occupancy).getByText("15%")).toBeInTheDocument();
+    expect(within(occupancy).getByText("Restam 34 vagas")).toBeInTheDocument();
     expect(within(occupancy).getByRole("progressbar", { name: "Ocupação das vagas" })).toHaveAttribute(
       "aria-valuenow",
-      "13",
+      "15",
     );
 
     const visits = screen.getByRole("region", { name: "Visitas por situação" });
@@ -173,6 +173,40 @@ describe("DashboardPage — sessão real (RF21 / #4193)", () => {
     setup("PESQUISADOR", "/dashboard?studyId=s1");
     expect(await screen.findByRole("group", { name: "Candidatos cadastrados" })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: /Estudo/ })).toHaveValue("s1");
+  });
+
+  it("carrega a última página antes de validar o estudo da URL", async () => {
+    const firstPage = Array.from({ length: 100 }, (_, index) => ({
+      ...studyA, id: `primeiro-${index}`, title: `Estudo ${index}`,
+    }));
+    const fetchMock = vi.fn<typeof fetch>((input) => {
+      if (String(input).includes("page=0&size=100")) {
+        return Promise.resolve(json({ ...studiesPage(firstPage), totalPages: 2, totalElements: 101 }));
+      }
+      if (String(input).includes("page=1&size=100")) {
+        return Promise.resolve(json({ ...studiesPage([studyA]), page: 1, totalPages: 2, totalElements: 101 }));
+      }
+      if (isIndicators(input)) return Promise.resolve(json(indicators));
+      return Promise.reject(new Error(`Unexpected request: ${String(input)}`));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    setup("COORDENADOR", "/dashboard?studyId=s1");
+
+    expect(await screen.findByRole("group", { name: "Candidatos cadastrados" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: /Estudo/ })).toHaveValue("s1");
+    expect(fetchMock.mock.calls.filter(([input]) => isStudies(input))).toHaveLength(2);
+  });
+
+  it("exibe lotação completa mesmo quando parte dos incluídos foi retirada", async () => {
+    stubApi({ body: { ...indicators, participants: {
+      limit: 6, totalIncluded: 6, active: 5, withdrawn: 1, remainingSlots: 0, occupancyRate: 100,
+    } } });
+    setup("COORDENADOR", "/dashboard?studyId=s1");
+
+    const occupancy = await screen.findByRole("region", { name: "Ocupação das vagas" });
+    expect(within(occupancy).getByText("6 de 6 vagas ocupadas")).toBeInTheDocument();
+    expect(within(occupancy).getByText("100%")).toBeInTheDocument();
+    expect(within(occupancy).getByText("Restam 0 vagas")).toBeInTheDocument();
   });
 
   it("trocar de estudo consulta os indicadores do novo estudo", async () => {

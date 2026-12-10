@@ -57,13 +57,15 @@ describe("isEmptyIndicators", () => {
 });
 
 describe("buildDemoIndicators", () => {
-  const demo = buildDemoIndicators("s1", "2026-12-10T12:00:00Z");
+  const demo = buildDemoIndicators("s1", 120, "2026-12-10T12:00:00Z");
 
   it("tem números coerentes entre si", () => {
     const { candidates, participants, visits } = demo;
     expect(Object.values(candidates.byStatus).reduce((sum, value) => sum + value, 0)).toBe(candidates.total);
     expect(participants.active + participants.withdrawn).toBe(participants.totalIncluded);
-    expect(participants.remainingSlots).toBe(participants.limit - participants.active);
+    expect(participants.limit).toBe(120);
+    expect(participants.remainingSlots).toBe(participants.limit - participants.totalIncluded);
+    expect(participants.occupancyRate).toBe(100 * participants.totalIncluded / participants.limit);
     expect(visits.scheduled + visits.completed + visits.absent + visits.cancelled).toBe(visits.total);
     expect(visits.byStatus.REALIZADA).toBe(visits.completed);
     expect(visits.byStatus.AGENDADA).toBe(visits.scheduled);

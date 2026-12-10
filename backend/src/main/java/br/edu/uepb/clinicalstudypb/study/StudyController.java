@@ -44,7 +44,7 @@ public class StudyController {
     @PreAuthorize("hasAnyRole('ADMIN','PESQUISADOR','COORDENADOR')")
     @Operation(summary = "Listar estudos (paginado)")
     public PageResponse<StudyResponse> list(
-            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+            @PageableDefault(size = 20, sort = {"createdAt", "id"}, direction = Sort.Direction.DESC) Pageable pageable) {
         return studyService.list(pageable);
     }
 

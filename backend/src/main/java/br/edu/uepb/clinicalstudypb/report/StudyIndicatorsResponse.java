@@ -23,10 +23,13 @@ public record StudyIndicatorsResponse(
 
     public record ParticipantIndicators(
             int limit,
+            @Schema(description = "Total de inclusões registradas, incluindo participantes retirados.")
             long totalIncluded,
             long active,
             long withdrawn,
+            @Schema(description = "Limite menos inclusões registradas, com mínimo de zero.")
             long remainingSlots,
+            @Schema(description = "Percentual do limite ocupado por todas as inclusões registradas.")
             double occupancyRate) {
     }
 

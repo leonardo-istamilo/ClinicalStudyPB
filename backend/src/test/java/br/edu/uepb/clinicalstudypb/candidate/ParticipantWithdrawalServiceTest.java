@@ -43,6 +43,7 @@ class ParticipantWithdrawalServiceTest {
     private static final Instant NOW = Instant.parse("2026-11-20T15:00:00Z");
 
     @Mock IncludedParticipantRepository participantRepository;
+    @Mock ParticipantWithdrawalRequestRepository requestRepository;
     @Mock ScheduledVisitRepository visitRepository;
     @Mock VisitStatusHistoryRepository historyRepository;
     @Mock UserRepository userRepository;
@@ -54,7 +55,7 @@ class ParticipantWithdrawalServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new ParticipantWithdrawalService(participantRepository, visitRepository, historyRepository,
+        service = new ParticipantWithdrawalService(participantRepository, requestRepository, visitRepository, historyRepository,
                 userRepository, Clock.fixed(NOW, ZoneOffset.UTC));
         study = new Study();
         study.setId(UUID.randomUUID());
@@ -62,6 +63,25 @@ class ParticipantWithdrawalServiceTest {
         participant.setId(UUID.randomUUID());
         participant.setStudy(study);
         coordinator = TestData.user(Role.COORDENADOR, true);
+    }
+
+    @Test
+    void fulfillsPendingRequestWithTheDirectWithdrawalAudit() {
+        stubParticipantForUpdate();
+        stubActor();
+        ParticipantWithdrawalRequest pending = new ParticipantWithdrawalRequest();
+        pending.setReason("Justificativa original");
+        when(requestRepository.findByParticipantIdAndStatus(participant.getId(), WithdrawalRequestStatus.PENDENTE))
+                .thenReturn(Optional.of(pending));
+
+        service.withdraw(study.getId(), participant.getId(), new WithdrawalRequest("Registro direto"),
+                coordinator.getEmail());
+
+        assertThat(pending.getStatus()).isEqualTo(WithdrawalRequestStatus.EFETIVADA);
+        assertThat(pending.getProcessedAt()).isEqualTo(NOW);
+        assertThat(pending.getProcessedBy()).isSameAs(coordinator);
+        assertThat(pending.getReason()).isEqualTo("Justificativa original");
+        assertThat(participant.getWithdrawalReason()).isEqualTo("Registro direto");
     }
 
     private void stubParticipantForUpdate() {

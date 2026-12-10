@@ -14,7 +14,7 @@ export type ParticipantIndicators = {
   active: number;
   withdrawn: number;
   remainingSlots: number;
-  occupancyRate: number; // percentual (0 a 100) de vagas ocupadas por participantes ativos
+  occupancyRate: number; // percentual do limite ocupado pelo total de inclusões
 };
 
 export type VisitIndicators = {
