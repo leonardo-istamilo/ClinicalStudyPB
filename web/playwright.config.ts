@@ -18,6 +18,8 @@ export default defineConfig({
   ],
   use: {
     baseURL: webURL,
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
     ...(process.env.E2E_CHROMIUM_CHANNEL ? { channel: process.env.E2E_CHROMIUM_CHANNEL } : {}),
     locale: "pt-BR",
     timezoneId: "America/Sao_Paulo",

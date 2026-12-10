@@ -217,7 +217,7 @@ test("#4189 — participante solicita e coordenação decide pela web", async ({
   await testInfo.attach("rf19-decisoes-web", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
 });
 
-test("#4199 — solicitação pendente, efetivação web e histórico preservado", async ({ page, request, scenario }, testInfo) => {
+test("#4199 — rejeição, reenvio, efetivação web e histórico preservado", async ({ page, request, scenario }, testInfo) => {
   if (androidEnabled) test.setTimeout(540_000);
   const { db, studyId, participantId, plannedVisitId } = scenario;
   const historicPlan = randomUUID();
@@ -259,11 +259,11 @@ test("#4199 — solicitação pendente, efetivação web e histórico preservado
     ? await request.get(`${url}/me`, { headers: participant })
     : await request.post(url, { headers: participant, data });
   expect(created.status()).toBe(androidEnabled ? 200 : 201);
-  const pendingRequest = await created.json();
+  let pendingRequest = await created.json();
   expect(pendingRequest.status).toBe("PENDENTE");
   expect(await snapshot()).toEqual(initial);
   expect((await request.post(url, { headers: participant, data })).status()).toBe(409);
-  const process = `${apiURL}/api/studies/${studyId}/withdrawal-requests/${pendingRequest.id}/process`;
+  let process = `${apiURL}/api/studies/${studyId}/withdrawal-requests/${pendingRequest.id}/process`;
   const decision = { decision: "APROVAR" };
   expect((await request.patch(process, { headers: researcher, data: decision })).status()).toBe(403);
   expect((await request.patch(process, { headers: participant, data: decision })).status()).toBe(403);
@@ -276,6 +276,35 @@ test("#4199 — solicitação pendente, efetivação web e histórico preservado
   await testInfo.attach("rf20-pendente", { body: await row.screenshot(), contentType: "image/png" });
   await processButton.click();
   const dialog = page.getByRole("dialog");
+  await dialog.getByRole("radio", { name: "Rejeitar solicitação" }).check();
+  await dialog.getByRole("checkbox").check();
+  const rejectedResponse = page.waitForResponse((response) => response.url() === process && response.request().method() === "PATCH");
+  await dialog.getByRole("button", { name: "Confirmar decisão" }).click();
+  expect((await rejectedResponse).status()).toBe(200);
+  await expect(row.getByText("Solicitação rejeitada", { exact: true })).toBeVisible();
+  expect(await snapshot()).toEqual(initial);
+  const rejectedId = pendingRequest.id;
+  if (androidEnabled) await runAndroid(testInfo, "rf20-rejeicao-reenvio", [
+    { action: "logout" }, signIn,
+    { action: "check", name: "01-rejeitada-com-reenvio", visible: ["Solicitação de retirada rejeitada.", `withdrawal-open-${studyId}`], scroll: true },
+    { action: "tap", target: `withdrawal-open-${studyId}`, scroll: true },
+    { action: "tap", target: `withdrawal-submit-${studyId}` },
+    { action: "check", name: "02-nova-pendencia", visible: ["Solicitação de retirada pendente de análise."], absent: ["Participação encerrada"], scroll: true },
+  ]);
+  const resubmitted = androidEnabled
+    ? await request.get(`${url}/me`, { headers: participant })
+    : await request.post(url, { headers: participant, data });
+  expect(resubmitted.status()).toBe(androidEnabled ? 200 : 201);
+  pendingRequest = await resubmitted.json();
+  expect(pendingRequest).toMatchObject({ status: "PENDENTE" });
+  expect(pendingRequest.id).not.toBe(rejectedId);
+  expect(await snapshot()).toEqual(initial);
+  expect((await request.post(url, { headers: participant, data })).status()).toBe(409);
+  process = `${apiURL}/api/studies/${studyId}/withdrawal-requests/${pendingRequest.id}/process`;
+  await page.reload();
+  await login(page, scenario.coordinatorEmail, scenario.password);
+  await expect(processButton).toBeVisible();
+  await processButton.click();
   await dialog.getByRole("radio", { name: "Efetivar retirada" }).check();
   await dialog.getByRole("checkbox").check();
   const processed = page.waitForResponse((response) => response.url() === process && response.request().method() === "PATCH");
@@ -289,6 +318,8 @@ test("#4199 — solicitação pendente, efetivação web e histórico preservado
   const mine = await request.get(`${url}/me`, { headers: participant });
   expect(mine.status()).toBe(200);
   expect(await mine.json()).toMatchObject({ id: pendingRequest.id, status: "EFETIVADA" });
+  const history = await db.query("select id, status from participant_withdrawal_requests where included_participant_id = $1 order by requested_at", [participantId]);
+  expect(history.rows).toEqual([{ id: rejectedId, status: "REJEITADA" }, { id: pendingRequest.id, status: "EFETIVADA" }]);
   const final = await snapshot();
   expect(final).toEqual({
     inclusion: { withdrawn_at: expect.any(Date), withdrawn_by_id: scenario.coordinatorId },
