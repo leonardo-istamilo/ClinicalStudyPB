@@ -14,6 +14,10 @@ A [Release 1](../../releases/release1/README.md) abrange Sprint 1 (13–26/10/20
 
 As pendências 3602, 3640 e 3705 foram **executadas na Sprint 3**, embora o diretório original se chame `sprint2-pendencias-2026-11-12`. Os registros complementares da Release 1 sem atribuição explícita de sprint de execução ficam no registro de rodadas, com essa coluna vazia. Aprovações posteriores não foram copiadas retroativamente para sprints anteriores.
 
+## Errata de evidência R21
+
+O relatório R21 menciona `web/painel-api-real.png`, que está ausente do acervo versionado. O próprio README integra a lista de 213 arquivos com hash no manifesto R21 e foi preservado. O [JUnit original](r2-final/e2e-web.xml) e o [log original](r2-final/logs/e2e-web-final.log) comprovam o cenário executado. A [validação complementar](../../releases/release2/evidencias/revisao/README.md) aponta novas capturas com dados e vazio, geradas sobre `df52bae`.
+
 ## Matriz histórica
 
 A rodada [R16] foi executada na **Sprint 4 (24/11 a 07/12/2026)**, conforme o [cronograma da Release 2](../../releases/release2/README.md). O nome da branch `feature/mobile-sprint3` não altera a sprint da execução.
@@ -233,7 +237,7 @@ JWT, usuários persistidos e PostgreSQL reais em `StudyPermissionsHttpTest` [R15
 | E2E-3871-02 | Rotas profissionais bloqueiam ADMIN conforme matriz | | | Aprovado [R15] | Aprovado [R16] |
 | E2E-3871-03 | Rotas profissionais bloqueiam PARTICIPANTE conforme matriz | | | Aprovado [R15] | Aprovado [R16] |
 
-### Mobile integrado à API — PR 89
+### Mobile integrado à API — PR 89 (R16–R17)
 
 Rodada [R16]: testes Jest com rede simulada e exercício no Expo Web com API/PostgreSQL reais. A geração de bundles Android/iOS foi aprovada; execução em dispositivo nativo permanece pendente.
 
@@ -251,7 +255,7 @@ Rodada [R16]: testes Jest com rede simulada e exercício no Expo Web com API/Pos
 | MOB-89-10 | Bundles Android, iOS e Web | | | | Aprovado [R16]; revalidado [R17] |
 | MOB-89-11 | Execução nativa e SecureStore em dispositivo | | | | Pendente: sem dispositivo/emulador conectado [R16]; pendência mantida [R17] |
 
-### Release 2 — fechamento técnico e Android físico
+### Release 2 — fechamento técnico e Android físico (R18–R20)
 
 | Task | Cenário | Resultado Sprint 4 |
 |---|---|---|
@@ -283,8 +287,8 @@ Cada ID abaixo identifica uma campanha documentada; os relatórios vinculados pr
 
 | Rodada | Data | Sprint de execução documentada | Resultado registrado e alcance | Fonte |
 |---|---|---|---|---|
-| R01 | 09/11/2026 | 2 | Backend: 241/241 aprovados, zero falhas/ignorados; Maven verify e gate aprovados. Commit `8111941`. | [README principal, seção 6][R01] |
-| R02 | 09/11/2026 | 2 | Web: 208 Vitest + 59 Node = 267 aprovados; lint/build aprovados; respostas simuladas. | [README web, seção 8][R02] |
+| R01 | 09/11/2026 | 2 | Backend: 241/241 aprovados, zero falhas/ignorados; Maven verify e gate aprovados. Commit `8111941`. | [README principal de 09/11][R01] |
+| R02 | 09/11/2026 | 2 | Web: 208 Vitest + 59 Node = 267 aprovados; lint/build aprovados; respostas simuladas. | [README web de 09/11][R02] |
 | R03 | 10/11/2026 | | Backend: 241 aprovados; gate agregado aprovado, mas recorte de oito serviços em 79,04%, abaixo da referência de 80%. Commit `ea5bb2d`. Complemento posterior ao encerramento das Sprints 1/2. | [Relatório][R03] e [execução](../../releases/release1/evidencias/testes-leonardo/execucao.md) |
 | R04 | 10/11/2026 | | Web no merge `dd659cd`: 211 Vitest + 59 Node = 270 aprovados; lint/build aprovados. Não confundir com os 267 de 09/11. | [Release 1, seção 5][R04] |
 | R05 | Não individualizada | | Mobile: 21 aprovados em 4 suítes após tentativa com 3 timeouts; lint reprovado por configuração ESLint. Seis cenários manuais de login Expo Web aprovados, com mocks. Sem data/sprint segura para cada execução. | [Release 1, seções 5 e 7.6][R05] |
@@ -334,8 +338,8 @@ A rodada [R16] acrescenta o relatório, logs, capturas, JUnit e cobertura da rev
 
 O arquivamento da R16 foi documental. A R17 registra a reexecução mobile e o exercício com API real após as correções, sem reexecutar as suítes backend/web. Os resultados pertencem às versões e ambientes das fontes. Mobile demonstrativo, testes com mocks, HTTP com banco e E2E foram mantidos distintos. As reprovações conhecidas foram preservadas com sua revalidação quando documentada.
 
-[R01]: ../../README.md#6-testes-e-cobertura
-[R02]: ../../web/README.md#8-comandos-e-testes
+[R01]: https://github.com/leonardo-istamilo/ClinicalStudyPB/blob/0a2b2b7618b0bf21108d2916f0e693243c450504/README.md#6-testes-e-cobertura
+[R02]: https://github.com/leonardo-istamilo/ClinicalStudyPB/blob/35045f081cb75d405bf84d311fbcbcb225c8754c/web/README.md#8-comandos-e-testes
 [R03]: ../../releases/release1/evidencias/testes-leonardo/README.md
 [R04]: ../../releases/release1/README.md#5-testes-e-cobertura
 [R05]: ../../releases/release1/README.md#76-contribuição-mobile-de-joaquim-e-rastreabilidade-das-tasks

@@ -1,5 +1,7 @@
 # Testes das contribuicoes de Leonardo — roteiro
 
+Roteiro histórico dos relatórios da Release 1. Para a regressão atual com PostgreSQL, consulte o [guia do backend](../backend/README.md#testes-e-cobertura) e a [rodada R21](qa/r2-final/README.md).
+
 O relatorio usa os testes existentes dos modulos em que Leonardo trabalhou. O texto descreve o que foi verificado, sem atribuir autoria exclusiva de arquivos compartilhados e sem apresentar validacoes pendentes como concluidas.
 
 Complemento de 11/11/2026: foram adicionados nove testes de atividades previstas. A nova suite passou com 250 testes e o mesmo recorte de oito servicos atingiu 92,44%. Consulte o [relatorio complementar](../releases/release1/evidencias/testes-leonardo-20261111/README.md) e o [registro com o log e a identificacao das fontes](../releases/release1/evidencias/testes-leonardo-20261111/execucao.md). O relatorio original de 10/11 foi preservado.
@@ -54,4 +56,4 @@ Use uma pasta nova por execucao para nao misturar evidencias. Confirme o resulta
 | RF10 — #3628/#3631 | Consentimento, duplicidade e estados invalidos | 00d59de, 6c912b6 |
 | RF11 — #3635/#3636/#3637 | Inclusao valida; bloqueios por elegibilidade, consentimento, duplicidade e lotacao | b48ae7e, a27c503, e0ddf9d |
 
-O teste concorrente real de RF11 continua pendente; nao marcar #3640 como concluida com base nesta suite.
+O teste concorrente real de RF11 estava pendente no recorte deste roteiro. A Task #3640 foi exercitada posteriormente na [R07](qa/sprint2-pendencias-2026-11-12/README.md) e a concorrência pela última vaga voltou a ser exercitada na [R21](qa/r2-final/README.md).
