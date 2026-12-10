@@ -13,6 +13,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -20,6 +22,9 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
@@ -32,6 +37,8 @@ class ParticipantWithdrawalHttpPersistenceTest extends VisitQaDatabaseSupport {
     private static final String URL = "/api/studies/{study}/included-participants/{participant}/withdrawal";
     private static final String VISITS = "/api/studies/{study}/scheduled-visits";
     private static final String HISTORY = "/api/studies/{study}/included-participants/{participant}/history";
+    private static final String OWN_REQUESTS = "/api/participant/studies/{study}/withdrawal-requests";
+    private static final String STAFF_REQUESTS = "/api/studies/{study}/withdrawal-requests";
 
     private JsonNode withdraw(UUID study, UUID participant, User coordinator, String reason) throws Exception {
         return json.readTree(mvc.perform(post(URL, study, participant).header("Authorization", bearer(coordinator))
@@ -133,6 +140,116 @@ class ParticipantWithdrawalHttpPersistenceTest extends VisitQaDatabaseSupport {
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.message").value("O participante já foi retirado do estudo"));
         assertThat(withdrawalRow(participant.getId())).isEqualTo(before);
         assertThat(jdbc.queryForList("select * from visit_status_history where scheduled_visit_id = ?", pending.getId())).isEqualTo(audits);
+    }
+
+    @Test
+    void createsNewRequestAfterRejectionAndFulfillsItOnDirectWithdrawal() throws Exception {
+        var researcher = user(Role.PESQUISADOR);
+        var study = study(researcher);
+        var studyId = study.getId();
+        var coordinator = member(study, Role.COORDENADOR);
+        var participant = participant(study);
+        var participantUser = linkParticipantAccount(participant);
+        var pendingVisit = visit(study, participant, 1, ScheduledVisitStatus.AGENDADA, "2030-01-01T10:00:00Z");
+        var first = createRequest(studyId, participantUser, "Primeiro pedido fictício", 201);
+        var firstId = first.get("id").asText();
+        createRequest(studyId, participantUser, "Pedido duplicado", 409);
+
+        mvc.perform(get(OWN_REQUESTS + "/me", studyId).header("Authorization", bearer(user(Role.PARTICIPANTE))))
+                .andExpect(status().isNotFound());
+        mvc.perform(decision(studyId, firstId, researcher, "REJEITAR")).andExpect(status().isForbidden());
+        mvc.perform(decision(studyId, firstId, user(Role.COORDENADOR), "REJEITAR")).andExpect(status().isForbidden());
+        mvc.perform(decision(studyId, firstId, coordinator, "REJEITAR")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("REJEITADA"));
+        mvc.perform(get(OWN_REQUESTS + "/me", studyId).header("Authorization", bearer(participantUser)))
+                .andExpect(jsonPath("$.status").value("REJEITADA"));
+        assertThat(withdrawalRow(participant.getId()).getFirst().get("withdrawn_at")).isNull();
+
+        var second = createRequest(studyId, participantUser, "Segundo pedido fictício", 201);
+        var secondId = second.get("id").asText();
+        assertThat(secondId).isNotEqualTo(firstId);
+        mvc.perform(get(OWN_REQUESTS + "/me", studyId).header("Authorization", bearer(participantUser)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.id").value(secondId))
+                .andExpect(jsonPath("$.status").value("PENDENTE"));
+
+        var withdrawal = withdraw(studyId, participant.getId(), coordinator, "Registro direto");
+        assertThat(withdrawal.get("cancelledVisits").asInt()).isEqualTo(1);
+        var storedWithdrawal = mvc.perform(get(URL, studyId, participant.getId()).header("Authorization", bearer(coordinator)))
+                .andExpect(status().isOk()).andReturn();
+        var withdrawnAt = json.readTree(storedWithdrawal.getResponse().getContentAsByteArray()).get("withdrawnAt").asText();
+        mvc.perform(get(OWN_REQUESTS + "/me", studyId).header("Authorization", bearer(participantUser)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.id").value(secondId))
+                .andExpect(jsonPath("$.status").value("EFETIVADA"))
+                .andExpect(jsonPath("$.processedAt").value(withdrawnAt))
+                .andExpect(jsonPath("$.processedById").value(coordinator.getId().toString()))
+                .andExpect(jsonPath("$.reason").value("Segundo pedido fictício"));
+        mvc.perform(get(STAFF_REQUESTS, studyId).header("Authorization", bearer(coordinator)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(secondId)).andExpect(jsonPath("$[0].status").value("EFETIVADA"))
+                .andExpect(jsonPath("$[1].id").value(firstId)).andExpect(jsonPath("$[1].status").value("REJEITADA"))
+                .andExpect(jsonPath("$[1].reason").value("Primeiro pedido fictício"));
+        assertThat(jdbc.queryForObject("select status from scheduled_visits where id = ?", String.class, pendingVisit.getId()))
+                .isEqualTo("CANCELADA");
+        mvc.perform(decision(studyId, secondId, coordinator, "APROVAR")).andExpect(status().isConflict());
+        createRequest(studyId, participantUser, "Depois da retirada", 409);
+    }
+
+    @Test
+    void simultaneousRequestsAndConcurrentWithdrawalAndApprovalEachApplyOnlyOnce() throws Exception {
+        var study = study(user(Role.PESQUISADOR));
+        var studyId = study.getId();
+        var coordinator = member(study, Role.COORDENADOR);
+        var participant = participant(study);
+        var participantUser = linkParticipantAccount(participant);
+        var pendingVisit = visit(study, participant, 1, ScheduledVisitStatus.AGENDADA, "2030-01-01T10:00:00Z");
+
+        var requests = race(post(OWN_REQUESTS, studyId).header("Authorization", bearer(participantUser)),
+                post(OWN_REQUESTS, studyId).header("Authorization", bearer(participantUser)));
+        assertThat(requests).extracting(result -> result.getResponse().getStatus()).containsExactlyInAnyOrder(201, 409);
+        var id = requests.stream().filter(result -> result.getResponse().getStatus() == 201).findFirst().orElseThrow();
+        String requestId = json.readTree(id.getResponse().getContentAsByteArray()).get("id").asText();
+
+        var withdrawals = race(post(URL, studyId, participant.getId()).header("Authorization", bearer(coordinator)),
+                decision(studyId, requestId, coordinator, "APROVAR"));
+        var codes = withdrawals.stream().map(result -> result.getResponse().getStatus()).toList();
+        assertThat(List.of(List.of(201, 409), List.of(409, 200))).contains(codes);
+        assertThat(withdrawalRow(participant.getId()).getFirst().get("withdrawn_at")).isNotNull();
+        mvc.perform(get(STAFF_REQUESTS, studyId).header("Authorization", bearer(coordinator)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].status").value("EFETIVADA"));
+        assertThat(jdbc.queryForObject("select count(*) from visit_status_history where scheduled_visit_id = ? and new_status = 'CANCELADA'",
+                Integer.class, pendingVisit.getId())).isEqualTo(1);
+    }
+
+    private User linkParticipantAccount(IncludedParticipant participant) {
+        User account = user(Role.PARTICIPANTE);
+        jdbc.update("update included_participants set user_id = ? where id = ?", account.getId(), participant.getId());
+        return account;
+    }
+
+    private JsonNode createRequest(UUID studyId, User user, String reason, int expectedStatus) throws Exception {
+        var result = mvc.perform(post(OWN_REQUESTS, studyId).header("Authorization", bearer(user))
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(Map.of("reason", reason))))
+                .andExpect(status().is(expectedStatus)).andReturn();
+        return json.readTree(result.getResponse().getContentAsByteArray());
+    }
+
+    private MockHttpServletRequestBuilder decision(UUID studyId, String requestId, User actor, String decision)
+            throws Exception {
+        return patch(STAFF_REQUESTS + "/{id}/process", studyId, requestId).header("Authorization", bearer(actor))
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(Map.of("decision", decision)));
+    }
+
+    private List<MvcResult> race(MockHttpServletRequestBuilder first, MockHttpServletRequestBuilder second) throws Exception {
+        var start = new CountDownLatch(2);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var outcomes = List.of(first, second).stream().map(request -> executor.submit(() -> {
+                start.countDown();
+                if (!start.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("Requisições não iniciadas");
+                return mvc.perform(request).andReturn();
+            })).toList();
+            return List.of(outcomes.getFirst().get(20, TimeUnit.SECONDS), outcomes.getLast().get(20, TimeUnit.SECONDS));
+        }
     }
 
     @Test

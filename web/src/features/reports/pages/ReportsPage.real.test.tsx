@@ -242,6 +242,31 @@ describe("ReportsPage — sessão real (RF22 / #4200)", () => {
     expect(screen.queryByText("Nenhum estudo disponível.")).not.toBeInTheDocument();
   });
 
+  it("permite repetir a paginação se a segunda página falhar", async () => {
+    let secondPageCalls = 0;
+    const fetchMock = vi.fn<typeof fetch>((input) => {
+      if (String(input).includes("page=0&size=100")) {
+        return Promise.resolve(json({ ...studiesPage([{ ...studyA, id: "s2", title: "Estudo B" }]), totalPages: 2 }));
+      }
+      if (String(input).includes("page=1&size=100")) {
+        return Promise.resolve(++secondPageCalls === 1 ? json({}, 500)
+          : json({ ...studiesPage([studyA]), page: 1, totalPages: 2 }));
+      }
+      if (isReport(input)) return Promise.resolve(json(report));
+      return Promise.reject(new Error(`Unexpected request: ${String(input)}`));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = setup("COORDENADOR", "/reports?studyId=s1");
+
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(reportCalls(fetchMock)).toHaveLength(0);
+    await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
+
+    expect(await screen.findByRole("region", { name: "Recrutamento e inclusão" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: /Estudo/ })).toHaveValue("s1");
+    expect(secondPageCalls).toBe(2);
+  });
+
   it("sem estudos autorizados, informa que não há estudo disponível", async () => {
     stubApi({ studies: [] });
     setup();

@@ -29,15 +29,18 @@ import java.util.UUID;
 public class ParticipantWithdrawalService {
 
     private final IncludedParticipantRepository participantRepository;
+    private final ParticipantWithdrawalRequestRepository requestRepository;
     private final ScheduledVisitRepository visitRepository;
     private final VisitStatusHistoryRepository historyRepository;
     private final UserRepository userRepository;
     private final Clock clock;
 
     public ParticipantWithdrawalService(IncludedParticipantRepository participantRepository,
+            ParticipantWithdrawalRequestRepository requestRepository,
             ScheduledVisitRepository visitRepository, VisitStatusHistoryRepository historyRepository,
             UserRepository userRepository, Clock clock) {
         this.participantRepository = participantRepository;
+        this.requestRepository = requestRepository;
         this.visitRepository = visitRepository;
         this.historyRepository = historyRepository;
         this.userRepository = userRepository;
@@ -55,6 +58,14 @@ public class ParticipantWithdrawalService {
         User actor = userRepository.findByEmail(registeredByEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário autenticado não encontrado"));
 
+        WithdrawalResponse result = withdrawLockedParticipant(participant, request, actor);
+        requestRepository.findByParticipantIdAndStatus(participantId, WithdrawalRequestStatus.PENDENTE)
+                .ifPresent(pending -> pending.recordDecision(WithdrawalRequestStatus.EFETIVADA, actor, result.withdrawnAt()));
+        return result;
+    }
+
+    // O chamador valida a inclusão ativa e mantém seu bloqueio até concluir a retirada e a decisão.
+    WithdrawalResponse withdrawLockedParticipant(IncludedParticipant participant, WithdrawalRequest request, User actor) {
         Instant now = Instant.now(clock);
         participant.setWithdrawnAt(now);
         participant.setWithdrawnBy(actor);
@@ -62,7 +73,7 @@ public class ParticipantWithdrawalService {
         participantRepository.save(participant);
 
         List<ScheduledVisit> pending = visitRepository.findByParticipantAndStatusForUpdate(
-                participantId, studyId, ScheduledVisitStatus.AGENDADA);
+                participant.getId(), participant.getStudy().getId(), ScheduledVisitStatus.AGENDADA);
         for (ScheduledVisit visit : pending) {
             VisitStatusHistory history = new VisitStatusHistory();
             history.setScheduledVisit(visit);

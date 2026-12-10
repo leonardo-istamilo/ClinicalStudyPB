@@ -399,6 +399,24 @@ describe("StudyParticipantsPage — solicitações de retirada (RF20 / #4194)", 
     });
   });
 
+  it("reconhece a retirada efetivada se o cadastro ainda estiver desatualizado", async () => {
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>((input) => {
+      if (isRequestList(input)) {
+        return Promise.resolve(json([{
+          ...pendingRequest, status: "EFETIVADA", processedAt: "2026-11-26T12:00:00Z", processedById: "u1",
+        }]));
+      }
+      if (String(input).endsWith("/included-participants")) return Promise.resolve(json([active]));
+      return Promise.reject(new Error(`Unexpected request: ${String(input)}`));
+    }));
+    setup("COORDENADOR");
+
+    expect(await screen.findByText("Solicitação efetivada")).toBeInTheDocument();
+    const row = screen.getByText("Maria Fictícia").closest("tr")!;
+    expect(within(row).getByText("Retirado")).toBeInTheDocument();
+    expect(within(row).queryByRole("button", { name: /Registrar retirada/ })).not.toBeInTheDocument();
+  });
+
   it("PESQUISADOR consulta o motivo e não processa", async () => {
     const fetchMock = stubRf20();
     setup("PESQUISADOR");

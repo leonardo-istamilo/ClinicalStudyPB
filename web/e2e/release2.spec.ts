@@ -224,6 +224,7 @@ test("#4199 — solicitação pendente, efetivação web e histórico preservado
   const historic = randomUUID();
   const pending = randomUUID();
   const activity = randomUUID();
+  await db.query("update studies set participant_limit = 1 where id = $1", [studyId]);
   await db.query("insert into planned_visits(id, study_id, name, visit_order, relative_day) values ($1,$2,'Visita anterior fictícia',2,0)",
     [historicPlan, studyId]);
   await db.query(`insert into scheduled_visits(id, study_id, included_participant_id, planned_visit_id, scheduled_at, status)
@@ -307,6 +308,22 @@ test("#4199 — solicitação pendente, efetivação web e histórico preservado
   ]);
   await testInfo.attach("rf20-efetivada", { body: await row.screenshot(), contentType: "image/png" });
   console.log("RF20", JSON.stringify({ initial, requested: pendingRequest.status, final, preservedEvaluations: original.length }));
+
+  await page.getByRole("link", { name: "Painel", exact: true }).click();
+  await page.getByRole("combobox", { name: /Estudo/ }).selectOption(studyId);
+  const occupancy = page.getByRole("region", { name: "Ocupação das vagas" });
+  await expect(occupancy.getByText("1 de 1 vaga ocupada")).toBeVisible();
+  await expect(occupancy.getByText("Restam 0 vagas")).toBeVisible();
+  await expect(occupancy.getByText("100%")).toBeVisible();
+  await expect(occupancy.getByText(/0 ativos · 1 retirado/)).toBeVisible();
+
+  await page.getByRole("link", { name: "Relatórios", exact: true }).click();
+  await page.getByRole("combobox", { name: /Estudo/ }).selectOption(studyId);
+  const participation = page.getByRole("region", { name: "Participação e retiradas" });
+  await expect(participation.getByRole("row", { name: /^Participantes ativos/ })
+    .getByRole("cell", { name: "0", exact: true })).toBeVisible();
+  await expect(participation.getByRole("row", { name: /^Retiradas registradas/ })
+    .getByRole("cell", { name: "1", exact: true })).toBeVisible();
 });
 
 test("#3861 #3866 — isolamento de duas contas, atualização e histórico", async ({ request, scenario }, testInfo) => {

@@ -17,11 +17,13 @@ public interface IncludedParticipantRepository extends JpaRepository<IncludedPar
 
     long countByStudyId(UUID studyId);
 
-    @Query("select count(p) from IncludedParticipant p where p.study.id = :studyId and p.withdrawnAt is null")
-    long countActiveByStudyId(@Param("studyId") UUID studyId);
+    @Query("select count(p) as total, count(p.withdrawnAt) as withdrawn from IncludedParticipant p where p.study.id = :studyId")
+    ParticipationCounts countParticipationByStudyId(@Param("studyId") UUID studyId);
 
-    @Query("select count(p) from IncludedParticipant p where p.study.id = :studyId and p.withdrawnAt is not null")
-    long countWithdrawnByStudyId(@Param("studyId") UUID studyId);
+    interface ParticipationCounts {
+        long getTotal();
+        long getWithdrawn();
+    }
 
     Optional<IncludedParticipant> findByIdAndStudyId(UUID id, UUID studyId);
 

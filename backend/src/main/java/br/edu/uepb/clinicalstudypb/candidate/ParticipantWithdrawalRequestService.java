@@ -40,8 +40,8 @@ public class ParticipantWithdrawalRequestService {
         IncludedParticipant participant = participants.findByStudyIdAndUserIdForUpdate(studyId, user.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Participante não possui vínculo ativo com este estudo"));
         if (participant.isWithdrawn()) throw new ConflictException("Participante já foi retirado do estudo");
-        if (requests.findByParticipantId(participant.getId()).isPresent())
-            throw new ConflictException("Já existe uma solicitação de retirada para este participante");
+        if (requests.findByParticipantIdAndStatus(participant.getId(), WithdrawalRequestStatus.PENDENTE).isPresent())
+            throw new ConflictException("Já existe uma solicitação de retirada pendente para este participante");
         ParticipantWithdrawalRequest request = new ParticipantWithdrawalRequest();
         request.setParticipant(participant);
         request.setRequestedBy(user);
@@ -56,7 +56,7 @@ public class ParticipantWithdrawalRequestService {
         User user = activeUser(email);
         IncludedParticipant participant = participants.findByStudyIdAndUserId(studyId, user.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Participante não possui vínculo com este estudo"));
-        ParticipantWithdrawalRequest request = requests.findByParticipantId(participant.getId())
+        ParticipantWithdrawalRequest request = requests.findFirstByParticipantIdOrderByRequestedAtDescIdDesc(participant.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Solicitação de retirada não encontrada"));
         return ParticipantWithdrawalRequestResponse.from(request, null);
     }
@@ -64,7 +64,7 @@ public class ParticipantWithdrawalRequestService {
     @Transactional(readOnly = true)
     public List<ParticipantWithdrawalRequestResponse> list(UUID studyId, Authentication actor) {
         studyAccess.requireAccess(studyId, actor);
-        return requests.findByParticipantStudyIdOrderByRequestedAtDesc(studyId).stream()
+        return requests.findByParticipantStudyIdOrderByRequestedAtDescIdDesc(studyId).stream()
                 .map(r -> ParticipantWithdrawalRequestResponse.from(r, null)).toList();
     }
 
@@ -73,20 +73,25 @@ public class ParticipantWithdrawalRequestService {
             WithdrawalRequestDecision decision, Authentication actor) {
         studyAccess.requireAccess(studyId, actor);
         User coordinator = activeUser(actor.getName());
-        ParticipantWithdrawalRequest request = requests.findByIdAndStudyIdForUpdate(requestId, studyId)
+        // Criação, decisão e retirada direta são serializadas pelo bloqueio da inclusão.
+        UUID participantId = requests.findParticipantIdByIdAndStudyId(requestId, studyId)
+                .orElseThrow(() -> new ResourceNotFoundException("Solicitação não encontrada neste estudo"));
+        IncludedParticipant participant = participants.findByIdAndStudyIdForUpdate(participantId, studyId)
+                .orElseThrow(() -> new ResourceNotFoundException("Participante não incluído neste estudo"));
+        ParticipantWithdrawalRequest request = requests.findById(requestId)
                 .orElseThrow(() -> new ResourceNotFoundException("Solicitação não encontrada neste estudo"));
         if (request.getStatus() != WithdrawalRequestStatus.PENDENTE)
             throw new ConflictException("Esta solicitação já foi processada");
-        request.setProcessedBy(coordinator);
-        request.setProcessedAt(Instant.now(clock));
+        if (participant.isWithdrawn())
+            throw new ConflictException("O participante já foi retirado do estudo");
         Integer cancelled = null;
         if (decision.decision() == WithdrawalRequestDecision.Decision.APROVAR) {
-            var result = withdrawalService.withdraw(studyId, request.getParticipant().getId(),
-                    new WithdrawalRequest(request.getReason()), actor.getName());
+            var result = withdrawalService.withdrawLockedParticipant(participant,
+                    new WithdrawalRequest(request.getReason()), coordinator);
             cancelled = result.cancelledVisits();
-            request.setStatus(WithdrawalRequestStatus.EFETIVADA);
+            request.recordDecision(WithdrawalRequestStatus.EFETIVADA, coordinator, result.withdrawnAt());
         } else {
-            request.setStatus(WithdrawalRequestStatus.REJEITADA);
+            request.recordDecision(WithdrawalRequestStatus.REJEITADA, coordinator, Instant.now(clock));
         }
         return ParticipantWithdrawalRequestResponse.from(requests.save(request), cancelled);
     }

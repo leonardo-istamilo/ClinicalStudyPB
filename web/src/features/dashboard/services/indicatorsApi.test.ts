@@ -11,8 +11,8 @@ const indicators: StudyIndicators = {
     totalIncluded: 6,
     active: 5,
     withdrawn: 1,
-    remainingSlots: 35,
-    occupancyRate: 12.5,
+    remainingSlots: 34,
+    occupancyRate: 15,
   },
   visits: {
     total: 12,

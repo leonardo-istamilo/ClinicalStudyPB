@@ -96,6 +96,42 @@ class ParticipantInclusionConcurrencyIT {
         assertThat(includedCount()).isEqualTo(3);
     }
 
+    @Test
+    void withdrawalDoesNotReopenCapacityAndBothMonitoringEndpointsAgree() throws Exception {
+        Fixture fixture = fixtures(1, 1, 1);
+        UUID includedId = jdbc.queryForObject("select id from included_participants where study_id = ?", UUID.class, studyId);
+        String studyPath = "/api/studies/" + studyId;
+
+        try (var client = HttpClient.newHttpClient()) {
+            var withdrawal = client.send(request(studyPath + "/included-participants/" + includedId + "/withdrawal", fixture)
+                    .POST(HttpRequest.BodyPublishers.noBody()).build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(withdrawal.statusCode()).isEqualTo(201);
+            var indicators = client.send(request(studyPath + "/indicators", fixture).GET().build(), HttpResponse.BodyHandlers.ofString());
+            var report = client.send(request(studyPath + "/reports/recruitment-follow-up", fixture).GET().build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertThat(indicators.statusCode()).isEqualTo(200);
+            assertThat(report.statusCode()).isEqualTo(200);
+            var participants = json.readTree(indicators.body()).get("participants");
+            var recruitment = json.readTree(report.body()).get("recruitment");
+            assertThat(participants.get("remainingSlots").longValue()).isZero();
+            assertThat(participants.get("occupancyRate").doubleValue()).isEqualTo(100);
+            assertThat(participants.get("totalIncluded").longValue()).isEqualTo(1)
+                    .isEqualTo(recruitment.get("included").longValue());
+            assertThat(participants.get("withdrawn").longValue()).isEqualTo(1)
+                    .isEqualTo(recruitment.get("withdrawn").longValue());
+            assertThat(participants.get("active").longValue()).isZero()
+                    .isEqualTo(recruitment.get("activeParticipants").longValue());
+        }
+
+        assertResponses(race(fixture.candidates(), fixture.token()), 0, "limite de participantes");
+        assertThat(includedCount()).isEqualTo(1);
+    }
+
+    private HttpRequest.Builder request(String path, Fixture fixture) {
+        return HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+                .timeout(Duration.ofSeconds(20)).header("Authorization", "Bearer " + fixture.token());
+    }
+
     private Fixture fixtures(int limit, int alreadyIncluded, int contenders) {
         return transactions.execute(status -> {
             User coordinator = new User();

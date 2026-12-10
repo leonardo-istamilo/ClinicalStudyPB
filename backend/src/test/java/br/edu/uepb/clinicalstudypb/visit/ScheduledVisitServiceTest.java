@@ -25,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -216,6 +217,9 @@ class ScheduledVisitServiceTest {
         assertThat(response.id()).isEqualTo(item.getId());
         assertThat(response.scheduledAt()).isEqualTo(ANOTHER_FUTURE);
         assertThat(response.status()).isEqualTo(ScheduledVisitStatus.AGENDADA);
+        var locks = inOrder(participantRepository, scheduledVisitRepository);
+        locks.verify(participantRepository).findByIdAndStudyIdForUpdate(participant.getId(), study.getId());
+        locks.verify(scheduledVisitRepository).findByIdAndStudyIdForUpdate(item.getId(), study.getId());
     }
 
     @Test
@@ -263,15 +267,18 @@ class ScheduledVisitServiceTest {
     void rejectsUpdateOfUnknownSchedule() {
         UUID studyId = UUID.randomUUID();
         UUID scheduledVisitId = UUID.randomUUID();
+        UUID participantId = UUID.randomUUID();
         when(scheduledVisitRepository.findByIdAndStudyIdForUpdate(scheduledVisitId, studyId))
                 .thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.update(studyId, scheduledVisitId,
-                new ScheduledVisitRequest(UUID.randomUUID(), UUID.randomUUID(), ANOTHER_FUTURE)))
+                new ScheduledVisitRequest(participantId, UUID.randomUUID(), ANOTHER_FUTURE)))
                 .isInstanceOf(ResourceNotFoundException.class)
                 .hasMessage("Agendamento não encontrado");
 
-        verifyNoInteractions(participantRepository, plannedVisitRepository);
+        verify(participantRepository).findByIdAndStudyIdForUpdate(participantId, studyId);
+        verifyNoInteractions(plannedVisitRepository);
+        verify(scheduledVisitRepository, never()).save(any());
     }
 
     @Test

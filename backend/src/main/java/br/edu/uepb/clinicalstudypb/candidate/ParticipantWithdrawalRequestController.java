@@ -19,7 +19,7 @@ public class ParticipantWithdrawalRequestController {
     @PostMapping("/api/participant/studies/{studyId}/withdrawal-requests")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('PARTICIPANTE')")
-    @Operation(summary = "Solicitar retirada voluntária", description = "O participante autenticado solicita sua retirada do estudo ao qual está vinculado.")
+    @Operation(summary = "Solicitar retirada voluntária", description = "O participante ativo pode solicitar sua retirada do estudo ao qual está vinculado quando não há solicitação pendente, inclusive após rejeição.")
     public ParticipantWithdrawalRequestResponse request(@PathVariable UUID studyId,
             @Valid @RequestBody(required = false) ParticipantWithdrawalRequestPayload payload, Authentication auth) {
         return service.request(studyId, payload, auth.getName());
@@ -27,14 +27,14 @@ public class ParticipantWithdrawalRequestController {
 
     @GetMapping("/api/participant/studies/{studyId}/withdrawal-requests/me")
     @PreAuthorize("hasRole('PARTICIPANTE')")
-    @Operation(summary = "Consultar minha solicitação de retirada")
+    @Operation(summary = "Consultar minha solicitação de retirada mais recente")
     public ParticipantWithdrawalRequestResponse mine(@PathVariable UUID studyId, Authentication auth) {
         return service.getMine(studyId, auth.getName());
     }
 
     @GetMapping("/api/studies/{studyId}/withdrawal-requests")
     @PreAuthorize("hasAnyRole('PESQUISADOR','COORDENADOR','ADMIN')")
-    @Operation(summary = "Listar solicitações de retirada do estudo")
+    @Operation(summary = "Listar histórico de solicitações de retirada do estudo, das mais recentes às mais antigas")
     public List<ParticipantWithdrawalRequestResponse> list(@PathVariable UUID studyId, Authentication auth) {
         return service.list(studyId, auth);
     }

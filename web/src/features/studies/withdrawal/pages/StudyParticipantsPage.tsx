@@ -215,12 +215,13 @@ function StudyParticipantsContent({ studyId }: { studyId: string }) {
                 const request = requestList.requests.find(
                   (item) => item.participantId === participant.id,
                 );
+                const withdrawn = Boolean(withdrawal || request?.status === "EFETIVADA");
                 const pendingRequest = request?.status === "PENDENTE";
                 return (
                   <tr
                     key={participant.id}
                     className={
-                      withdrawal
+                      withdrawn
                         ? "border-l-4 border-l-slate-300 bg-slate-50 text-slate-500"
                         : "border-l-4 border-l-emerald-500"
                     }
@@ -237,7 +238,7 @@ function StudyParticipantsContent({ studyId }: { studyId: string }) {
                       {formatWithdrawalDate(participant.includedAt)}
                     </td>
                     <td className="px-5 py-4">
-                      <ParticipationBadge withdrawn={Boolean(withdrawal)} />
+                      <ParticipationBadge withdrawn={withdrawn} />
                       {withdrawal && (
                         <span className="ml-2 text-xs text-slate-500">
                           em {formatWithdrawalDate(withdrawal.withdrawnAt)}
@@ -246,7 +247,11 @@ function StudyParticipantsContent({ studyId }: { studyId: string }) {
                     </td>
                     {!isDemo && (
                       <td className="px-5 py-4">
-                        {request ? (
+                        {pendingRequest && withdrawn ? (
+                          <span className="text-xs text-slate-500">
+                            Atualize a lista para consultar a decisão da solicitação.
+                          </span>
+                        ) : request ? (
                           <div className="space-y-1">
                             <span
                               className={`inline-block rounded-full px-2 py-1 text-xs font-semibold ${requestStyles[request.status]}`}
@@ -264,12 +269,6 @@ function StudyParticipantsContent({ studyId }: { studyId: string }) {
                               <p className="text-xs text-slate-500">
                                 Processada em{" "}
                                 {formatWithdrawalDate(request.processedAt)}
-                              </p>
-                            )}
-                            {pendingRequest && withdrawal && (
-                              <p className="text-xs text-amber-800">
-                                Participante já retirado; solicitação ainda
-                                pendente. Informe a equipe responsável.
                               </p>
                             )}
                           </div>
@@ -295,7 +294,7 @@ function StudyParticipantsContent({ studyId }: { studyId: string }) {
                             </Link>
                           )}
                           {canWrite &&
-                            (withdrawal ? (
+                            (withdrawn ? (
                               <span className="text-xs text-slate-400">
                                 Retirada registrada
                               </span>

@@ -280,7 +280,7 @@ describe('Integração de Meus Estudos com a API', () => {
     ).toBeNull();
   });
 
-  it('atualiza o status da solicitação ao voltar para a tela', async () => {
+  it('exibe a rejeição ao voltar e permite enviar nova solicitação', async () => {
     const requests = configureApi();
     const screen = await render(<StudiesScreen />);
     const study = mockStudies[0];
@@ -307,6 +307,12 @@ describe('Integração de Meus Estudos com a API', () => {
     expect(
       await screen.findByText('Solicitação de retirada rejeitada.')
     ).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`withdrawal-open-${study.studyId}`));
+    await fireEvent.press(screen.getByTestId(`withdrawal-submit-${study.studyId}`));
+    expect(
+      await screen.findByText('Solicitação de retirada pendente de análise.')
+    ).toBeTruthy();
+    expect(requests.get(study.studyId)?.id).not.toBe('withdrawal-processed');
     expect(
       screen.queryByTestId(`withdrawal-open-${study.studyId}`)
     ).toBeNull();

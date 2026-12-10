@@ -59,13 +59,14 @@ public class ScheduledVisitService {
 
     @Transactional
     public ScheduledVisitResponse update(UUID studyId, UUID scheduledVisitId, ScheduledVisitRequest request) {
+        // Mesma ordem de bloqueios da retirada: primeiro a inclusão, depois a visita.
+        var targetParticipant = participantRepository.findByIdAndStudyIdForUpdate(request.includedParticipantId(), studyId);
         ScheduledVisit visit = scheduledVisitRepository.findByIdAndStudyIdForUpdate(scheduledVisitId, studyId)
                 .orElseThrow(() -> new ResourceNotFoundException("Agendamento não encontrado"));
         if (visit.getStatus() != ScheduledVisitStatus.AGENDADA) {
             throw new BusinessException("Somente visitas AGENDADA podem ser alteradas");
         }
-        IncludedParticipant participant = participantRepository
-                .findByIdAndStudyIdForUpdate(request.includedParticipantId(), studyId)
+        IncludedParticipant participant = targetParticipant
                 .orElseThrow(() -> new ResourceNotFoundException("Participante não incluído neste estudo"));
         requireNotWithdrawn(participant);
         PlannedVisit plannedVisit = plannedVisitRepository.findByIdAndStudyId(request.plannedVisitId(), studyId)
