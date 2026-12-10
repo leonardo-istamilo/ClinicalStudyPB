@@ -191,4 +191,8 @@ Escolher `application.yml` ou `application.properties` como arquivo principal po
 
 ---
 
-# ...Em planejamento....
+## 6. Atualização da Release 2
+
+A organização em monorepo e backend por funcionalidade foi mantida. Além de auth, user e study, existem candidate, criteria, participant, report e visit, com configuração, segurança e tratamento de exceções. Flyway está em uso até V22. A CI está em `.github/workflows/ci.yml`; o QA R21 registra cinco jobs na base do PR #93. A árvore anterior é histórica, não uma lista de arquivos obrigatórios.
+
+Consultar [diagramas atualizados](../releases/release2/diagramas/README.md), [Release 2](../releases/release2/README.md) e [QA R21](qa/r2-final/README.md). Os contratos atuais estão no Swagger e no [backend](../backend/README.md).
