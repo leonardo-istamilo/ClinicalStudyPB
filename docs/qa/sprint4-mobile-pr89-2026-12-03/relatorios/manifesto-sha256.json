@@ -697,7 +697,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/attachments/situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png",
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/attachments/ev-79bbcddd.png",
       "bytes": 70678,
       "sha256": "2299d703bb99f0dc7b5c24d8bcab48eb028be89ffeafa474a426f17993dc4f9a",
       "origem": "web/test-results/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/attachments/situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png",
@@ -713,7 +713,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/attachments/situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png",
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/attachments/ev-9d45cc2b.png",
       "bytes": 73033,
       "sha256": "60a8afee900eb97f50e068adce47583502d48b2e217bc655f00713e7479952e8",
       "origem": "web/test-results/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/attachments/situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png",
@@ -729,7 +729,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/attachments/situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png",
+      "arquivo": "relatorios/e2e/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/attachments/ev-a74ec1dc.png",
       "bytes": 70487,
       "sha256": "eb727ac6f07dfd1e1fc8d138af3639ebef3bf2876ef7a11c8489e40f1aa227d7",
       "origem": "web/test-results/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/attachments/situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png",
@@ -746,8 +746,8 @@
     },
     {
       "arquivo": "relatorios/e2e/e2e-junit.xml",
-      "bytes": 3535,
-      "sha256": "0f9b8eab051b5e53ddf0abf1a12f7e699269d852fdfcc1eef8464ff109047e87",
+      "bytes": 3094,
+      "sha256": "85d927e2571d2ab4fee725ceaf5fc80d068a2f55a3224d203a5e067b2dfbc418",
       "origem": "web/test-results/e2e-junit.xml",
       "sha256_origem": "0f9b8eab051b5e53ddf0abf1a12f7e699269d852fdfcc1eef8464ff109047e87",
       "transformacao": "cópia sem alteração"
@@ -761,7 +761,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png",
+      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/ev-0df3068d.png",
       "bytes": 27944,
       "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea",
       "origem": "web/test-results/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png",
@@ -769,7 +769,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png",
+      "arquivo": "relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/ev-74e81abf.png",
       "bytes": 58518,
       "sha256": "7f6e0673ac2360c725e93cafbda072da92339f5cbc1e8327f7c1ac4d47253e15",
       "origem": "web/test-results/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png",
@@ -793,7 +793,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png",
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/ev-38c6b515.png",
       "bytes": 51394,
       "sha256": "8c9a37030857a117556c61181556d61cce90b1f01487935f96b16f0106c258f0",
       "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png",
@@ -801,7 +801,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png",
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/ev-471824ab.png",
       "bytes": 104257,
       "sha256": "bb19d03569a1a75595cc6385c07afb9e01b0df3b01f737ad2b166464e1da120f",
       "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png",
@@ -809,7 +809,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png",
+      "arquivo": "relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/ev-39da8863.png",
       "bytes": 58515,
       "sha256": "cec4e136f76899a0cbab1d815ddb94f1a50c724fa3b411dd67fc066a865389c3",
       "origem": "web/test-results/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png",
@@ -833,7 +833,7 @@
       "transformacao": "cópia sem alteração"
     },
     {
-      "arquivo": "relatorios/e2e/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/attachments/duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png",
+      "arquivo": "relatorios/e2e/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/attachments/ev-4c41b1e1.png",
       "bytes": 90714,
       "sha256": "cf87389e7bb3bc586ed44f50a2fc84097a7fb76ddad809f12ff87d0d99126688",
       "origem": "web/test-results/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/attachments/duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png",
@@ -864,5 +864,6 @@
       "sha256_origem": "6cb9548945c6219aa6b313ce8940c5b125bb9de0fa87edeb1cb5dc4b9488e3e8",
       "transformacao": "Somente imports e destino de saída adaptados para docs/qa; asserções originais preservadas"
     }
-  ]
+  ],
+  "manutencao_2026_12_10": "Nove anexos renomeados para reduzir caminhos Windows; refer?ncias JUnit atualizadas sem alterar resultados; hashes e tamanhos do arquivo atual recalculados. Origem e hash da origem preservados. Mapeamento em ../../r2-final/path-map.json."
 }

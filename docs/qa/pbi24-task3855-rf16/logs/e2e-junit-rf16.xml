@@ -3,18 +3,18 @@
 <testcase name="Task 3855: retirada persiste, bloqueia agendamentos e preserva histórico e avaliações" classname="retirada.spec.ts" time="2.015">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png]]
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\ev-39da8863.png]]
 
-[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png]]
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\ev-38c6b515.png]]
 
-[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png]]
+[[ATTACHMENT|retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium\attachments\ev-471824ab.png]]
 ]]>
 </system-out>
 </testcase>
 <testcase name="Task 3855: segunda confirmação em tela desatualizada recebe 409 sem falso sucesso" classname="retirada.spec.ts" time="1.062">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\attachments\duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png]]
+[[ATTACHMENT|retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium\attachments\ev-4c41b1e1.png]]
 ]]>
 </system-out>
 </testcase>
