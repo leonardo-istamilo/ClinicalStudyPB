@@ -1,0 +1,872 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24734 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< br.edu.uepb:clinicalstudypb >---------------------
+[INFO] Building clinicalstudypb 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Loaded 24734 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ clinicalstudypb ---
+[INFO] argLine set to -javaagent:C:\\Users\\Leona\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\Leona\\Documents\\GitHub\\ClinicalStudyPB\\backend\\target\\jacoco.exec,excludes=br/edu/uepb/clinicalstudypb/ClinicalStudyPbApplication.class
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ clinicalstudypb ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 22 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ clinicalstudypb ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ clinicalstudypb ---
+[INFO] skip non existing resourceDirectory C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ clinicalstudypb ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ clinicalstudypb ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.edu.uepb.clinicalstudypb.auth.AuthApiTest
+09:59:34.366 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.auth.AuthApiTest]: AuthApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:59:34.582 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.auth.AuthApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:35.012-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.auth.AuthApiTest   : Starting AuthApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:35.014-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.auth.AuthApiTest   : No active profile set, falling back to 1 default profile: "default"
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Leona\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-10T09:59:37.494-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 2048f53d-2bb5-4c98-89e1-f2efa99b5134
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:37.508-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:38.481-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:38.483-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:38.484-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T09:59:38.517-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.auth.AuthApiTest   : Started AuthApiTest in 3.859 seconds (process running for 5.265)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.143 s -- in br.edu.uepb.clinicalstudypb.auth.AuthApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.auth.AuthServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.299 s -- in br.edu.uepb.clinicalstudypb.auth.AuthServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.CandidateApiTest
+2026-12-10T09:59:39.582-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.CandidateApiTest]: CandidateApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:39.613-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.CandidateApiTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.332 s -- in br.edu.uepb.clinicalstudypb.candidate.CandidateApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.CandidateConsentGetApiTest
+2026-12-10T09:59:39.914-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.CandidateConsentGetApiTest]: CandidateConsentGetApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:39.919-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.CandidateConsentGetApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:39.946-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.CandidateConsentGetApiTest     : Starting CandidateConsentGetApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:39.947-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.CandidateConsentGetApiTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:40.167-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: ad38d8c6-887e-42c6-98c6-e672d4fb093a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:40.168-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:40.270-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:40.270-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:40.271-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T09:59:40.277-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.CandidateConsentGetApiTest     : Started CandidateConsentGetApiTest in 0.352 seconds (process running for 7.026)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.441 s -- in br.edu.uepb.clinicalstudypb.candidate.CandidateConsentGetApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.CandidateConsentServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.140 s -- in br.edu.uepb.clinicalstudypb.candidate.CandidateConsentServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.CandidateConsentTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in br.edu.uepb.clinicalstudypb.candidate.CandidateConsentTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.CandidateEvaluationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in br.edu.uepb.clinicalstudypb.candidate.CandidateEvaluationTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in br.edu.uepb.clinicalstudypb.candidate.CandidateServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationApiTest
+2026-12-10T09:59:40.597-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationApiTest]: EligibilityEvaluationApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:40.602-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:40.620-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.EligibilityEvaluationApiTest   : Starting EligibilityEvaluationApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:40.620-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.EligibilityEvaluationApiTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:40.760-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: c02f39d2-fa67-450e-abc7-ccef3e0aafdb
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:40.761-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:40.836-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:40.836-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:40.837-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T09:59:40.841-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.EligibilityEvaluationApiTest   : Started EligibilityEvaluationApiTest in 0.237 seconds (process running for 7.59)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.364 s -- in br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in br.edu.uepb.clinicalstudypb.candidate.EligibilityEvaluationServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkApiTest
+2026-12-10T09:59:41.125-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkApiTest]: IncludedParticipantLinkApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:41.130-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:41.150-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.IncludedParticipantLinkApiTest : Starting IncludedParticipantLinkApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:41.151-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.IncludedParticipantLinkApiTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:41.331-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: fa53ef55-eacc-41d4-b61a-f2dcd6407610
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:41.331-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:41.410-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:41.410-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:41.411-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T09:59:41.416-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.IncludedParticipantLinkApiTest : Started IncludedParticipantLinkApiTest in 0.28 seconds (process running for 8.165)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.351 s -- in br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantLinkServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantListApiTest
+2026-12-10T09:59:41.551-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantListApiTest]: IncludedParticipantListApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:41.554-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantListApiTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantListApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in br.edu.uepb.clinicalstudypb.candidate.IncludedParticipantTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest
+2026-12-10T09:59:41.640-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest]: ParticipantInclusionApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:41.644-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:41.657-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.ParticipantInclusionApiTest    : Starting ParticipantInclusionApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:41.657-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.ParticipantInclusionApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:41.776-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: f4eb93bc-53d0-4eec-bee0-01cad296f02a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:41.776-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:41.847-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:41.847-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:41.847-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T09:59:41.851-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.ParticipantInclusionApiTest    : Started ParticipantInclusionApiTest in 0.206 seconds (process running for 8.599)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.282 s -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalApiTest
+2026-12-10T09:59:41.924-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalApiTest]: ParticipantWithdrawalApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:41.929-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:41.945-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.ParticipantWithdrawalApiTest   : Starting ParticipantWithdrawalApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:41.945-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.ParticipantWithdrawalApiTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:42.104-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: ca93647e-8781-49d1-a188-50b320518182
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:42.105-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:42.169-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:42.169-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:42.169-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T09:59:42.174-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.c.ParticipantWithdrawalApiTest   : Started ParticipantWithdrawalApiTest in 0.244 seconds (process running for 8.922)
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.359 s -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest
+2026-12-10T09:59:42.292-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest]: ParticipantWithdrawalHttpPersistenceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:42.295-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:42.314-03:00  INFO 36052 --- [clinicalstudypb] [           main] ParticipantWithdrawalHttpPersistenceTest : Starting ParticipantWithdrawalHttpPersistenceTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:42.314-03:00  INFO 36052 --- [clinicalstudypb] [           main] ParticipantWithdrawalHttpPersistenceTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:42.717-03:00  INFO 36052 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T09:59:42.805-03:00  INFO 36052 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 77 ms. Found 16 JPA repository interfaces.
+2026-12-10T09:59:43.186-03:00  INFO 36052 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T09:59:43.347-03:00  INFO 36052 --- [clinicalstudypb] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@27821415
+2026-12-10T09:59:43.349-03:00  INFO 36052 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T09:59:43.391-03:00  INFO 36052 --- [clinicalstudypb] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/clinicalstudypb_qa (PostgreSQL 18.6)
+2026-12-10T09:59:43.404-03:00  WARN 36052 --- [clinicalstudypb] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: PostgreSQL 18.6 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
+2026-12-10T09:59:43.479-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 22 migrations (execution time 00:00.051s)
+2026-12-10T09:59:43.496-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 22
+2026-12-10T09:59:43.503-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-10T09:59:43.604-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T09:59:43.693-03:00  INFO 36052 --- [clinicalstudypb] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T09:59:43.742-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T09:59:43.888-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T09:59:44.875-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T09:59:44.914-03:00  INFO 36052 --- [clinicalstudypb] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T09:59:45.192-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T09:59:46.208-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 93701717-db7d-41d3-bada-af28430a9dc0
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:46.209-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:46.466-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:46.467-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:46.467-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T09:59:46.474-03:00  INFO 36052 --- [clinicalstudypb] [           main] ParticipantWithdrawalHttpPersistenceTest : Started ParticipantWithdrawalHttpPersistenceTest in 4.173 seconds (process running for 13.222)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.034 s -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalRequestServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalRequestServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.config.DataSeederTest
+2026-12-10T09:59:47.528-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: participante@clinicalstudypb.local (PARTICIPANTE)
+2026-12-10T09:59:47.528-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: coordenador@clinicalstudypb.local (COORDENADOR)
+2026-12-10T09:59:47.528-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: admin@clinicalstudypb.local (ADMIN)
+2026-12-10T09:59:47.528-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.clinicalstudypb.config.DataSeeder  : Usuário de demonstração criado: pesquisador@clinicalstudypb.local (PESQUISADOR)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in br.edu.uepb.clinicalstudypb.config.DataSeederTest
+[INFO] Running br.edu.uepb.clinicalstudypb.criteria.CriterionApiTest
+2026-12-10T09:59:47.538-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.criteria.CriterionApiTest]: CriterionApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:47.547-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.criteria.CriterionApiTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in br.edu.uepb.clinicalstudypb.criteria.CriterionApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.criteria.CriterionServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in br.edu.uepb.clinicalstudypb.criteria.CriterionServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.participant.ParticipantPortalApiTest
+2026-12-10T09:59:47.641-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.participant.ParticipantPortalApiTest]: ParticipantPortalApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:47.652-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.participant.ParticipantPortalApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:47.669-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.p.ParticipantPortalApiTest       : Starting ParticipantPortalApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:47.669-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.p.ParticipantPortalApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:47.823-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 09a80afe-8f92-4d40-9f8b-72989894f34d
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:47.823-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:47.877-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:47.878-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:47.878-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T09:59:47.880-03:00  INFO 36052 --- [clinicalstudypb] [           main] b.e.u.c.p.ParticipantPortalApiTest       : Started ParticipantPortalApiTest in 0.226 seconds (process running for 14.629)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.300 s -- in br.edu.uepb.clinicalstudypb.participant.ParticipantPortalApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in br.edu.uepb.clinicalstudypb.participant.ParticipantPortalServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.report.StudyIndicatorsServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in br.edu.uepb.clinicalstudypb.report.StudyIndicatorsServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.report.StudyRecruitmentReportServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in br.edu.uepb.clinicalstudypb.report.StudyRecruitmentReportServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.security.JwtServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in br.edu.uepb.clinicalstudypb.security.JwtServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandlerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in br.edu.uepb.clinicalstudypb.security.RestSecurityErrorHandlerTest
+[INFO] Running br.edu.uepb.clinicalstudypb.study.StudyApiTest
+2026-12-10T09:59:48.202-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.study.StudyApiTest]: StudyApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:48.213-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.study.StudyApiTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in br.edu.uepb.clinicalstudypb.study.StudyApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.study.StudyPermissionsHttpTest
+2026-12-10T09:59:48.311-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.study.StudyPermissionsHttpTest]: StudyPermissionsHttpTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:48.313-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.study.StudyPermissionsHttpTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.501 s -- in br.edu.uepb.clinicalstudypb.study.StudyPermissionsHttpTest
+[INFO] Running br.edu.uepb.clinicalstudypb.study.StudyServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in br.edu.uepb.clinicalstudypb.study.StudyServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest
+2026-12-10T09:59:48.824-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest]: StudyStatusApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:48.828-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in br.edu.uepb.clinicalstudypb.study.StudyStatusApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.study.StudyStatusServiceTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in br.edu.uepb.clinicalstudypb.study.StudyStatusServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.study.StudyStatusTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in br.edu.uepb.clinicalstudypb.study.StudyStatusTest
+[INFO] Running br.edu.uepb.clinicalstudypb.user.UserApiTest
+2026-12-10T09:59:48.899-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.user.UserApiTest]: UserApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:48.908-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.user.UserApiTest
+2026-12-10T09:59:49.017-03:00 ERROR 36052 --- [clinicalstudypb] [           main] b.e.u.c.e.GlobalExceptionHandler         : Erro inesperado em /api/users/b3cb2aab-74d7-477d-94c1-9f0c998cc9c0
+
+java.lang.RuntimeException: detalhe interno secreto
+	at br.edu.uepb.clinicalstudypb.user.UserService.get(UserService.java:46) ~[classes/:na]
+	at br.edu.uepb.clinicalstudypb.user.UserController.get(UserController.java:52) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:269) ~[spring-security-core-6.3.4.jar:6.3.4]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:264) ~[spring-security-core-6.3.4.jar:6.3.4]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:197) ~[spring-security-core-6.3.4.jar:6.3.4]
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44) ~[spring-security-config-6.3.4.jar:6.3.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.14.jar:6.1.14]
+	at br.edu.uepb.clinicalstudypb.user.UserController$$SpringCGLIB$$0.get(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72) ~[spring-test-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at br.edu.uepb.clinicalstudypb.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:46) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.14.jar:6.1.14]
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201) ~[spring-test-6.1.14.jar:6.1.14]
+	at br.edu.uepb.clinicalstudypb.user.UserApiTest.unexpectedErrorIs500(UserApiTest.java:218) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728) ~[junit-platform-commons-1.10.5.jar:1.10.5]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69) ~[junit-jupiter-engine-5.10.5.jar:5.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.10.5.jar:1.10.5]
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.2.5.jar:3.2.5]
+
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in br.edu.uepb.clinicalstudypb.user.UserApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.user.UserServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in br.edu.uepb.clinicalstudypb.user.UserServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryApiTest
+2026-12-10T09:59:49.046-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryApiTest]: ParticipantHistoryApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:49.065-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryApiTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryHttpIsolationTest
+2026-12-10T09:59:49.099-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryHttpIsolationTest]: ParticipantHistoryHttpIsolationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:49.100-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryHttpIsolationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.401 s -- in br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryHttpIsolationTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in br.edu.uepb.clinicalstudypb.visit.ParticipantHistoryServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest
+2026-12-10T09:59:49.571-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest]: PlannedVisitApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:49.574-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.138 s -- in br.edu.uepb.clinicalstudypb.visit.PlannedVisitApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.PlannedVisitServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in br.edu.uepb.clinicalstudypb.visit.PlannedVisitServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.PlannedVisitTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in br.edu.uepb.clinicalstudypb.visit.PlannedVisitTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest
+2026-12-10T09:59:49.787-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest]: ScheduledVisitApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:49.790-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.123 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest
+2026-12-10T09:59:49.913-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest]: ScheduledVisitRepositoryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:49.919-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:49.936-03:00  INFO 36052 --- [clinicalstudypb] [           main] .ScheduledVisitRepositoryIntegrationTest : Starting ScheduledVisitRepositoryIntegrationTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:49.936-03:00  INFO 36052 --- [clinicalstudypb] [           main] .ScheduledVisitRepositoryIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:49.995-03:00  INFO 36052 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T09:59:50.014-03:00  INFO 36052 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 16 JPA repository interfaces.
+2026-12-10T09:59:50.046-03:00  INFO 36052 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-10T09:59:50.182-03:00  INFO 36052 --- [clinicalstudypb] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@192ebc1f
+2026-12-10T09:59:50.182-03:00  INFO 36052 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-10T09:59:50.183-03:00  INFO 36052 --- [clinicalstudypb] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:55432/clinicalstudypb_qa (PostgreSQL 18.6)
+2026-12-10T09:59:50.184-03:00  WARN 36052 --- [clinicalstudypb] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: PostgreSQL 18.6 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
+2026-12-10T09:59:50.200-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 22 migrations (execution time 00:00.012s)
+2026-12-10T09:59:50.337-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 22
+2026-12-10T09:59:50.338-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-10T09:59:50.348-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T09:59:50.349-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T09:59:50.353-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T09:59:50.477-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T09:59:50.488-03:00  INFO 36052 --- [clinicalstudypb] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T09:59:50.583-03:00  INFO 36052 --- [clinicalstudypb] [           main] .ScheduledVisitRepositoryIntegrationTest : Started ScheduledVisitRepositoryIntegrationTest in 0.663 seconds (process running for 17.331)
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+2026-12-10T09:59:50.615-03:00  WARN 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T09:59:50.616-03:00 ERROR 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERRO: duplicar valor da chave viola a restrição de unicidade "uq_scheduled_visits_participant_planned"
+  Detalhe: Chave (included_participant_id, planned_visit_id)=(ed3cf907-e0f5-4f05-a6ad-2e194c92ca72, 94202ecb-2105-435a-9454-cde086ae2bac) já existe.
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into visit_confirmations (confirmed_at,confirmed_by_id,note,scheduled_visit_id,id) values (?,?,?,?,?)
+Hibernate: update included_participants set candidate_id=?,study_id=?,user_id=?,withdrawal_reason=?,withdrawn_at=?,withdrawn_by_id=? where id=?
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into visit_confirmations (confirmed_at,confirmed_by_id,note,scheduled_visit_id,id) values (?,?,?,?,?)
+Hibernate: update included_participants set candidate_id=?,study_id=?,user_id=?,withdrawal_reason=?,withdrawn_at=?,withdrawn_by_id=? where id=?
+Hibernate: select vc1_0.id,vc1_0.confirmed_at,vc1_0.confirmed_by_id,cb1_0.id,cb1_0.active,cb1_0.created_at,cb1_0.email,cb1_0.name,cb1_0.password_hash,cb1_0.role,vc1_0.note,vc1_0.scheduled_visit_id,sv1_0.id,sv1_0.created_at,sv1_0.included_participant_id,ip1_0.id,ip1_0.candidate_id,ip1_0.included_at,ip1_0.study_id,ip1_0.user_id,ip1_0.withdrawal_reason,ip1_0.withdrawn_at,ip1_0.withdrawn_by_id,sv1_0.planned_visit_id,sv1_0.scheduled_at,sv1_0.status,sv1_0.study_id,s1_0.id,s1_0.created_at,s1_0.end_date,s1_0.objective,s1_0.participant_limit,s1_0.responsible_id,s1_0.start_date,s1_0.status,s1_0.title from visit_confirmations vc1_0 join scheduled_visits sv1_0 on sv1_0.id=vc1_0.scheduled_visit_id join studies s1_0 on s1_0.id=sv1_0.study_id join included_participants ip1_0 on ip1_0.id=sv1_0.included_participant_id join users cb1_0 on cb1_0.id=vc1_0.confirmed_by_id where sv1_0.study_id=? order by vc1_0.confirmed_at desc,vc1_0.id desc
+Hibernate: select vc1_0.id,vc1_0.confirmed_at,vc1_0.confirmed_by_id,cb1_0.id,cb1_0.active,cb1_0.created_at,cb1_0.email,cb1_0.name,cb1_0.password_hash,cb1_0.role,vc1_0.note,vc1_0.scheduled_visit_id,sv1_0.id,sv1_0.created_at,sv1_0.included_participant_id,ip1_0.id,ip1_0.candidate_id,ip1_0.included_at,ip1_0.study_id,ip1_0.user_id,ip1_0.withdrawal_reason,ip1_0.withdrawn_at,ip1_0.withdrawn_by_id,sv1_0.planned_visit_id,sv1_0.scheduled_at,sv1_0.status,sv1_0.study_id,s1_0.id,s1_0.created_at,s1_0.end_date,s1_0.objective,s1_0.participant_limit,s1_0.responsible_id,s1_0.start_date,s1_0.status,s1_0.title from visit_confirmations vc1_0 join scheduled_visits sv1_0 on sv1_0.id=vc1_0.scheduled_visit_id join studies s1_0 on s1_0.id=sv1_0.study_id join included_participants ip1_0 on ip1_0.id=sv1_0.included_participant_id join users cb1_0 on cb1_0.id=vc1_0.confirmed_by_id where sv1_0.study_id=? order by vc1_0.confirmed_at desc,vc1_0.id desc
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: select sv1_0.id,sv1_0.created_at,sv1_0.included_participant_id,sv1_0.planned_visit_id,sv1_0.scheduled_at,sv1_0.status,sv1_0.study_id from scheduled_visits sv1_0 where sv1_0.id=? and sv1_0.study_id=?
+Hibernate: select sv1_0.id,sv1_0.created_at,sv1_0.included_participant_id,sv1_0.planned_visit_id,sv1_0.scheduled_at,sv1_0.status,sv1_0.study_id from scheduled_visits sv1_0 where sv1_0.study_id=? order by sv1_0.scheduled_at,sv1_0.id
+Hibernate: select sv1_0.id,sv1_0.created_at,sv1_0.included_participant_id,sv1_0.planned_visit_id,sv1_0.scheduled_at,sv1_0.status,sv1_0.study_id from scheduled_visits sv1_0 where sv1_0.included_participant_id=? order by sv1_0.scheduled_at,sv1_0.id
+Hibernate: select sv1_0.id from scheduled_visits sv1_0 where sv1_0.included_participant_id=? and sv1_0.planned_visit_id=? fetch first ? rows only
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+2026-12-10T09:59:50.664-03:00  WARN 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23503
+2026-12-10T09:59:50.664-03:00 ERROR 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERRO: inserção ou atualização em tabela "scheduled_visits" viola restrição de chave estrangeira "fk_scheduled_visits_planned"
+  Detalhe: Chave (study_id, planned_visit_id)=(5c71e74d-ba18-4505-a512-46e207327fa4, 96667cbf-5f85-4a1c-95b4-66544e12f210) não está presente na tabela "planned_visits".
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.755 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitRepositoryIntegrationTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitServiceTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusApiTest
+2026-12-10T09:59:50.686-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusApiTest]: ScheduledVisitStatusApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:50.688-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusApiTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusServiceTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitStatusTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.ScheduledVisitWithdrawnParticipantTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in br.edu.uepb.clinicalstudypb.visit.ScheduledVisitWithdrawnParticipantTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitActivityServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in br.edu.uepb.clinicalstudypb.visit.VisitActivityServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitActivityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in br.edu.uepb.clinicalstudypb.visit.VisitActivityTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitAttendanceAndIndicatorsApiTest
+2026-12-10T09:59:50.797-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.VisitAttendanceAndIndicatorsApiTest]: VisitAttendanceAndIndicatorsApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:50.799-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.VisitAttendanceAndIndicatorsApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:50.811-03:00  INFO 36052 --- [clinicalstudypb] [           main] .c.v.VisitAttendanceAndIndicatorsApiTest : Starting VisitAttendanceAndIndicatorsApiTest using Java 21.0.13 with PID 36052 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:50.811-03:00  INFO 36052 --- [clinicalstudypb] [           main] .c.v.VisitAttendanceAndIndicatorsApiTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:51.013-03:00  WARN 36052 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: e3e84aea-8e5d-4006-b128-129787b2ba5a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:51.013-03:00  INFO 36052 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T09:59:51.062-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T09:59:51.062-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T09:59:51.062-03:00  INFO 36052 --- [clinicalstudypb] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T09:59:51.064-03:00  INFO 36052 --- [clinicalstudypb] [           main] .c.v.VisitAttendanceAndIndicatorsApiTest : Started VisitAttendanceAndIndicatorsApiTest in 0.264 seconds (process running for 17.814)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.323 s -- in br.edu.uepb.clinicalstudypb.visit.VisitAttendanceAndIndicatorsApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in br.edu.uepb.clinicalstudypb.visit.VisitAttendanceServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultApiTest
+2026-12-10T09:59:51.272-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultApiTest]: VisitEvaluationResultApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:51.275-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultApiTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultApiTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultHttpPersistenceTest
+2026-12-10T09:59:51.336-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultHttpPersistenceTest]: VisitEvaluationResultHttpPersistenceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:51.338-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultHttpPersistenceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultHttpPersistenceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultRepositoryIntegrationTest
+2026-12-10T09:59:51.453-03:00  INFO 36052 --- [clinicalstudypb] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultRepositoryIntegrationTest]: VisitEvaluationResultRepositoryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T09:59:51.456-03:00  INFO 36052 --- [clinicalstudypb] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultRepositoryIntegrationTest
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into visit_activities (activity_order,created_at,description,name,planned_visit_id,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into visit_evaluation_results (notes,planned_visit_id,recorded_at,result_value,scheduled_visit_id,visit_activity_id,id) values (?,?,?,?,?,?,?)
+2026-12-10T09:59:51.468-03:00  WARN 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23503
+2026-12-10T09:59:51.468-03:00 ERROR 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERRO: inserção ou atualização em tabela "visit_evaluation_results" viola restrição de chave estrangeira "fk_visit_evaluation_results_activity"
+  Detalhe: Chave (visit_activity_id, planned_visit_id)=(d0bcdd0b-cad1-4641-8749-4128851a38d7, 8306d216-daab-4034-a184-b09e68ea4204) não está presente na tabela "visit_activities".
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into visit_activities (activity_order,created_at,description,name,planned_visit_id,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into visit_evaluation_results (notes,planned_visit_id,recorded_at,result_value,scheduled_visit_id,visit_activity_id,id) values (?,?,?,?,?,?,?)
+2026-12-10T09:59:51.475-03:00  WARN 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23514
+2026-12-10T09:59:51.475-03:00 ERROR 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERRO: a nova linha da relação "visit_evaluation_results" viola a restrição de verificação "ck_visit_evaluation_results_value_not_blank"
+  Detalhe: Registro que falhou contém (c77e4b4d-2cee-4816-847d-02183b737653, 2fd6781f-f975-4071-9cb2-edf35b310fb4, 479b8139-d15e-460d-b1ae-0323f71fcc58, 8a9edc90-f4f5-42d7-97ac-f6051745a28f,    , Registro inteiramente ficticio, 2026-12-10 09:59:51.474113-03).
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into visit_activities (activity_order,created_at,description,name,planned_visit_id,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into visit_evaluation_results (notes,planned_visit_id,recorded_at,result_value,scheduled_visit_id,visit_activity_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into visit_evaluation_results (notes,planned_visit_id,recorded_at,result_value,scheduled_visit_id,visit_activity_id,id) values (?,?,?,?,?,?,?)
+2026-12-10T09:59:51.481-03:00  WARN 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T09:59:51.481-03:00 ERROR 36052 --- [clinicalstudypb] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERRO: duplicar valor da chave viola a restrição de unicidade "uq_visit_evaluation_results_schedule_activity"
+  Detalhe: Chave (scheduled_visit_id, visit_activity_id)=(3695e4b8-f359-4d90-adf9-9c53a179e3c2, c657594b-cc6b-44cb-b8c4-96f4e3bc8e90) já existe.
+Hibernate: insert into users (active,created_at,email,name,password_hash,role,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into studies (created_at,end_date,objective,participant_limit,responsible_id,start_date,status,title,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into planned_visits (created_at,description,name,relative_day,study_id,visit_order,window_after_days,window_before_days,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into visit_activities (activity_order,created_at,description,name,planned_visit_id,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into candidates (code,created_at,name,status,study_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into included_participants (candidate_id,included_at,study_id,user_id,withdrawal_reason,withdrawn_at,withdrawn_by_id,id) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into scheduled_visits (created_at,included_participant_id,planned_visit_id,scheduled_at,status,study_id,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into visit_evaluation_results (notes,planned_visit_id,recorded_at,result_value,scheduled_visit_id,visit_activity_id,id) values (?,?,?,?,?,?,?)
+Hibernate: select ver1_0.id,ver1_0.notes,ver1_0.planned_visit_id,ver1_0.recorded_at,ver1_0.result_value,ver1_0.scheduled_visit_id,ver1_0.visit_activity_id from visit_evaluation_results ver1_0 where ver1_0.scheduled_visit_id=? and ver1_0.visit_activity_id=?
+Hibernate: select ver1_0.id from visit_evaluation_results ver1_0 where ver1_0.scheduled_visit_id=? and ver1_0.visit_activity_id=? fetch first ? rows only
+Hibernate: select ver1_0.id,ver1_0.notes,ver1_0.planned_visit_id,ver1_0.recorded_at,ver1_0.result_value,ver1_0.scheduled_visit_id,ver1_0.visit_activity_id from visit_evaluation_results ver1_0 where ver1_0.scheduled_visit_id=? order by ver1_0.recorded_at desc,ver1_0.id desc
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultRepositoryIntegrationTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultServiceTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in br.edu.uepb.clinicalstudypb.visit.VisitEvaluationResultTest
+[INFO] Running br.edu.uepb.clinicalstudypb.visit.VisitStatusHistoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in br.edu.uepb.clinicalstudypb.visit.VisitStatusHistoryTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 536, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ clinicalstudypb ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ clinicalstudypb ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ clinicalstudypb ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT
+09:59:53.428 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT]: ParticipantInclusionConcurrencyIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:59:53.668 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration br.edu.uepb.clinicalstudypb.ClinicalStudyPbApplication for test class br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T09:59:54.127-03:00  INFO 36584 --- [clinicalstudypb] [           main] .u.c.c.ParticipantInclusionConcurrencyIT : Starting ParticipantInclusionConcurrencyIT using Java 21.0.13 with PID 36584 (started by Leona in C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend)
+2026-12-10T09:59:54.128-03:00  INFO 36584 --- [clinicalstudypb] [           main] .u.c.c.ParticipantInclusionConcurrencyIT : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T09:59:54.895-03:00  INFO 36584 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T09:59:54.979-03:00  INFO 36584 --- [clinicalstudypb] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 77 ms. Found 16 JPA repository interfaces.
+2026-12-10T09:59:55.633-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-10T09:59:55.649-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-10T09:59:55.649-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-10T09:59:55.711-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-10T09:59:55.712-03:00  INFO 36584 --- [clinicalstudypb] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1568 ms
+2026-12-10T09:59:55.958-03:00  INFO 36584 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T09:59:56.085-03:00  INFO 36584 --- [clinicalstudypb] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@767c34a0
+2026-12-10T09:59:56.087-03:00  INFO 36584 --- [clinicalstudypb] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T09:59:56.120-03:00  INFO 36584 --- [clinicalstudypb] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/clinicalstudypb_qa (PostgreSQL 18.6)
+2026-12-10T09:59:56.130-03:00  WARN 36584 --- [clinicalstudypb] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: PostgreSQL 18.6 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
+2026-12-10T09:59:56.182-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 22 migrations (execution time 00:00.039s)
+2026-12-10T09:59:56.216-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 22
+2026-12-10T09:59:56.218-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-10T09:59:56.301-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T09:59:56.382-03:00  INFO 36584 --- [clinicalstudypb] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T09:59:56.423-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T09:59:56.746-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T09:59:58.015-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T09:59:58.058-03:00  INFO 36584 --- [clinicalstudypb] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T09:59:58.373-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T09:59:59.640-03:00  WARN 36584 --- [clinicalstudypb] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: b142c561-70ce-4713-9c43-153747bf450b
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-10T09:59:59.647-03:00  INFO 36584 --- [clinicalstudypb] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-10T10:00:00.143-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49744 (http) with context path '/'
+2026-12-10T10:00:00.149-03:00  INFO 36584 --- [clinicalstudypb] [           main] .u.c.c.ParticipantInclusionConcurrencyIT : Started ParticipantInclusionConcurrencyIT in 6.331 seconds (process running for 7.588)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Leona\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-10T10:00:00.766-03:00  INFO 36584 --- [clinicalstudypb] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T10:00:00.766-03:00  INFO 36584 --- [clinicalstudypb] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-10T10:00:00.767-03:00  INFO 36584 --- [clinicalstudypb] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.709 s -- in br.edu.uepb.clinicalstudypb.candidate.ParticipantInclusionConcurrencyIT
+[INFO] Running br.edu.uepb.clinicalstudypb.candidate.V22MigrationIT
+2026-12-10T10:00:01.961-03:00  INFO 36584 --- [clinicalstudypb] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/clinicalstudypb_qa (PostgreSQL 18.6)
+2026-12-10T10:00:01.963-03:00  WARN 36584 --- [clinicalstudypb] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: PostgreSQL 18.6 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
+2026-12-10T10:00:01.973-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.database.base.Schema   : Creating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" ...
+2026-12-10T10:00:01.977-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "qa_v22_91a0087260ad4d7a8795a5776cb4030b"."flyway_schema_history" ...
+2026-12-10T10:00:02.026-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b": null
+2026-12-10T10:00:02.031-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "1 - create users"
+2026-12-10T10:00:02.044-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "2 - create studies"
+2026-12-10T10:00:02.052-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "3 - create study criteria"
+2026-12-10T10:00:02.061-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "4 - create candidates"
+2026-12-10T10:00:02.068-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "5 - index candidates by study"
+2026-12-10T10:00:02.072-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "6 - create candidate evaluations"
+2026-12-10T10:00:02.081-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "7 - add eligibility result"
+2026-12-10T10:00:02.088-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "8 - allow pending eligibility answers"
+2026-12-10T10:00:02.093-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "9 - create planned visits and activities"
+2026-12-10T10:00:02.107-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "10 - create included participants"
+2026-12-10T10:00:02.114-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "11 - create candidate consents"
+2026-12-10T10:00:02.119-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "12 - add decision user note to candidate consents"
+2026-12-10T10:00:02.124-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "13 - add description to planned visits"
+2026-12-10T10:00:02.129-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "14 - create scheduled visits"
+2026-12-10T10:00:02.139-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "15 - create visit evaluation results"
+2026-12-10T10:00:02.148-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "16 - create visit status history"
+2026-12-10T10:00:02.153-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "17 - link user to included participants"
+2026-12-10T10:00:02.159-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "18 - add withdrawal to included participants"
+2026-12-10T10:00:02.164-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "19 - study team access"
+2026-12-10T10:00:02.170-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "20 - create participant withdrawal requests"
+2026-12-10T10:00:02.179-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "21 - create visit confirmations and reschedule requests"
+2026-12-10T10:00:02.193-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b", now at version v21 (execution time 00:00.079s)
+2026-12-10T10:00:02.239-03:00  INFO 36584 --- [clinicalstudypb] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/clinicalstudypb_qa (PostgreSQL 18.6)
+2026-12-10T10:00:02.240-03:00  WARN 36584 --- [clinicalstudypb] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: PostgreSQL 18.6 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
+2026-12-10T10:00:02.253-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 23 migrations (execution time 00:00.011s)
+2026-12-10T10:00:02.279-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b": 21
+2026-12-10T10:00:02.281-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" to version "22 - preserve withdrawal request history"
+2026-12-10T10:00:02.293-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b", now at version v22 (execution time 00:00.008s)
+2026-12-10T10:00:02.341-03:00  INFO 36584 --- [clinicalstudypb] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/clinicalstudypb_qa (PostgreSQL 18.6)
+2026-12-10T10:00:02.342-03:00  WARN 36584 --- [clinicalstudypb] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: PostgreSQL 18.6 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
+2026-12-10T10:00:02.354-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 23 migrations (execution time 00:00.010s)
+2026-12-10T10:00:02.382-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b": 22
+2026-12-10T10:00:02.382-03:00  INFO 36584 --- [clinicalstudypb] [           main] o.f.core.internal.command.DbMigrate      : Schema "qa_v22_91a0087260ad4d7a8795a5776cb4030b" is up to date. No migration necessary.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.524 s -- in br.edu.uepb.clinicalstudypb.candidate.V22MigrationIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ clinicalstudypb ---
+[INFO] Loading execution data file C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\jacoco.exec
+[INFO] Analyzed bundle 'clinicalstudypb' with 141 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ clinicalstudypb ---
+[INFO] Loading execution data file C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\jacoco.exec
+[INFO] Analyzed bundle 'clinicalstudypb' with 141 classes
+[INFO] All coverage checks have been met.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ clinicalstudypb ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  31.494 s
+[INFO] Finished at: 2026-12-10T10:00:03-03:00
+[INFO] ------------------------------------------------------------------------

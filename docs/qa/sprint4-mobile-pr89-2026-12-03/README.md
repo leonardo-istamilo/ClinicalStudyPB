@@ -89,7 +89,7 @@ O Expo registrou `Unexpected text node` em componentes de ações. Para continua
 
 A [captura mobile disponível](capturas/mobile-estudos-aviso-expo.png) mostra **Meus Estudos e o aviso do Expo**. Apesar do nome original `review89-stale-visits.png`, ela **não captura a situação do reagendamento**; o arquivo foi nomeado conforme o conteúdo ao ser arquivado. A comprovação dos defeitos usa os logs e as asserções, não essa imagem.
 
-As capturas da regressão web foram preservadas com os caminhos originais em [relatorios/e2e/](relatorios/e2e/), incluindo situações REALIZADA/AUSENTE/CANCELADA, concessão/revogação de vínculo, retirada persistida, bloqueio de novo agendamento, histórico e conflito 409. O JUnit aponta para os anexos correspondentes.
+As capturas da regressão web estão em [relatorios/e2e/](relatorios/e2e/), incluindo situações REALIZADA/AUSENTE/CANCELADA, concessão/revogação de vínculo, retirada persistida, bloqueio de novo agendamento, histórico e conflito 409. Em 10/12/2026, nove anexos receberam nomes menores para compatibilidade com Windows, preservando integralmente as imagens. O [mapa de caminhos e hashes](../r2-final/path-map.json) registra os nomes anteriores e atuais; referências JUnit e o manifesto foram atualizados.
 
 **Execução nativa Android/iOS pendente:** não havia dispositivo/emulador conectado ao ADB. Os bundles foram gerados; o armazenamento nativo SecureStore e a navegação em dispositivo não foram exercitados.
 

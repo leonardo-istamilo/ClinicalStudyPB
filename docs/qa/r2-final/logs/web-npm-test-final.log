@@ -1,0 +1,92 @@
+
+> web@0.0.0 test
+> vitest run --configLoader runner && node --test tests/*.test.mjs
+
+
+ RUN  v5.0.5 C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web
+
+
+ Test Files  72 passed (72)
+      Tests  464 passed (464)
+   Start at  10:04:22
+   Duration  7.07s (environment 66%, tests 17%, setup 13%, import 3%, transform 1%)
+
+Environment  jsdom was created 72 times · 92.52s total, 66% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+✔ 401 classificado como unauthorized (0.4791ms)
+✔ 403 classificado como forbidden (0.0584ms)
+✔ 500 classificado como server (0.0484ms)
+✔ 400 e 422 classificados como validacao (0.0511ms)
+✔ 401 retorna mensagem segura e nao expõe payload interno (11.2319ms)
+✔ 403 retorna acesso negado sem mensagem crua do servidor (0.5956ms)
+✔ 500 oculta mensagem interna (0.1956ms)
+✔ 422 admite mensagem de validacao do backend (0.1627ms)
+✔ corpo HTML nao quebra o parser (0.1939ms)
+✔ corpo vazio nao quebra o parser (0.1335ms)
+✔ assertApiResponse aceita status de sucesso (0.0948ms)
+✔ assertApiResponse lanca ApiHttpError para 403 (0.3321ms)
+✔ 401 no login devolve credenciais invalidas (0.0493ms)
+✔ erro de rede tem mensagem orientativa (0.0402ms)
+✔ acesso a usuarios para ADMIN (0.4983ms)
+✔ acesso a estudos para ADMIN (0.0602ms)
+✔ acesso a usuarios para COORDENADOR (0.4682ms)
+✔ acesso a estudos para COORDENADOR (0.0531ms)
+✔ acesso a usuarios para PESQUISADOR (0.0564ms)
+✔ acesso a estudos para PESQUISADOR (0.0374ms)
+✔ acesso a usuarios para PARTICIPANTE (0.038ms)
+✔ acesso a estudos para PARTICIPANTE (0.0335ms)
+✔ nenhum perfil permite acesso restrito (0.0611ms)
+✔ ADMIN visualiza Usuarios e Estudos, sem candidatos RF08 (0.3853ms)
+✔ COORDENADOR visualiza Candidatos e Estudos (0.0614ms)
+✔ PESQUISADOR visualiza Candidatos e Estudos (0.0464ms)
+✔ PARTICIPANTE nao visualiza menus administrativos (0.0381ms)
+✔ sessao ausente nao visualiza menus administrativos (0.0275ms)
+✔ todos os itens de menu usam as mesmas permissoes das rotas (0.0847ms)
+✔ RF07 permite mudar estado apenas a PESQUISADOR e COORDENADOR (0.0364ms)
+✔ RF08 alinha listagem e cadastro de candidatos ao backend (0.0364ms)
+✔ agendamento de visitas (RF12) para ADMIN (0.0343ms)
+✔ agendamento de visitas (RF12) para COORDENADOR (0.014ms)
+✔ agendamento de visitas (RF12) para PESQUISADOR (0.0127ms)
+✔ agendamento de visitas (RF12) para PARTICIPANTE (0.0127ms)
+✔ registro de retirada (RF16) para ADMIN (0.0334ms)
+✔ registro de retirada (RF16) para COORDENADOR (0.0267ms)
+✔ registro de retirada (RF16) para PESQUISADOR (0.0121ms)
+✔ registro de retirada (RF16) para PARTICIPANTE (0.0111ms)
+✔ aceita estudo valido com data de termino (0.6681ms)
+✔ frontend aceita formulario sem data de termino (0.0797ms)
+✔ mensagens especificas para campos obrigatorios (0.0777ms)
+✔ rejeita titulo com menos de 3 e mais de 200 caracteres (0.0834ms)
+✔ rejeita objetivo com menos de 10 e mais de 2000 caracteres (0.0719ms)
+✔ studyToFormValues transforma estudo da API em valores do formulario (0.106ms)
+✔ rejeita termino anterior ao inicio (0.046ms)
+✔ aceita termino no mesmo dia do inicio (0.0423ms)
+✔ rejeita limite de participantes invalido (7.6927ms)
+✔ aceita limites nas bordas permitidas (0.1258ms)
+✔ toStudyPayload limpa textos e converte limite (0.0796ms)
+✔ listagem usa GET e paginação sem sort JSON (0.4398ms)
+✔ cadastro envia exatamente os campos aceitos no backend (0.1356ms)
+✔ edição envia UUID e não tenta enviar e-mail (0.073ms)
+✔ login envia email e senha para o endpoint correto (0.2493ms)
+✔ confirma token consultando /api/auth/me (0.0649ms)
+✔ aceita cadastro válido e normaliza nome e e-mail (0.7413ms)
+✔ mensagens específicas para campos obrigatórios (0.0784ms)
+✔ rejeita nomes de 2 e mais de 150 caracteres (0.0974ms)
+✔ rejeita e-mail inválido e maior do que 180 caracteres (0.0594ms)
+✔ rejeita e-mail duplicado sem diferenciar maiúsculas ou espaços (0.0594ms)
+✔ permite manter o próprio e-mail na edição (0.0537ms)
+✔ e-mail não é atualizado na edição pelo backend (0.0479ms)
+✔ rejeita perfil desconhecido mesmo vindo de valor adulterado (0.0482ms)
+✔ exige 8 a 72 caracteres na senha do cadastro (0.0631ms)
+✔ na edição a troca de senha é opcional (0.0757ms)
+✔ status inativo é permitido (0.0503ms)
+✔ rejeita alteração de senha curta na edição (0.0493ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 237.5305

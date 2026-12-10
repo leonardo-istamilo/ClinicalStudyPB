@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="5.034" tests="11" errors="0" skipped="0" failures="0">
+  <testcase name="forbiddenRolesCannotWithdrawOrCancelVisits(Role)[1]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.219">
+    </testcase>
+  <testcase name="forbiddenRolesCannotWithdrawOrCancelVisits(Role)[2]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.027" />
+  <testcase name="forbiddenRolesCannotWithdrawOrCancelVisits(Role)[3]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.022" />
+  <testcase name="persistsWithdrawalCancelsOnlyPendingVisitsAndPreservesAllPreviousData" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.181" />
+  <testcase name="refusesNewSchedulesAndReassignmentToWithdrawnParticipantWithoutChangingStoredVisits" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.074" />
+  <testcase name="simultaneousRequestsAndConcurrentWithdrawalAndApprovalEachApplyOnlyOnce" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.067" />
+  <testcase name="withdrawalWithoutVisitsAcceptsMissingBodyOrBlankReason(boolean)[1]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.023" />
+  <testcase name="withdrawalWithoutVisitsAcceptsMissingBodyOrBlankReason(boolean)[2]" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.02" />
+  <testcase name="duplicateReturns409WithoutOverwritingWithdrawalOrCreatingAnotherCancellation" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.032" />
+  <testcase name="createsNewRequestAfterRejectionAndFulfillsItOnDirectWithdrawal" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.141" />
+  <testcase name="invalidRequestsDoNotWithdrawParticipant" classname="br.edu.uepb.clinicalstudypb.candidate.ParticipantWithdrawalHttpPersistenceTest" time="0.031" />
+</testsuite>

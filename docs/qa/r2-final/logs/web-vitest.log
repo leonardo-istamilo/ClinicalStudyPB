@@ -1,0 +1,13 @@
+
+ RUN  v5.0.5 C:/Users/Leona/Documents/GitHub/ClinicalStudyPB/web
+
+
+ Test Files  72 passed (72)
+      Tests  464 passed (464)
+   Start at  09:49:12
+   Duration  8.80s (environment 68%, tests 14%, setup 13%, import 2%, transform 2%)
+
+Environment  jsdom was created 72 times · 119.00s total, 68% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

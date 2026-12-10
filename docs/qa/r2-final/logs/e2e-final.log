@@ -1,0 +1,110 @@
+
+> web@0.0.0 test:e2e
+> node e2e/run.mjs
+
+[INFO] Scanning for projects...
+[INFO] Loaded 24734 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< br.edu.uepb:clinicalstudypb >---------------------
+[INFO] Building clinicalstudypb 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Loaded 24734 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ clinicalstudypb ---
+[INFO] argLine set to -javaagent:C:\\Users\\Leona\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\Leona\\Documents\\GitHub\\ClinicalStudyPB\\backend\\target\\jacoco.exec,excludes=br/edu/uepb/clinicalstudypb/ClinicalStudyPbApplication.class
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ clinicalstudypb ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 22 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ clinicalstudypb ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ clinicalstudypb ---
+[INFO] skip non existing resourceDirectory C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ clinicalstudypb ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ clinicalstudypb ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ clinicalstudypb ---
+[INFO] Building jar: C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ clinicalstudypb ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Leona\Documents\GitHub\ClinicalStudyPB\backend\target\clinicalstudypb-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.874 s
+[INFO] Finished at: 2026-12-10T10:01:48-03:00
+[INFO] ------------------------------------------------------------------------
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 177 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:   0.34 kB
+dist/assets/index-DVx2FEEI.css   41.37 kB │ gzip:   8.17 kB
+dist/assets/index-vHUzEaxn.js   611.92 kB │ gzip: 161.05 kB
+
+npm.cmd : [plugin builtin:vite-reporter] 
+No linha:2 caractere:211
++ ... INE='true'; npm.cmd run test:e2e *> ../docs/qa/r2-final/logs/e2e-fina ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 208ms
+[WebServer] (node:32304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 1 worker
+
+(node:14320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar REALIZADA e consultar persistência (1.9s)
+  ok  2 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar AUSENTE e consultar persistência (1.5s)
+  ok  3 [chromium] › e2e\acompanhamento.spec.ts:12:3 › Task 3870: agendar, registrar CANCELADA e consultar persistência (1.5s)
+PASS 01-meus-estudos
+PASS 02-antes-da-confirmacao
+PASS 03-presenca-confirmada
+PASS 04-sessao-encerrada
+PASS 05-confirmacao-reaberta
+
+  ok  4 [chromium] › e2e\android.spec.ts:7:1 › #4202 — Android confirma presença e reabre a visita com persistência real (1.2m)
+  ok  5 [chromium] › e2e\dashboard.spec.ts:8:1 › RF21 — painel real, estudo vazio, atualização e consistência com RF22 (989ms)
+  ok  6 [chromium] › e2e\dashboard.spec.ts:46:1 › RF21/RF22 — seletores incluem estudos após a primeira página da API (735ms)
+  ok  7 [chromium] › e2e\permissoes.spec.ts:8:1 › Task 3871: negar acesso externo, conceder e revogar vínculo pela equipe (2.6s)
+  ok  8 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam ADMIN conforme a matriz de permissões (1.3s)
+  ok  9 [chromium] › e2e\permissoes.spec.ts:80:3 › Task 3871: rotas profissionais bloqueiam PARTICIPANTE conforme a matriz de permissões (1.3s)
+RF21/RF22 {"title":"Estudo fictício E2E 4204 3f3183ea","data":{"studyId":"3061f34e-27bf-4f69-8d5f-aa07f32e385d","generatedAt":"2026-12-10T13:03:26.511626300Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":0,"AGENDADA":1}}},"reportData":{"studyId":"3061f34e-27bf-4f69-8d5f-aa07f32e385d","generatedAt":"2026-12-10T13:03:26.486427300Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"bcde1896-0c56-4c8a-abb3-ac16613bfc68","visitName":"Visita fictícia E2E 4204 3f3183ea","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo vazio E2E 4204 3f3183ea","data":{"studyId":"8a7b5401-f2eb-4df0-b4c9-66df8812bdef","generatedAt":"2026-12-10T13:03:26.802329100Z","candidates":{"total":0,"byStatus":{"CADASTRADO":0}},"participants":{"limit":5,"totalIncluded":0,"active":0,"withdrawn":0,"remainingSlots":5,"occupancyRate":0},"visits":{"total":0,"scheduled":0,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":0,"AGENDADA":0}}},"reportData":{"studyId":"8a7b5401-f2eb-4df0-b4c9-66df8812bdef","generatedAt":"2026-12-10T13:03:26.790806900Z","recruitment":{"candidates":0,"eligible":0,"ineligible":0,"pendingEligibility":0,"consented":0,"included":0,"withdrawn":0,"activeParticipants":0},"followUp":{"plannedVisits":0,"scheduledVisits":0,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[],"visitsByStatus":{"AGENDADA":0,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 {"title":"Estudo fictício E2E 4204 3f3183ea","data":{"studyId":"3061f34e-27bf-4f69-8d5f-aa07f32e385d","generatedAt":"2026-12-10T13:03:26.935024400Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"attendanceRate":0,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":0,"AGENDADA":1}}},"reportData":{"studyId":"3061f34e-27bf-4f69-8d5f-aa07f32e385d","generatedAt":"2026-12-10T13:03:26.917886700Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":0,"absentVisits":0,"cancelledVisits":0,"pendingVisits":1},"visitsByProtocol":[{"plannedVisitId":"bcde1896-0c56-4c8a-abb3-ac16613bfc68","visitName":"Visita fictícia E2E 4204 3f3183ea","visitOrder":1,"scheduled":1,"completed":0,"absent":0,"cancelled":0,"pending":1}],"visitsByStatus":{"AGENDADA":1,"REALIZADA":0,"AUSENTE":0,"CANCELADA":0}}}
+RF21/RF22 atualização {"updatedData":{"studyId":"3061f34e-27bf-4f69-8d5f-aa07f32e385d","generatedAt":"2026-12-10T13:03:27.045415400Z","candidates":{"total":1,"byStatus":{"CADASTRADO":1}},"participants":{"limit":5,"totalIncluded":1,"active":1,"withdrawn":0,"remainingSlots":4,"occupancyRate":20},"visits":{"total":1,"scheduled":0,"completed":1,"absent":0,"cancelled":0,"attendanceRate":100,"byStatus":{"CANCELADA":0,"AUSENTE":0,"REALIZADA":1,"AGENDADA":0}}},"refreshedReport":{"studyId":"3061f34e-27bf-4f69-8d5f-aa07f32e385d","generatedAt":"2026-12-10T13:03:27.091335800Z","recruitment":{"candidates":1,"eligible":1,"ineligible":0,"pendingEligibility":0,"consented":1,"included":1,"withdrawn":0,"activeParticipants":1},"followUp":{"plannedVisits":1,"scheduledVisits":1,"completedVisits":1,"absentVisits":0,"cancelledVisits":0,"pendingVisits":0},"visitsByProtocol":[{"plannedVisitId":"bcde1896-0c56-4c8a-abb3-ac16613bfc68","visitName":"Visita fictícia E2E 4204 3f3183ea","visitOrder":1,"scheduled":1,"completed":1,"absent":0,"cancelled":0,"pending":0}],"visitsByStatus":{"AGENDADA":0,"REALIZADA":1,"AUSENTE":0,"CANCELADA":0}}}
+  ok 10 [chromium] › e2e\release2.spec.ts:16:1 › #4201 #4195 — relatório e indicadores por estudo, atualização, autorização e impressão (1.6s)
+(node:14320) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and 
+will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+
+PASS 01-reagendamento-pendente
+
+RF19 {"name":"Aprovação","status":"APROVADA","previous":"2026-12-13T14:00:00.000Z","current":"2026-12-16T14:00:00.000Z"}
+PASS 01-reagendamento-pendente
+
+RF19 {"name":"Rejeição","status":"REJEITADA","previous":"2026-12-14T14:00:00.000Z","current":"2026-12-14T14:00:00.000Z"}
+PASS 01-data-e-decisao
+PASS 02-data-e-decisao
+
+  ok 11 [chromium] › e2e\release2.spec.ts:107:1 › #4189 — participante solicita e coordenação decide pela web (1.8m)
+PASS 01-retirada-pendente
+

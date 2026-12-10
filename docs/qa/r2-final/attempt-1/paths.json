@@ -1,0 +1,38 @@
+[
+  {
+    "old": ".playwright-artifacts-2",
+    "new": "t01"
+  },
+  {
+    "old": "acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium",
+    "new": "t02"
+  },
+  {
+    "old": "acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium",
+    "new": "t03"
+  },
+  {
+    "old": "acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium",
+    "new": "t04"
+  },
+  {
+    "old": "android--4202-—-Android-co-f1785-isita-com-persistência-real-chromium",
+    "new": "t05"
+  },
+  {
+    "old": "dashboard-RF21-—-painel-re-0a6d3-ção-e-consistência-com-RF22-chromium",
+    "new": "t06"
+  },
+  {
+    "old": "permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium",
+    "new": "t07"
+  },
+  {
+    "old": "release2--4189-—-participa-f42ae-coordenação-decide-pela-web-chromium",
+    "new": "t08"
+  },
+  {
+    "old": "release2--4201-4195-—-rela-dd78b-ção-autorização-e-impressão-chromium",
+    "new": "t09"
+  }
+]

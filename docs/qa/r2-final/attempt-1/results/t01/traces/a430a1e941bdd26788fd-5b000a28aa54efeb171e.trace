@@ -1,0 +1,5 @@
+{"version":10,"type":"context-options","origin":"library","browserName":"chromium","playwrightVersion":"1.65.1","options":{"baseURL":"http://127.0.0.1:4173","viewport":{"width":1280,"height":720},"deviceScaleFactor":1,"isMobile":false,"userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36"},"platform":"win32","wallTime":1796907508753,"monotonicTime":108949.589,"sdkLanguage":"javascript","testIdAttributeName":"data-testid","title":"release2.spec.ts:220 › #4199 — rejeição, reenvio, efetivação web e histórico preservado"}
+{"type":"before","callId":"ltdd@41","startTime":108953.027,"class":"BrowserContext","method":"newPage","params":{}}
+{"type":"event","time":108991.959,"class":"BrowserContext","method":"page","params":{"pageId":"page@a143ab419503d7d534637679f67011a1"}}
+{"type":"after","callId":"ltdd@41","endTime":108992.001,"result":{"page":"<Page>"}}
+{"type":"screencast-frame","pageId":"page@a143ab419503d7d534637679f67011a1","file":"screencast/page@a143ab419503d7d534637679f67011a1-1796907508859.jpeg","width":1280,"height":720,"timestamp":109056.134,"frameSwapWallTime":1796907508855.866}

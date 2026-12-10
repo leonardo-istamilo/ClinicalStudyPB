@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-10",
+  "timezone": "America/Sao_Paulo",
+  "base": "5e6dcf3efc28b812bfca35b5a3ff8224c9f0a7b1",
+  "branch": "fix/release2-quality-devops",
+  "suites": {
+    "surefire": {
+      "tests": 536,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failsafe": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "surefire_without_db_optins": {
+      "tests": 525,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 32
+    },
+    "e2e_web": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "android": {
+      "scenarios": 4,
+      "checks": 24,
+      "failures": 0,
+      "skipped": 0
+    },
+    "web": {
+      "vitest_passed": 464,
+      "node_passed": 67,
+      "failures": 0
+    },
+    "mobile": {
+      "passed": 98,
+      "suites": 14,
+      "failures": 0
+    }
+  },
+  "coverage": {
+    "bundle": {
+      "covered": 1312,
+      "missed": 50,
+      "percent": 96.3289
+    },
+    "services": {
+      "covered": 814,
+      "missed": 42,
+      "percent": 95.0935
+    },
+    "classes": [
+      {
+        "name": "StudyService",
+        "covered": 50,
+        "missed": 0
+      },
+      {
+        "name": "CriterionService",
+        "covered": 34,
+        "missed": 0
+      },
+      {
+        "name": "UserService",
+        "covered": 30,
+        "missed": 0
+      },
+      {
+        "name": "StudyRecruitmentReportService",
+        "covered": 30,
+        "missed": 6
+      },
+      {
+        "name": "StudyIndicatorsService",
+        "covered": 47,
+        "missed": 0
+      },
+      {
+        "name": "ParticipantWithdrawalService",
+        "covered": 41,
+        "missed": 0
+      },
+      {
+        "name": "ParticipantWithdrawalRequestService",
+        "covered": 47,
+        "missed": 6
+      },
+      {
+        "name": "IncludedParticipantService",
+        "covered": 51,
+        "missed": 0
+      },
+      {
+        "name": "CandidateService",
+        "covered": 23,
+        "missed": 0
+      },
+      {
+        "name": "EligibilityEvaluationService",
+        "covered": 46,
+        "missed": 11
+      },
+      {
+        "name": "CandidateConsentService",
+        "covered": 26,
+        "missed": 0
+      },
+      {
+        "name": "AuthService",
+        "covered": 16,
+        "missed": 0
+      },
+      {
+        "name": "StudyAccessService",
+        "covered": 40,
+        "missed": 0
+      },
+      {
+        "name": "JwtService",
+        "covered": 21,
+        "missed": 0
+      },
+      {
+        "name": "VisitAttendanceService",
+        "covered": 86,
+        "missed": 14
+      },
+      {
+        "name": "ParticipantHistoryService",
+        "covered": 16,
+        "missed": 0
+      },
+      {
+        "name": "ScheduledVisitService",
+        "covered": 46,
+        "missed": 0
+      },
+      {
+        "name": "VisitActivityService",
+        "covered": 39,
+        "missed": 0
+      },
+      {
+        "name": "VisitEvaluationResultService",
+        "covered": 26,
+        "missed": 0
+      },
+      {
+        "name": "PlannedVisitService",
+        "covered": 37,
+        "missed": 5
+      },
+      {
+        "name": "ScheduledVisitStatusService",
+        "covered": 30,
+        "missed": 0
+      },
+      {
+        "name": "ParticipantPortalService",
+        "covered": 32,
+        "missed": 0
+      }
+    ]
+  }
+}

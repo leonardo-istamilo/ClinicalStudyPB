@@ -1,0 +1,45 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="239.889458">
+<testsuite name="release2.spec.ts" timestamp="2026-12-10T13:10:43.951Z" hostname="chromium" tests="2" failures="0" skipped="0" time="231.945" errors="0">
+<testcase name="#4199 — rejeição, reenvio, efetivação web e histórico preservado" classname="release2.spec.ts" time="115.672">
+<system-out>
+<![CDATA[PASS 01-retirada-pendente
+
+PASS 01-rejeitada-com-reenvio
+PASS 02-nova-pendencia
+
+PASS 01-retirada-efetivada
+PASS 02-pendente-cancelada
+PASS 03-visita-realizada-preservada
+
+RF20 {"initial":{"inclusion":{"withdrawn_at":null,"withdrawn_by_id":null},"visits":["REALIZADA","AGENDADA"]},"requested":"PENDENTE","final":{"inclusion":{"withdrawn_at":"2026-12-10T13:11:51.665Z","withdrawn_by_id":"f07776d8-258c-4874-9f39-d2199eb739fa"},"visits":["REALIZADA","CANCELADA"]},"preservedEvaluations":1}
+
+[[ATTACHMENT|release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\attachments\rf20-solicitacao-no-app-e0036b440ed6755bc0eb2a0def8e0727da73bdfc.json]]
+
+[[ATTACHMENT|release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\attachments\rf20-rejeicao-reenvio-605bba1fefdc12f3cfe9abc9676a383021b169eb.json]]
+
+[[ATTACHMENT|release2--4199-—-rejeição--6d221--web-e-histórico-preservado-chromium\attachments\rf20-efetivada-no-app-e84d3b58ad5289a5b1cb2fd3cc4e5ccce4d4c822.json]]
+]]>
+</system-out>
+</testcase>
+<testcase name="#3861 #3866 — isolamento de duas contas, atualização e histórico" classname="release2.spec.ts" time="116.273">
+<system-out>
+<![CDATA[PASS 01-estudo-da-conta-a
+PASS 02-visita-agendada
+PASS 03-logout-a
+PASS 04-estudo-da-conta-b
+PASS 05-retorno-a-conta-a
+
+PASS 01-sem-proxima-visita
+PASS 02-visita-no-historico
+PASS 03-perfil-profissional-negado
+
+RF17/RF18 API {"studyA":"84b0074e-a82a-4cba-99c9-ec3a7ef8776d","studyB":"4c28d166-e344-42df-88b9-0b6e6ee82850","before":"AGENDADA","after":"REALIZADA"}
+
+[[ATTACHMENT|release2--3861-3866-—-isol-e4b08-tas-atualização-e-histórico-chromium\attachments\rf17-rf18-antes-86d9ee454855495fcca2b86fa04e8e157b0ba885.json]]
+
+[[ATTACHMENT|release2--3861-3866-—-isol-e4b08-tas-atualização-e-histórico-chromium\attachments\rf18-depois-cc5ed4415d54d0d9a8cb89065d63da18a96a1aba.json]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,73 @@
+{
+  "started_at_utc": "2026-12-10T13:12:40.400324+00:00",
+  "serial": "10.21.1.22:44203",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [
+    {
+      "case": "01-estudo-da-conta-a",
+      "result": "PASS",
+      "visible": [
+        "Estudo fictício E2E 4204 78bcbb5f"
+      ],
+      "absent": [
+        "Estudo vazio E2E 4204 78bcbb5f"
+      ],
+      "within": null,
+      "screenshot": "capturas/01-estudo-da-conta-a.png"
+    },
+    {
+      "case": "02-visita-agendada",
+      "result": "PASS",
+      "visible": [
+        "Visita fictícia E2E 4204 78bcbb5f",
+        "Agendada"
+      ],
+      "absent": [],
+      "within": "upcoming-visits",
+      "screenshot": "capturas/02-visita-agendada.png"
+    },
+    {
+      "case": "03-logout-a",
+      "result": "PASS",
+      "visible": [
+        "login-email"
+      ],
+      "absent": [
+        "studies-list"
+      ],
+      "within": null,
+      "screenshot": "capturas/03-logout-a.png"
+    },
+    {
+      "case": "04-estudo-da-conta-b",
+      "result": "PASS",
+      "visible": [
+        "Estudo vazio E2E 4204 78bcbb5f"
+      ],
+      "absent": [
+        "Estudo fictício E2E 4204 78bcbb5f"
+      ],
+      "within": null,
+      "screenshot": "capturas/04-estudo-da-conta-b.png"
+    },
+    {
+      "case": "05-retorno-a-conta-a",
+      "result": "PASS",
+      "visible": [
+        "Estudo fictício E2E 4204 78bcbb5f"
+      ],
+      "absent": [
+        "Estudo vazio E2E 4204 78bcbb5f"
+      ],
+      "within": null,
+      "screenshot": "capturas/05-retorno-a-conta-a.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-10T13:14:00.923189+00:00"
+}

@@ -3,21 +3,21 @@
 <testcase name="Task 3870: agendar, registrar REALIZADA e consultar persistência" classname="acompanhamento.spec.ts" time="1.618">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\attachments\situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png]]
+[[ATTACHMENT|acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium\attachments\ev-9d45cc2b.png]]
 ]]>
 </system-out>
 </testcase>
 <testcase name="Task 3870: agendar, registrar AUSENTE e consultar persistência" classname="acompanhamento.spec.ts" time="1.344">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\attachments\situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png]]
+[[ATTACHMENT|acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium\attachments\ev-a74ec1dc.png]]
 ]]>
 </system-out>
 </testcase>
 <testcase name="Task 3870: agendar, registrar CANCELADA e consultar persistência" classname="acompanhamento.spec.ts" time="1.319">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\attachments\situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png]]
+[[ATTACHMENT|acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium\attachments\ev-79bbcddd.png]]
 ]]>
 </system-out>
 </testcase>

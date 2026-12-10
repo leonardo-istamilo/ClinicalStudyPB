@@ -1,0 +1,47 @@
+[
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/attachments/situacao-CANCELADA-png-75da59c58de6612510a47c2d30d686a9a02dda9e.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/acompanhamento-Task-3870-a-133dc-DA-e-consultar-persistência-chromium/attachments/ev-79bbcddd.png",
+    "sha256": "2299d703bb99f0dc7b5c24d8bcab48eb028be89ffeafa474a426f17993dc4f9a"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/attachments/situacao-REALIZADA-png-04c059a36ee12f5702b35dc5a3ab9dcd1293a43a.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/acompanhamento-Task-3870-a-c429f-DA-e-consultar-persistência-chromium/attachments/ev-9d45cc2b.png",
+    "sha256": "60a8afee900eb97f50e068adce47583502d48b2e217bc655f00713e7479952e8"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/attachments/situacao-AUSENTE-png-afdf8bccb1aa62235dc867c4f000e5e6863caf42.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/acompanhamento-Task-3870-a-c611b-TE-e-consultar-persistência-chromium/attachments/ev-a74ec1dc.png",
+    "sha256": "eb727ac6f07dfd1e1fc8d138af3639ebef3bf2876ef7a11c8489e40f1aa227d7"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/acesso-revogado-5f4e4c659724ceb5d53cbf301b1340c2bd36618a.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/ev-0df3068d.png",
+    "sha256": "33e8f83755a8eb02d4812e50a65b4ce3b415c32b79ac7df70d559bdbebe6e8ea"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/vinculo-concedido-6c002ec343a3541ff789965e57606de22bd7a7e4.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/permissoes-Task-3871-negar-452ae-revogar-vínculo-pela-equipe-chromium/attachments/ev-74e81abf.png",
+    "sha256": "7f6e0673ac2360c725e93cafbda072da92339f5cbc1e8327f7c1ac4d47253e15"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/agendamento-bloqueado-3ae8c1d54475d5e3a18c4066bdb8238ed4b7c555.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/ev-38c6b515.png",
+    "sha256": "8c9a37030857a117556c61181556d61cce90b1f01487935f96b16f0106c258f0"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/historico-preservado-739dc21fc7b848b151da217ae78c96be36e5b011.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/ev-471824ab.png",
+    "sha256": "bb19d03569a1a75595cc6385c07afb9e01b0df3b01f737ad2b166464e1da120f"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/retirada-persistida-cb33c0bc1021fccb031d8960fc1e6adbcb5c7ecc.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-retirad-587be-erva-histórico-e-avaliações-chromium/attachments/ev-39da8863.png",
+    "sha256": "cec4e136f76899a0cbab1d815ddb94f1a50c724fa3b411dd67fc066a865389c3"
+  },
+  {
+    "old": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/attachments/duplicidade-409-e8ba643c492e6edb03fc0eb3b2c6ea0281b06abe.png",
+    "new": "docs/qa/sprint4-mobile-pr89-2026-12-03/relatorios/e2e/retirada-Task-3855-segunda-0de5e-ecebe-409-sem-falso-sucesso-chromium/attachments/ev-4c41b1e1.png",
+    "sha256": "cf87389e7bb3bc586ed44f50a2fc84097a7fb76ddad809f12ff87d0d99126688"
+  }
+]

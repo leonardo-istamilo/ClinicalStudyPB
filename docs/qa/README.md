@@ -1,6 +1,6 @@
 # Histórico de testes por sprint
 
-Consolidação das execuções documentadas até **08/12/2026** (America/Sao_Paulo). Este README deve ser atualizado **a cada rodada de testes e no fechamento de cada sprint**.
+Consolidação das execuções documentadas até **10/12/2026** (America/Sao_Paulo). Este README deve ser atualizado **a cada rodada de testes e no fechamento de cada sprint**.
 
 ## Como interpretar
 
@@ -8,7 +8,7 @@ Consolidação das execuções documentadas até **08/12/2026** (America/Sao_Pau
 - **Reprovado → Aprovado**: houve falha e posterior revalidação na mesma sprint. As evidências das duas execuções permanecem disponíveis.
 - **Célula vazia**: não foi localizado resultado atribuível àquela sprint; não significa aprovação, reprovação ou ausência de testes no código.
 - Cada linha representa um cenário ou grupo identificado, e não necessariamente um método de teste. Não somar as linhas nem os totais de rodadas diferentes: há reexecuções dos mesmos testes.
-- Os links `R01` a `R20` identificam as rodadas do registro abaixo. Os IDs existentes RF14/RF15/RF16 e E2E foram mantidos; `RF12-CTxx` e `RF13-CTxx` distinguem os `CTxx` dos dois relatórios. Os demais IDs são identificadores estáveis deste histórico.
+- Os links `R01` a `R21` identificam as rodadas do registro abaixo. Os IDs existentes RF14/RF15/RF16 e E2E foram mantidos; `RF12-CTxx` e `RF13-CTxx` distinguem os `CTxx` dos dois relatórios. Os demais IDs são identificadores estáveis deste histórico.
 
 A [Release 1](../../releases/release1/README.md) abrange Sprint 1 (13–26/10/2026) e Sprint 2 (27/10–09/11/2026). Não foi localizada evidência de execução individualizada da Sprint 1; tarefas concluídas e arquivos de teste não comprovam aprovação. Por isso, sua coluna está vazia. Na Sprint 2, há resultados agregados datados de 09/11, mas não uma matriz individual de todos os cenários.
 
@@ -263,7 +263,21 @@ Rodada [R16]: testes Jest com rede simulada e exercício no Expo Web com API/Pos
 | #4195 e #4201 | Indicadores, relatório, permissões e impressão | Aprovado nas APIs e na tela de relatório. Falta a interface do painel RF21 [R18] |
 | #4204 | Regressão integrada e linhas de negócio | Regressão local aprovada e 771/839 linhas dos serviços cobertas, 91,90% [R18] |
 
+### Release 2 — validação após o PR #93 (R21)
+
+| ID | Cenário | Resultado Sprint 1 | Resultado Sprint 2 | Resultado Sprint 3 | Resultado Sprint 4 |
+|---|---|---|---|---|---|
+| R2-RF21-01 | Painel web/API real: dados, vazio, atualização, vínculo e consistência RF11/RF22 | | | | Aprovado [R21] |
+| R2-PAG-01 | Seletores RF21/RF22 com 103 estudos em duas páginas reais | | | | Aprovado [R21] |
+| R2-V22-01 | Upgrade V21 → V22 com histórico, unicidade parcial e reaplicação | | | | Aprovado [R21] |
+| R2-CONC-01 | Pedidos simultâneos e retirada direta concorrente com aprovação | | | | Aprovado [R21] |
+| R2-ANDROID-01 | Galaxy A54: presença, reagendamento, isolamento e retirada com rejeição/reenvio | | | | 4 cenários aprovados, 24 verificações [R21] |
+| R2-COV-01 | Mínimo de 80% em cada serviço com regressão completa | | | | 22 serviços acima de 80%; agregado 95,09% [R21] |
+| R2-CI-01 | Cinco jobs do merge #93 | | | | Aprovados no SHA 5e6dcf3; CI das alterações locais pendente [R21] |
+
 ## Registro das rodadas e fontes
+
+Evidência histórica complementar: [correção e regressão do PR #88 — RF19, de 02/12/2026](pr88/comentario-pr-88.md). Os sete arquivos foram movidos de `artifacts/pr-88/` para `docs/qa/pr88/` em 10/12/2026, com hashes SHA-256 preservados. Esta reorganização não representa uma nova execução de testes.
 
 Cada ID abaixo identifica uma campanha documentada; os relatórios vinculados preservam os comandos e as execuções/repetições de cada suíte. Novas rodadas devem ser acrescentadas, inclusive quando houver reprovação. Não substituir a evidência anterior.
 
@@ -289,6 +303,7 @@ Cada ID abaixo identifica uma campanha documentada; os relatórios vinculados pr
 | R18 | 07/12/2026 | 4 | Regressão da Release 2: 525 Surefire, 5 Failsafe, 430 Vitest, 67 Node, 12 Playwright e 97 Jest aprovados nas execuções finais. JaCoCo de 91,90% nos serviços e 93,69% no bundle. O caso Android esteve ignorado nessa rodada. | [Relatório][R18] |
 | R19 | 07/12/2026 | 4 | Execução focada da #4202 no Pixel 5 emulado com API e PostgreSQL de QA. Um caso aprovado após ajuste do executor no Windows e recuperação do AVD. | [Relatório e evidências][R19] |
 | R20 | 08/12/2026 | Reteste da 4 | Galaxy A54 via Wi-Fi. #4202 aprovada na rodada inicial, com falha de seletor na #4189. Reteste aprovou 3 cenários, cobrindo #4189, #4199 e #3861/#3866. Quatro casos web/API reexecutados e aprovados em separado. | [Relatório e evidências][R20] |
+| R21 | 10/12/2026 | Reteste da 4 | Base PR #93: 536 Surefire + 7 Failsafe, 531 web, 98 mobile e 14 E2E web aprovados. Caso Android ignorado no run web, aprovado separadamente; 4 cenários físicos/24 verificações. Serviços 95,09%, todos os 22 acima de 80%. CI do merge #93: 5/5; alterações locais pendentes de CI. | [Relatório][R21] |
 
 O recorte de cobertura de [R03] e o gate agregado medem conjuntos diferentes: testes aprovados não significam que todo recorte de cobertura atingiu 80%. O complemento [R06] preserva os dois registros. A existência de workflows não é evidência de execução remota aprovada; não foi preenchido resultado de CI sem log de execução associado.
 
@@ -339,3 +354,5 @@ O arquivamento da R16 foi documental. A R17 registra a reexecução mobile e o e
 [R18]: ../../releases/release2/relatorio-qualidade-release2.md#execuções-da-candidata
 [R19]: ../../releases/release2/relatorio-qualidade-release2.md#execução-nativa-da-4202
 [R20]: ../../releases/release2/relatorio-qualidade-release2.md#rodada-em-android-físico-de-08122026
+
+[R21]: r2-final/README.md

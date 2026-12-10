@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "vite --configLoader runner",
+    "build": "tsc -b && vite build --configLoader runner",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "test": "vitest run && node --test tests/*.test.mjs",
+    "preview": "vite preview --configLoader runner",
+    "test": "vitest run --configLoader runner && node --test tests/*.test.mjs",
     "test:watch": "vitest",
     "test:e2e": "node e2e/run.mjs",
     "test:e2e:types": "tsc --project tsconfig.e2e.json"

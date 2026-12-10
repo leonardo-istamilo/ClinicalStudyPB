@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.135" tests="19" errors="0" skipped="0" failures="0">
+  <testcase name="withoutToken" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.004">
+    </testcase>
+  <testcase name="unsupportedMethodIs405" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.007" />
+  <testcase name="adminListsUsers" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.005" />
+  <testcase name="nonAdminForbidden(Role)[1]" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.021" />
+  <testcase name="nonAdminForbidden(Role)[2]" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.012" />
+  <testcase name="nonAdminForbidden(Role)[3]" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.009" />
+  <testcase name="createInvalid" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.004" />
+  <testcase name="malformedJsonIs400" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.002" />
+  <testcase name="unknownRouteIs404" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.005" />
+  <testcase name="createConflict" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.005" />
+  <testcase name="updateInvalid" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.005" />
+  <testcase name="adminUpdatesUser" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.004" />
+  <testcase name="adminCreatesUser" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.005" />
+  <testcase name="adminGetsUser" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.002" />
+  <testcase name="adminDeactivatesUser" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.003" />
+  <testcase name="unexpectedErrorIs500" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.008">
+    </testcase>
+  <testcase name="notFoundIs404" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.004" />
+  <testcase name="integrityViolationIs409" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.003" />
+  <testcase name="invalidUuidIs400" classname="br.edu.uepb.clinicalstudypb.user.UserApiTest" time="0.003" />
+</testsuite>

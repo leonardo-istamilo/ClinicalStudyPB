@@ -41,8 +41,15 @@ def main():
         return result.stdout if binary else result.stdout.decode("utf-8", errors="replace")
 
     def hierarchy():
-        adb("shell", "uiautomator", "dump", "/sdcard/clinicalstudypb-qa.xml")
-        return ET.fromstring(adb("exec-out", "cat", "/sdcard/clinicalstudypb-qa.xml"))
+        for attempt in range(3):
+            try:
+                adb("shell", "uiautomator", "dump", "/sdcard/clinicalstudypb-qa.xml")
+                return ET.fromstring(adb("exec-out", "cat", "/sdcard/clinicalstudypb-qa.xml"))
+            except subprocess.CalledProcessError as error:
+                # O Android pode encerrar o dump durante uma transição de tela.
+                if error.returncode != 137 or attempt == 2:
+                    raise
+                time.sleep(0.5)
 
     def locate(root, value):
         def matches(attribute):

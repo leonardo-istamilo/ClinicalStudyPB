@@ -1,0 +1,36 @@
+{
+  "started_at_utc": "2026-12-10T13:04:24.897137+00:00",
+  "serial": "10.21.1.22:44203",
+  "android_release": "16",
+  "android_api": "36",
+  "resolution": "Physical size: 1080x2340",
+  "density": "Physical density: 450",
+  "cases": [
+    {
+      "case": "01-data-e-decisao",
+      "result": "PASS",
+      "visible": [
+        "Reagendamento: Rejeitada.",
+        "Data e horário: 14/12/2026, 11:00"
+      ],
+      "absent": [],
+      "within": "visit-card-c261f309-c40c-4eab-b39e-1c71e26a6c2f",
+      "screenshot": "capturas/01-data-e-decisao.png"
+    },
+    {
+      "case": "02-data-e-decisao",
+      "result": "PASS",
+      "visible": [
+        "Reagendamento: Aprovada.",
+        "Data e horário: 16/12/2026, 11:00"
+      ],
+      "absent": [],
+      "within": "visit-card-7b939f95-73aa-4998-b3ea-33dfeb86afe9",
+      "screenshot": "capturas/02-data-e-decisao.png"
+    }
+  ],
+  "backend": "http://127.0.0.1:18080",
+  "app_version": "1.0.0",
+  "result": "PASS",
+  "finished_at_utc": "2026-12-10T13:05:12.429593+00:00"
+}

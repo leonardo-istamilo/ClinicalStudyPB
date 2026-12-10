@@ -114,6 +114,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Conferir caminhos portáveis das evidências
+        run: python3 ../scripts/check-qa-paths.py
+
       - name: Testes
         run: npm test
 
@@ -129,41 +132,25 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      # Enquanto o backend não tem pom.xml, este job termina com sucesso sem
-      # fazer nada. Quando o pom.xml for publicado, ele passa a rodar sozinho.
-      - name: Verificar se o projeto Maven existe
-        id: maven
-        working-directory: .
-        run: |
-          if [ -f backend/pom.xml ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "backend/pom.xml ainda não existe; job ignorado."
-          fi
-
       - uses: actions/setup-java@v5
-        if: steps.maven.outputs.exists == 'true'
         with:
           distribution: temurin
-          # AJUSTAR para a versão de Java definida pelo Alissom no pom.xml.
           java-version: "21"
           cache: maven
 
       - name: Testes e cobertura
-        if: steps.maven.outputs.exists == 'true'
         run: mvn -B verify
 
       - name: Publicar relatório do JaCoCo
-        if: steps.maven.outputs.exists == 'true' && always()
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: jacoco-report
           path: backend/target/site/jacoco/
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   postgres-integration:
-    name: PostgreSQL (regressão e permissões Sprint 3)
+    name: PostgreSQL (regressão, concorrência e migration V22)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -207,4 +194,5 @@ jobs:
           path: |
             backend/target/failsafe-reports/
             backend/target/surefire-reports/
+            backend/target/site/jacoco/
           if-no-files-found: error

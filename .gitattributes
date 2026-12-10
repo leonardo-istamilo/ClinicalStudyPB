@@ -5,3 +5,10 @@ docs/qa/sprint4-mobile-pr89-2026-12-03/scripts/** -text -whitespace
 docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/logs/** -text -whitespace
 docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/relatorios/** -text -whitespace
 docs/qa/sprint4-mobile-pr89-correcao-2026-12-03/scripts/** -text -whitespace
+
+# R21: hashes dos artefatos devem sobreviver ao checkout Windows/Linux.
+docs/qa/r2-final/logs/** -text -whitespace
+docs/qa/r2-final/**/*.xml -text -whitespace
+docs/qa/r2-final/**/*.json -text -whitespace
+docs/qa/r2-final/**/*.csv -text -whitespace
+docs/qa/r2-final/attempt-*/** -text -whitespace
