@@ -441,3 +441,7 @@ Na conclusão da Release 2:
 - [Roteiro de demonstração da Sprint 3](ROTEIRO_DEMONSTRACAO_SPRINT3.md).
 
 **Princípio de rastreabilidade:** relatórios anteriores permanecem no repositório mesmo quando documentam falhas depois corrigidas. O presente README separa estado atual, resultado histórico e trabalho futuro para não atribuir aprovações indevidas à versão da release.
+
+## 11. Validação integrada — Task #4208
+
+A [validação integrada da Release 2](validacao-integrada.md) consolida as evidências da rodada QA de 10/12/2026, os fluxos entre backend, PostgreSQL, web e mobile, os impedimentos registrados e as condições de aceite. O [relatório QA R21](../../docs/qa/r2-final/README.md) registra a validação local do painel RF21 e os resultados mais recentes de testes e cobertura. Os resultados históricos deste README são preservados. A CI do commit final e o aceite formal ainda precisam ser confirmados.
